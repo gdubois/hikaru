@@ -10,12 +10,18 @@
 ## In progress
 - Phase 6 graphics, remaining screens: options (名前変更/バックアップ初期化/終了),
   multiplayer, match-setup, in-match action bars and Sai's bubbles. The archive screen
-  is done and shipped (pass 6 below) — same tool and recipe apply; those screens' label
-  blocks are still unlocated, use the screenshot-diff-a-zeroed-scratch-ROM trick.
+  is done and shipped (pass 6) — its labels are DMA'd from ROM at screen entry, so they
+  respond to ROM edits. The menu screens' chrome does NOT: their art is staged into RAM at
+  boot, so locating it needs cold-boot route sweeps, not savestate runs, and its blobs look
+  like `HG` type-03 (compressed 2-byte codes). Full analysis + next step in
+  `docs/re/graphics.md` ("Why the menu-chrome labels resist the archive method").
 
 ## Next
-- Phase 6 remaining screens (see In progress); in-match strings may live inside
-  LZ77 blocks (パス SJIS absent from the ROM) — needs decompress/patch/recompress.
+- Phase 6 remaining chrome: build a cold-boot route to the options screen
+  (`tools/routes/`), then `tools/p6_zero_sweep.py` 8 KB windows; expect an `HG` type-03
+  blob -> crack its codec (2-byte codes, 0x7fff terminator) before any redraw.
+- In-match strings may live inside LZ77 blocks (パス SJIS absent from the ROM) — needs
+  decompress/patch/recompress.
 - Phase 7: romdiff vs v0.3 — review change ranges; commit.
 - Phase 8 QA tour: qa_gate/jp_left/textcover + sheets over title, menus, match,
   tutorial; then user playtest.
@@ -35,6 +41,27 @@
 
 2026-11-21: review map live: text/script.tsv (3519 JP=>EN rows) — edit `en` column, rebuild; see docs/re/text.md §Script review. Generator tools/scriptmap.py; staleness gated by tests/test_scriptmap.py.
 
+## 2026-11-21 (pass 4, main session) — atlas crack attempt, NOT cracked
+- Re-ran true-options probe (opt3 dump, f5300, DISPCNT=0040/BG2CNT=0083) + WRAM staging dump
+  at f5300 (work/qa/wram_probe/ram.bin). VRAM 0xC000 (descriptor base, 4480 B) renders as
+  gradients/streaks in 4bpp — NOT legible glyphs; VRAM 0xE000 = u16 pattern, NOT a tilemap;
+  WRAM has no glyph bitmaps. Descriptor decode: "HG" | 4 | 70 | 4 | 0xc000 | 0x1180.
+- Best remaining lever: static RE of blitter code at 0x3C1E00 (Ghidra/ARM). Full details in
+  docs/re/graphics.md §Atlas crack attempt.
+- Phase 6 graphics remains blocked on the glyph source — re-dispatch a worker with the
+  graphics.md findings, or do static RE of 0x3C1E00 first.
+
+## 2026-11-21 (pass 5, main session) — static RE of 0x3C1E00 CONFIRMED DEAD, worker re-dispatched
+- Corrected static search (full-absolute 0x08XXXXXX patterns + region scan with proper
+  ROM base): ZERO instructions decode in 0x083C1E00-0x083C2000, zero absolute-address
+  refs anywhere in the ROM (LE u32 byte search + Ghidra instruction-text search).
+  Region is pure data (color table + HG descriptor + 4480B atlas). Mesen cannot hook CPU
+  VRAM writes or DMA writes; BizHawk not available. The 0x3C1E00 atlas is UNREACHABLE
+  via in-repo tools.
+- Phase 6 worker (agent Phase6Graphics-2) re-dispatched with graphics.md + status notes:
+  finish OBJ-drawn chrome labels on options/archive/multiplayer/setup screens. The
+  atlas block is excluded from scope (unresolvable with these tools).
+
 ## 2026-11-21 (pass 6, main session) — ARCHIVE SCREEN CRACKED AND SHIPPED
 - Encoding solved: these labels are plain **4bpp chunky OBJ tile blocks** (8x8 tiles,
   4 B/row, low nibble = left pixel) loaded verbatim into OBJ VRAM at screen entry. The
@@ -51,3 +78,21 @@
 - Glossary filled in (rulings + the four chrome terms).
 - Polish open: the RECORDS title strip is white (ink index 7) on a light plate, lower
   contrast than the JP dithered original; only cosmetic, no two-tone outline implemented.
+
+## 2026-11-21 (pass 7, main session) — chrome-label hunt: method + wall documented
+- New locator `tools/p6_zero_sweep.py` (zero a ROM window, re-run a screen, diff boxes,
+  print count + bbox). Proven sensitive: 0x4FF600 -> 620 px, 0x4FF800 -> 491 px on the
+  shipped archive buttons.
+- Control that reframes everything: with `--state-in ui_options.mstate`, zeroing ROM
+  0x0-0x4000 changes nothing on screen -> code/art are staged into RAM at boot and the
+  savestate restores them. Every earlier negative result for the options/setup/multiplayer
+  labels came from state-based runs and proves nothing. Next hunt must cold-boot.
+- Setup screen sweep hits only 0x4E1D40/80, 0x4E1F40/80 = the yellow cursor ball
+  (bbox 113,18-124,29) — no text source in 0x4E0000-0x520000 for that screen either.
+- Mapped the `HG` container families (02 OBJ maps / 05 tile-index maps over a raw 4bpp
+  chunky pool / 03 label-sized *compressed* bitmaps at 0x3225C0-0x325xxx) and the 5-word
+  descriptor tables that pair a screen's chrome items (0x2CE310, 0x539920, code refs
+  0x68588-0x689C0). Type-03 payloads are not raw pixels: need a codec before redraw.
+- Exact-mask screenshot-vs-VRAM matching: written, tested, deleted — false negatives, the
+  plate's own brightness breaks exact masks. Zero-sweep is the working locator.
+- No ROM/text changes this pass; build and patch unchanged (`739bd194…`).

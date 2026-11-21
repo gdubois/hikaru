@@ -195,9 +195,16 @@ def main():
             j = int(mode[1:])
             rom[lo:hi] = b"".join(b"\xff" * 32 if (k >> j) & 1 else b"\x00" * 32
                                   for k in range((hi - lo) // 32))
-        elif mode.startswith("c"):      # byte-index bit N within each 32-byte block
+        elif mode.startswith("z"):      # like b, but only bit-set blocks are zeroed
             j = int(mode[1:])
-            rom[lo:hi] = bytes(0xFF if ((i >> j) & 1) else 0 for i in range(hi - lo))
+            for k in range((hi - lo) // 32):
+                if (k >> j) & 1:
+                    rom[lo + k * 32:lo + k * 32 + 32] = bytes(32)
+        elif mode.startswith("d"):      # like c, but only bit-set bytes are zeroed
+            j = int(mode[1:])
+            for i in range(hi - lo):
+                if (i >> j) & 1:
+                    rom[lo + i] = 0
         elif mode.startswith("x"):
             rom[lo:hi] = bytes([int(mode[1:], 16)]) * (hi - lo)
         else:
@@ -211,13 +218,14 @@ def main():
     base = np.array(Image.open(base_shot(shot)).convert("RGB"))
     new = np.array(Image.open(got).convert("RGB"))
     ink = ink_mask(base)
+    newink = ink_mask(new)
     ch = np.any(base != new, axis=2)
     print(f"patch {a.patches}")
     print(f"total changed {ch.sum()}, label-ink changed {int((ch & ink).sum())} of {int(ink.sum())}")
     for nm, x, y, w, h in LABELS:
         sub_ink = ink[y:y + h, x:x + w]
         print(f"  {nm:7s} ink {int(sub_ink.sum()):4d} -> changed {int((ch[y:y+h, x:x+w] & sub_ink).sum()):4d}"
-              f"   (all px in box changed {int(ch[y:y+h, x:x+w].sum())})")
+              f"   still-present ink {int(newink[y:y+h, x:x+w].sum()):4d}")
     d = os.path.join(QA, a.name)
     np.save(os.path.join(d, "changed.npy"), ch)
     both = np.concatenate([base, new], 1)

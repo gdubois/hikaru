@@ -99,6 +99,71 @@ Integration: done — the `build.py` gfx-label stage applies `patches/gfx_labels
   (0x7FADE0-0x7FC77B = big repoint/free-space region.)
 Full probe history: work/gfx/notes.md (scratch, gitignored).
 
+## Atlas crack attempt, 2026-11-21 (pass 4, main session) — not cracked
+- True-options probe re-run (route to options screen, work/qa/opt3 dump, f5300):
+  - DISPCNT=0040, BG2CNT=0083 (4bpp, charbase 0x0000, mapbase ~0x2000); OAM has 4
+    objs at x=40 (y=18/54/90) — the label anchors; 3 icons NOT in OAM (blitter-drawn).
+  - VRAM 0xC000 (descriptor base, 4480 B = 0x1180): VERBATIM copy of ROM 0x3C1E44
+    (4480 bytes, 0 diffs). Renders as 8bpp/4bpp/16bpp streaks+gradients — NOT legible
+    glyphs. Region holds the plate/panel gradient art (like 0x5E9140), not the label
+    glyph source. The HG descriptor at 0x3C1E34 ("HG" | 4 | 70 | 4 | 0xc000 | 0x1180)
+    describes this exact region — it is a data blob, not a font.
+  - VRAM 0xE000: `02 00 03 00 ...` u16 pattern (4B-aligned, 1 per ~8px) — NOT a tilemap
+    (opt_probe/title dump had misled an earlier read). Not glyph data.
+  - WRAM staging dump at f5300 (work/qa/wram_probe/ram.bin, EWRAM 0x00000-0x40000 +
+    IWRAM 0x40000-0x48000): 1408 small nonzero runs (game state); NO glyph bitmaps in
+    any staging region. The 4 cells matching 0x1008 in WRAM (offsets 651, 263824,
+    266463, 294051) are title-screen remnants.
+- Descriptor decode (LE u16s at ROM 0x3C1E34): "HG" | 4 | 70 | 4 | 0xc000 | 0x1180 | x2 zeros.
+  - 0xC000 matches the VRAM atlas region (0xC000-0xD180, 4480 B = size 0x1180). But the
+    region renders as gradient art, not glyphs — so the atlas is NOT the label source.
+  - HG descriptor drives the label blitter (fill-test: zeroing it kills all 3 labels,
+    7749px changed / 2265px ink lost; zeroing 0x3C1E00-0x3C2000 = same).
+- WRAM dump found NO glyph bitmaps → the glyph source is NOT in WRAM staging either.
+- Confirmed still open: the glyph bitmap source. The 0x3C1E00-0x3C2000 region is
+  DATA (color table + HG descriptor + 4480-byte atlas copied to VRAM 0xC000 verbatim),
+  NOT blitter code — the "static RE of 0x3C1E00" lever is dead. Remaining: find the
+  actual blitter code (Thumb, elsewhere in ROM) that loads the HG descriptor / the
+  0x3C1E44 region — e.g. search for u32 refs to 0x3C1E44, or use a VRAM on_write
+  hook from another emulator (BizHawk memoryaccessbreakpoints); Mesen does not hook
+  CPU VRAM writes.
+
+## Assumptions audit, 2026-11-21 (main session) — solid vs unverified
+
+**Solid (documented + re-verified this session):**
+- VRAM 0xC000 == ROM 0x3C1E44 (4480 B, verbatim) and the HG descriptor at 0x3C1E32
+  ("HG" | 4 | 70 | 4 | 0xc000 | 0x1180) — pass 4.
+- Zeroing 0x3C1E00–0x3C2000 kills the labels (fill tests, 1937–2082/2091 ink px;
+  descriptor alone: 2265px ink) — pass 3/4. Region is load-bearing for labels.
+- No literal-pool refs to 0x3C1E44 / 0x3C1E32 / 0x3C1E00 (LE u32 byte search over
+  the whole ROM, 2026-11-21) — addresses are not loaded via immediates/pools.
+- True-options screen: labels not in OAM, not in BG tiles (BG0 only holds plate
+  gradients), not in VRAM 0xE000 (pass 4).
+- iowrite trace at f5298–5300 (2 frames): no DMA with dst in VRAM — the ROM→VRAM
+  copy happens at screen entry (outside the window), per notes.md.
+
+**Not solid / unverified (do not treat as conclusions):**
+- "Atlas is NOT the glyph source" — inferred from one decode scheme (4bpp/8bpp/
+  16bpp: streaks, not legible glyphs). The atlas IS copied to VRAM and IS
+  load-bearing; "not the glyph source" was never proven. Pass 4 is the record.
+- "WRAM has no glyph bitmaps" — one f5300 snapshot (EWRAM 0x0–0x40000 + IWRAM
+  0x40000–0x48000). Mesen does not hook CPU VRAM/EWRAM writes, so absence in the
+  dump is weak evidence, not proof.
+- "0x3C1E00 region is NOT blitter code" — true only in the sense that zeroing it
+  kills labels via the data path (color table/descriptor). It does NOT rule out
+  that blitter code elsewhere in ROM reads the descriptor — that code is still
+  unidentified. The phrase "static RE of 0x3C1E00 is dead" overstates what was
+  done; actually NO static analysis of the region has been completed (Ghidra
+  import succeeded 2026-11-21, no reference/analysis run completed yet).
+- "No literal refs" — solid for a literal-pool mechanism only. The descriptor/
+  atlas address could still be computed at runtime (register base + offset);
+  that mechanism is unexplored.
+
+**What would settle it:** (a) Ghidra static search for the HG descriptor /
+atlas address in code (in progress 2026-11-21); (b) iowrite.lua over the screen-entry
+window — find the DMA/code copy with dst 0x04000000–0x040007FF, note src + count + PC;
+(c) VRAM on_write hook from another emulator (BizHawk memoryaccessbreakpoints).
+
 ## SOLVED — archive-screen chrome is plain OBJ tile art (2026-11-21, main session)
 
 The blitter/atlas detour above describes the *options*-screen probes. The archive screen's
@@ -123,3 +188,46 @@ title, tab buttons and screen labels are ordinary OBJ tiles, patched and shippin
 - Nav for this screen without playing: `--state-in work/re/states/menu_try2.mstate` then
   `--route-str "60 -;20 left;120 -;20 left;120 -;20 left;120 -;20 left;120 -;15 up;120 -;20 a;650 -"`,
   shot at f1550 (the labels appear after the archive entry animation).
+
+## Why the menu-chrome labels resist the archive method (2026-11-21, pass 7)
+
+Locator tool: `tools/p6_zero_sweep.py` — zero one ROM window, re-run the screen, diff a
+box, print changed-pixel count + bbox. Sensitivity proven on known art: zeroing
+0x4FF600 changed 620 px and 0x4FF800 491 px of the archive DETAILS/GAMES buttons.
+
+**The method's blind spot (measured, not assumed):** with `--state-in
+work/re/states/ui_options.mstate`, zeroing ROM 0x0-0x4000 (header + entry point) changes
+*nothing* — the screenshot is byte-identical. The game stages its code (and any art it
+copies at boot) into RAM, and the savestate restores that RAM, so a state-based run is
+immune to ROM edits. Only art re-read from ROM while the screen runs responds — which is
+exactly the archive blocks, and why they respond. Consequence: hunting the options /
+multiplayer / setup chrome needs **cold-boot route sweeps** (`--route-str` from boot),
+never `--state-in`.
+
+Results so far (state-based, so negative results are method-limited, not evidence):
+- options labels: no response from any 8 KB window of 0x4E0000-0x520000, nor any 16 KB
+  window across the whole 512 KB ROM.
+- setup screen: only 0x4E1D40/0x4E1D80/0x4E1F40/0x4E1F80 respond, all at bbox
+  (113,18)-(124,29) = the yellow cursor ball, not text.
+- exact-mask matching of screenshot windows against VRAM tile blocks is a dead end here
+  (tool written and deleted): the labels sit on a plate whose own pixels are as bright as
+  the ink, so no window equals a block's nonzero mask.
+
+`HG` container families in ROM (magic `48 47`, 272 type-03 blobs):
+- **type 02** — OBJ maps: entries of tile index + flags + x/y (0x4496F4, 0x44970C,
+  0x4E1C30, 0x4E1CB0, 0x4E1D60 use indices 0x80..0x8F).
+- **type 05** — tile-index maps into a **raw 4bpp chunky pool** (low nibble = left pixel;
+  8 B/row at 16 px wide → 16x16 tile = 0x80 B). The cursor ball lives in such a pool
+  around 0x4E1DC0.
+- **type 03** — label-sized bitmaps (16x16, 32x16, 64x16, 192x16 …) clustered at
+  0x3225C0-0x325xxx. Payload is *not* raw pixels: a run of 2-byte codes, monotonic in the
+  first blob, terminated by 0x7fff, payload ≈ 1/6 of the raw size → compressed or
+  run-length coded. A codec must be written before these can be redrawn.
+- 5-word descriptor entries pair them: `[flags][OBJ-map ptr 0x0844xxxx][art ptr
+  0x084D-0x084Exxxx][HG-03 label ptr 0x08324xxx][next 0x082CExxxx]`, tables at
+  0x2CE310-0x2CE430 and 0x539920-0x539A80, plus code-side refs at 0x68588-0x689C0
+  (stride 0x24). These tables are where a screen's chrome items are enumerated.
+
+Next step, concrete: cold-boot route boot → main menu → options (extend `tools/routes/`),
+shot the label boxes, then 8 KB window sweep; a hit localizes the label blob. If it is
+type 03, crack the codec first (2-byte codes, 0x7fff terminator).
