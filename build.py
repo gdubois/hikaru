@@ -17,6 +17,7 @@ if os.path.exists(OUT):
 subprocess.run([sys.executable, "tools/bps.py", "apply", BASE, TEXT_PATCH, OUT], check=True)
 
 subprocess.run([sys.executable, "tools/text2.py", "insert", OUT, "text/untranslated.tsv", OUT], check=True)
+subprocess.run([sys.executable, "tools/text2.py", "insert", OUT, "text/script.tsv", OUT], check=True)
 
 sha = hashlib.sha1(open(OUT, "rb").read()).hexdigest()
 print(f"{OUT}  sha1 {sha}")
