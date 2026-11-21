@@ -7,9 +7,33 @@
 - Phase 3 identity build: `build.py` = base JP + v0.3 bps, sha1-gated by tests/test_text_patch.py.
 - Phase 4 second-set text: `tools/text2.py` (extract/insert/selftest, 5-col TSV `text/untranslated.tsv`, 103 rows incl. repoint-to-free-space when en overflows a record, pointers verified before repatch). All HUD/gallery/menu/tsumego strings translated; score templates keep full-width digit bytes in place (`Black ２４ pts`). Only remaining JP runs are 3 known false-positive mid-record junk runs (ペ機/ヂ喫/麹高メ, `+1` pointers). `build.py` now applies the text2 stage; smoke boot ok (final frame has content); round-trip + overflow tests in tests/test_text2.py.
 
+## In progress
+- Phase 6 graphics (agent `Phase6Graphics`, running): tile-drawn menu chrome —
+  options labels, archive tabs/buttons, multiplayer menu, match setup, in-match
+  action bar + bubbles (パス… in compressed block), title menu. Contract:
+  brief at work/../local://p6brief.md (restate if lost), deliverables
+  `work/gfx/retile.tsv` (offset/old/new hex, equal length) + `work/gfx/notes.md`
+  + proof screenshots; I integrate into build.py at Phase 7.
+  Facts fed to it: ui_setup.mstate state added; label art NOT planar-4bpp at
+  0x354xxx candidates; maps at 0x5EA080.. = metal bg; OAM = dots only; shared
+  864-tile sheet @0x5E90C0 has real kana/kanji/digit glyphs.
+
 ## Next
-- Phase 2 debug tool: room-scene cracking with StoryWalk agent (see messages); warp to menus/scene scenes from cold boot.
-- Phase 5 width gate: verify new strings in-game (HUD box widths unverified; score templates need a real score screen check — digit-patching behavior unknown).
+- Phase 6 integration: apply work/gfx/retile.tsv in build.py (new stage after
+  text2), re-run check + smoke, screenshot every fixed screen from states.
+- Phase 7: romdiff vs v0.3 — review change ranges; commit.
+- Phase 8 QA tour: qa_gate/jp_left/textcover + sheets over title, menus, match,
+  tutorial; then user playtest.
+- Phase 9 release: bps (patch + README zip only).
+
+## Recent (committed 0d4c0110)
+- Rows 104-107: save-corruption/integrity/uninitialized messages + ゲーム開始
+  (in place, ptrs 0x2D5038/58/A4, 0x2D4FA4). jp_left limit-9000 had missed them;
+  full scans in work/re/jp_ptrs_*_full.txt. Tutorial JP leftovers = dead tails
+  (upstream XML covers 0x2D52A0+/0x2D59C8+; 0x2D08 block unreferenced) — see
+  docs/re/untranslated.md. tools/tilefind.py + tools/routes/* committed.
+- Phase 5 verified visually: Yes/No popup, dialogs, HUD fit; gallery tabs gated
+  by story progress (rank/gallery names check in Phase 8 tour with real save).
 
 ## Open bugs
 (none)
