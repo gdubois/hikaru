@@ -45,7 +45,7 @@ search, ROM-wide chunky-run scan.
 
 Still open: in-match action-bar/bubble strings (パス/終局…, 「1回パスします」) — パス SJIS
 absent from ROM, LZ77 scan found no verbatim OBJ match there ⇒ likely inside LZ77 blocks;
-needs decompress→patch→recompress. Character-splash brush kanji (藤崎あかり intro) is
-separate art, unfound. Title-menu label source not yet located.
+needs decompress→patch→recompress.
+Title screen needs NO work (start/option already English; logo kept JP per decisions.md #8).
+Brush-kanji name splashes and background signage/props: KEPT Japanese (decisions.md #8).
 Integration plan: apply retile.tsv in build.py after the text2 stage; see docs/status.md.
-Remaining Japanese graphics to find (survey in `docs/re/ui_inventory.md` once the tour lands): title screen art, menus drawn as tiles, banners, game over, credits, chapter/story cards.
