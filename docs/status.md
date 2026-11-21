@@ -8,15 +8,16 @@
 - Phase 4 second-set text: `tools/text2.py` (extract/insert/selftest, 5-col TSV `text/untranslated.tsv`, 103 rows incl. repoint-to-free-space when en overflows a record, pointers verified before repatch). All HUD/gallery/menu/tsumego strings translated; score templates keep full-width digit bytes in place (`Black ２４ pts`). Only remaining JP runs are 3 known false-positive mid-record junk runs (ペ機/ヂ喫/麹高メ, `+1` pointers). `build.py` now applies the text2 stage; smoke boot ok (final frame has content); round-trip + overflow tests in tests/test_text2.py.
 
 ## In progress
-- Phase 6 graphics (agent `Phase6Graphics`, running): tile-drawn menu chrome —
-  options labels, archive tabs/buttons, multiplayer menu, match setup, in-match
-  action bar + bubbles (パス… in compressed block), title menu. Contract:
-  brief at work/../local://p6brief.md (restate if lost), deliverables
-  `work/gfx/retile.tsv` (offset/old/new hex, equal length) + `work/gfx/notes.md`
-  + proof screenshots; I integrate into build.py at Phase 7.
-  Facts fed to it: ui_setup.mstate state added; label art NOT planar-4bpp at
-  0x354xxx candidates; maps at 0x5EA080.. = metal bg; OAM = dots only; shared
-  864-tile sheet @0x5E90C0 has real kana/kanji/digit glyphs.
+- Phase 6 graphics (agent `Phase6Graphics`, RUNNING, second pass dispatched):
+  tile/OBJ-drawn menu chrome → English. Deliverables when it lands:
+  `work/gfx/retile.tsv` (offset/old_hex/new_hex, equal-length in-place) +
+  `work/gfx/notes.md` + proof screenshots under work/gfx/. I then integrate:
+  new build.py stage after text2 applying retile.tsv, check + smoke + shots.
+- RESUME NOTES (if session restarts): full technical findings incl. the cracked
+  OBJ-chrome encoding, offsets, ruled-out routes and the per-label recipe are in
+  `docs/re/graphics.md` §Menu chrome. Worker brief = this status + graphics.md;
+  re-dispatch a `task` agent with those two docs + "finish every label on
+  options/archive/multiplayer/setup screens, verify each by screenshot".
 
 ## Next
 - Phase 6 integration: apply work/gfx/retile.tsv in build.py (new stage after
