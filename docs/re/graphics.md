@@ -66,12 +66,33 @@ Integration plan: apply retile.tsv in build.py after the text2 stage; see docs/s
   DISPCNT=0040 yet full label art + OAM only has 25 small 8x8 objs (dots, offscreen
   grid) ⇒ game reprograms the PPU mid-frame; register snapshots don't describe the
   visible frame. Don't rebuild screens from regs+VRAM dumps.
-- OPTIONS LABELS SOURCE CRACKED (fill test): raw region **0x5E90C0..0x5EA080** in JP
-  ROM; filling 0x5E9140..0x5EA080 with 0x88 on a scratch copy corrupts all three JP
-  labels on COLD boot (proof work/qa/fill3/f005300.png vs clean
-  work/qa/st_ui_options/final.png). Equal-length in-place edits to that region edit
-  the labels. Encoding of the region = only unknown; brute-force render guesses
-  failed, Phase6b worker is solving it by bit-probing (byte pattern → moved pixel).
+- FILL TEST RETRACTED (pass 3, Phase6b): filling 0x5E9140..0x5EA080 changes ONLY
+  the metal plate/panel pixels (28 992 px); the three labels are pixel-identical
+  (work/qa/p6b/base/f005300.png vs fill3). Zeroing alternating 32B blocks there:
+  2048 px changed, 0 label-ink px. 0x5E90C0..0x5EA0C0 = PLATE art only.
+- LABELS ARE SOFTWARE-RENDERED: zeroing ROM 0x3C1E00..0x3C2000 (CODE) per byte-mask
+  changes 1937-2082 of 2091 label-ink px (runs t0-t8, only 2 distinct signatures) -
+  that region is the glyph blitter, not art. Glyph bitmap source still unmapped.
+- End-of-frame state (work/qa/opt3/ppu_005299): BG0 8bpp, charbase 0x04000000,
+  mapbase 0x04001800 32x32, tiles under label boxes = plate gradients only; OAM has
+  4 active OBJs. Labels in neither → rendered per-frame between frames.
+- tools/lua/dev/iowrite.lua: per-frame DMA0 ROM->WRAM staging (src 0x08xxxxxx via
+  0x3000xxxx, pc 0x0805EExx) + DMA3 WRAM->OAM every frame; NO CPU writes to VRAM
+  (0x06000000+) and NO DMA DAD=0x0600xxxx ever traced (f3810-5300) - Mesen on_write
+  may miss bus/DMA writes, or VRAM art truly static.
+  Next lever: WRAM staging dump at f5300 (work/w.lua) - glyph bitmaps should appear
+  in 0x0300xxxx; match back to ROM = encoding solved.
+- 0x3C1E00 raw = `00 BBBBBB 00 CD 0000 xN` - reads as color-ish (0xBBBB=white RGB555) but
+  u16 alignment is odd; zeroing bytes 0..63 changed ink pixels' COLOR (2 signatures) =>
+  label color table, NOT the glyph source. Glyph bitmap source still unmapped.
+- Menu labels are NOT SJIS strings (名前変更 absent from whole ROM in any alignment) =>
+  custom glyph art, the text-engine shortcut is dead.
+- EWRAM/IWRAM dump at f5300 (tools via L.dump_ram, work/w.lua): IWRAM holds verbatim ROM
+  copies: ROM 0x1FE0-0x25D4 -> IWRAM+0x360.., ROM 0x486DC-0x4899C, ROM 0x5EFC0+; EWRAM+0x72C0
+  <- ROM 0x145CEC (dialog text, not menus). No glyph-lookalike matches.
+- Mesen on_read/on_write callbacks fire only for I/O space: ROM fetch reads and EWRAM/VRAM
+  writes are NOT hooked (0 events in windows incl. screen entry). For write-breakpoints on
+  VRAM/OBJ use a different emulator (BizHawk memoryaccessbreakpoints) or Ghidra static RE.
 - 0x4E6634 fill test corrupts the NAME-ENTRY kana grid (region confirmed real; it is
   the on-screen keyboard, not setup labels).
 - 0x4E0F84/0x50138C = title/cursor props (pass-2 zero tests) - NOT option labels.
