@@ -13,3 +13,14 @@ Upstream revisions: `patches/hikago_v0.3_text.bps` is the applied base (matches 
   - `@LBUTTON@` 84 47; `@RBUTTON@` 84 46; `@SELECTBUTTON@` 84 48 84 49; `@STARTBUTTON@` 84 4A 84 4B; `@STARTICON@` 84 4C;
   - `@RED@` 87 55; `@YELLOW@` 87 56; `@ENDCOLOR@` 87 54.
 - Text is already fully translated in the build. Do NOT re-extract/insert text unless fixing a bug or overflow; if needed, rebuild the tbl around the `hikago.xml` pointer list rather than rescanning.
+
+## Script review + corrections (user-facing)
+`text/script.tsv` (generated): one row per string in play —
+`en_offset<TAB>max_len<TAB>jp<TAB>en<TAB>ptr locations`. 3519 rows; the 193
+unmapped XML pointers are RAM (0x082D…) runtime-composed strings.
+To correct text: edit the `en` column and run `python3 -X utf8 build.py` —
+`text2.py insert` applies edits (repoints to free space if too long; hard-fails
+if the row is stale). Keep odd SJIS glyphs intact — 0x81AB/0x84xx/0x87xx pairs
+are game tokens (newline/buttons/colors). Regenerate after editing
+`text/untranslated.tsv`: `python3 -X utf8 tools/scriptmap.py`
+(tests/test_scriptmap.py gates staleness + byte-identical no-op insert).
