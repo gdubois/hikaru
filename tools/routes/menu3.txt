@@ -1,0 +1,6 @@
+# title -> menu: A lands on title screen
+900 -
+20 a
+760 -
+20 a
+600 -

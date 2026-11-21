@@ -24,3 +24,13 @@ Notes:
 - False positives at min 2: ペ機 (0x01D617), ヂ喫 (0x01DAF3), 麹高メ (0x440004) — skip.
 - Face names: gallery display labels; translation needed for the archive/gallery UI.
 - Multiplayer (通信エラー) strings: link-cable only; translate anyway (cheap).
+
+## Update (found later, rows 104-107 now in text/untranslated.tsv)
+- Save/system messages live at 0x2D4E54/0x2D4EA1/0x2D4ED8 + ゲーム開始 0x2D4F05;
+  pointers sit in a table at 0x2D5038-0x2D50A4 (jp_left missed them at limit 9000;
+  full scan: work/re/jp_ptrs_jp_full.txt — 2884 runs, almost all compressed-data
+  false positives). English fits in place; inserted.
+- Tutorial lesson text is covered by upstream hikago.xml (titles 0x2D52A0+, body
+  0x2D59C8+); leftover JP runs between them (0x2D55EE+ etc.) are tails after
+  NUL-terminated English = invisible, and the 0x2D0846+ JP block has no pointers
+  (dead copy). Not translated on purpose.
