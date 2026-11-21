@@ -1,2 +1,4 @@
-# SHA-1 of the supported dump, in sha1sum format (`sha1sum -c rom.sha1` works too). One line per file for discs.
-<sha1>  rom/<file>
+6fa52f27afcdaa9b8427d20be0a0661ce8fec931  rom/Hikaru no Go (English v0.3).gba
+c61227f6ccfdc196ef810c1986322b0b1988e508  rom/Hikaru no Go (Japan) (Rev 1).gba
+a96299f55026b959ed806bff0fb4a440d33e65af  rom/Hikaru no Go (Japan).gba
+c2ba3a59aaa0a6f607d570500f4d085222869908  rom/Hikaru no Go 2 (Japan).gba

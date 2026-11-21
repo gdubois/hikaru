@@ -1,14 +1,11 @@
 # Decisions
 
-The user's rulings on scope, style and trade-offs, newest last. Read before asking the user anything; if a later
-decision replaces one, mark the old one "replaced by D<n>" instead of deleting it. Binding term spellings live in
-`glossary.md`; this file holds the why.
-
-| # | Date | Question | Options offered | Decision and reason |
+| # | Topic | Options considered | Ruling | Why |
 |---|---|---|---|---|
-| D1 | <yyyy-mm-dd> | Honorifics and name order | keep (-san), drop; JP or Western order | <...> |
-| D2 | <yyyy-mm-dd> | Romanization source for names | official art, earlier patch, Hepburn | <...> |
-| D3 | <yyyy-mm-dd> | Credits | stay Japanese, translate | <...> |
-| D4 | <yyyy-mm-dd> | Abbreviations | engine work first (default), abbreviate | <...> |
-| D5 | <yyyy-mm-dd> | Graphics text left in Japanese | none (default), list | <...> |
-| D6 | <yyyy-mm-dd> | Specs and plans | need approval, pre-approved | <...> |
+| 1 | Target | Game 2 fresh translation / finish game 1 graphics / both | Finish **game 1** (Hikaru no Go, AHKJ) graphics on top of the v0.3 text patch | Text already done by ricbit/macmillan333; graphics are the gap |
+| 2 | Names & terms | v0.3 patch vs fresh romanization | Adopt **v0.3 patch names** | Consistency with the existing text |
+| 3 | Honorifics | keep / drop | **Keep** -san/-sensei etc. | Manga-style |
+| 4 | Graphics text | all / selective / none | **All** redrawn to English | User pick |
+| 5 | Approvals | gate / pre-approved | **Pre-approved**; report at end | User pick |
+| 6 | Base revision | JP v0 / Rev 1 | **JP v0** (`a96299f5…3e65af`) | v0.3 patch is built for v0; Rev 1 is a 7.2 MB relayout the patch cannot apply to |
+| 7 | Git identity | — | name `gdubois`, email `gdubois@localhost` | User gave name; no email |
