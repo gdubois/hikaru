@@ -8,13 +8,13 @@
 - Phase 4 second-set text: `tools/text2.py` (extract/insert/selftest, 5-col TSV `text/untranslated.tsv`, 103 rows incl. repoint-to-free-space when en overflows a record, pointers verified before repatch). All HUD/gallery/menu/tsumego strings translated; score templates keep full-width digit bytes in place (`Black ２４ pts`). Only remaining JP runs are 3 known false-positive mid-record junk runs (ペ機/ヂ喫/麹高メ, `+1` pointers). `build.py` now applies the text2 stage; smoke boot ok (final frame has content); round-trip + overflow tests in tests/test_text2.py.
 
 ## In progress
-:- Phase 6 graphics, remaining screens: options (名前変更/バックアップ初期化/終了),
+- Phase 6 graphics, remaining screens: options (名前変更/バックアップ初期化/終了),
   multiplayer, match-setup, in-match action bars and Sai's bubbles. The archive screen
   is done and shipped (pass 6 below) — same tool and recipe apply; those screens' label
   blocks are still unlocated, use the screenshot-diff-a-zeroed-scratch-ROM trick.
 
 ## Next
-:- Phase 6 remaining screens (see In progress); in-match strings may live inside
+- Phase 6 remaining screens (see In progress); in-match strings may live inside
   LZ77 blocks (パス SJIS absent from the ROM) — needs decompress/patch/recompress.
 - Phase 7: romdiff vs v0.3 — review change ranges; commit.
 - Phase 8 QA tour: qa_gate/jp_left/textcover + sheets over title, menus, match,
