@@ -29,3 +29,4 @@ tools/*/
 *.ppst
 evidence/private/
 *.zip
+!patches/upstream/*.zip
