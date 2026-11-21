@@ -105,17 +105,21 @@ def block_get(rom, off, w, h, fmt):
     tsz = {"gba": 32, "chunky": 32, "gba8": 64}[fmt]
     b = rom[off:off + (w * h if fmt == "gba8" else w * h // 2)]
     assert len(b) == (w // 8) * (h // 8) * tsz, (len(b), w, h, fmt)
-    px = []
+    tiles = []
     for t in range(len(b) // tsz):
-        px += decode(fmt, b[t * tsz:t * tsz + tsz])
-    return px
+        tiles.append(decode(fmt, b[t * tsz:t * tsz + tsz]))
+    tw = w // 8
+    return [tiles[(y // 8) * tw + x // 8][(y % 8) * 8 + x % 8]
+            for y in range(h) for x in range(w)]
 
 
 def block_put(img, w, h, fmt):
-    tsz = {"gba": 32, "chunky": 32, "gba8": 64}[fmt]
+    tw = w // 8
     out = []
-    for t in range(len(img) // 64):
-        out.append(encode(fmt, img[t * 64:t * 64 + 64]))
+    for ty in range(h // 8):
+        for tx in range(tw):
+            out.append(encode(fmt, [img[(ty * 8 + y) * w + tx * 8 + x]
+                                    for y in range(8) for x in range(8)]))
     return b"".join(out)
 
 

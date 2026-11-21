@@ -19,5 +19,17 @@ subprocess.run([sys.executable, "tools/bps.py", "apply", BASE, TEXT_PATCH, OUT],
 subprocess.run([sys.executable, "tools/text2.py", "insert", OUT, "text/untranslated.tsv", OUT], check=True)
 subprocess.run([sys.executable, "tools/text2.py", "insert", OUT, "text/script.tsv", OUT], check=True)
 
+# Drawn-label stage: equal-length tile swaps in the post-text ROM.
+# Regenerate with tools/p6_labels.py (docs/re/graphics.md); offsets are post-patch.
+rom = bytearray(open(OUT, "rb").read())
+for row in open("patches/gfx_labels.tsv", encoding="utf-8"):
+    if not row.strip() or row.startswith("#"):
+        continue
+    off, old, new = row.rstrip("\n").split("\t")
+    off, old, new = int(off), bytes.fromhex(old), bytes.fromhex(new)
+    assert rom[off:off + len(old)] == old, f"gfx label drift at {off:#x}"
+    rom[off:off + len(new)] = new
+open(OUT, "wb").write(rom)
+
 sha = hashlib.sha1(open(OUT, "rb").read()).hexdigest()
 print(f"{OUT}  sha1 {sha}")

@@ -32,20 +32,17 @@ Verified chrome tile encoding (proof renders: work/gfx/oa.png, obj_banks.png):
 - Upstream's map bubbles (0x7E8948.., the table above) are 4bpp chunky **32 B/tile,
   4 B/row, low-left** — a different 8-px-tile variant, already EN.
 
-Caution (Phase 6 worker, 2026-11-21): the **32x32** objects on the archive screen (header at
-y=8 x=88/120 8bpp, bottom buttons at y=119 x=9/41/104/185 4bpp) do **not** follow this model -
-their VRAM bytes decode to noise in every form tried, zeroing ROM windows around
-0x4FF200-0x4FFE00 and 0x7E8900-0x7E9700 changed nothing on a freshly loaded archive screen,
-and screenshot-derived tile bytes (4bpp and 8bpp) were not found in `ppu_000140.vram.bin`.
-Those claims above were verified for the 16-px tab-row tiles only. See `work/gfx/notes.md`
-for the full dead-end list and the mode 4/5 hypothesis to test next.
+Resolved (see **SOLVED** below): the archive-screen 16-px-tall labels/buttons ARE ordinary
+4bpp chunky OBJ tile blocks at ROM 0x4FE000-0x4FFB00, loaded verbatim into OBJ VRAM at
+screen entry. The earlier "decodes to noise in every form tried" came from reading a block
+with the wrong tile order (see the row-major/tile-major trap), not from a hidden blitter.
 
-Recipe per label: ui_probe.lua OAM dump → pick label OBJs → OBJ VRAM window from
-`ppu_*.vram.bin` → `rom.find(window)` (JP ROM) → render 64 B tiles, OBJ palette bank →
-redraw English into the same tiles (style: white bevel) → equal-length patch on scratch
-copy → boot state (`work/re/states/ui_{options,archive,archive_list,multiplayer,setup,
-freeplay,title}.mstate`) → screenshot → `sheet.py --zoom 2` → verify → one row in
-`work/gfx/retile.tsv` (`offset<TAB>old_hex<TAB>new_hex`).
+Recipe per label (the working one, see SOLVED): dump the screen, locate the label block by
+screenshot-diffing a zeroed scratch ROM against the clean shot, then
+`python3 -X utf8 tools/p6_labels.py label <scratch.gba> --off 0x… --w 32 --h 16 --fmt chunky
+--bg 0 --fg 7 --pal <pal.bin> --palidx 18 --tsv patches/gfx_labels.tsv --apply --text WORD`
+→ one row `offset<TAB>old_hex<TAB>new_hex` in `patches/gfx_labels.tsv` → boot scratch ROM →
+screenshot → verify. Keep every block the same byte length (in-place swap).
 
 Ruled out (don't retry): BG-layer `fit` on all map/base/pal combos (score ~0/38400),
 mode-4/5 framebuffer at VRAM 0xA000, RAM→ROM verbatim staging search, absolute-pointer
@@ -56,7 +53,8 @@ absent from ROM, LZ77 scan found no verbatim OBJ match there ⇒ likely inside L
 needs decompress→patch→recompress.
 Title screen needs NO work (start/option already English; logo kept JP per decisions.md #8).
 Brush-kanji name splashes and background signage/props: KEPT Japanese (decisions.md #8).
-Integration plan: apply retile.tsv in build.py after the text2 stage; see docs/status.md.
+Integration: done — the `build.py` gfx-label stage applies `patches/gfx_labels.tsv`
+(equal-length in-place swaps; asserts the old bytes still match) after the text2 stages.
 
 ## Corrected chain, 2026-11-21 (main session) — supersedes parts of the section above
 - Old `work/gfx/options/` and `d_ui_*` dumps = TITLE content (route-arg bug): all
@@ -100,3 +98,28 @@ Integration plan: apply retile.tsv in build.py after the text2 stage; see docs/s
   bubbles 0x7E8A49-0x7EED6A, rankup area, free space - no label-chrome regions at all.
   (0x7FADE0-0x7FC77B = big repoint/free-space region.)
 Full probe history: work/gfx/notes.md (scratch, gitignored).
+
+## SOLVED — archive-screen chrome is plain OBJ tile art (2026-11-21, main session)
+
+The blitter/atlas detour above describes the *options*-screen probes. The archive screen's
+title, tab buttons and screen labels are ordinary OBJ tiles, patched and shipping.
+
+- Encoding: 4bpp **chunky**, 8x8 tiles, **4 B/row, low nibble = LEFT pixel**, 32 B/tile.
+- Tile order: a label is a w×h block whose tiles are stored **row-major over the tile grid**
+  (a 32x16 label = 8 tiles: 4 across, then 2 down). Drawing into a row-major w×h image and
+  encoding tile-by-tile without that conversion is what made every earlier render look like
+  noise on hardware while the preview PNG looked right — `block_get`/`block_put` in
+  `tools/p6_labels.py` now do the conversion (guarded by `tests/test_gfx_labels.py`).
+- The blocks are DMA'd into OBJ VRAM **verbatim** at screen entry: no transcode (no planar
+  copy of any block exists anywhere in the VRAM dump), no LZ77.
+  ROM→VRAM: 0x4FEC74→0x10400, 0x4FED74→0x10500, 0x4FF6B4→0x10600, 0x4FF7B4→0x10700,
+  0x4FF8CC→0x10C00, 0x4FF9E4→0x10D00.
+- Ink index → colour is the OBJ palette bank live on that screen. Archive screen: 7 and 6
+  ≈ white, 4 mid grey, 2 dark; the JP art dithers indices 1..7 for its bevel, so a single
+  index (7) is the right choice for redrawn text.
+- Shipped rows (`patches/gfx_labels.tsv`, all 32x16 = 256 B, in-place): 対局記録 → RECORDS
+  (0x4FED74 + 0x4FEC74, title strip, scale 1 — scale 2 would be 82 px in a 64 px slot);
+  個別データ → DETAILS (0x4FF7B4 + 0x4FF6B4); 棋譜 → GAMES (0x4FF8CC); 終了 → END (0x4FF9E4).
+- Nav for this screen without playing: `--state-in work/re/states/menu_try2.mstate` then
+  `--route-str "60 -;20 left;120 -;20 left;120 -;20 left;120 -;20 left;120 -;15 up;120 -;20 a;650 -"`,
+  shot at f1550 (the labels appear after the archive entry animation).

@@ -1,13 +1,13 @@
-# Glossary - <Game title>
+# Glossary - Hikaru no Go (GBA, JP) - English graphics finishing
 
 Binding for every translator and reviewer. Agents propose additions in reports; only the controller edits this file.
 
 ## Rulings (asked of the user once; options and reasons in docs/decisions.md)
-- Honorifics: <kept, hyphenated (Johannes-san) | dropped>. Name order: <JP | Western>.
-- Romanisation source: <official art / anime / Hepburn>.
-- Credits: <stay kanji | English>.
-- Register / flavour: <e.g. keep light JP flavour>. Sound effects: <*Slam!*>.
-- Abbreviations: <default: full names and terms everywhere, prefer engine changes over shortening>.
+- Honorifics: **kept** (-san, -sensei, -kun). Name order: **Japanese** (family first), per v0.3.
+- Romanisation source: **the v0.3 text patch** (decisions.md #2).
+- Credits: **stay Japanese** where they are decorative kanji (decisions.md #8).
+- Register / flavour: follow v0.3 wording; it is the source of every term below that v0.3 already translated.
+- Abbreviations: full names and terms everywhere; redraw the art wider instead of shortening (the one exception is noted in the table).
 
 ## Style rules
 - Punctuation map: 「」 -> "...", 『』 -> '...', ・・・ -> ..., ！？ -> !?, <more>.
@@ -24,6 +24,10 @@ Binding for every translator and reviewer. Agents propose additions in reports; 
 ## Items / skills / terms
 | JP | EN | max | notes | Avoid |
 |---|---|---|---|---|
+| 対局記録 | RECORDS | 64 px | drawn title of the archive screen (ROM 0x4FED74+0x4FEC74, two 32x16 blocks) | "KIFU" |
+| 個別データ | DETAILS | 64 px | archive button, per-opponent stats (0x4FF7B4+0x4FF6B4) | "STATS" |
+| 棋譜 | GAMES | 32 px | archive button, saved game-record list (0x4FF8CC) | "KIFU", "REPLAY" |
+| 終了 | END | 32 px | archive button, leaves the archive (0x4FF9E4) - matches v0.3 text `End` | "EXIT", "QUIT" |
 
 ## Decisions from earlier batches
-- <batch> <JP> -> <EN> (reason)
+- 2026-11-21 archive screen: the four buttons + screen title above (chosen to fit the fixed 32/64 px art slots at the engine's 5-px font; "RECORDS" at scale 2 would be 82 px, so the title stays scale 1).

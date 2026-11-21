@@ -8,20 +8,14 @@
 - Phase 4 second-set text: `tools/text2.py` (extract/insert/selftest, 5-col TSV `text/untranslated.tsv`, 103 rows incl. repoint-to-free-space when en overflows a record, pointers verified before repatch). All HUD/gallery/menu/tsumego strings translated; score templates keep full-width digit bytes in place (`Black ２４ pts`). Only remaining JP runs are 3 known false-positive mid-record junk runs (ペ機/ヂ喫/麹高メ, `+1` pointers). `build.py` now applies the text2 stage; smoke boot ok (final frame has content); round-trip + overflow tests in tests/test_text2.py.
 
 ## In progress
-- Phase 6 graphics (agent `Phase6Graphics`, RUNNING, second pass dispatched):
-  tile/OBJ-drawn menu chrome → English. Deliverables when it lands:
-  `work/gfx/retile.tsv` (offset/old_hex/new_hex, equal-length in-place) +
-  `work/gfx/notes.md` + proof screenshots under work/gfx/. I then integrate:
-  new build.py stage after text2 applying retile.tsv, check + smoke + shots.
-- RESUME NOTES (if session restarts): full technical findings incl. the cracked
-  OBJ-chrome encoding, offsets, ruled-out routes and the per-label recipe are in
-  `docs/re/graphics.md` §Menu chrome. Worker brief = this status + graphics.md;
-  re-dispatch a `task` agent with those two docs + "finish every label on
-  options/archive/multiplayer/setup screens, verify each by screenshot".
+:- Phase 6 graphics, remaining screens: options (名前変更/バックアップ初期化/終了),
+  multiplayer, match-setup, in-match action bars and Sai's bubbles. The archive screen
+  is done and shipped (pass 6 below) — same tool and recipe apply; those screens' label
+  blocks are still unlocated, use the screenshot-diff-a-zeroed-scratch-ROM trick.
 
 ## Next
-- Phase 6 integration: apply work/gfx/retile.tsv in build.py (new stage after
-  text2), re-run check + smoke, screenshot every fixed screen from states.
+:- Phase 6 remaining screens (see In progress); in-match strings may live inside
+  LZ77 blocks (パス SJIS absent from the ROM) — needs decompress/patch/recompress.
 - Phase 7: romdiff vs v0.3 — review change ranges; commit.
 - Phase 8 QA tour: qa_gate/jp_left/textcover + sheets over title, menus, match,
   tutorial; then user playtest.
@@ -40,3 +34,20 @@
 (none)
 
 2026-11-21: review map live: text/script.tsv (3519 JP=>EN rows) — edit `en` column, rebuild; see docs/re/text.md §Script review. Generator tools/scriptmap.py; staleness gated by tests/test_scriptmap.py.
+
+## 2026-11-21 (pass 6, main session) — ARCHIVE SCREEN CRACKED AND SHIPPED
+- Encoding solved: these labels are plain **4bpp chunky OBJ tile blocks** (8x8 tiles,
+  4 B/row, low nibble = left pixel) loaded verbatim into OBJ VRAM at screen entry. The
+  earlier dead ends (glyph atlas at 0x3C1E44, HG descriptor, "software blitter") describe
+  the plate/gradient art, not the labels; the renders looked like noise because the block
+  tiles are row-major over the tile grid while the drawn image is row-major over pixels.
+- Shipped rows (`patches/gfx_labels.tsv`, 6 blocks x 256 B, in-place): 対局記録 -> RECORDS,
+  個別データ -> DETAILS, 棋譜 -> GAMES, 終了 -> END.
+- Tooling: `tools/p6_labels.py` (label + preview PNG + TSV row + --apply),
+  build.py gfx-label stage (asserts the old bytes still match, fails loudly on drift),
+  `tests/test_gfx_labels.py` (codec round-trip + tile-order regression + table shape).
+- Verified: `tools/check.py` 8 passed; build sha1 `739bd194b70b45c19f305c4d2aca12981df1c120`;
+  `emu.py --smoke` ok; `work/qa/p6_build1/f001550.png` shows all four labels in English.
+- Glossary filled in (rulings + the four chrome terms).
+- Polish open: the RECORDS title strip is white (ink index 7) on a light plate, lower
+  contrast than the JP dithered original; only cosmetic, no two-tone outline implemented.
