@@ -25,11 +25,10 @@
   frame-13800 shot: pixel map matches the intended canvas in all six cells; smoke ok.
 
 ## In progress
-- Phase 6 graphics, remaining chrome (RE in pass 15 below): the in-match blue-bar word
-  (family `0x4F5D40-0x4F60C0`, one word loaded per selection), the top-right 対局 column
-  (scaled BG0, `0x4E1980`-adjacent family draws the left copy), and Sai's in-match bubble
-  (runtime-composed, not SJIS in the ROM). Also open: multiplayer menu and match-setup
-  labels. The six SELECT-bar tabs are done (passes 13-14).
+- Phase 6 graphics, remaining chrome (RE in pass 15 below): the in-match blue-bar word and
+  Sai's bubble are one job — runtime strings drawn from a kana glyph atlas as OBJ; the
+  top-right 対局 column's art is still unfound; multiplayer menu and match-setup labels are
+  not yet routed. The six SELECT-bar tabs are done (passes 13-14).
   Out of scope, verified: the 23 location/mode labels (`hikago.xml <graphics>`,
   0x7e8948-0x7ee988) already render English in our build - the v0.3 BPS carries that art.
   Done: the archive screen (pass 6, `p6_labels.py`), the options screen labels
@@ -399,18 +398,18 @@
   shot cell of a band against every 4bpp tile in VRAM (any of 16 palettes, any flip,
   <=10 bad px through the live palette) and grep the ROM for that tile's raw bytes.
   `--band x,y,w,h --keep <bg>`; replaces the throwaway scripts in `tmp/`.
-- Blue-bar word (パス at (96,53)-(140,77), ~44x24): its tile family is
-  `0x4F5D40-0x4F60C0` (28 x 0x20 windows, same -4 byte skew family as the tabs); the six
-  words cannot all live in 0x380 bytes, so the game loads one word's art per selection —
-  the other five are never on screen and no cold-boot sweep can see them. Row-position map
-  probe (`mgba_sweep --step 4 --set 0x00` over that range) in `work/gfx/bar_probe.txt`.
-- Top-right 対局 column (x196-235, y4-31): NOT in the tab family and NOT at the pass-4
-  guess `0x4F0934`. The only ROM tiles that respond near there are `0x4E1980-0x4E1AA0`
-  (`work/gfx/taiku2.txt`), which draw the *left* strip at x40-55 with a 5 px tile advance
-  (rotated/scaled BG0) — repaint needs the scaled-art path, not a flat tile swap.
-- In-match bubble text ("…パスします") is not plain SJIS anywhere in the ROM
-  (`パスします`, `1回`, `１回` = 0 hits); the 87 `します` hits are story dialogue already
-  covered. The bar word and the bubble are composed at runtime — needs the
-  compressed/HG-staged text path, not graphics.
+- The blue-bar word (パス, box x104-135 y62-77) and Sai's bubble are assembled at runtime
+  from a **kana glyph atlas** and drawn as OBJ: four 8x8 tiles per 16x16 glyph at unrelated
+  ROM offsets (`work/gfx/bar_probe.txt`, table in `docs/re/graphics.md`), with the same
+  glyph art reused by the bubble (パ's TL tile appears at VRAM `0x10488` *and* `0x106A8`).
+  No -4 skew here, unlike the tab blocks. So there is nothing to repaint per word and no
+  per-word block to sweep for — the English fix is finding those runtime strings
+  (`パスします`/`1回` = zero SJIS hits) plus the glyph index, which also fixes the bubble.
+  Nearest structural lead: `HG\x05\0` record boundaries bracket the atlas
+  (`0x4F593C` -> `0x4F5C7C` = strip plate + six tab blocks).
+- Top-right 対局 column (x196-235, y4-31): unfound. Nothing in `0x4EE000-0x4F5900` or
+  `0x4F6100-0x4F7B00` maps there, `p13_oam --box` finds no OBJ, `p14_layermap` only
+  map-region coincidences. `0x4E1980-0x4E1AA0` (`work/gfx/taiku2.txt`) is the **sword
+  cursor** on a rotated/scaled BG0 (5 px advance per 8 px tile), not the label.
 - Verified current build: freeplay frame 13800 JP-vs-English diff is confined to the six
   tab cells; smoke ok.

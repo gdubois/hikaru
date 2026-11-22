@@ -582,30 +582,41 @@ Six 16x16 labels, one 0x80 ROM block each, read **directly** (no atlas/type-02 r
 - Shipped as `patches/gfx_tabs.tsv` (609 bytes, 87 runs), last stage of `build.py`
   with the usual drift assert; verified on the frame-13800 freeplay shot.
 
-## SELECT-bar word and the 対局 column (pass 15, open)
-- Blue-bar word (パス at (96,53)-(140,77)): responds in `0x4F5D40-0x4F60C0` — 28 windows
-  of 0x20, the same -4 skewed block family as the tabs above (the tabs end at `0x4F5C20`,
-  so the word block starts two blocks later). 0x380 bytes is ~7 tiles: only the
-  **selected** word's art is ever in VRAM, so the other five words cannot be found by a
-  cold-boot sweep (patching unselected art moves nothing). Painting the bar means either
-  finding the loader's source table (per-word DMA) or replacing one word at a time.
-  Row-position probe: `tools/mgba_sweep.py … --from 0x4F5D40 --to 0x4F60E0 --step 4
-  --set 0x00` -> `work/gfx/bar_probe.txt`.
-- Top-right 対局 column (x196-235, y4-31): no ROM window in `0x4EE000-0x4F5900`, nothing
-  at pass 4's guess `0x4F0934`; the `0x4E1800-0x4E1C80` sweep (`work/gfx/taiku2.txt`)
-  answers only at `0x4E1980-0x4E1AA0`, drawing a strip at x40-55 whose tile rows advance
-  **5 px** per 8 px tile — a rotated/scaled BG0. Repainting it means pre-distorting the
-  English art to that transform, not a flat tile swap.
-- `tools/p14_layermap.py` (cold-boot, one BG enabled, 8 px cell -> VRAM tile -> ROM grep)
-  is the cheap first probe for a band; it found only map-region coincidences for the 対局
-  band, which is how "not a flat BG tile family" was established.
-- Bubble text (「…パスします」) is runtime-composed: `パスします`, `1回` and `１回` have zero
-  SJIS hits in the ROM while `します` has 87 (all story dialogue). Graphics patches
-  cannot touch it; it needs the compressed/HG-staged text path.
-- Lead for the next pass: the bar-word/tabs region is covered by `HG\x05\0` records whose
-  boundaries line up with the art — the record at `0x4F593C` ends exactly where the next
-  starts (`0x4F5C7C`), spanning `0x4F5940-0x4F5C7B` = the strip plate plus the six 0x80
-  tab blocks; the record at `0x4F5C7C` contains the bar-word family. `HG\x05` headers
-  recur every ~0xD0-0x500 through `0x4EE7D4-0x4FFAE4` (widths/heights at +4 do not parse
-  for this type, so its layout is still unknown). Finding the five unloaded words means
-  cracking that header/index, not more sweeping.
+## SELECT-bar word, Sai bubble and the 対局 column (pass 15, open)
+- The blue-bar word and Sai's in-match bubble are **not** fixed label blocks: they are
+  assembled at runtime from a **kana glyph atlas** and drawn as OBJ. Row probe
+  (`mgba_sweep.py --from 0x4F5D40 --to 0x4F60E0 --step 4 --set 0x00` at f13800 ->
+  `work/gfx/bar_probe.txt`) puts パス in a 32x16 box at x104-135, y62-77 — four 8x8 tiles
+  per 16x16 glyph, and each glyph's four tiles sit at unrelated ROM offsets:
+
+  | glyph | TL | TR | BL | BR |
+  |---|---|---|---|---|
+  | パ | `0x4F5EF4` | `0x4F5F10` | `0x4F5F6C` | `0x4F5F8C` |
+  | ス | `0x4F5F30` | `0x4F5DD0` | `0x4F5FAC` | `0x4F5E4C` |
+
+  Those tiles land in OBJ VRAM (`0x10000+`: パ's TL at both `0x10488` and `0x106A8`), and
+  the duplicates are the bubble's パス — the same glyph art serves both strings. Unlike the
+  tab blocks there is **no -4 skew**: each 4-byte window draws the row it sits in.
+- Consequence: repainting atlas glyphs cannot work (it would corrupt every other word using
+  that kana), and there is no per-word block to find by sweeping. The English fix is the
+  text path: find where these runtime strings come from (`パスします`, `1回`, `１回` have zero
+  SJIS hits in the ROM, `します` has 87 hits and they are all story dialogue) plus the
+  atlas glyph index. That one task covers the bar word *and* the bubble.
+- The strings region is framed by `HG\x05\0` records whose boundaries line up with the art:
+  the record at `0x4F593C` ends exactly where the next starts (`0x4F5C7C`), spanning
+  `0x4F5940-0x4F5C7B` = strip plate + the six 0x80 tab blocks; the record at `0x4F5C7C`
+  covers the glyph atlas. `HG\x05` headers recur every ~0xD0-0x500 across
+  `0x4EE7D4-0x4FFAE4`; the u16s at +4 are not width/height for this type. Observed header
+  (`48 47 05 00 | u16 02-08 | 04 CD | 3 bytes | u8 u8 | CD CD | 00 00 00 00`): the u8 pair
+  at +11/+12 looks like tile width/height (e.g. `0x4EEAFC` = `04 08`, size `0x450` =
+  16 + 32 tiles + 64 spare), `CD` looks like a fill/marker byte, and record size never
+  appears as a field — records are contiguous, so length comes from the next header.
+- Top-right 対局 column (x196-235, y4-31): not the tab family, not pass 4's `0x4F0934`, and
+  nothing in `0x4EE000-0x4F5900` or `0x4F6100-0x4F7B00` maps there. `tools/p14_layermap.py`
+  (cold-boot, one BG enabled, 8 px cell -> VRAM tile -> ROM grep) returns only map-region
+  coincidences, and `tools/p13_oam.py --box 190:0:52:40` matches no OBJ in the box. The
+  `0x4E1800-0x4E1C80` sweep (`work/gfx/taiku2.txt`) answers only at `0x4E1980-0x4E1AA0`,
+  which the crop shows is the **sword cursor** (x40-55, y2-34, tile rows advancing 5 px per
+  8 px tile = a rotated/scaled BG0 plane). The label's own art is still unfound; the
+  rotated-plane sweep below `0x4DE000` was abandoned at ~120 s/window under emulator
+  contention.
