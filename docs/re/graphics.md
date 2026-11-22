@@ -507,3 +507,72 @@ section above (those sit on `addr % 32 == 0x00`); these windows hold whole tiles
 - Effect verified against the same route unpatched: diff bbox (114,144)-(235,156), nothing
   else moves. (Rows y26-39 differ between frames 5500 and 6000 on the *unpatched* ROM:
   that band animates, it is not patch fallout.)
+
+## In-match action bar (pass 13, 2026-11-22): tabs, blue action label, Sai bubble
+
+`tools/routes/freeplay.txt` reaches a 9x9 match vs Akari; **SELECT** opens the action bar
+(visible f13400-14070; any d-pad key closes it, R does nothing). D-pad right cycles the tab,
+the blue bar shows that tab's full word and Sai's chibi bubble restates the action.
+`tools/routes/match_tabs.txt` walks the whole row.
+
+| tab glyph | full word (blue bar) | English |
+|---|---|---|
+| パス | パス | Pass |
+| 終 | 終局確認 | End game (count) |
+| 投 | 投了 | Resign |
+| 中 | 中断 | Pause |
+| 待 | 待った | Take-back |
+| 初 | 初心者設定変更 | Beginner settings |
+
+Sai's bubble lines (`1回 パスします`, `対局を中断します`) are **not** SJIS runs in the ROM:
+`対局` occurs 9 times and none is those sentences, so they live inside compressed blocks
+(the known open RE problem). `中断する` / `投了です` / `終局です` etc. are ordinary records,
+already translated in `text/untranslated.tsv`. The top-right HUD corner also carries a JP
+対局 label.
+
+## Scope correction: v0.3 already ships the location / mode label art
+
+`docs/re/hikago/hikago.xml` has a `<graphics>` node: 23 labels (8x4 tiles, 1024 B, at
+`0x7e8948 + 0x460*k` for k=0..22, palette index 4 of `menu.act`) + the rank-up banner
+(`0x4FFF04`, `0x4FFB04`). Decoding those ranges **from our build** with that palette renders
+English (Free play, Story, Multiplayer, Archive, Exit, Tsumego, Home, and every location
+banner), and all 25 ranges differ from the JP base: the v0.3 BPS contains this tile art. So
+these labels are NOT our scope - check that node before spending a sweep on a screen.
+
+## Room-hub navigation (hand taps)
+
+The hub hand moves with d-pad **taps that need >=100 idle frames between presses**;
+back-to-back taps are silently dropped (`work/routes/hub_door.txt` did nothing,
+`hub_door2.txt` moved). 4 left + 2 up from the entry position lands on the computer
+monitor; A opens the player-record screen (Name / Rank / Total / Trg ... with drawn
+DETAILS / GAMES / END buttons, already English) whose top-right 「棋譜」 box is **not** SJIS
+(0 hits in the ROM) -> drawn tile art, same treatment as the other chrome. Door and book
+hotspots are still unlocated.
+
+## In-match SELECT-bar tab labels (pass 13, done)
+
+Six 16x16 labels, one 0x80 ROM block each, read **directly** (no atlas/type-02 record):
+
+| JP | block | EN |
+|---|---|---|
+| パス | `0x4F5C00` | PASS |
+| 終局 | `0x4F5B80` | END / GAME |
+| 投了 | `0x4F5B00` | GIVE / UP |
+| 中断 | `0x4F5A80` | PA / USE |
+| 待った | `0x4F5A00` | UN / DO |
+| 初手 | `0x4F5980` | SET / UP (inverted: white plate, dark ink) |
+
+- Format: 4bpp **chunky** (low nibble = left pixel), 4 tiles of 0x20 in the order
+  TL, TR, BL, BR. Cell screen origins (left pixel of tile byte 0, probed with
+  `tools/p13_where.py`, single-byte writes diffed against frame 13800):
+  x = 33, 63, 93, 132, 162, 192; y = 27. Byte 0 -> (33,27); +0x20 -> (x+8,27);
+  +0x40 -> (x,35). A writable-row fill (tile rows 2 and 7 of every block) lights
+  screen rows 29 and 34 -> all 16 rows take ink, no hidden overlay rows.
+- Repaint keeps plate + shading: `tools/p13_tabpaint.py` clears only pixels the
+  Japanese inked (`index != mode`), then draws the caps with the plate's own ink
+  index, so the selected-tab inversion survives. Cell 0x4F5980 has bg=7/ink=0.
+- Lettering: `gfx5x7.FONT3` — 3 px caps at pitch 4 (16 px fits 4 letters); N U V E S
+  are hand-drawn in `HAND3` because column-dropping the 5x7 set mangles them
+  (`_narrow` turned N into W and E into F). Two lines at cell rows 2 and 9.
+- Shipped as `patches/gfx_tabs.tsv` (639 bytes, 81 runs), last stage of `build.py`
+  with the usual drift assert; the built ROM is byte-identical to the approved scratch.

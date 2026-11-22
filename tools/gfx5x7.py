@@ -53,3 +53,34 @@ def _short(rows, keep):
 
 FONT6 = {c: _short(g, 6) for c, g in GLYPHS.items()}
 FONT5 = {c: _short(g, 5) for c, g in GLYPHS.items()}
+
+
+# Narrow caps: drop each glyph's least-inked interior columns.
+def _narrow(rows, keep):
+    n = len(rows[0])
+    drop = sorted(range(1, n - 1), key=lambda j: sum(r[j] == "#" for r in rows))[:n - keep]
+    return tuple("".join(r[j] for j in range(n) if j not in drop) for r in rows)
+
+
+FONT4 = {c: _short(_narrow(g, 4), 6) for c, g in GLYPHS.items()}
+
+
+# The in-match tab cells give text 16 px, so caps are 3 px wide at pitch 4
+# (tools/p13_tabpaint.py). Column-dropping looks wrong for N/U/R/S/V, so these are
+# drawn by hand; the derived ones are a fallback for letters not listed.
+HAND3 = {
+    "A": (".#.", "#.#", "###", "#.#", "#.#", "#.#"),
+    "D": ("##.", "#.#", "#.#", "#.#", "#.#", "##."),
+    "E": ("###", "#..", "##.", "#..", "#..", "###"),
+    "G": (".##", "#..", "#.#", "#.#", "#.#", ".##"),
+    "I": ("###", ".#.", ".#.", ".#.", ".#.", "###"),
+    "N": ("#.#", "###", "#.#", "#.#", "#.#", "#.#"),
+    "P": ("##.", "#.#", "#.#", "##.", "#..", "#.."),
+    "R": ("##.", "#.#", "##.", "#.#", "#.#", "#.#"),
+    "S": (".##", "#..", ".#.", "..#", "..#", "##."),
+    "T": ("###", ".#.", ".#.", ".#.", ".#.", ".#."),
+    "U": ("#.#", "#.#", "#.#", "#.#", "#.#", "##."),
+    "V": ("#.#", "#.#", "#.#", "#.#", ".#.", ".#."),
+}
+FONT3 = {c: _short(_narrow(g, 3), 6) for c, g in GLYPHS.items()}
+FONT3.update(HAND3)

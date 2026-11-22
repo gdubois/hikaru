@@ -35,7 +35,8 @@ def apply_tsv(path):
         rom[off:off + len(new)] = new
 
 
-for stage in ("patches/gfx_labels.tsv", "patches/gfx_namebuttons.tsv"):
+for stage in ("patches/gfx_labels.tsv", "patches/gfx_namebuttons.tsv",
+              "patches/gfx_tabs.tsv"):
     apply_tsv(stage)
 open(OUT, "wb").write(rom)
 

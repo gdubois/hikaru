@@ -32,9 +32,17 @@ Binding for every translator and reviewer. Agents propose additions in reports; 
 | 片仮名 | KATA / KANA | 32 px | name-entry mode button, stacked two lines | "KATAK.", "kata" |
 | 英数字 | A-Z / 0-9 | 32 px | name-entry mode button, stacked two lines - rephrased, "ALNUM" does not read at 5 px | "ALNUM", " alphanumeric" |
 | 決定 | OK | 32 px | name-entry confirm button | "ENTER", "SELECT" |
+| パス | PASS | 16 px | SELECT-bar tab (ROM 0x4F5C00) | "PS" |
+| 終局 | END / GAME | 16 px | SELECT-bar tab, stacked (0x4F5B80) - v0.3 text says `End`, the drawn tab needs the noun | "ENDG", "OVER" |
+| 投了 | GIVE / UP | 16 px | SELECT-bar tab, stacked (0x4F5B00) - v0.3 prose uses "resign", the tab reads plainer at 3 px caps | "RESIGN" (fits neither line), "QUIT" |
+| 中断 | PA / USE | 16 px | SELECT-bar tab, stacked (0x4F5A80) - matches v0.3 `Pause` | "BRK", "SAVE" |
+| 待った | UN / DO | 16 px | SELECT-bar tab, stacked (0x4F5A00) | "TAKE", "MULLIGAN" |
+| 初手 | SET / UP | 16 px | SELECT-bar tab, stacked (0x4F5980) - free render of "first move"; the cell is inverted (white plate) | "1ST", "FIRST" |
 
 ## Decisions from earlier batches
 - 2026-11-21 archive screen: the four buttons + screen title above (chosen to fit the fixed 32/64 px art slots at the engine's 5-px font; "RECORDS" at scale 2 would be 82 px, so the title stays scale 1).
 - 2026-11-22 name-entry mode buttons: full words, stacked over two lines at the 5x7 caps
   (button boxes measure 32x16 px, so one line holds 5 letters); 英数字 rephrased to
   A-Z / 0-9 rather than abbreviated.
+- 2026-11-22 in-match SELECT-bar tabs: full words stacked over two lines in 3 px caps at
+  pitch 4 (the cells are 16 px, so 4 letters per line); no abbreviations (decisions.md #10).
