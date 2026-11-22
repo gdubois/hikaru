@@ -326,3 +326,22 @@ Replaces the zeroing sweep as the first move on any screen (100x faster, no gues
 Routes added: `tools/routes/modes.txt` (name entry -> 決定 -> the room/hub),
 `tools/routes/hub_a.txt`, `tools/routes/hub_desk.txt`, `tools/routes/hub_left.txt`
 (hub cursor wandering; the door bubble = ゲーム終了).
+
+### Live label containers per screen (`tools/p6_blobs.py`)
+
+PAL slots are never cleared between screens, so a route's set is cumulative over the
+screens it passed through; to sample one screen stop the run at a fixed frame
+(`--frames N`, the dump happens at the end of the run).
+
+| screen | live blobs |
+|---|---|
+| name entry (`name_entry.txt` @ f6300) | `0x3229C0` 32x16, `0x3229F0` 32x16, `0x322A20` 16x16, `0x322A50` 240x16, `0x322A80` 16x16, `0x3258F0` 224x32, `0x325940` 208x16, `0x325970` 64x32, `0x3259C0` 48x16, `0x3259F0` 96x16 |
+| hub (`hub1.txt` @ f11300) | `0x322A20`, `0x322A50`, `0x322A80` (leftovers from name entry), `0x324E30` 32x16, `0x3259F0` 96x16, `0x53E68C` 48x48 |
+
+On the hub only the last two are new. `0x53E68C` (48x48) is a scene plate; `0x3259F0`
+96x16 is the only label-sized strip loaded there, which makes it the likely door bubble
+ゲーム終了 — `[INFERENCE]`, unconfirmed until the blob is decoded.
+
+Reading the name-entry bands off `work/qa/labels_sheet.png`: instruction line
+名前を入力し、決定ボタンを押して…; kana keys あ..〜 / つ..。; bottom row
+平仮名 / 片仮名 / 英数字 / 決定.
