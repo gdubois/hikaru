@@ -581,3 +581,24 @@ Six 16x16 labels, one 0x80 ROM block each, read **directly** (no atlas/type-02 r
   (`_narrow` turned N into W and E into F). Two lines at cell rows 2 and 9.
 - Shipped as `patches/gfx_tabs.tsv` (609 bytes, 87 runs), last stage of `build.py`
   with the usual drift assert; verified on the frame-13800 freeplay shot.
+
+## SELECT-bar word and the 対局 column (pass 15, open)
+- Blue-bar word (パス at (96,53)-(140,77)): responds in `0x4F5D40-0x4F60C0` — 28 windows
+  of 0x20, the same -4 skewed block family as the tabs above (the tabs end at `0x4F5C20`,
+  so the word block starts two blocks later). 0x380 bytes is ~7 tiles: only the
+  **selected** word's art is ever in VRAM, so the other five words cannot be found by a
+  cold-boot sweep (patching unselected art moves nothing). Painting the bar means either
+  finding the loader's source table (per-word DMA) or replacing one word at a time.
+  Row-position probe: `tools/mgba_sweep.py … --from 0x4F5D40 --to 0x4F60E0 --step 4
+  --set 0x00` -> `work/gfx/bar_probe.txt`.
+- Top-right 対局 column (x196-235, y4-31): no ROM window in `0x4EE000-0x4F5900`, nothing
+  at pass 4's guess `0x4F0934`; the `0x4E1800-0x4E1C80` sweep (`work/gfx/taiku2.txt`)
+  answers only at `0x4E1980-0x4E1AA0`, drawing a strip at x40-55 whose tile rows advance
+  **5 px** per 8 px tile — a rotated/scaled BG0. Repainting it means pre-distorting the
+  English art to that transform, not a flat tile swap.
+- `tools/p14_layermap.py` (cold-boot, one BG enabled, 8 px cell -> VRAM tile -> ROM grep)
+  is the cheap first probe for a band; it found only map-region coincidences for the 対局
+  band, which is how "not a flat BG tile family" was established.
+- Bubble text (「…パスします」) is runtime-composed: `パスします`, `1回` and `１回` have zero
+  SJIS hits in the ROM while `します` has 87 (all story dialogue). Graphics patches
+  cannot touch it; it needs the compressed/HG-staged text path.
