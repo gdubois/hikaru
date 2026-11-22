@@ -38,7 +38,6 @@ LINES = {1: [5], 2: [2, 9]}    # top row of the line(s) inside the 16 px cell
 INK = 7                        # opaque label colour used by the JP art
 SKEW = -4                      # ROM byte of displayed pixel (0,0) of the cell
 
-
 def canvas(top, bot):
     px = [[0] * 16 for _ in range(16)]
     lines = [top] + ([bot] if bot else [])

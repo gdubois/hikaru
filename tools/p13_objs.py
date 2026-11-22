@@ -36,6 +36,8 @@ def main():
     vram = open(a.vram, "rb").read()
     oam = open(a.oam, "rb").read()
     pal = open(a.pal, "rb").read()
+    if len(pal) >= 0x400:      # full PRAM dump: OBJ banks start at 0x200
+        pal = pal[0x200:]
     rom = open(a.rom, "rb").read()
     bx, by, bw, bh = (int(x) for x in a.band.split(",")) if a.band else (0, 0, 240, 160)
 
