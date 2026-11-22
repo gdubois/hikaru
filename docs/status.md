@@ -146,3 +146,32 @@
 - No ROM or patch changes this pass; build unchanged (`e540868bd87b01746d7d370eb1b8baa702e5483a`).
 - Next: crack the HG type-03 container codec (align a VRAM dump against the container) —
   it gates the name-entry chrome and the archive/story label bitmaps at `0x3225C0-0x325xxx`.
+
+## 2026-11-22 (pass 10, main session) — deterministic screen -> ROM mapping; codec delegated
+- New tools: `tools/p6_vramfind.py` (which VRAM tile blocks exist verbatim in ROM),
+  `tools/p6_bgrom.py` (BG-map cell -> VRAM -> ROM offsets), `tools/p6_blobs.py` (which
+  `HG\3\0` label containers a screen decompressed), `tools/p6_montage.py` (4-8 route
+  shots in one read). Routes: `modes.txt`, `hub_{a,desk,book,left}.txt`.
+- Pass 9 corrected: the zero-box unions were noise. VRAM-block matching settles it —
+  2175 of 2300 non-blank blocks on the name-entry screen are raw in ROM, and *every*
+  Japanese label cell is in the 125 that are not. Their art exists only inside the HG
+  type-03 containers, so the container codec is the single gate for the remaining
+  graphics text (details in `docs/re/graphics.md` §Name-entry screen, §Screen -> ROM
+  mapping recipe).
+- Container structure measured: **187** valid headers (the earlier 273 was nested-header
+  noise); each payload starts with `h` u16 RGB555 entries copied verbatim into PAL RAM,
+  which identifies the live set per screen: name entry 10 (incl. `0x322A50` 240x16
+  = instruction line, `0x3259F0` 96x16, `0x3259C0` 48x16), title 6, hub 6, modes 7.
+- Hub door bubble ゲーム終了 is graphics, not text: Shift-JIS `8c 82 8e b6` (終了) occurs
+  zero times in the ROM. Same family.
+- Text scope re-audited and still complete: label offsets `0x68418`, `0x6850c`, `0x68514`,
+  `0x2cf4a4`, `0x2d4f05`+ all have rows in `text/script.tsv` / `text/untranslated.tsv`;
+  手数 and ゲーム終了 have no Shift-JIS occurrence at all (graphics).
+- Subagent `Hg03Codec` is cracking the codec; leads sent: the upstream art files in
+  `docs/re/hikago/graphics/*.bmp` are known-plaintext pairs, and the live-palette table
+  pairs each blob with the BG palette its tiles use.
+- Build unchanged (`e540868bd87b01746d7d370eb1b8baa702e5483a`); `check.py` 17 passed
+  1 skipped; `emu.py --smoke` ok on the shipped build.
+- Next (once the codec lands): decode the 10 name-entry strips, letter English over them
+  (`p6_labels.py` style), re-encode equal-or-shorter payloads, and prove it by re-running
+  `p6_vramfind.py` on a fresh VRAM dump — the new blocks must appear.
