@@ -387,3 +387,59 @@ out ordinary planar tiles anywhere in the ROM, so the layout must differ (chunky
 BIOS `SWI 0x0E` / DMA C2K conversion, row-major linear strips, or RLE over the type-04
 payloads — the all-`FF` and all-`11` payloads are solid fills). Types 02/04/05/06 have a
 different header shape (`+8..+12` non-zero, `cd cd` markers) and are undecoded.
+
+## Name-entry label atlas (pass-9 blocker): 8bpp tiles, verbatim in ROM
+
+The pass-8 conclusion "label pixels are unaccounted for" was an addressing
+artifact, not an unknown codec. With real hardware addressing (DISPCNT `0x1740`
+bit 6 -> **BG2 is 8bpp**, char block `0x4000`, 64-byte tiles, map `0xF000`):
+
+- 254/378 BG2 tiles are **verbatim 64-byte ROM copies**; the label text rows
+  (map rows 5-7 and 10-12) sit in contiguous ROM tile runs
+  `0x351874`-`0x3E6234`. Cell map: `work/qa/codec/labelmap.tsv`, ROM-side
+  render: `work/qa/codec/labeltiles.png`.
+- The 40 tiles that are not verbatim (VRAM `0xE800`-`0xF4FF`) are a **60-of-64
+  stride**, not compression: 40 DMA jobs (f4568) copy 60 ROM bytes from
+  `0x33FF14` into 64-byte VRAM slots, 4 trailing bytes implied zero. Verified
+  40/40 byte-exact against the f6340 VRAM dump.
+- 7 tiles at VRAM `0xE000`-`0xE1FF` are RAM-built fill/padding (halfword memset
+  loop at ROM `0x08007468`), not glyphs. No LZ77/LZSS stream in the ROM
+  decompresses to them (164k candidates, decoder validated).
+- HG type-03 (`48 47 03 00`) containers are **u16 RGB555 colour ramps** DMA'd
+  verbatim into palette RAM, not art (`tools/hg03.py verify` matches 10 payloads
+  against a palette dump). Editing a ramp cannot recolour label pixels.
+
+Caveat on the offsets: the map is built with `rom.find` first-hit, so highly
+repetitive tiles could match a coincident copy elsewhere. Confirm any single
+offset by diffing a repaint before trusting it.
+
+## Rank-up banner: chunky 4bpp, not planar (`0x4FFF04` + `0x4FFB04`)
+
+`docs/re/hikago/hikago.xml` slots `rankup1`/`rankup2`: a 64x64 left block
+(`0x4FFF04`) and a 32x64 right cap (`0x4FFB04`). The XML records **no codec**, and
+decoding with the pass-8 default (GBA planar 4bpp) produced garbage, which is what
+made me doubt the offsets for a while. The real layout is **chunky 4bpp** (low
+nibble = left pixel), 8x8 tiles, tile order row-major.
+
+Proof, reproducible with `tools/p9_codecfind.py` - re-encode every tile of a known
+good render and count verbatim ROM copies (`work/qa/rk_{A,B}_1x.png` are the
+grey-ramp index renders of the two blocks, from `p6_tiles_png`):
+
+| codec | `0x4FFB04` 32x64 | `0x4FFF04` 64x64 |
+|---|---|---|
+| **chunky 4bpp** | **20/20** (first `0x4FFB04`) | **49/49** (first `0x4FCD2C`) |
+| gba planar / planar_outer / planar_lsb | 2/20 | 2/49 |
+| chunky_hi | 2/20 | 5/49 |
+| 8bpp (`gba8`) | 0/20 | 0/49 |
+
+Every non-chunky hit is a flat/solid tile. ROM holds chunky, VRAM holds planar, so
+the game converts on load (C2K / `SWI 0x0E` class); the conversion itself is not
+traced. Pass-8's menu windows really are planar, so both are right - the codec is
+per asset, and `tools/p9_codecfind.py` is how to tell.
+
+Art content: one big bubble (strip rows 0-35) holding `ランクが上がりました`, split
+across the two objects, plus three small bubbles (rows 43-56) each holding one pop
+SFX mark - no kana, so they need no lettering. `tools/p8_rankup.py` repaints in
+place: keep the bubble outline, erase interior ink, letter the largest interior
+component using the bubble *body* (rows >= 60% of the widest row, so the tail is
+skipped), and draw a spark in the small bands.

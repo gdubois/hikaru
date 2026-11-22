@@ -90,16 +90,38 @@ def main():
         pc = core.cpu.pc & 0xFFFFFF
         now = view[at]
         if now == want and before != want:
-            code = rom[pc:pc + 4] if 0x800000 <= pc < len(rom) else b""
+            code = rom[pc:pc + 4] if pc < len(rom) else b""
             ins = next(dis.disasm(code, pc), None)
             print("%s 0x%X took %04X at step %d, executed by %06X: %s"
                   % (region, at, want, step, pc,
                      "%s %s" % (ins.mnemonic, ins.op_str) if ins else "?"))
             print("PCs in the last 30 steps:", " ".join("%06X" % p for p in pcs[-30:]))
+            dump_dma(core)
             return
         before = now
         pcs.append(pc)
     print("%s not written in %d steps of frame %d" % (region, a.max_steps, hit))
+
+
+def dump_dma(core):
+    """Print the GBA DMA registers and a sample of the DMA3 source bytes."""
+    io = core.memory.io.u16
+    for ch, base in enumerate((0xB0, 0xC0, 0xD0, 0xE0)):
+        sad = io[base] | (io[base + 1] << 16)
+        dad = io[base + 2] | (io[base + 3] << 16)
+        cnt = io[base + 4] | (io[base + 5] << 16)
+        if cnt:
+            print("DMA%d SAD=%07X DAD=%07X CNT=%04X len=%d %s"
+                  % (ch, sad, dad, cnt, cnt & 0x3FFF or 0x10000,
+                     "C2K" if cnt & 0x60 else ""))
+    sad = io[0xE0] | (io[0xE1] << 16)
+    if 0x2000000 <= sad < 0x2040000:
+        src = core.memory.wram.u8[sad - 0x2000000:sad - 0x2000000 + 96]
+    elif 0x8000000 <= sad < 0x8800000:
+        src = core.memory.rom.u8[sad - 0x8000000:sad - 0x8000000 + 96]
+    else:
+        src = []
+    print("DMA3 src bytes:", " ".join("%02X" % b for b in src))
 
 
 if __name__ == "__main__":

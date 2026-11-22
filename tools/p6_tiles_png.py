@@ -12,8 +12,9 @@ import argparse
 
 def decode(d, fmt, tw, th):
     if fmt == "gba":
-        return [sum((d[(y // 8) * 32 + p * 8 + y % 8] >> (7 - x) & 1) << p
-                    for p in range(4))
+        # GBA 4bpp tile: 32 B, row-major nibbles - byte 4*y + x//2, low nibble left
+        return [(d[(y // 8) * (tw // 8) * 32 + (y % 8) * 4 + (x % 8) // 2]
+                 >> (4 * (x % 2))) & 0xF
                 for y in range(th) for x in range(tw)]
     if fmt == "chunky":
         return [(d[y * (tw // 2) + x // 2] >> (4 * (x & 1))) & 0xF
