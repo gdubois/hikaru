@@ -24,7 +24,8 @@ def main():
     a = ap.parse_args()
 
     rows = [(int(f[1], 16), *(int(x) for x in f[2:]))
-            for f in (l.split("\t") for l in open(a.atlasmap)) if len(f) == 6]
+            for f in (l.split("\t") for l in open(a.atlasmap))
+            if len(f) == 6 and f[1] != "-"]
     box = [int(x, 0) for x in a.box.split(":")] if a.box else None
     rx = Counter(x0 % 8 for _, x0, y0, x1, y1 in rows if x1 - x0 == 7).most_common(1)[0][0]
     ry = Counter(y0 % 8 for _, x0, y0, x1, y1 in rows if y1 - y0 == 7).most_common(1)[0][0]

@@ -50,7 +50,7 @@ def plan_of(path):
     out = []
     for line in open(path):
         parts = line.split()
-        if len(parts) >= 2:
+        if len(parts) >= 2 and not line.startswith("#"):
             out.append((int(parts[0]), parts[1]))
     return out
 

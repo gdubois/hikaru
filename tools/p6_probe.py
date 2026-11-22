@@ -19,8 +19,9 @@ from PIL import Image
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BUILD = os.path.join(ROOT, "build", "Hikaru no Go (English).gba")
 EMU = os.path.join(ROOT, ".agents", "skills", "translate-retro-game", "scripts", "emu.py")
-ROUTE = os.path.join(ROOT, "work", "route_opt.txt")
-SCRATCH = os.path.join(ROOT, "work", "p6b.gba")
+ROUTE = os.environ.get("P6_ROUTE") or os.path.join(ROOT, "work", "route_opt.txt")
+# unique: two probes may run at once
+SCRATCH = os.path.join(ROOT, "work", "p6b-%d.gba" % os.getpid())
 QA = os.path.join(ROOT, "work", "qa", "p6b")
 
 # three JP option labels, boxes x,y,w,h in screen pixels (measured from work/qa/opt2/f005300.png)
@@ -132,21 +133,22 @@ def palbin(path):
 def find_shot(d, shot):
     hits = sorted(glob.glob(os.path.join(d, "f*[0-9].png")))
     want = [p for p in hits if int(os.path.basename(p)[1:-4]) == shot]
-    return want[-1] if want else hits[-1]
+    return want[-1] if want else (hits[-1] if hits else None)
 
 
 def emu_run(rom, outdir, shot):
     env = dict(os.environ, DOTNET_ROOT=os.path.join(ROOT, "tools", "dotnet"),
                MESEN=os.path.join(ROOT, "tools", "mesen"))
-    cmd = [sys.executable, EMU, rom, "--out", outdir, "--route", ROUTE, "--shots", str(shot)]
+    cmd = [sys.executable, EMU, rom, "--out", outdir, "--route", ROUTE,
+           "--frames", str(shot + 300), "--shots", str(shot)]
     subprocess.run(cmd, check=True, env=env, cwd=ROOT)
     return find_shot(outdir, shot)
 
 
 def base_shot(shot):
-    d = os.path.join(QA, "base")
+    d = os.path.join(QA, "base-" + os.path.basename(ROUTE))
     p = find_shot(d, shot)
-    if not os.path.exists(p):
+    if p is None:
         os.makedirs(d, exist_ok=True)
         p = emu_run(BUILD, d, shot)
     return p

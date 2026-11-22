@@ -267,3 +267,33 @@ Gotcha fixed in `line_mask`: the canvas width must add per-char tracking, not ju
 Result: 97 merged tile rows in `patches/gfx_labels.tsv`; JP-vs-English diff on
 `tools/routes/options.txt` @ f5300 shows changes confined to the three label bands
 (2457 px), underlines byte-identical to the JP.
+
+## Name-entry screen (pass 9, 2026-11-22): blocked on the atlas codec
+
+Route `tools/routes/name_entry.txt` (title -> A, START, then A twice; screenshot
+`work/qa/p6b/base-route_name.txt/f006300.png`). Japanese chrome:
+tab row (top, y0-24), instruction line (y24-38), keyboard grid, bottom key labels
+(平仮名 / 片仮名 / 英数字 / 決定, y152-159).
+
+Zeroing sweep (`tools/p6_atlasmap.py`, `work/qa/am_name.tsv` for `0x3C0000-0x3E0000`,
+`work/qa/am_name2.tsv` for `0x4DC000-0x4F0000`, 6500-frame run, ~13 min each):
+- 350 blocks change this screen, but `p6_bgmap.py` pins only 28 of 350 boxes to one
+  8x8 cell; the rest are unions like `0x3C2080@12,26..83,38` — zeroing one 32-byte
+  block changes *many* copies of the same glyph. The instruction sentence and the
+  keyboard grid share one tile per kana (de-duplicated atlas), so painting a block
+  repaints the keyboard too.
+- The region is not raw 4bpp and not GBA LZ77: a chunky 8x8 render of
+  `0x3DA000-0x3DC000` is noise, per-32-byte-block entropy is 9.97 bits (same as the
+  control window of random data), and no LZ77 header in `0x3D8000-0x3DA100`
+  decompresses across `0x3DA000`. It is one of the HG compressed containers
+  (see the type-03 notes above: 2-byte codes, `0x7fff` terminator, codec unknown).
+
+Two ways in, both real RE work:
+1. Crack the HG container codec — dump the VRAM tile region at f6300 and align it
+   against the container bytes, then re-encode equal-or-shorter payloads.
+2. Break the glyph dedup: append unique Latin glyph blocks and edit the tile-index
+   map (pass 7 found `05` type-03 tile-index maps over the raw pool), which needs
+   the container decoded anyway to locate this screen's map.
+
+Not a blocker for playability: the keyboard already has a 英数字 (alphanumeric) tab
+and a 決定 key, so English names can be typed once the labels are readable.
