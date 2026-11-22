@@ -5,11 +5,14 @@ dist/
 release/
 .venv/
 __pycache__/
+/mGBA-*/
 tools/*/
 !tools/routes/
 !tools/debug/
 !tools/lua/
 !tools/hooks/
+!tools/fonts/
+!tools/fonts/*.ttf
 *.sfc
 *.smc
 *.gba

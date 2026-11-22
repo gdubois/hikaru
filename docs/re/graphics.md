@@ -13,7 +13,8 @@ Already redrawn by upstream v0.3 (`docs/re/hikago/graphics/_<name>.bmp`, inserte
 
 ## Menu chrome = OBJ sprites (Phase 6 findings, 2026-11-21, two-agent effort)
 
-The remaining JP chrome (options labels 名前変更/バックアップ初期化/終了, archive tab row +
+The remaining JP chrome (options labels 名前変更/バックアップ初期化/終了 — now solved, see
+§Options labels; archive tab row +
 buttons, multiplayer menu, match-setup labels, in-match action/tab bars, Sai in-match
 bubbles) is drawn entirely with **OBJ sprites**: on these screens `DISPCNT=0x0040`
 (all BGs off — probes: `tools/lua/dev/ui_probe.lua`, `ui_probe.lua` logs in work/gfx/).
@@ -228,6 +229,41 @@ Results so far (state-based, so negative results are method-limited, not evidenc
   0x2CE310-0x2CE430 and 0x539920-0x539A80, plus code-side refs at 0x68588-0x689C0
   (stride 0x24). These tables are where a screen's chrome items are enumerated.
 
-Next step, concrete: cold-boot route boot → main menu → options (extend `tools/routes/`),
-shot the label boxes, then 8 KB window sweep; a hit localizes the label blob. If it is
-type 03, crack the codec first (2-byte codes, 0x7fff terminator).
+Resolved: cold-boot route `tools/routes/options.txt` localized the labels — see below.
+
+## Options labels: SOLVED (pass 8, 2026-11-22)
+
+The pass-6/7 OBJ conclusion was wrong **for the options screen**: its labels are plain BG
+tiles fed by a compressed atlas. Everything above still stands for the archive/multiplayer
+/setup chrome until re-tested cold.
+
+Locator that worked (cold boot, no savestate): run the route to the screen, then bus-read
+sweep the atlas range while single blocks are zeroed — `tools/mgba_sweep.py` +
+`tools/lua/dev/hgread.lua` (mGBA 0.10.5, `tools/mgba_run.py`).
+- `tools/p6_atlasmap.py` → `OFF X0 Y0 X1 Y1` per changed atlas block (bbox of the change).
+- `tools/p6_bgmap.py` → `OFF X Y`: each block's BG cell. The runs are contiguous
+  (+0x20 per block) with x descending by 8 along each tile row, so a row is one ROM run.
+- Options label art: **ROM 0x3C2044-0x3C2F84** (~4 KB), 119 BG cells over the three label
+  bands (x 56-207; name y8-39, backup y44-75, quit y80-111).
+
+Redraw: `tools/p6_labelbands.py` (TTF → 4bpp chunky tiles, `--fmt chunky`). Per label, two
+passes — a band clear, then the typeset line:
+
+| label | clear box / tile-only extent | text box (size 16, `tools/fonts/DotGothic16-Regular.ttf`) |
+|---|---|---|
+| 名前変更 → RENAME | 56:15:96:21 / 56:8:96:32 | 56:16:96:17 |
+| バックアップ初期化 → ERASE DATA | 56:51:152:21 / 56:48:152:24 | 56:52:152:17 |
+| 終了 → END | 56:87:48:21 / 56:80:48:32 | 56:88:48:17 |
+
+Ink indices to clear (this tileset): `1,2,3` outlines, `4,5` anti-alias, `6,7` glyph bodies
+(7 = white 0xF8F0F4), `11-15` residue. Never clear `8` (blue 0x1661DB), `9` (0x222152) or
+`10` (green 0x5EC098) — those three ARE the underline; clearing 10 erases the green cap and
+the bar looks eaten. `--only` must span one tile row above and below `--box`, or clearing
+skips rows and the shift search starts shifting the line off-centre to dodge holes.
+
+Gotcha fixed in `line_mask`: the canvas width must add per-char tracking, not just
+`font.getlength(line)` — otherwise the last glyph is clipped (ERASE DAT."A"→ speck).
+
+Result: 97 merged tile rows in `patches/gfx_labels.tsv`; JP-vs-English diff on
+`tools/routes/options.txt` @ f5300 shows changes confined to the three label bands
+(2457 px), underlines byte-identical to the JP.

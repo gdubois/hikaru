@@ -34,7 +34,7 @@ def test_drawn_ink_lands_in_the_right_tile():
 def test_table_shape():
     rows = [l.split("\t") for l in open(TABLE, encoding="utf-8").read().splitlines()
             if l.strip() and not l.startswith("#")]
-    assert len(rows) == 6
+    assert len(rows) >= 6
     offs = set()
     for off, old, new in rows:
         off = int(off)
