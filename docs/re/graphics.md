@@ -602,3 +602,10 @@ Six 16x16 labels, one 0x80 ROM block each, read **directly** (no atlas/type-02 r
 - Bubble text (「…パスします」) is runtime-composed: `パスします`, `1回` and `１回` have zero
   SJIS hits in the ROM while `します` has 87 (all story dialogue). Graphics patches
   cannot touch it; it needs the compressed/HG-staged text path.
+- Lead for the next pass: the bar-word/tabs region is covered by `HG\x05\0` records whose
+  boundaries line up with the art — the record at `0x4F593C` ends exactly where the next
+  starts (`0x4F5C7C`), spanning `0x4F5940-0x4F5C7B` = the strip plate plus the six 0x80
+  tab blocks; the record at `0x4F5C7C` contains the bar-word family. `HG\x05` headers
+  recur every ~0xD0-0x500 through `0x4EE7D4-0x4FFAE4` (widths/heights at +4 do not parse
+  for this type, so its layout is still unknown). Finding the five unloaded words means
+  cracking that header/index, not more sweeping.
