@@ -21,8 +21,9 @@ def test_table_shape():
         seen.add(off)
         o, n = bytes.fromhex(old), bytes.fromhex(new)
         assert len(o) == len(n), "run length changed"
-        assert off // 0x80 * 0x80 in blocks and off + len(n) <= off // 0x80 * 0x80 + 0x80, \
-            "run %d leaves a label block" % off
+        # blocks reach the screen skewed by -4 (see tools/p13_tabpaint.py)
+        assert any(base - 4 <= off and off + len(n) <= base + 0x7C
+                   for base, _, _ in LABELS), "run %d leaves a label block" % off
 
 
 def test_caps_fit_one_line_of_four():

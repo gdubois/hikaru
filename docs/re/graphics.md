@@ -560,19 +560,24 @@ Six 16x16 labels, one 0x80 ROM block each, read **directly** (no atlas/type-02 r
 | 投了 | `0x4F5B00` | GIVE / UP |
 | 中断 | `0x4F5A80` | PA / USE |
 | 待った | `0x4F5A00` | UN / DO |
-| 初手 | `0x4F5980` | SET / UP (inverted: white plate, dark ink) |
+| 初手 | `0x4F5980` | SET / UP |
 
-- Format: 4bpp **chunky** (low nibble = left pixel), 4 tiles of 0x20 in the order
-  TL, TR, BL, BR. Cell screen origins (left pixel of tile byte 0, probed with
-  `tools/p13_where.py`, single-byte writes diffed against frame 13800):
-  x = 33, 63, 93, 132, 162, 192; y = 27. Byte 0 -> (33,27); +0x20 -> (x+8,27);
-  +0x40 -> (x,35). A writable-row fill (tile rows 2 and 7 of every block) lights
-  screen rows 29 and 34 -> all 16 rows take ink, no hidden overlay rows.
-- Repaint keeps plate + shading: `tools/p13_tabpaint.py` clears only pixels the
-  Japanese inked (`index != mode`), then draws the caps with the plate's own ink
-  index, so the selected-tab inversion survives. Cell 0x4F5980 has bg=7/ink=0.
+- Format: 4bpp **chunky** (low nibble = left pixel), four 0x20 tiles per block in the
+  order TL, TR, BL, BR — but the copy into OBJ VRAM is **skewed four bytes**: the cell
+  that reaches the screen is `ROM[base-4, base+0x7C)` read as 32 four-byte rows.
+  Single-pixel probes (`mgba_sweep.py --step 4 --set 0x0F` at f13800) pin it:
+  `0x4F5AFC -> (93,26)`, each `+4` one row down, `0x4F5B18 -> (93,33)`,
+  `0x4F5B1C -> (101,26)` (TR), `0x4F5B3C -> (93,34)` (BL), and the next block's
+  `0x4F5B7C -> (63,26)`. So cell screen origins are x = 33, 63, 93, 132, 162, 192;
+  y = 26 (pass 13 read the first byte as (x,27): it painted one row low and the last
+  row of every tile landed in a tile no OBJ displays — "SET UP" rendered as "SFT UP").
+- Canvas: index 0 is transparent (the strip's plate is BG furniture at `0x4F5940`),
+  7 is the JP plate/label colour, 1-6 the dithered kanji strokes.
+  `tools/p13_tabpaint.py` writes the whole block: transparent canvas + solid caps in 7.
+  The JP plate colour equals the BG plate colour, so dropping the OBJ plate pixels is
+  invisible (JP-vs-English frame diff is confined to the six cells).
 - Lettering: `gfx5x7.FONT3` — 3 px caps at pitch 4 (16 px fits 4 letters); N U V E S
   are hand-drawn in `HAND3` because column-dropping the 5x7 set mangles them
   (`_narrow` turned N into W and E into F). Two lines at cell rows 2 and 9.
-- Shipped as `patches/gfx_tabs.tsv` (639 bytes, 81 runs), last stage of `build.py`
-  with the usual drift assert; the built ROM is byte-identical to the approved scratch.
+- Shipped as `patches/gfx_tabs.tsv` (609 bytes, 87 runs), last stage of `build.py`
+  with the usual drift assert; verified on the frame-13800 freeplay shot.
