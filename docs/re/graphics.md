@@ -454,3 +454,56 @@ SFX mark - no kana, so they need no lettering. `tools/p8_rankup.py` repaints in
 place: keep the bubble outline, erase interior ink, letter the largest interior
 component using the bubble *body* (rows >= 60% of the widest row, so the tail is
 skipped), and draw a spark in the small bands.
+
+## Name-entry label blocks: verbatim copy with a constant shift
+
+The `HG`-less label blocks around `0x3E3400` are copied into VRAM **byte-for-byte but
+shifted**: the block at `0x3E3400` lands at VRAM `0x0B0CC`, i.e.
+`ROM = VRAM + 0x3D8334` for that block, and a 32-byte ROM chunk reads as
+`[20 zero bytes][12 bytes of tile data]`. In VRAM those 12 bytes sit at the *start* of a
+tile slot (`0x4000 + 32 * t`), so ROM chunk *k* feeds tile *k+1* (verified for tiles
+902-933: VRAM `0x0B0E0` starts with the trailing 12 bytes of ROM `0x3E3400`, `0x0B100`
+with those of `0x3E3420`, and so on).
+
+Consequences:
+- `p9_vramcodec`'s "label tiles match verbatim" was right, but the match is at a
+  non-tile-aligned VRAM address, so decoding the ROM block as if it started on a tile
+  boundary renders noise - that is the whole reason passes 9-11 saw "structured strokes
+  in wrong colours" and gave up on the atlas.
+- Each VRAM tile slot in these blocks carries only 12 non-zero bytes = **3 pixel rows**
+  of a 4bpp 8x8 tile, so the label ink is ~8 px tall and the 12 px sweep box
+  `(5,145)-(233,156)` merges that map row with the next.
+- The shift is *per block*: it comes out of the loader, not a global rule, so any new
+  block needs its own `v.find(rom_chunk)` to recover the delta (one line, no codec
+  assumption).
+- Sweep windows step `0x400` across `0x3DB000-0x3E2FFF` move the box top by exactly 8 px
+  each: that span is one map row of 32 tiles per kilobyte, rows stacked downward.
+
+## Name-entry mode buttons (pass 12): tile-aligned fill sweep, then a byte diff
+
+The four mode buttons (平仮名 / 片仮名 / 英数字 / 決定; screen x112-239, face rows
+y144-155) are plain 4bpp 8x8 BG tiles, one 32-byte ROM window per 8 px screen cell, laid
+out x-descending on the grid `addr % 32 == 0x14`: `0x3E3654 + 0x20*k` covers rows y144-151
+and `0x3E3354 + 0x20*k` rows y152-159. They are *not* the 12-byte shifted blocks of the
+section above (those sit on `addr % 32 == 0x00`); these windows hold whole tiles.
+
+- Map without any codec: `tools/mgba_sweep.py --step 0x20 --set 0xFF --from 0x3E32D4
+  --to 0x3E3854` on `tools/routes/name_entry.txt`; each window's changed-pixel bbox is its
+  screen cell. Partial cells report an origin *inside* the cell (pixels that already held
+  the fill value show no diff), so bboxes are floored to the 8 px grid. Committed map:
+  `tools/p12_tiles.txt` (44 windows, 42 usable).
+- Two JP windows are drawn **twice**: their bbox spans 40 px, i.e. cells 136+168 and
+  128+160 share one tile (the JP art reuses blank tiles). Verified: a probe pixel painted
+  at (138,150) also lit (170,150). Repainting is safe only because the letters in those
+  columns agree (`A`/`A` on line 1, `N`/`N` on line 2).
+- The tile row above (cells y136-143, ROM `0x3E2C14`-`0x3E2F74`) is a different layer with
+  a different palette — index 15 renders white there, 14 renders dark — so label ink cannot
+  go above y144; the JP kana occupy y146-155 and the face has 12 usable rows.
+- `tools/p12_labelpaint.py` blanks each face pixel with that tile's **modal** index (the
+  face colour is not the same palette index in every tile) and draws `HIRA`/`GANA`,
+  `KATA`/`KANA`, `A-Z`/`0-9`, `OK` from `gfx5x7.FONT6` (5x6) at y144-149 and y150-155.
+  `--out *.tsv` emits the byte-run diff in `patches/gfx_labels.tsv` format
+  (472 bytes, 102 runs); `build.py` applies it after the labels stage, same drift assert.
+- Effect verified against the same route unpatched: diff bbox (114,144)-(235,156), nothing
+  else moves. (Rows y26-39 differ between frames 5500 and 6000 on the *unpatched* ROM:
+  that band animates, it is not patch fallout.)

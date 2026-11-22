@@ -28,11 +28,13 @@ def strings(data, lo=0, hi=None, jp_only=True):
                 t = raw.decode("shift_jis")
             except UnicodeDecodeError:
                 t = None
-            if t and not any(0xFFFD == ord(c) for c in t):
-                cjk = any(0x3041 <= ord(c) <= 0x30ff or 0x4e00 <= ord(c) <= 0x9fff
-                          or 0xff01 <= ord(c) <= 0xff5e for c in t)
-                if cjk or (not jp_only and sum(c.isalpha() for c in t) >= 4):
-                    out.append((i, t))
+            # Kana is the reliable signal: code bytes fake single kanji (0x82xx pairs)
+            # far more often than they fake a kana sequence.
+            if t and (any(0x3041 <= ord(c) <= 0x30ff for c in t)
+                      or sum(0x4e00 <= ord(c) <= 0x9fff for c in t) >= 2):
+                out.append((i, t))
+            elif t and not jp_only and sum(c.isalpha() for c in t) >= 4:
+                out.append((i, t))
         i = j + 1
     return out
 
@@ -51,7 +53,7 @@ def main():
         mine = dict(strings(data, jp_only=True))
         hits = [(o, t) for o, t in strings(other, jp_only=True) if mine.get(o) == t]
         print(f"{len(hits)} Japanese strings {a.arg} leaves untouched")
-        for o, t in hits[:40]:
+        for o, t in hits:
             print(f"  {o:06X} {t}")
         return
     rows = strings(data, int(a.lo, 0), int(a.hi, 0), jp_only=not a.jp)

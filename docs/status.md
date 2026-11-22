@@ -7,11 +7,19 @@
 - Phase 3 identity build: `build.py` = base JP + v0.3 bps, sha1-gated by tests/test_text_patch.py.
 - Phase 4 second-set text: `tools/text2.py` (extract/insert/selftest, 5-col TSV `text/untranslated.tsv`, 103 rows incl. repoint-to-free-space when en overflows a record, pointers verified before repatch). All HUD/gallery/menu/tsumego strings translated; score templates keep full-width digit bytes in place (`Black ２４ pts`). Only remaining JP runs are 3 known false-positive mid-record junk runs (ペ機/ヂ喫/麹高メ, `+1` pointers). `build.py` now applies the text2 stage; smoke boot ok (final frame has content); round-trip + overflow tests in tests/test_text2.py.
 
+- Phase 6 name-entry mode buttons (pass 12): 平仮名/片仮名/英数字/決定 repainted as
+  HIRA/GANA, KATA/KANA, A-Z/0-9, OK. Tile map from a tile-aligned 0x20 fill sweep
+  (`tools/p12_tiles.txt`), painter `tools/p12_labelpaint.py`, shipped as
+  `patches/gfx_namebuttons.tsv` (472 bytes, applied by build.py with the drift assert).
+  Built ROM frame is byte-identical to the approved render; patch effect confined to
+  (114,144)-(235,156); smoke ok. Geometry ceiling and the shared-tile trap recorded in
+  `docs/re/graphics.md` §Name-entry mode buttons.
+
 ## In progress
 - Phase 6 graphics, remaining chrome: multiplayer menu, match-setup labels, in-match
   action/tab bars, Sai's in-match bubbles, plus the archive tab row/buttons.
-  Done: the archive screen (pass 6, `p6_labels.py`) and the options screen labels
-  RENAME / ERASE DATA / END (pass 8). The options result kills the "art is staged into RAM
+  Done: the archive screen (pass 6, `p6_labels.py`), the options screen labels
+  RENAME / ERASE DATA / END (pass 8), and the name-entry mode buttons (pass 12). The options result kills the "art is staged into RAM
   at boot / HG type-03 codec" theory for menu chrome: those labels were plain BG tiles from
   a compressed atlas run, found by a **cold-boot bus-read sweep**. Same recipe for the rest —
   `docs/re/graphics.md` §Options labels.
@@ -21,6 +29,9 @@
   over candidate ROM runs → `p6_bgmap.py` for the cell map → `p6_labelbands.py` to repaint
   (or `p6_labels.py` for OBJ/atlas-block cases). Start with the main menu tab row, then
   match-setup, multiplayer, in-match bars.
+- Where the art is complete 8x8 BG tiles, skip the atlas pass: sweep with
+  `mgba_sweep.py --step 0x20 --set 0xFF`, map cells from the diff bboxes and repaint with
+  `p12_labelpaint.py` (`docs/re/graphics.md` §Name-entry mode buttons).
 - In-match strings may live inside LZ77 blocks (パス SJIS absent from the ROM) — needs
   decompress/patch/recompress.
 - Phase 7: romdiff vs v0.3 — review change ranges; commit.

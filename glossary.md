@@ -28,6 +28,13 @@ Binding for every translator and reviewer. Agents propose additions in reports; 
 | 個別データ | DETAILS | 64 px | archive button, per-opponent stats (0x4FF7B4+0x4FF6B4) | "STATS" |
 | 棋譜 | GAMES | 32 px | archive button, saved game-record list (0x4FF8CC) | "KIFU", "REPLAY" |
 | 終了 | END | 32 px | archive button, leaves the archive (0x4FF9E4) - matches v0.3 text `End` | "EXIT", "QUIT" |
+| 平仮名 | HIRA / GANA | 32 px | name-entry mode button, stacked two lines (label band y145-156) | "HIRAG.", "kana" |
+| 片仮名 | KATA / KANA | 32 px | name-entry mode button, stacked two lines | "KATAK.", "kata" |
+| 英数字 | A-Z / 0-9 | 32 px | name-entry mode button, stacked two lines - rephrased, "ALNUM" does not read at 5 px | "ALNUM", " alphanumeric" |
+| 決定 | OK | 32 px | name-entry confirm button | "ENTER", "SELECT" |
 
 ## Decisions from earlier batches
 - 2026-11-21 archive screen: the four buttons + screen title above (chosen to fit the fixed 32/64 px art slots at the engine's 5-px font; "RECORDS" at scale 2 would be 82 px, so the title stays scale 1).
+- 2026-11-22 name-entry mode buttons: full words, stacked over two lines at the 5x7 caps
+  (button boxes measure 32x16 px, so one line holds 5 letters); 英数字 rephrased to
+  A-Z / 0-9 rather than abbreviated.

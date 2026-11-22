@@ -32,6 +32,7 @@ def main():
     ap.add_argument("--from", dest="frm", type=lambda x: int(x, 0), default=0)
     ap.add_argument("--to", dest="to", type=lambda x: int(x, 0), default=0)
     ap.add_argument("--step", type=lambda x: int(x, 0), default=0x2000)
+    ap.add_argument("--set", dest="fill", type=lambda x: int(x, 0), default=0)
     a = ap.parse_args()
 
     rom = bytearray(open(a.rom, "rb").read())
@@ -50,7 +51,7 @@ def main():
 
     for off in range(a.frm, a.to, a.step):
         img = bytearray(rom)
-        img[off:off + a.step] = bytes(a.step)
+        img[off:off + a.step] = bytes([a.fill]) * a.step
         open(tmp, "wb").write(img)
         try:
             diff = ImageChops.difference(base, capture(tmp, a.frames, plan, a.shot))
