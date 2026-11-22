@@ -8,18 +8,19 @@
 - Phase 4 second-set text: `tools/text2.py` (extract/insert/selftest, 5-col TSV `text/untranslated.tsv`, 103 rows incl. repoint-to-free-space when en overflows a record, pointers verified before repatch). All HUD/gallery/menu/tsumego strings translated; score templates keep full-width digit bytes in place (`Black ２４ pts`). Only remaining JP runs are 3 known false-positive mid-record junk runs (ペ機/ヂ喫/麹高メ, `+1` pointers). `build.py` now applies the text2 stage; smoke boot ok (final frame has content); round-trip + overflow tests in tests/test_text2.py.
 
 ## In progress
-- Phase 6 graphics, remaining screens: options (名前変更/バックアップ初期化/終了),
-  multiplayer, match-setup, in-match action bars and Sai's bubbles. The archive screen
-  is done and shipped (pass 6) — its labels are DMA'd from ROM at screen entry, so they
-  respond to ROM edits. The menu screens' chrome does NOT: their art is staged into RAM at
-  boot, so locating it needs cold-boot route sweeps, not savestate runs, and its blobs look
-  like `HG` type-03 (compressed 2-byte codes). Full analysis + next step in
-  `docs/re/graphics.md` ("Why the menu-chrome labels resist the archive method").
+- Phase 6 graphics, remaining chrome: multiplayer menu, match-setup labels, in-match
+  action/tab bars, Sai's in-match bubbles, plus the archive tab row/buttons.
+  Done: the archive screen (pass 6, `p6_labels.py`) and the options screen labels
+  RENAME / ERASE DATA / END (pass 8). The options result kills the "art is staged into RAM
+  at boot / HG type-03 codec" theory for menu chrome: those labels were plain BG tiles from
+  a compressed atlas run, found by a **cold-boot bus-read sweep**. Same recipe for the rest —
+  `docs/re/graphics.md` §Options labels.
 
 ## Next
-- Phase 6 remaining chrome: build a cold-boot route to the options screen
-  (`tools/routes/`), then `tools/p6_zero_sweep.py` 8 KB windows; expect an `HG` type-03
-  blob -> crack its codec (2-byte codes, 0x7fff terminator) before any redraw.
+- Phase 6 chrome, per screen: cold route to the screen (`tools/routes/`), `p6_atlasmap.py`
+  over candidate ROM runs → `p6_bgmap.py` for the cell map → `p6_labelbands.py` to repaint
+  (or `p6_labels.py` for OBJ/atlas-block cases). Start with the main menu tab row, then
+  match-setup, multiplayer, in-match bars.
 - In-match strings may live inside LZ77 blocks (パス SJIS absent from the ROM) — needs
   decompress/patch/recompress.
 - Phase 7: romdiff vs v0.3 — review change ranges; commit.
