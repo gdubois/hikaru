@@ -6,7 +6,10 @@ Skill: translate-retro-game (`$SKILL` = `python3 tools/skill.py`). Read it befor
 - Build:    `python3 -X utf8 build.py`        -> `build/Hikaru no Go (English).gba` (checks `rom.sha1` first)
 - Check:    `python3 -X utf8 tools/check.py`  (tests + lint; pre-commit hook runs this)
 - Smoke:    `DOTNET_ROOT=$PWD/tools/dotnet python3 .agents/skills/translate-retro-game/scripts/emu.py "build/Hikaru no Go (English).gba" --out work/qa/smoke --route tools/routes/boot.txt --smoke` (always set DOTNET_ROOT for mesen on Linux)
-- Warp:     same emu.py with `--script tools/debug/warp.lua --var "SCENE='...'"` (never ask the user to play to a scene)
+- Reach a screen: `tools/mgba_run.py` with `--route tools/routes/<name>.txt` (routes:
+  `boot`, `modes`, `hub_*`, `name_entry`, `archive`, `freeplay`). There is **no** warp
+  script in this repo (`tools/debug/warp.lua` does not exist) - mid-game scenes such as
+  the rank-up banner still need one before they can be screenshotted. See issue #1.
 - Release:  `python3 -X utf8 tools/bps.py make "rom/Hikaru no Go (Japan).gba" "build/Hikaru no Go (English).gba" dist/NAME.bps` (self-verifying; never publish without the user)
 - Probe:    `python3 tools/mgba_run.py ROM --frames N --route tools/routes/X.txt --shot F --probe F --dump vram:0:98304=v.bin --dump palette:0:1024=p.bin` then `tools/p6_vramfind.py v.bin ROM`, `tools/p6_blobs.py p.bin ROM`, `tools/p6_montage.py` (3 s per run; `emu.py` is for `--smoke` only)
 

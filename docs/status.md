@@ -217,3 +217,22 @@
   three sparks). **Not yet applied to the gfx manifest, not built, not smoke-tested.**
 - Remote moved: `origin` -> private `https://github.com/gdubois/hikaru` (created this
   session), template kept as remote `template`.
+- Banner repaint **applied and verified in the build** (`patches/gfx_labels.tsv` rows
+  `0x4FFF04` 2048 B + `0x4FFB04` 1024 B, equal-size so no drift assert). Proof chain:
+  diff old vs new build = 219 runs / 543 B, every byte inside `0x4FFB04`-`0x500704`;
+  re-reading the built block through `p8_rankup` renders `RANK / UP!` + three sparks
+  (`work/qa/rk_built.png`); `emu.py --smoke` ok on the new build
+  (`sha1 9f456f16c2529baf919bb35fe988fd6a7e6a6d2c`).
+- Uniqueness proof that this block *is* the loaded asset: all 64 distinctive
+  (>=3 colours) tiles occur at aligned (`mod 32 == 0`) offsets only inside
+  `0x4FFB04`-`0x500704`; the 7 other matches are misaligned shifted reads. No absolute
+  or relative pointer to either offset exists in the ROM, so upstream derived them -
+  the tile-identity + alignment test is what pins them.
+- Not verified: in-game appearance of the rank-up banner. No route or warp reaches it
+  (it needs a grading-game rank-up), and `tools/debug/warp.lua` named in AGENTS.md does
+  not exist. Filed as issue #1; AGENTS.md corrected to name the real route tool.
+- Repo plumbing fixed: the clone was **shallow** (pushes to a new remote failed with
+  `index-pack failed`) and `docs/re/hikago` was a **phantom gitlink** (mode 160000, no
+  `.git`, no `.gitmodules`) so `hikago.xml` and the 31 upstream RE files were untracked
+  and missing from every push. Unshallowed from `template`, vendored the RE files as
+  normal content, pushed `main` to private `github.com/gdubois/hikaru`.
