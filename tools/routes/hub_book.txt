@@ -1,0 +1,22 @@
+# hub: walk cursor to the book, press A
+900 -
+20 a
+3600 -
+20 start
+300 -
+20 a
+300 -
+20 a
+900 -
+120 down
+60 -
+200 right
+60 -
+20 a
+900 -
+100 down
+600 -
+60 left
+600 -
+20 a
+1800 -

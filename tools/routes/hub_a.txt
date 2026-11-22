@@ -1,0 +1,20 @@
+# hub: press A at cursor start
+900 -
+20 a
+3600 -
+20 start
+300 -
+20 a
+300 -
+20 a
+900 -
+120 down
+60 -
+200 right
+60 -
+20 a
+900 -
+20 a
+900 -
+20 a
+2000 -

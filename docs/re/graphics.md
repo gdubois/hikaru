@@ -275,25 +275,54 @@ Route `tools/routes/name_entry.txt` (title -> A, START, then A twice; screenshot
 tab row (top, y0-24), instruction line (y24-38), keyboard grid, bottom key labels
 (平仮名 / 片仮名 / 英数字 / 決定, y152-159).
 
-Zeroing sweep (`tools/p6_atlasmap.py`, `work/qa/am_name.tsv` for `0x3C0000-0x3E0000`,
-`work/qa/am_name2.tsv` for `0x4DC000-0x4F0000`, 6500-frame run, ~13 min each):
-- 350 blocks change this screen, but `p6_bgmap.py` pins only 28 of 350 boxes to one
-  8x8 cell; the rest are unions like `0x3C2080@12,26..83,38` — zeroing one 32-byte
-  block changes *many* copies of the same glyph. The instruction sentence and the
-  keyboard grid share one tile per kana (de-duplicated atlas), so painting a block
-  repaints the keyboard too.
-- The region is not raw 4bpp and not GBA LZ77: a chunky 8x8 render of
-  `0x3DA000-0x3DC000` is noise, per-32-byte-block entropy is 9.97 bits (same as the
-  control window of random data), and no LZ77 header in `0x3D8000-0x3DA100`
-  decompresses across `0x3DA000`. It is one of the HG compressed containers
-  (see the type-03 notes above: 2-byte codes, `0x7fff` terminator, codec unknown).
+The zeroing sweep is the wrong instrument here (`tools/p6_atlasmap.py`,
+`work/qa/am_name.tsv` / `am_name2.tsv`): almost every box it reports for this screen is a
+multi-cell union (`0x3C2080@12,26..83,38`) and `p6_bgmap.py` pins only 28 of 350 to one
+cell, so its attributions here are noise, not evidence.
 
-Two ways in, both real RE work:
-1. Crack the HG container codec — dump the VRAM tile region at f6300 and align it
-   against the container bytes, then re-encode equal-or-shorter payloads.
-2. Break the glyph dedup: append unique Latin glyph blocks and edit the tile-index
-   map (pass 7 found `05` type-03 tile-index maps over the raw pool), which needs
-   the container decoded anyway to locate this screen's map.
+**Deterministic answer (pass 10, same day): dump VRAM, match blocks to ROM.**
 
-Not a blocker for playability: the keyboard already has a 英数字 (alphanumeric) tab
-and a 決定 key, so English names can be typed once the labels are readable.
+    python3 tools/mgba_run.py "rom/Hikaru no Go (Japan).gba" --frames 6400 \
+        --route tools/routes/name_entry.txt --probe 6300 \
+        --dump vram:0:98304=work/qa/vram_name/vram.bin          # ~3 s
+    python3 tools/p6_vramfind.py work/qa/vram_name/vram.bin ROM  # -> work/qa/vram_name.tsv
+
+- 2175 of 2300 distinct non-blank 32-byte VRAM tile blocks exist **verbatim** in the ROM:
+  the plate, cursor and scene art is raw. The Japanese glyph tiles are in the ~125 that
+  are not.
+- `tools/p6_bgrom.py` walks the BG map in the dump (f6300: DISPCNT `0x1740`; BG0 `0x1C01`
+  screen `0x19800` chars `0x18000`; BG1 `0x1D82` screen `0x18800` chars `0x10000`;
+  BG2 `0x1E09` screen `0x19000` chars `0x0000`; BG3 `0x1F80` screen `0x19800` chars
+  `0x10000`). BG1/BG3 are plate fill (every cell the same raw block `0x44AD54`); the
+  label bands are BG0/BG2, and *every* cell there has no ROM copy.
+- So this screen's glyph art is produced at runtime by the unknown HG container codec —
+  the type-03 family. The `0x3DA000-0x3DC000` window probed in pass 9 is unrelated to it
+  (not LZ77 — no header covers it; not raw 4bpp — 9.97 bits per 32-byte block, the same as
+  a control window of random data).
+- Hub speech bubbles are the same family, not text: the bubble over the door reads
+  ゲーム終了, but Shift-JIS `8c 82 8e b6` (終了) occurs **zero** times in the ROM. Candidate
+  containers: 240x16 x10, 96x16 x4, 48x48 x18 blobs at `0x3225C0-0x325xxx`, framing
+  `48 47 03 00` + u16 w + u16 h + 8 zero bytes + u16 codes until `0x7fff`. Cracking that
+  codec is the single gate for the remaining graphics text.
+
+Not a blocker for playability: the keyboard has a 英数字 (alphanumeric) tab and a 決定 key,
+so English names can be typed once the labels are readable. 決定 refuses an empty name.
+
+## Screen -> ROM mapping recipe (pass 10, 2026-11-22)
+
+Replaces the zeroing sweep as the first move on any screen (100x faster, no guesswork):
+1. `tools/mgba_run.py` runs a route in ~3 s for 11 000 frames (Mesen `emu.py` needs
+   20-45 s); `--probe F` prints the PPU register snapshot, `--dump REGION:ADDR:LEN=out`
+   writes vram/wram/iwram/palette/oam, `--shot F1,F2,...` writes PNGs,
+   `--find OFF:LEN` stops when ROM bytes appear in VRAM (watch a blob being DMA'd).
+2. `tools/p6_vramfind.py VRAM.BIN ROM` says which tile blocks are raw in ROM (verbatim
+   match) — raw means paintable in place, no match means the container codec made them.
+3. `tools/p6_bgrom.py VRAM.BIN ROMMAP.TSV --screen S --chars C --box X:Y:W:H` gives
+   exact per-cell ROM offsets for one BG (shared glyphs show up as one ROM block at
+   several cells, which is the information the zeroing sweep could not give).
+4. `tools/p6_montage.py out.png --cols 3 shot.png ...` packs 4-8 route shots into one
+   image, so exploring a screen is one read instead of eight.
+
+Routes added: `tools/routes/modes.txt` (name entry -> 決定 -> the room/hub),
+`tools/routes/hub_a.txt`, `tools/routes/hub_desk.txt`, `tools/routes/hub_left.txt`
+(hub cursor wandering; the door bubble = ゲーム終了).
