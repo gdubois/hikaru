@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""p6_blobs.py - which HG type-03 label containers are live on a screen.
+"""p6_blobs.py - which type-03 palette banks a screen has loaded.
 
-Each `HG\\x03\\0` blob starts (after a 16-byte header) with `h` u16 RGB555 entries - a
-16-colour palette that the game copies verbatim into PAL RAM. So matching that ramp
-against a palette dump names the blobs the screen decompressed, and the PAL offset
-says which BG palette slot each one owns.
+Each `HG\3\0` container is `16 + 2h` bytes: header + `h` u16 RGB555 colours that the game
+DMA-copies verbatim into PAL RAM (`h` is a colour count, not a height). Matching that ramp
+against a palette dump names the containers the screen loaded and which PAL group each one
+owns - colours only, the pixel data lives in the type-01/04 containers.
 
 usage: p6_blobs.py PAL.BIN ROM [ROM]
        (PAL.BIN from: mgba_run.py ... --dump palette:0:1024=out.bin)

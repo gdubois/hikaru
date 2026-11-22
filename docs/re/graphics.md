@@ -299,11 +299,17 @@ cell, so its attributions here are noise, not evidence.
   the type-03 family. The `0x3DA000-0x3DC000` window probed in pass 9 is unrelated to it
   (not LZ77 — no header covers it; not raw 4bpp — 9.97 bits per 32-byte block, the same as
   a control window of random data).
-- Hub speech bubbles are the same family, not text: the bubble over the door reads
-  ゲーム終了, but Shift-JIS `8c 82 8e b6` (終了) occurs **zero** times in the ROM. Candidate
-  containers: 240x16 x10, 96x16 x4, 48x48 x18 blobs at `0x3225C0-0x325xxx`, framing
-  `48 47 03 00` + u16 w + u16 h + 8 zero bytes + u16 codes until `0x7fff`. Cracking that
-  codec is the single gate for the remaining graphics text.
+- The name-entry strips are the confirmed graphics targets by string absence: 入力, 平仮名,
+  片仮名, 英数字 and 名前を入力 occur **zero** times anywhere in the ROM (名前 only as the
+  "Name" field label at `0x68418`), so those labels are bitmaps. The `HG\3\0` (type-03)
+  containers loaded with them turned out to be **palettes, not pixels** (below); the pixel
+  containers (type-01 index maps, type-04/05 payloads) are still undecoded, and are now the
+  gate for the remaining graphics text.
+- Retracted: "hub speech bubbles are graphics". They are first-set text and already
+  English in the build (user playtest 2026-11-22: **Story / Free play / Exit**;
+  `text/script.tsv` row `0x6730c  ｽﾄｰﾘｰ対局 -> Story`, pointer `0xd140`). The claim came
+  from an SJIS-only byte scan, which cannot see first-set strings: their kanji are
+  `0x8xxx` game tokens, not Shift-JIS. Only the second set (menus/system) is plain SJIS.
 
 Not a blocker for playability: the keyboard has a 英数字 (alphanumeric) tab and a 決定 key,
 so English names can be typed once the labels are readable. 決定 refuses an empty name.
@@ -325,9 +331,12 @@ Replaces the zeroing sweep as the first move on any screen (100x faster, no gues
 
 Routes added: `tools/routes/modes.txt` (name entry -> 決定 -> the room/hub),
 `tools/routes/hub_a.txt`, `tools/routes/hub_desk.txt`, `tools/routes/hub_left.txt`
-(hub cursor wandering; the door bubble = ゲーム終了).
+(hub cursor wandering; hovering an object pops a text bubble - Story / Free play / Exit).
 
-### Live label containers per screen (`tools/p6_blobs.py`)
+### Live type-03 palette banks per screen (`tools/p6_blobs.py`)
+
+`WxH` in the table is the header's two u16 fields and `h` is a **colour count**, so these
+are palette banks, not label bitmaps: the pairing says which palette groups a screen owns.
 
 PAL slots are never cleared between screens, so a route's set is cumulative over the
 screens it passed through; to sample one screen stop the run at a fixed frame
@@ -338,10 +347,43 @@ screens it passed through; to sample one screen stop the run at a fixed frame
 | name entry (`name_entry.txt` @ f6300) | `0x3229C0` 32x16, `0x3229F0` 32x16, `0x322A20` 16x16, `0x322A50` 240x16, `0x322A80` 16x16, `0x3258F0` 224x32, `0x325940` 208x16, `0x325970` 64x32, `0x3259C0` 48x16, `0x3259F0` 96x16 |
 | hub (`hub1.txt` @ f11300) | `0x322A20`, `0x322A50`, `0x322A80` (leftovers from name entry), `0x324E30` 32x16, `0x3259F0` 96x16, `0x53E68C` 48x48 |
 
-On the hub only the last two are new. `0x53E68C` (48x48) is a scene plate; `0x3259F0`
-96x16 is the only label-sized strip loaded there, which makes it the likely door bubble
-ゲーム終了 — `[INFERENCE]`, unconfirmed until the blob is decoded.
+On the hub only the last two are new; which label each carries is unknown until a blob is
+decoded (the mode bubbles are text, so they are not these strips).
 
 Reading the name-entry bands off `work/qa/labels_sheet.png`: instruction line
 名前を入力し、決定ボタンを押して…; kana keys あ..〜 / つ..。; bottom row
 平仮名 / 片仮名 / 英数字 / 決定.
+
+## Type-03 = palette ramps, not bitmaps (subagent `Hg03Codec`, 2026-11-22)
+
+Grammar measured over the whole set: `48 47 03 00`, u16 `w`, u16 `h` = **colour count**
+(always a multiple of 16, 16-224), 8 zero bytes, then exactly `h` u16 RGB555 colours. Size
+is exactly `16 + 2h` for 270 of 272 containers (`0x323CD0` has 24 bytes of padding;
+`0x326AE0` is the last, the type-01 region starts at `0x326B70`). There are **272**
+well-formed headers, not 273 — the extra magic run sits inside another container's payload.
+`0x7FFF` is not a terminator; the ramps simply end in white, and the "mostly monotonic
+codes" are gradient steps (`+0x21` = +1 green, `+0x421` = +1r+1g).
+
+Proof (byte-exact against palette RAM, name-entry route at f6300):
+
+    LD_PRELOAD=$PWD/tools/mgba-build/mgba-shim.so python3 tools/mgba_run.py \
+        "rom/Hikaru no Go (Japan).gba" --frames 6340 --route tools/routes/name_entry.txt \
+        --dump palette:0:1024=work/qa/codec/pal6300.bin
+    python3 tools/hg03.py verify "rom/Hikaru no Go (Japan).gba" work/qa/codec/pal6300.bin
+
+10 whole payloads land at 0x20-aligned palette bases (`0x322A80` -> pal+0x20 …
+`0x3259F0` -> pal+0x2C0); the `48x208` bank at `0x322810` lands partially (first 160
+colours at pal+0x60). `tools/hg03.py encode` rewrites a ramp at equal size and survives a
+round trip through the emulator. The transfer routine is a chunked DMA pump at
+**ROM 0x0800540C-0x080054C0** (writes the `0x40000B0/B4/B8` triple, <=0x4000 halfwords per
+chunk, busy-waits on control bit 31). Asset tables `0x2D14E0-0x2D1520` /
+`0x2D30AC-0x2D30F8` hold 4-pointer records: type-01 (tile-index map, **also verbatim**,
+`2*w*h` u16 entries — 5 matched in the f6300 VRAM dump), type-04, type-03 ramp, null.
+
+What it does **not** unlock: forcing all 15 non-backdrop colours of the four ramps loaded
+at f6300 (BG groups 1-2, OBJ groups 1-2 and 15) to saturated red/green/blue changed **0
+pixels** of `f006300.png`. The label pixels are still unaccounted for; `p6_vramfind` rules
+out ordinary planar tiles anywhere in the ROM, so the layout must differ (chunky 8bpp with
+BIOS `SWI 0x0E` / DMA C2K conversion, row-major linear strips, or RLE over the type-04
+payloads — the all-`FF` and all-`11` payloads are solid fills). Types 02/04/05/06 have a
+different header shape (`+8..+12` non-zero, `cd cd` markers) and are undecoded.

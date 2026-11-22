@@ -7,7 +7,8 @@ Skill: translate-retro-game (`$SKILL` = `python3 tools/skill.py`). Read it befor
 - Check:    `python3 -X utf8 tools/check.py`  (tests + lint; pre-commit hook runs this)
 - Smoke:    `DOTNET_ROOT=$PWD/tools/dotnet python3 .agents/skills/translate-retro-game/scripts/emu.py "build/Hikaru no Go (English).gba" --out work/qa/smoke --route tools/routes/boot.txt --smoke` (always set DOTNET_ROOT for mesen on Linux)
 - Warp:     same emu.py with `--script tools/debug/warp.lua --var "SCENE='...'"` (never ask the user to play to a scene)
-- Release:  `python3 -X utf8 tools/release.py` (bps + verify; never publish without the user)
+- Release:  `python3 -X utf8 tools/bps.py make "rom/Hikaru no Go (Japan).gba" "build/Hikaru no Go (English).gba" dist/NAME.bps` (self-verifying; never publish without the user)
+- Probe:    `python3 tools/mgba_run.py ROM --frames N --route tools/routes/X.txt --shot F --probe F --dump vram:0:98304=v.bin --dump palette:0:1024=p.bin` then `tools/p6_vramfind.py v.bin ROM`, `tools/p6_blobs.py p.bin ROM`, `tools/p6_montage.py` (3 s per run; `emu.py` is for `--smoke` only)
 
 ## Paths
 - Base ROM: `rom/Hikaru no Go (Japan).gba` (gitignored; SHA-1 `a96299f5…3e65af` in `rom.sha1`). Emulator: `tools/mesen/` (MesenQA .AppImage extracted to `squashfs-root/`, `Mesen.exe` symlink → `squashfs-root/AppRun`) + vendored runtime `tools/dotnet/` (dotnet 10.0.15). Set `DOTNET_ROOT=$PWD/tools/dotnet` for every mesen run.
