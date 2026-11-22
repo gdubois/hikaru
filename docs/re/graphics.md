@@ -427,10 +427,21 @@ grey-ramp index renders of the two blocks, from `p6_tiles_png`):
 
 | codec | `0x4FFB04` 32x64 | `0x4FFF04` 64x64 |
 |---|---|---|
-| **chunky 4bpp** | **20/20** (first `0x4FFB04`) | **49/49** (first `0x4FCD2C`) |
+| **chunky 4bpp** | **20/20** | **49/49** |
 | gba planar / planar_outer / planar_lsb | 2/20 | 2/49 |
 | chunky_hi | 2/20 | 5/49 |
 | 8bpp (`gba8`) | 0/20 | 0/49 |
+
+Alignment settles the location: the 64 distinctive tiles (>=3 colours) occur at
+`mod 32 == 0` offsets only inside `0x4FFB04`-`0x500704`; the 7 matches elsewhere
+(`0x4F9A1C`, `0x4FAE44`, `0x4FBEEC`, `0x4FCD2C`, `0x4FD22C`, `0x4FD314`, `0x501284`)
+are misaligned shifted reads, not duplicate copies. No absolute or relative pointer to
+either offset exists anywhere in the ROM, so upstream derived these offsets - the
+tile-identity + alignment test is what pins them. `p9_codecfind` prints first hits
+without checking alignment, so trust its counts, not its offsets.
+
+Rendering caveat: `p6_tiles_png` needs `--tw 8 --th 8` for these blocks (its default
+tile height is 16, which renders noise and looks like a wrong codec).
 
 Every non-chunky hit is a flat/solid tile. ROM holds chunky, VRAM holds planar, so
 the game converts on load (C2K / `SWI 0x0E` class); the conversion itself is not
