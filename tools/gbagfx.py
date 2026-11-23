@@ -66,96 +66,6 @@ def write_pal_png(path, w, h, idx, pal):
         f.write(chunk(b"IEND", b""))
 
 
-OAMSZ = {(0, 0): (8, 8), (1, 0): (16, 16), (2, 0): (32, 32), (3, 0): (64, 64),
-         (0, 1): (8, 16), (1, 1): (16, 32), (2, 1): (32, 64), (3, 1): (16, 8),
-         (0, 2): (8, 4), (1, 2): (16, 8), (2, 2): (32, 16), (3, 2): (64, 32),
-         (0, 3): (4, 8), (1, 3): (8, 16), (2, 3): (16, 32), (3, 3): (32, 64)}
-
-
-def oam_objs(oam):
-    out = []
-    for i in range(len(oam) // 8):
-        a0, a1, a2, a3 = struct.unpack_from("<4H", oam, i * 8)
-        y, x = a0 & 0x1FF, a1 & 0x1FF
-        sz = OAMSZ.get(((a0 >> 13) & 3, (a1 >> 13) & 1))
-        out.append(dict(i=i, y=y, x=x, dbl=(a0 >> 14) & 1, tile=a2 & 0x3FF,
-                        prio=(a2 >> 10) & 3, paln=(a2 >> 12) & 7, bpp=(a2 >> 13) & 1,
-                        size=sz or (0, 0)))
-    return out
-
-
-def objwin(vramfn, oamfn, romfn, pal, outdir, minw=0):
-    """Per-object OBJ windows: ROM offset + exact indexed PNG (native size, real palette)."""
-    v = open(vramfn, "rb").read()
-    rom = open(romfn, "rb").read()
-    os.makedirs(outdir, exist_ok=True)
-    for o in oam_objs(open(oamfn, "rb").read()):
-        w, h = o["size"]
-        if not w or o["x"] >= 240 or o["y"] >= 160 or w < minw:
-            continue
-        fmt = "gba8" if o["bpp"] else "gba"
-        tsz = 64 if o["bpp"] else 32
-        addr = 0x10000 + o["tile"] * tsz
-        raw = v[addr:addr + (w * h if o["bpp"] else w * h // 2)]
-        px = []
-        for ty in range(h // 8):
-            for tx in range(w // 8):
-                px += decode(fmt, v[addr + (ty * (w // 8) + tx) * tsz:])
-        base = 256 if o["bpp"] else 256 + o["paln"] * 16
-        cpal = [pal[base + i] if base + i < len(pal) else (0, 0, 0) for i in range(256)]
-        fn = "%s/o%02d_y%d_x%d_t%d.png" % (outdir, o["i"], o["y"], o["x"], o["tile"])
-        write_pal_png(fn, w, h, px, cpal)
-        off = rom.find(bytes(raw))
-        ck = b"".join(encode("chunky", decode("gba", v[addr + t * 32:]))
-                      for t in range((w // 8) * (h // 8)))
-        offc = rom.find(ck)
-        print("obj %2d y=%3d x=%3d %dx%d bpp=%d pal=%d tile=%3d vram=0x%X raw=%s chunky=%s"
-              % (o["i"], o["y"], o["x"], w, h, o["bpp"], o["paln"], o["tile"], addr,
-                 hex(off) if off >= 0 else "-", hex(offc) if offc >= 0 else "-"))
-
-
-def objmap(vramfn, oamfn, romfn, outfn, minw=0):
-    """Map each on-screen OBJ's tile block to its ROM base (blank tiles ignored).
-
-    Writes "i,x,y,w,h,bpp,paln,romoff" per object; a label whose VRAM tiles are blank at
-    some slots still maps (the shared zero tiles are written back as zeros).
-    """
-    v = open(vramfn, "rb").read()
-    rom = open(romfn, "rb").read()
-    out = []
-    for o in oam_objs(open(oamfn, "rb").read()):
-        w, h = o["size"]
-        if w < minw or o["x"] >= 240 or o["y"] >= 160:
-            continue
-        tsz, n = (64 if o["bpp"] else 32), o["tile"]
-        addr = 0x10000 + n * tsz
-        blk = v[addr:addr + (w * h if o["bpp"] else w * h // 2)]
-        nt = len(blk) // tsz
-        blanks = [blk[t * tsz:t * tsz + tsz] == b"\0" * tsz for t in range(nt)]
-        first = next((t for t in range(nt) if not blanks[t]), None)
-        best = (-1, -1)
-        c = rom.find(blk[first * tsz:first * tsz + tsz]) if first is not None else -1
-        tried = 0
-        while c >= 0 and tried < 60:
-            tried += 1
-            base = c - first * tsz
-            if base >= 0 and base + len(blk) <= len(rom):
-                sc = sum(1 for t in range(nt)
-                         if blanks[t] or rom[base + t * tsz:base + (t + 1) * tsz] == blk[t * tsz:(t + 1) * tsz])
-                if sc > best[0]:
-                    best = (sc, base)
-            c = rom.find(blk[first * tsz:first * tsz + tsz], c + 1)
-        score, base = best
-        print("obj %2d y=%3d x=%3d %dx%d bpp=%d pal=%d tiles=%d/%d rom=%s"
-              % (o["i"], o["y"], o["x"], w, h, o["bpp"], o["paln"], score, nt,
-                 hex(base) if score * 5 >= nt * 3 else "-"))
-        if score * 5 >= nt * 3:
-            out.append("%d,%d,%d,%d,%d,%d,%d,%d" % (o["i"], o["x"], o["y"], w, h, o["bpp"], o["paln"], base))
-    with open(outfn, "w") as f:
-        f.write("\n".join(out) + "\n")
-    print("%d mapped -> %s" % (len(out), outfn))
-
-
 def objput(romin, romout, off, png, w, h, fmt, palbase):
     """Write an indexed PNG back over raw ROM art (equal length) and print retile rows."""
     pw, ph, idx, plte = read_png(png)
@@ -308,6 +218,8 @@ def lz77_blocks(d, lo=0, hi=None):
 
 
 def lz77_decode(d, i):
+    """Exactly the declared number of bytes: a back-reference run may cross the end, and
+    the hardware decompressor drops the tail (without this, some blocks decoded long)."""
     n = lz77_at(d, i)
     out = bytearray()
     j = i + 4
@@ -322,6 +234,8 @@ def lz77_decode(d, i):
                 ln = (d1 & 0x0F) + 3
                 s = len(out) - disp
                 for k in range(ln):
+                    if len(out) >= n:
+                        break
                     out.append(out[s + k])
             else:
                 out.append(d[j]); j += 1
@@ -514,13 +428,6 @@ def main():
     p.add_argument("--pal"); p.add_argument("--palidx", type=int, default=16)
     p.add_argument("--zoom", type=int, default=2); p.add_argument("--gap", type=int, default=2)
     p.add_argument("--mask", action="store_true")
-    p = sub.add_parser("objwin")
-    p.add_argument("vram"); p.add_argument("oam"); p.add_argument("rom")
-    p.add_argument("--pal", required=True); p.add_argument("--out", required=True)
-    p.add_argument("--minw", type=int, default=0)
-    p = sub.add_parser("objmap")
-    p.add_argument("vram"); p.add_argument("oam"); p.add_argument("rom")
-    p.add_argument("--out", required=True); p.add_argument("--minw", type=int, default=0)
 
     p = sub.add_parser("objput")
     p.add_argument("romin"); p.add_argument("romout")
@@ -553,14 +460,8 @@ def main():
         pal = read_pal(a.pal) if a.pal else [(i * 17, i * 17, i * 17) for i in range(512)]
         objrun(a.src, a.at, a.ln, a.cols, pal, a.palidx, a.out, a.zoom, a.gap, a.mask)
         return
-    if a.cmd == "objwin":
-        objwin(a.vram, a.oam, a.rom, read_pal(a.pal), a.out, a.minw)
-        return
     if a.cmd == "objput":
         objput(a.romin, a.romout, a.off, a.png, a.w, a.h, a.fmt, 0)
-        return
-    if a.cmd == "objmap":
-        objmap(a.vram, a.oam, a.rom, a.out, a.minw)
         return
 
 

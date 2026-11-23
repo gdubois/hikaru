@@ -75,7 +75,7 @@ About 20 lines:
 | what | where |
 |---|---|
 | header bits, tile formats, LZ scan | `gbagfx.py` |
-| OBJ cell sizes and palette-bank bits (attr 10-14) | `objmap.py`, `gbagfx.py` |
+| OBJ attr bits (cell sizes are sweep-measured, see docs/re/multiplayer.md) | `objmap.py` |
 | the block container and its codec | `hg03.py`, `hg03_dma.py`, `hg04.py`, `hg03_trace.py` |
 | font bitmaps | `gfx_font.py` `FACES` (5x7, 3x6) |
 | which stages the build applies | `build.py` STAGES + `patches/gfx_*.tsv` |

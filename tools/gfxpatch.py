@@ -2,12 +2,13 @@
 """Tile-drawn menu chrome (label art) patches.
 
   python3 tools/gfxpatch.py patch ROM TSV [OUT]     apply every row, fail on mismatch
-  python3 tools/gfxpatch.py selftest                label codec round-trip + patcher checks
 
 TSV rows (tab-separated, `#` comments): offset<TAB>old_hex<TAB>new_hex
   offset  raw ROM offset of the first changed byte
   old_hex the bytes the ROM is expected to hold (row is skipped-but-verified)
   new_hex the replacement bytes, same length as old_hex
+
+The patcher's own checks live in tests/test_gfxpatch.py.
 """
 import sys
 
@@ -42,12 +43,8 @@ def patch(rom_path, tsv_path, out_path=None):
 
 
 def main():
-    if len(sys.argv) >= 2 and sys.argv[1] == "patch":
-        if len(sys.argv) not in (4, 5):
-            raise SystemExit(USAGE)
+    if len(sys.argv) in (4, 5) and sys.argv[1] == "patch":
         patch(sys.argv[2], sys.argv[3], sys.argv[4] if len(sys.argv) == 5 else None)
-    elif len(sys.argv) == 2 and sys.argv[1] == "selftest":
-        import codec_test  # noqa
     else:
         raise SystemExit(USAGE)
 
