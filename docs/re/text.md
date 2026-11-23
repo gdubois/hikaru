@@ -24,3 +24,36 @@ if the row is stale). Keep odd SJIS glyphs intact — 0x81AB/0x84xx/0x87xx pairs
 are game tokens (newline/buttons/colors). Regenerate after editing
 `text/untranslated.tsv`: `python3 -X utf8 tools/scriptmap.py`
 (tests/test_scriptmap.py gates staleness + byte-identical no-op insert).
+
+## In-match right-panel top label: not a text bug (pass 25, verified)
+
+The lone `i` in the build (JP shows `り` at the same spot, freeplay f13400) is the **name
+record**, not a v0.3 UI word: ROM `0x679F8` (JP `藤崎あかり` -> EN `Akari`,
+`text/script.tsv` row 53, max_len 6), referenced by the 4-byte pointer at `0x67888`.
+`hikago.xml` `GA` @0x27e574 / `GAME` @0x27e58c are **rejected**: the drawn glyphs decode
+byte-for-byte from `0x679F8`, and `tools/p24_hunt.py --probe 0x679f8 --text …` changing those
+bytes changes exactly that 8x8 cell (frame diff == box diff, 16/13/6 px).
+
+Slot geometry, f13400, identical in the JP base and the build (OAM + OBJ-VRAM dumps
+`work/qa/hud/hud_oam.bin`, `work/qa/hud/jp_oam.bin`, `work/qa/hud/hud_vram.bin`):
+
+- The label is 5 OBJs (OAM entries 20-24), x = 193, 201, 209, 217, 225 (8-px pitch), y = 71,
+  4bpp tiles 0x2C0-0x2C4 (OBJ VRAM `0x15800`+), palette 0, **OBJ priority 3** (attr2 bits 10-11).
+  The EN cells decode to `A k a r i`, the JP cells to 5 kanji/kana; same x/y in both ROMs.
+- BG1 (BGCNT 0x1D80 = priority 0) is opaque across x193-226 and transparent (colour 0) from
+  x227; BG2/BG3 are transparent there and BG0 is priority 3. The priority ladder therefore paints
+  the room art over the text: only the 5th cell (x225-232) shows, and only its x227-232 (~6 px).
+- Layer isolation on a frozen frame (`tools/p24_layers.py`; `tools/p24_poke.py` with BG1 disabled)
+  renders the full word at x203-232, proving BG1 is the only cover. Note `core.memory.io.u16`
+  writes do not stick, so BGCNT cannot be poked at runtime.
+- Length probes on `0x679F8` (`tools/p24_hunt.py --probe 0x679f8 --text`): `Akarz` -> visible
+  glyph becomes `z`; ` Akar` -> visible glyph is the string's 5th character `r` (left-anchored at
+  x193); `Z` -> the cell goes blank, because the single cell lands at x193 under the art. So the
+  slot always shows the **5th character** of the name and nothing else: no English word of any
+  length can read there, and JP shows exactly one glyph too.
+
+Mesen reproduces mGBA glyph-for-glyph at f13400 (`work/qa/hud/label_cmp_mesen.png` vs
+`work/qa/hud/label_cmp.png`), so this is the game's own priority layout, not an emulator
+artifact. Nothing regressed: `Akari` and `藤崎あかり` are both 5 glyphs and both lose all but the
+last to the room art. A real fix would be a code patch raising those OBJs' priority (or moving
+them right), which is out of text scope and changes JP-faithful behaviour.
