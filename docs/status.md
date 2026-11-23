@@ -39,6 +39,18 @@
   (0x4FC12C) verified by render (`tools/gfx_strippng.py`). Smoke ok. `docs/re/compose.md` (b)
   corrected - the pass-16 ten-offset list was wrong (low byte of the word-3 pointer read as
   part of the address). Re-paint a shipped stage with `tools/gfx_unstage.py`.
+- Phase 6 match-setup + link-cable screens mapped (pass 22, RouteMP): `tools/routes/match_setup.txt`
+  (free play -> salon -> opponent card f9400 -> send-off; stable f10600-f12000) and
+  `tools/routes/multiplayer.txt` (通信設定 link menu, no partner needed; stable from f7150)
+  both reach their screen cold. `docs/re/multiplayer.md` has per-label tables for 18 match-setup
+  labels (0x4E6634 九路盤, 0x4E729C 黒番, 0x4EA9BC ON, 0x4E9CF4 目半, 0x4EA474 五, 0x4E9234 無,
+  0x4EAABC 演出, 0x4EB0EC/0x4EB1EC/0x4EB2EC 自動/設定/OFF, 0x4E97DC+0x4E96DC+0x4E95DC 初心者設定,
+  0x4E9434/0x4E94B4/0x4E9534 置き石, 0x7EF0A0/0x7EF1A0 対局開始) and the link menu (0x4F30BC/0x4F31BC/
+  0x4F32D4, one right-to-left run 0x4F36FC 自宅へ戻る, Rank letters 0x06A3FC/0x06A7BC/0x06AAFC/0x06AA3C
+  inside the shared plate sheet, star 0x50138C) - all live bases verified by per-tile sweep from cold.
+  Traps recorded: byte-identical dead twins (0x4E8104 0x4E857C 0x4E8C84 0x4E9B6C 0x4EAEB8 0x4EF7A4
+  0x4F27EC 0x4F428C 0x501974 0x727D60 0x7F0DC8 0x44D9D4) paint 0 px; `p16_objmap` under-reports
+  non-square OBJ cells. Helpers: `tools/p19_layers.py`, `p19_objmap.py`, `p19_bgmap.py`.
 
 ## In progress
 - Scene lettering (tatami-room hanging scroll, club-room 将棋部 banner and blackboard,
@@ -49,6 +61,10 @@
   **0x4FD9A0-0x4FDCA0** sits empty in JP and EN alike, right after the bubble record family
   (0x4FCC04-0x4FCF74) - the likely runtime marquee strip. Its string table is still unfound
   (`docs/re/compose.md` (c)); in-progress by a dispatched worker.
+- Not tile art, needs BG-layer work (queued, not dispatched): the link menu's cyan dialog block and
+  its name-plate kana - no OBJ covers those boxes, slots #10-#25 there are all-zero, sweeping the
+  0x93300-0x93420 atlas changes 0 px; the text is on BG0/1/2 (DISPCNT 0x1740 / 0x1140). MatchLabels
+  (pass 23) paints only the tile labels of those two screens.
 - Out of scope, verified: the 23 location/mode labels (`hikago.xml <graphics>`,
   0x7e8948-0x7ee988) already render English in our build - the v0.3 BPS carries that art.
   Done: the archive screen (pass 6, `p6_labels.py`), the options screen labels
