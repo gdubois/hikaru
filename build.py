@@ -41,7 +41,8 @@ def apply_tsv(path):
 
 for stage in ("patches/gfx_labels.tsv", "patches/gfx_namebuttons.tsv",
               "patches/gfx_tabs.tsv", "patches/gfx_barwords.tsv",
-              "patches/gfx_bubbles.tsv", "patches/gfx_marquee.tsv"):
+              "patches/gfx_bubbles.tsv", "patches/gfx_marquee.tsv",
+              "patches/gfx_matchlabels.tsv"):
     apply_tsv(stage)
 # Every byte the gfx stages changed must sit inside a declared run: this catches a
 # row whose offset is wrong but whose old bytes happen to match somewhere else.

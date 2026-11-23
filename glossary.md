@@ -41,6 +41,20 @@ Binding for every translator and reviewer. Agents propose additions in reports; 
 | bar words (パス 終局 投了 中断 待った 初手) | PASS / END / RESIGN / PAUSE / UNDO / FIRST | 112 px | in-match SELECT-bar word strips, six 0x380 blocks at 0x4F5D4C+0x380k - one line, no stacking needed | "PS", "KIFU" |
 | 名前変更 | RENAME | 96 px | options-screen label (BG atlas tiles, `docs/re/graphics.md` §Options labels) | "RENAME GAME" |
 | バックアップ初期化 | ERASE DATA | 152 px | options-screen label, wipes the save - matches v0.3 text | "RESET", "DELETE SAVE" |
+| 自動 | AUTO | 32 px | match-setup toggle, top row (0x4EB1EC) | "AUTOMATIC" |
+| 設定 | SETUP | 32 px | match-setup top row (0x4EB0EC) and link-menu title half (0x4F30BC) | "SETTINGS" (41 px, fits nowhere here) |
+| 演出 | FX | 32 px | match-setup ON/OFF toggle for presentation effects (0x4EAABC) - no v0.3 wording for it; one cell, the 30 px box cannot hold "EFFECTS" (41 px) | "EFFECTS", "EF-FECT", "SOUND" |
+| 九路盤 | 9X9 / BOARD | 64 px | match-setup board size, two OBJ cells: the value 九 (0x4E6A74) then the fixed 路/盤 column (0x4E6634); v0.3 `9x9`, `board` | "9x9 BOARD" in one run |
+| 黒番 | BLACK | 32 px | match-setup label by the stone ring (0x4E729C); v0.3 `Black` | "BLACK'S TURN" |
+| 五目半 | 5.5 / KOMI | 32 px | match-setup komi - the big 五 is the digit five, so "5.5" (0x4EA474); the 16 px 目半 column takes "KOMI" in the 3 px set (0x4E9CF4); v0.3 `komi` | "5.5 KOMI" in 5x7 caps (27 px, will not fit), "POINTS" |
+| 初心者設定 | BEGINNER / SETUP | 96 px | match-setup bottom row: BEGINNER is one run across 初心+心者 (0x4E96DC +0x300), SETUP its own cell (0x4E95DC); v0.3 `beginner` | "BEGIN/NER", "NEW USER", "BEG." |
+| 置き石 | HANDICAP | 48 px | match-setup bottom row, handicap stones (0x4E9434 +0x180, one run stored right-to-left); v0.3 `handicap` | "STONE PLACEMENT" |
+| 無 | NONE | 32 px | match-setup value cell, no handicap (0x4E9234); v0.3 `None` | "NIL", "0" |
+| 対局 | GAME | 32 px | match-setup button, starts the match (0x7EF0A0); v0.3 `game` | "MATCH", "PLAY" |
+| 開始 | START | 64 px | match-setup button under 対局 (0x7EF1A0) | "BEGIN" |
+| 通信設定 | LINK / SETUP | 64 px | link-cable menu title, two 32 px cells (0x4F31BC, 0x4F30BC) - v0.3 has no wording for the menu | "MULTIPLAYER" (77 px), "COMM." |
+| 接続 | CONNECT | 64 px | link-cable menu button (0x4F32D4) | "LINK UP" |
+| 自宅へ戻る | RETURN HOME | 80 px | link-cable menu button (0x4F36FC +0x280, one run right-to-left) | "BACK", "HOME" |
 
 ## Decisions from earlier batches
 - 2026-11-21 archive screen: the four buttons + screen title above (chosen to fit the fixed 32/64 px art slots at the engine's 5-px font; "RECORDS" at scale 2 would be 82 px, so the title stays scale 1).
@@ -53,3 +67,12 @@ Binding for every translator and reviewer. Agents propose additions in reports; 
   strip per action, 112 px wide, so it takes the whole word in 5x7 capitals (no stacked
   abbreviations); words follow v0.3 prose (`pass`, `resign`, `End`, `Pause`) and the tab
   glossary above (`UNDO`, `FIRST`).
+- 2026-11-23 match-setup / link-menu labels (pass 23): the baked OBJ cells are 16-80 px
+  wide. A word is never broken mid-word: it takes one cell, or a contiguous run of cells
+  (九路盤 -> 9X9 + BOARD at the JP's own break, 初心者 -> BEGINNER across the 初心/心者
+  run beside SETUP), or the 3 px set at pitch 4 when the cell is only 16 px wide
+  (目半 -> KOMI, the same fit the SELECT-bar tabs use). 演出 -> FX and 通信設定 -> LINK
+  SETUP because v0.3 has no wording for them and "EFFECTS" / "MULTIPLAYER" measure past
+  the cell (see `docs/re/multiplayer.md`, "Painted (pass 23)"). No glossary row for
+  OFF/ON (Latin already) or the 「Rank」 plate letters (shared illustration tileset,
+  left unpainted).

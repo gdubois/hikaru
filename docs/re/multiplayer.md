@@ -116,3 +116,105 @@ Duplicate-copy hazard for whoever paints: several label tiles are byte-identical
 elsewhere in ROM (0x4E8104, 0x4E857C, 0x4E8C84, 0x4E9B6C, 0x4EAEB8, 0x4EF7A4, 0x4F27EC,
 0x4F428C, 0x501974, 0x727D60, 0x7F0DC8, 0x44D9D4). The list above marks which copy is
 live by sweep; patching a dead copy silently does nothing.
+
+## Painted (pass 23, 2026-11-23, agent `MatchLabels`)
+
+`tools/gfx_matchlabels.py` → `patches/gfx_matchlabels.tsv` (18 rows, every one equal
+length at the JP offset; regenerate from the *unstaged* image — the stage is wired into
+`build.py`, so `tools/gfx_unstage.py "build/Hikaru no Go (English).gba" --tsv
+patches/gfx_matchlabels.tsv --out prestage.gba` first).
+`tests/test_gfx_matchlabels.py` re-derives each row from its
+old bytes and checks the rows do not overlap, that nothing is painted outside its box,
+and that no word is hyphen-split). Lettering is the 5x7 capital set
+(`tools/gfx5x7.py`), INK = OBJ index 1 — the darkest ramp entry, (33,33,33) grey on
+both screens' menu bank and orange on the two setup buttons — index 0 = transparent so
+the metal panel shows through, centred in the measured JP ink box at the JP line rhythm
+(the bubble rule, `tools/gfx_bubbles.py`). House rule: a word is never broken mid-word —
+one word per cell, one word across a contiguous run of cells, or a split only at a real
+word boundary; a 16 px-wide cell takes the 3 px set (`gfx5x7.FONT3`, pitch 4) instead.
+
+| JP | live base + size | EN | fit note |
+|---|---|---|---|
+| 自動 | 0x4EB1EC +0x100 | AUTO | 4 caps in a 31 px box |
+| 設定 | 0x4EB0EC +0x100 | SETUP | 29 px in a 29 px box — exactly full |
+| 演出 | 0x4EAABC +0x400 | FX | ON/OFF toggle in a 30 px box; "EFFECTS" is 41 px. No v0.3 wording for it; short word by Main's ruling |
+| 九 (board-size value) | 0x4E6A74 +0x200 | 9X9 | v0.3 "9x9"; 29 px in 29 |
+| 路盤 | 0x4E6634 +0x400 | BOARD | v0.3 "board" |
+| 黒番 | 0x4E729C +0x400 | BLACK | v0.3 "Black" |
+| 五 (komi value) | 0x4EA474 +0x200 | 5.5 | the glyph *is* the digit five (the 半 of 目半 = half) |
+| 目半 | 0x4E9CF4 +0x100 | KOMI | 16 px wide × 32 tall → 5x7 caps fit 2 a line, so the 3 px set (FONT3, pitch 4): 15 px on one line, the same fit the 16 px SELECT-bar tabs use; v0.3 "komi" |
+| 初心者 (初 + 心者) | 0x4E96DC +0x300 | BEGINNER | one contiguous run: 心者 (4x2) then 初 (4x4). v0.3 "beginner", 47 px, centred in the 16 px band the two cells share (screen y142-157), so it reads as one word |
+| 設定 (bottom row) | 0x4E95DC +0x100 | SETUP | 29 px in 32, same band → the row reads "BEGINNER SETUP" |
+| 置き石 (置+き+石) | 0x4E9434 +0x180 | HANDICAP | v0.3 "handicap"; 47 px in 48, one line. One contiguous run stored right-to-left: +0x00 = 石, +0x80 = き, +0x100 = 置 |
+| 無 (big) | 0x4E9234 +0x200 | NONE | v0.3 "None" |
+| 対局 (button) | 0x7EF0A0 +0x100 | GAME | v0.3 "game" |
+| 開始 (button) | 0x7EF1A0 +0x400 | START | |
+| 設定 (menu title) | 0x4F30BC +0x100 | SETUP | |
+| 通信 | 0x4F31BC +0x100 | LINK | no v0.3 wording for this menu → standard link-cable term. Upstream's own map name for the hub icon is "multiplayer", 11 caps that no 32 px cell holds |
+| 接続 | 0x4F32D4 +0x400 | CONNECT | 35 px in 58 |
+| 自宅へ戻る | 0x4F36FC +0x280 | RETURN HOME | 47 px in 73; one run, stored right-to-left (る, へ戻, 自宅) |
+
+Corrections to the pass-19 table (decode + sweep of the live copy):
+- 九路盤 is **two** OBJ cells, not one: the value glyph 九 at (175,2) 4x4 =
+  0x4E6A74 +0x200 (absent from the table) and the fixed 路/盤 column (207,0) 4x8 =
+  0x4E6634 +0x400. Patching only the column leaves 九 on screen.
+- 開始 is 8x4 tiles (64x32; JP ink runs y64..93), not 8x2 — the run is +0x400, and
+  slot 0x155E0 is not blank.
+- 置 / き / 石 are one contiguous run (0x4E9434 +0x180, right-to-left) → one row.
+- The 目半 row is 8 tiles (+0x100); its OBJ cell's other VRAM slots come from other
+  labels' bytes (0x727D60, 0x4EAEB8) and paint 0 px, as the hazard list says.
+- 初心 + 心者 are one contiguous run (0x4E96DC +0x300) and share the 16 px band
+  y142-157: one row there puts **BEGINNER** across both cells and 設定 beside them takes
+  **SETUP**, so the bottom row reads as one line.
+
+Reworded after review (pass 23b, same day) — the cold shots on the wired build were read
+back and mid-word hyphens ruled out: 演出 EF-/FECT → **FX** (11 px in a 30 px cell),
+目半 KO/MI → **KOMI** in the 3 px set (15 px in 16, one line), 初/心者/設定
+BEGIN-NER SET-UP → **BEGINNER** (one run, 初+心者) + **SETUP**; rows 19 → 18. 自動 was
+reported clipped at the left screen edge — measured on both shots: AUTO's ink is screen
+x7..29 y8..14 where the JP 自 sits x3..33 y4..19, so nothing is cut and no run was
+shifted. Shots re-taken: 9147 changed px on match setup and 2702 on the link menu, still
+0 px outside the labels' OBJ cells.
+
+Left unpainted on purpose:
+- OFF (0x4EB2EC +0x100), ON (0x4EA9BC +0x100) — Latin already, nothing to repaint.
+- The 「Rank」 plate letters (0x06A3FC / 0x06A7BC / 0x06AAFC / 0x06AA3C) — Latin
+  already, and each letter interleaves with illustration tiles in the shared
+  0x06A400-0x06AC00 plate sheet: not safe to repaint in place.
+- The link menu's cyan dialog block and the name-plate kana — runtime text, not tile
+  art (see "Repaintability").
+- The *other* states of the value cells (十三 / 十九 board sizes, komi values other
+  than 五目半, the handicap counts under 無, 白番): pass 19 pinned only what the
+  stable frames draw, and the strips the game DMAs in when a value is cycled were never
+  swept, so those cells still show Japanese after the player changes a setting.
+  Pass 23 tried to reach them and could not: the setup screen ignores up/down/left/right
+  (`work/gfx/p23/cyc*/` frame diffs over f12400-f16120 show the value cells unchanged),
+  and the first A press leaves the screen (all-cell diff ~21k px) — the match starts.
+  What pass 24 needs, and what pass 23 found on the way:
+  - the labels/records are listed in a pointer table at 0x2C7F90-0x2C8178
+    (`HG\x05` record headers, each paired with an `HG\x02\xcd` string entry);
+  - the board-size value is **stacked**: 九 at 0x4E6A74 (4x4), a blank 4x4 at
+    0x4E6C74 above it, 三 at 0x4E6E74, 十 at 0x4E7074 — so 十三 / 十九 draw 十 into a
+    second OBJ cell whose position was never swept; painting only the 九 cell would
+    leave 十 on screen. English "13X13" / "19X19" (29 px) fits the single 32 px cell,
+    but the 十 cell has to be found (and cleared) first;
+  - the komi number cell takes a family of 32 px digit canvases in 0x4E9A74-0x4EA674
+    (七 / 早? / 六 / 二 / 四 / 五 = the live 五目半 digit), not on a uniform stride —
+    目半 (4x2) sits inside the stream, so sweep each before painting;
+  - the record at 0x4E7E9C-0x4E9204 is the dead-twin family (it contains the flagged
+    dead copies 0x4E8104, 0x4E857C, 0x4E8C84), not the live one.
+- None of the dead twins (0x4E8104, 0x4E857C, 0x4E8C84, 0x4E9B6C, 0x4EAEB8, 0x4EF7A4,
+  0x4F27EC, 0x4F428C, 0x501974, 0x727D60, 0x7F0DC8, 0x44D9D4) got a row.
+
+Proof, `work/gfx/p23/`: `Hikaru_no_Go__English__gba_f0{07970,11200}.png` (the unwired
+pre-stage build ROM = the image these rows start from) against
+`scratch_matchlabels_gba_f0{...}.png` (a scratch ROM with the rows applied). Every
+per-label diff bbox sits inside that label's box; 0 changed pixels lie outside all the
+boxes (2702 px changed on the link menu at f007970, 9147 on match setup at f011200,
+identical at f011600). `en_<base>.png` (contact sheet `en_sheet.png`) are
+`tools/gfx_strippng.py --painter gfx_matchlabels` renders of all 18 patched canvases.
+`chk_*.png` are 4-5x JP|EN crops of the komi pair, the two buttons and the 九/路盤
+column; `jp_objs2x_{match_setup,multiplayer}.png` are OBJ-only renders of the JP ROM.
+
+Wire-up: `"patches/gfx_matchlabels.tsv"` is already last in the stage tuple at build.py:42-45.
+Its ranges touch no other gfx stage's bytes (checked against all six existing tsvs).

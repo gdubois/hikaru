@@ -1,0 +1,221 @@
+#!/usr/bin/env python3
+"""gfx_matchlabels.py - repaint the 対局設定 (match setup) and 通信設定 (link-cable)
+labels with English, in place.
+
+Both screens draw every readable word with OBJ tiles: baked 4 bpp chunky strips
+(8x8 tiles, 32 B/tile, low nibble = left pixel, index 0 transparent, ink ramp
+1..7) DMA'd verbatim into OBJ VRAM slots - no LZ77, no atlas, no glyph table
+(`docs/re/multiplayer.md`, pass 19: per-label bases, screen boxes and tile grids,
+all swept with tools/mgba_sweep.py --step 0x20 --set 0xFF on the two routes).
+So each label repaints at equal tile count in place, same family of fix as the
+bar words (tools/gfx_barwords.py) and the bubble sentences (tools/gfx_bubbles.py).
+
+Tile order (swept per 0x20 window, pinned to screen pixels with the OAM decode):
+inside one label the tiles run row-major over the OBJ cell, and a multi-cell run
+is stored right-to-left (biggest/last word first) exactly as in the bar-word
+strips. Two labels are single canvas grids; two are right-to-left cell chains:
+
+  置き石   0x4E9434 +0x180: 石 x188 2x2 | き x172 2x2 | 置 x156 2x2   (48x16)
+  自宅へ戻る 0x4F36FC +0x280: る x84 2x2 | へ戻 x52 4x2 | 自宅 x20 4x2 (80x16)
+
+The rest are one row-major grid (4x2 = 32x16, 4x8 = 32x64, 8x4 = 64x32,
+4x4 = 32x32, 2x4 = 16x32). Two grids are not what the pass-19 table says - the
+OAM attr bits under-report non-square entries, so the grids here come from the
+sweeps: 開始 is 8x4 (its JP ink runs y64..93, one row of tiles below the box the
+table printed), and 九路盤 is two OBJ cells, the value glyph 九 at (175,2) 4x4
+and the fixed half 路/盤 at (207,0) 4x8.
+
+Every one of these canvases holds nothing but the word: index 0 is transparent
+(the metal-panel BG shows through) and indices 1..7 are the outline-to-fill ramp,
+so the whole Japanese ink box is cleared to 0 and the English is drawn with 5x7
+capitals (tools/gfx5x7.py), centred per line in that box and the block centred
+vertically at the Japanese line rhythm - the bubble layout rule. INK = 1, the
+darkest ramp entry: (33,33,33) on the two screens' menu bank, the orange outline
+on the two setup buttons; the JP fill (index 7 = white/yellow) would vanish
+against the light metal BG, and a 1-px-wide capital stroke has no interior to
+fill, so the English takes the outline colour.
+
+Words follow v0.3 (`hikago.xml`: 9x9, board, komi, handicap, beginner, game, black,
+None) and glossary.md; 演出 and 通信設定 have no v0.3 wording. House rule (Main,
+pass 23): a word is never broken mid-word - one word per cell, or one run across
+cells that touch, or a split only at a real word boundary. So 九路盤 -> "9X9"+"BOARD",
+初心者設定 -> "BEGINNER" across the 初心 band (the 32x32 cell's bottom row and the
+16x16 cell beside it, one contiguous run at 0x4E96DC +0x300) plus "SETUP" in its own
+cell, and 目半's 16 px column takes "KOMI" in the 3 px set (gfx5x7.FONT3, pitch 4 =
+15 px - the same fit the 16 px SELECT-bar tabs use). 演出 is a ON/OFF toggle in a
+30 px cell: "EFFECTS" is 41 px, so it takes Main's short word "FX". OFF, ON and the
+8 px 「Rank」 plate letters are Latin already and the link menu's cyan dialog +
+name-plate kana are runtime text, not tile art - none of them get a row (see
+docs/re/multiplayer.md, "Painted (pass 23)").
+
+ROM is the image before this stage. The stage is wired into build.py, so undo it
+first: tools/gfx_unstage.py "build/Hikaru no Go (English).gba" --tsv
+patches/gfx_matchlabels.tsv --out work/gfx/p23/prestage.gba
+ python3 tools/gfx_matchlabels.py work/gfx/p23/prestage.gba --tsv patches/gfx_matchlabels.tsv
+ python3 tools/gfx_matchlabels.py work/gfx/p23/prestage.gba --scratch work/gfx/p23/scratch.gba
+ python3 tools/gfx_matchlabels.py work/gfx/p23/prestage.gba --boxes  # JP ink boxes
+"""
+import argparse
+import os
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from gfx5x7 import FONT3, GLYPHS  # noqa: E402
+
+TILE = 0x20
+FILL = 0   # index 0: transparent, the BG panel shows through
+INK = 1    # darkest ramp entry (outline colour on both screens)
+
+# (JP, payload, span, blocks, JP ink box (x0,y0,x1,y1 in canvas px),
+#  JP line tops, English lines). Box and tops come off the decoded canvas
+#  (--boxes): a strip is only its word, so the box is the bbox of every ink pixel.
+# blocks: (first tile, screen x, screen y, tiles wide, tiles high), row-major.
+RECORDS = (
+    # --- 対局設定 (match setup), f11200, tools/routes/match_setup.txt ---
+    ("自動", 0x4EB1EC, 0x100, [(0, 2, 4, 4, 2)], (1, 0, 31, 15), (0,),
+     ("AUTO",)),
+    ("設定", 0x4EB0EC, 0x100, [(0, 34, 4, 4, 2)], (0, 0, 28, 15), (0,),
+     ("SETUP",)),
+    ("演出", 0x4EAABC, 0x400, [(0, 0, 26, 4, 8)], (1, 1, 30, 58), (1, 31),
+     ("FX",)),
+    ("九", 0x4E6A74, 0x200, [(0, 175, 2, 4, 4)], (2, 2, 30, 29), (2,),
+     ("9X9",)),
+    ("路盤", 0x4E6634, 0x400, [(0, 207, 0, 4, 8)], (1, 3, 30, 59), (3,),
+     ("BOARD",)),
+    ("黒番", 0x4E729C, 0x400, [(0, 192, 62, 4, 8)], (2, 2, 30, 62), (2, 34),
+     ("BLACK",)),
+    ("五", 0x4EA474, 0x200, [(0, 24, 92, 4, 4)], (1, 3, 31, 28), (3,),
+     ("5.5",)),
+    ("目半", 0x4E9CF4, 0x100, [(0, 56, 108, 2, 4)], (0, 0, 15, 31), (0, 16),
+     ("KOMI",), 3),
+    ("初心者", 0x4E96DC, 0x300, [(0, 34, 142, 4, 2), (8, 2, 126, 4, 4)],
+     (2, 2, 62, 31), (16,), ("BEGINNER",), 5, (2, 16, 62, 31)),
+    ("設定", 0x4E95DC, 0x100, [(0, 66, 142, 4, 2)], (0, 0, 31, 15), (0,),
+     ("SETUP",)),
+    ("置き石", 0x4E9434, 0x180,
+     [(0, 188, 142, 2, 2), (4, 172, 142, 2, 2), (8, 156, 142, 2, 2)],
+     (0, 0, 47, 15), (0,), ("HANDICAP",)),
+    ("無", 0x4E9234, 0x200, [(0, 204, 126, 4, 4)], (1, 2, 29, 30), (2,),
+     ("NONE",)),
+    ("対局", 0x7EF0A0, 0x100, [(0, 103, 48, 4, 2)], (0, 0, 30, 15), (0,),
+     ("GAME",)),
+    ("開始", 0x7EF1A0, 0x400, [(0, 87, 64, 8, 4)], (4, 1, 60, 29), (1,),
+     ("START",)),
+    # --- 通信設定 (link-cable menu), f7970, tools/routes/multiplayer.txt ---
+    ("設定", 0x4F30BC, 0x100, [(0, 200, 4, 4, 2)], (0, 0, 29, 15), (0,),
+     ("SETUP",)),
+    ("通信", 0x4F31BC, 0x100, [(0, 168, 4, 4, 2)], (1, 0, 31, 15), (0,),
+     ("LINK",)),
+    ("接続", 0x4F32D4, 0x400, [(0, 20, 104, 8, 4)], (3, 1, 60, 29), (1,),
+     ("CONNECT",)),
+    ("自宅へ戻る", 0x4F36FC, 0x280,
+     [(0, 84, 136, 2, 2), (4, 52, 136, 4, 2), (12, 20, 136, 4, 2)],
+     (1, 0, 73, 15), (0,), ("RETURN HOME",)),
+)
+
+
+def tile_xy(blocks):
+    """Tile index in the strip -> screen (x, y)."""
+    m = {}
+    for t, x, y, w, h in blocks:
+        for k in range(w * h):
+            m[t + k] = (x + 8 * (k % w), y + 8 * (k // w))
+    return m
+
+
+def canvas(rom, rec):
+    """the strip decoded to canvas pixels: rows, and tile index -> canvas (x, y)."""
+    pay, blocks = rec[1], rec[3]
+    xy = tile_xy(blocks)
+    ox = min(x for x, _ in xy.values())
+    oy = min(y for _, y in xy.values())
+    w = max(x for x, _ in xy.values()) - ox + 8
+    h = max(y for _, y in xy.values()) - oy + 8
+    cv = [[0] * w for _ in range(h)]
+    for t, (x, y) in xy.items():
+        tile = rom[pay + t * TILE:pay + t * TILE + TILE]
+        for r in range(8):
+            for c in range(8):
+                cv[y - oy + r][x - ox + c] = (tile[r * 4 + (c >> 1)] >> ((c & 1) * 4)) & 15
+    return cv, xy, ox, oy
+
+
+def block(rom, rec, ink=INK, fill=FILL):
+    """span bytes: the strip with its Japanese cleared and the English centred."""
+    jp, pay, span, blocks, (x0, y0, x1, y1), tops, lines = rec[:7]
+    # optional: rec[7] = font (5x7 capitals, or the 3px set for 16 px cells),
+    # rec[8] = box the English sits in when that is not the whole Japanese box.
+    glyphs, pitch = (FONT3, 4) if len(rec) > 7 and rec[7] == 3 else (GLYPHS, 6)
+    gh = len(next(iter(glyphs.values())))
+    ex0, ey0, ex1, ey1 = rec[8] if len(rec) > 8 else (x0, y0, x1, y1)
+    cv, xy, ox, oy = canvas(rom, rec)
+    for row in cv[y0:y1 + 1]:  # the whole JP word; index 0 = show the BG again
+        for c in range(x0, x1 + 1):
+            row[c] = fill
+    gap = tops[1] - tops[0] if len(tops) > 1 else 14
+    block_h = gh + gap * (len(lines) - 1)
+    top0 = ey0 + (ey1 - ey0 + 1 - block_h) // 2
+    if top0 < ey0 or top0 + block_h > ey1 + 1:
+        sys.exit("%s: %d lines do not fit the box" % (jp, len(lines)))
+    for row, text in enumerate(lines):
+        px = ex0 + (ex1 - ex0 + 1 - (pitch * len(text) - 1)) // 2
+        if px < ex0:
+            sys.exit("%s: line %r does not fit the box" % (jp, text))
+        top = top0 + row * gap
+        for ch in text:
+            if ch not in glyphs:
+                sys.exit("no glyph %r in gfx5x7" % ch)
+            for r, bitmap in enumerate(glyphs[ch]):
+                for c, bit in enumerate(bitmap):
+                    if bit == "#":
+                        cv[top + r][px + c] = ink
+            px += pitch
+    out = bytearray(rom[pay:pay + span])
+    for t, (x, y) in xy.items():
+        for r in range(8):
+            for c in range(8):
+                v = cv[y - oy + r][x - ox + c]
+                j = t * TILE + r * 4 + (c >> 1)
+                out[j] = (out[j] & (0x0F if c & 1 else 0xF0)) | (v << ((c & 1) * 4))
+    return bytes(out)
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("rom")
+    ap.add_argument("--tsv")
+    ap.add_argument("--scratch")
+    ap.add_argument("--boxes", action="store_true",
+                    help="print each label's Japanese ink box off this ROM and stop")
+    a = ap.parse_args()
+    rom = bytearray(open(a.rom, "rb").read())
+    if a.boxes:
+        for rec in RECORDS:
+            cv, _, _, _ = canvas(rom, rec)
+            pts = [(c, r) for r, row in enumerate(cv) for c, v in enumerate(row) if v]
+            print("%-10s RECORDS box %s, this ROM (%d,%d,%d,%d)" % (
+                rec[0], rec[4], min(p[0] for p in pts), min(p[1] for p in pts),
+                max(p[0] for p in pts), max(p[1] for p in pts)))
+        return
+    rows = []
+    for rec in RECORDS:
+        off, span = rec[1], rec[2]
+        old = bytes(rom[off:off + span])
+        new = block(rom, rec, INK)
+        rows.append("%d\t%s\t%s" % (off, old.hex(), new.hex()))
+        rom[off:off + span] = new
+    if a.tsv:
+        with open(a.tsv, "w", encoding="utf-8") as f:
+            f.write("# rom_offset\told_hex\tnew_hex - match-setup + link-menu OBJ label "
+                    "strips, 5x7 capitals; 目半's 16 px cell uses gfx5x7.FONT3 (3 px). "
+                    "Regenerate from the unstaged image, see the module docstring "
+                    "(tools/gfx_matchlabels.py)\n")
+            f.write("\n".join(rows) + "\n")
+        print("wrote %s (%d rows)" % (a.tsv, len(rows)))
+    if a.scratch:
+        open(a.scratch, "wb").write(rom)
+        print("wrote %s (%s)" % (a.scratch, ", ".join(r[6][0] for r in RECORDS)))
+
+
+if __name__ == "__main__":
+    main()

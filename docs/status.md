@@ -70,10 +70,11 @@
 - Scene lettering (tatami-room hanging scroll, club-room 将棋部 banner and blackboard,
   located in `docs/re/chrome.md`) is background signage/prop art: KEPT Japanese per
   decisions.md #8, flag to the user if they want it redrawn.
-- Name-entry marquee, second message: `NO NAME HAS BEEN ENTERED` is shipped but no route triggers
-  the empty-name warning, so its colour/ink index (15) is unproven on screen - MarqueePaint-2 is
-  chasing the trigger; if it stays unfound the half stays unverified (its composition is identical
-  to the proven message).
+- Done (pass 23 follow-up): the marquee's second message - `NO NAME HAS BEEN ENTERED` - is reached
+  by `tools/routes/name_warn.txt` (name entry starts with two kana: press B three times to empty
+  the field, walk to OK, press A), resident in the slot from f7700, whole sentence legible at
+  f8400; its ink index went 15 -> 9, JP's body yellow rather than JP's outline orange. Two cold
+  runs of the route diff 0 px. `docs/re/marquee.md` §Message B.
 - Not tile art, needs BG-layer work (queued, not dispatched): the link menu's cyan dialog block and
   its name-plate kana - no OBJ covers those boxes, slots #10-#25 there are all-zero, sweeping the
   0x93300-0x93420 atlas changes 0 px; the text is on BG0/1/2 (DISPCNT 0x1740 / 0x1140). MatchLabels
@@ -96,19 +97,37 @@
 ## Next
 - Phase 6 chrome, per screen: cold route to the screen (`tools/routes/`), `p6_atlasmap.py`
   over candidate ROM runs → `p6_bgmap.py` for the cell map → `p6_labelbands.py` to repaint
-  (or `p6_labels.py` for OBJ/atlas-block cases). Start with the main menu tab row, then
-  match-setup, multiplayer, in-match bars.
+  (or `p6_labels.py` for OBJ/atlas-block cases). Remaining: main-menu tab row, archive tab
+  row/buttons, in-match bars.
 - Where the art is complete 8x8 BG tiles, skip the atlas pass: sweep with
   `mgba_sweep.py --step 0x20 --set 0xFF`, map cells from the diff bboxes and repaint with
   `p12_labelpaint.py` (`docs/re/graphics.md` §Name-entry mode buttons).
-- Name-entry marquee: DONE, pass 23 (see the Done list) - `docs/re/marquee.md` supersedes the
-  pass-16 lead in `docs/re/compose.md` (c).
-- Match-setup and link-cable labels are mapped (`docs/re/multiplayer.md`, pass 22) and in painting
-  hands (pass 23, `tools/gfx_matchlabels.py`). Unswept chrome left: the main-menu tab row and the
-  archive tab row/buttons. Still no cold route for the CRT map or the archive panel; the Nov-21
-  `.mstate` nav is dead (`mgba_run.py` has no `--state-in`/`--route-str`, and
-  `Session.load_raw_state` rejects MSS v1 `.mstate` files) - cold routes are the only supported
-  way in.
+- Done (pass 24): match-setup and link-cable tile labels - 18 rows, `tools/gfx_matchlabels.py` ->
+  `patches/gfx_matchlabels.tsv`, last entry in build.py's gfx stage tuple. Match setup reads
+  AUTO SETUP OFF / FX ON / 9X9 BOARD / GAME / START / BLACK / 5.5 KOMI / BEGINNER SETUP /
+  HANDICAP NONE; the link menu reads LINK SETUP / CONNECT / RETURN HOME. 演出 -> `FX` (11 px in
+  the 30 px cell, lower cell painted blank), 目半 -> `KOMI` in the 3 px family `gfx5x7.FONT3`
+  (15 px in a 16 px cell), 初心+心者+設定 -> one contiguous run `BEGINNER` (0x4E96DC +0x300) plus
+  `SETUP`. House rule pinned in the test: no hyphen in any painted line, EN pixels inside an
+  explicit EN box. Verified on the built ROM (sha1 1ef4915e) at f11200 / f7970 against the JP base
+  and against the same build with the stage unstaged: 9147 px and 2702 px changed, nothing outside
+  the label cells, `AUTO` measured at x7-29 so not clipped (the earlier `UTO` was a crop artifact).
+  Regenerate the rows ONLY from the unstaged image (`tools/gfx_unstage.py`) - running the painter on
+  the built ROM bakes English into `old_hex`.
+- Unproven by design: the other value states. Arrows on the setup screen change no cell (frame diffs
+  f12400-16120, `work/gfx/p23/cyc*/`) and the first A press starts the match, so 十三/十九 board
+  sizes, komi other than 五目半, handicap counts under 無 and 白番 have never been seen on screen -
+  they may not be reachable from this screen at all. Pass-24 leads are in `docs/re/multiplayer.md`:
+  label records listed in a pointer table at 0x2C7F90-0x2C8178; board size stacked as 九 / blank 4x4
+  / 三 / 十 (0x4E6A74, 0x4E6C74, 0x4E6E74, 0x4E7074) so 十三/十九 need the never-swept cell cleared
+  first; komi number cell = 32 px digit family at 0x4E9A74-0x4EA674 on a non-uniform stride; the
+  records at 0x4E7E9C-0x4E9204 are the dead-twin family.
+- Unswept chrome left: the main-menu tab row and the archive tab row/buttons. Still no cold route
+  for the CRT map or the archive panel; the Nov-21 `.mstate` nav is dead (`mgba_run.py` has no
+  `--state-in`/`--route-str`, and `Session.load_raw_state` rejects MSS v1 `.mstate` files) - cold
+  routes are the only supported way in.
+- The HUD label bullet under "Open bug" is dispatched (`HudLabel`): pointer-level look at which
+  string the in-match right panel reads, then an equal-length shortening row or a re-point.
 - Phase 8 QA (pass 18, done for what is routable): `jp_left.py --sjis --gba-ptrs` on the
   build = 0 reachable JP runs; `tools/qa_shots.py` (now shooting `qa_tour.SCREENS`' stable
   frames) and the visual-QA read of those pairs - see pass-18 section. `textcover.py` is
