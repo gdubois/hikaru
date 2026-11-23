@@ -23,11 +23,16 @@
   with the new 3 px caps `gfx5x7.FONT3` at pitch 4, shipped as
   `patches/gfx_tabs.tsv` (639 bytes, 81 runs, drift assert in build.py). Verified on the
   frame-13800 shot: pixel map matches the intended canvas in all six cells; smoke ok.
+- Phase 6 in-match SELECT-bar words (pass 17): the six baked 0x380 B OBJ strips from
+  0x4F5D4C repaint to PASS / END / RESIGN / PAUSE / UNDO / FIRST in 5x7 capitals, centred
+  on the 112x16 canvas (`tools/gfx_barwords.py` -> `patches/gfx_barwords.tsv`, applied by
+  `build.py`, guarded by `tests/test_gfx_barwords.py`). Verified live: freeplay f13850
+  reads PASS, match_tabs f18000 reads RESIGN (work/gfx/p17/bar_en.png, bar_en2.png).
 
 ## In progress
-- Phase 6 graphics, remaining chrome: the in-match bar word is six verbatim 0x380 B
-  blocks from 0x4F5D4C (pass 16, `docs/re/compose.md`) and Sai's bubble is ten sentence
-  strips from 0x4F7304 - both repaint in place, and that is the next job. Scene
+- Phase 6 graphics, remaining chrome: Sai's in-match bubble is ten sentence strips from
+  0x4F7304 - baked, repaint in place, tile order still to sweep (`docs/re/compose.md` (b));
+  that is the next job. Scene
   lettering (tatami-room hanging scroll, club-room 将棋部 banner and blackboard) is
   located in `docs/re/chrome.md`. The top-right 対局 column is the 16 bpp marquee,
   still only partly located (ramp at 0x37EFC0). Multiplayer menu and match-setup labels
@@ -469,3 +474,14 @@
   half of the palette) and `tests/test_session.py` (emulator-backed: options boot,
   sentinel mapping, state warp). The latter three skip without the shim, so run
   `LD_PRELOAD=$PWD/tools/mgba-build/mgba-shim.so python3 -m pytest tests/test_session.py`
+
+## Pass 17 (2026-11-23): SELECT-bar words painted, savestate gitignore
+- `tools/p16_paint.py` promoted to `tools/gfx_barwords.py`: paints all six bar words,
+  centred, and emits `patches/gfx_barwords.tsv` (6 rows x 896 B in-place swaps).
+  `build.py` now applies that stage last of the four gfx stages; drift asserts pass.
+- Words chosen from v0.3 prose + the tab glossary: PASS END RESIGN PAUSE UNDO FIRST
+  (glossary row + decision note).
+- `tests/test_gfx_barwords.py` guards offsets, equal lengths and that each new block is
+  exactly what the painter produces for its word.
+- `.gitignore` covers `save_states/` and `*.ss0`: the pre-commit hook refuses savestate
+  binaries, so the three states stay regenerable artifacts (`tools/mgba_state.py`).

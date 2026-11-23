@@ -57,8 +57,11 @@ scratch ROM `work/gfx/scratch_word.gba`, 648 bytes changed):
     crops (JP | English, 3 pairs): work/gfx/p16/mut/bar_compare.png
     baseline (unmutated) freeplay shot: work/gfx/p16/base/f013850.png
 
-Patch: repaint the six 0x380 blocks in place. No OAM, no code, no VRAM-slot
-change; 112 px of canvas fits ~18 Latin capitals at the 5x7/6 px pitch.
+Shipped: `tools/gfx_barwords.py` paints the six 0x380 blocks in place into
+`patches/gfx_barwords.tsv`; `build.py` applies that stage after the other gfx
+stages. Centred text, 5x7 capitals, 112 px canvas fits ~18 capitals. Live proof on
+the built ROM (`tools/routes/freeplay.txt` f13850 -> PASS, `match_tabs.txt` f18000
+-> RESIGN): work/gfx/p17/bar_en.png, bar_en2.png.
 
 ## (b) Sai's bubble — baked strips, offsets known, tile order not yet swept
 
@@ -135,9 +138,10 @@ only rendered sheet needed for (a)).
 - Zero-sweeping the marquee container for art: only the palette answers, so the
   glyph art is outside 0x37E400-0x37F400.
 
-## Tools (left uncommitted for the parent)
+## Tools (pass 16 helpers; committed in 26c283777c)
 
-`tools/p16_paint.py` (bar-word repaint, used for the proof), `tools/p16_snap.py`
+`tools/gfx_barwords.py` (bar-word repaint, now a `build.py` stage; written as
+`tools/p16_paint.py` for the proof), `tools/p16_snap.py`
 (cold-boot route + shot + region dumps at arbitrary frames), `tools/p16_objmap.py`
 (OAM decode + tile->ROM map; fixed the `--box` filter that silently matched
 nothing when `--box` was omitted), `tools/p16_blockmap.py`, `tools/p16_bgmap.py`,

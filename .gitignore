@@ -30,6 +30,8 @@ tools/*/
 *.mss
 *.sstate
 *.ppst
+save_states/
+*.ss0
 evidence/private/
 *.zip
 !patches/upstream/*.zip

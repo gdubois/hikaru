@@ -49,12 +49,13 @@ Ruled out (don't retry): BG-layer `fit` on all map/base/pal combos (score ~0/384
 mode-4/5 framebuffer at VRAM 0xA000, RAM→ROM verbatim staging search, absolute-pointer
 search, ROM-wide chunky-run scan.
 
-Still open: in-match action-bar/bubble strings (パス/終局…, 「1回パスします」) — パス SJIS
-absent from ROM, LZ77 scan found no verbatim OBJ match there ⇒ likely inside LZ77 blocks;
-needs decompress→patch→recompress.
+Action-bar words (パス 終局 投了 中断 待った 初手) are SHIPPED: verbatim 4bpp OBJ strips,
+no LZ77 (see docs/re/compose.md (a)). Still open: Sai's in-match bubbles (「1回 パスします」)
+= baked sentence strips at 0x4F7304+, tile order not yet swept (docs/re/compose.md (b)).
 Title screen needs NO work (start/option already English; logo kept JP per decisions.md #8).
 Brush-kanji name splashes and background signage/props: KEPT Japanese (decisions.md #8).
-Integration: done — the `build.py` gfx-label stage applies `patches/gfx_labels.tsv`
+Integration: done — the `build.py` gfx stage applies `patches/gfx_labels.tsv`,
+`patches/gfx_namebuttons.tsv`, `patches/gfx_tabs.tsv` and `patches/gfx_barwords.tsv`
 (equal-length in-place swaps; asserts the old bytes still match) after the text2 stages.
 
 ## Corrected chain, 2026-11-21 (main session) — supersedes parts of the section above
