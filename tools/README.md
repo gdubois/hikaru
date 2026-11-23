@@ -1,7 +1,7 @@
 # tools/
 
 Names are what they do - no pass numbers. Old RE writeups (`docs/re/*.md`,
-`docs/status.md`) still cite the pre-rename names; the table at the bottom maps them.
+`docs/status.md`) still cite the pre-rename names; the pre-rename list at the bottom maps them.
 
 ## Build / release
 - `check_rom.py` - verify `rom.sha1` before anything else (called by `build.py`)
@@ -9,6 +9,7 @@ Names are what they do - no pass numbers. Old RE writeups (`docs/re/*.md`,
 - `bps.py` - make/apply/verify BPS patches
 - `check.py` - run tests + lint (what `tools/hooks/pre-commit` runs)
 - `clean.py` - strip build junk from a ROM copy
+- `skill.py` - prints the translate-retro-game skill path (`$SKILL`)
 
 ## Emulator harness (mGBA python bindings; needs `LD_PRELOAD=$PWD/tools/mgba-build/mgba-shim.so`)
 - `mgba_run.py` - cold boot + key route + shots/dumps/probe; also the `Session` class other tools reuse
@@ -45,6 +46,7 @@ Names are what they do - no pass numbers. Old RE writeups (`docs/re/*.md`,
 - `box.py` - JP/EN frame diff, ASCII pixel map of a box
 - `band.py` - name-entry marquee cells at a frame, cropped strip
 - `bannerfind.py` - which route loads the rank-up banner asset
+- `glyphhunt.py` - connected-component boxes of drawn text in a screen region (px extent + tile range)
 
 ## Drawing English text
 - `gfx_font.py` - the 5x7 (and 3x6) capital bitmaps every lettering tool uses
@@ -62,7 +64,25 @@ Names are what they do - no pass numbers. Old RE writeups (`docs/re/*.md`,
 - `gfx_unstage.py` - rebuild a stage's "unstaged" base ROM (undo one patch)
 - `gfxpatch.py` - apply `offset old_hex new_hex` TSV stages, with selftest
 - `upstream_gfx.py` - diff our graphics stages against upstream's redrawn `docs/re/hikago/graphics/*.bmp`
-- `glyphhunt.py` - find the system-font glyph cells for a screen string
+
+## What changes when you port this to another GBA game
+
+The emulator harness (`mgba_run`, `mgba_snap`, `mgba_warp`, `mgba_sweep`, `sentinel`) and
+every ROM-address probe are generic - pass the ROM, the route and the frame. What is
+hikago's own: the lettering tools, the `HG` record codec, the fixed family/palette tables.
+About 20 lines:
+
+| what | where |
+|---|---|
+| header bits, tile formats, LZ scan | `gbagfx.py` |
+| OBJ cell sizes and palette-bank bits (attr 10-14) | `objmap.py`, `gbagfx.py` |
+| the block container and its codec | `hg03.py`, `hg03_dma.py`, `hg04.py`, `hg03_trace.py` |
+| font bitmaps | `gfx_font.py` `FACES` (5x7, 3x6) |
+| which stages the build applies | `build.py` STAGES + `patches/gfx_*.tsv` |
+
+Probe tools take the ROM, route, frame and range as arguments. The lettering tools bake in
+this game's addresses on purpose (atlas runs, palette families, record ids), so a new game
+means new `tools/routes/` files and new lettering tables - not new probe tools.
 
 ## Text engine (already translated upstream; only for fixing text bugs)
 - `text2.py`, `tbl.py`, `sjis.py`, `scriptmap.py`, `textindex.py`

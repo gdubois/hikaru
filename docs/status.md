@@ -689,8 +689,8 @@
 - Tool/route renames: every `tools/pN_*.py` is now named for what it does
   (`p6_gfx`->`gbagfx`, `p12_labelpaint`->`gfx_labelpaint`, `p16_io`->`ppu_regs`,
   `p24_box`->`box`, `p22_sentinel`->`sentinel`, ...). `tools/README.md` is the map: one line
-  per tool plus the old->new table, so pass-prefixed names still cited in `docs/re/*.md` and
-  the older status sections resolve. `AGENTS.md` and `docs/re/README.md` point at it.
+  per tool, a porting section (what is generic vs hikago's own), and the pre-rename name list,
+  so the pass-prefixed names still cited in `docs/re/*.md` and the older sections resolve.
   Pass-named routes renamed the same way (`p16_crt`->`crt_record`, `p25_arc_btn`->
   `record_details_keys`, ...); `p25_st_arc`, `main2`, `main3`, `menu2` deleted (superseded by
   `boot`/`menu*`/the warp route); `tools/mgba_zero_sweep.py` deleted - `mgba_sweep.py` sweeps
