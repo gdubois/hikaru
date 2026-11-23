@@ -49,6 +49,13 @@
   (visual QA, pass 18): scrolling band y26-43, ink x31-239 at f6335 and x0-210 at f6375
   (the band scrolls, so each frame shows a different window). It is the 16 bpp marquee of
   `docs/re/compose.md` (c) - glyph tiles located, string->tile-index table not found.
+- Open bug, text not graphics: the in-match right-panel top label renders a lone `i` in the
+  build where JP showed a partly-hidden 2-glyph label (`work/qa/shots/qa20/hud_cmp.png`,
+  crop 196,50,44,96 at freeplay f13400, box on screen about (208,58)-(240,66)). Both are
+  clipped by Sai's sprite and the panel edge, so nothing regressed, but the v0.3 string in
+  that slot is too long for it. Not in `text/untranslated.tsv` (that is our second set), so it
+  is an upstream v0.3 label: candidates `hikago.xml` `GA` @0x27e574 / `GAME` @0x27e58c. Needs
+  a pointer-level look (find which string the panel reads) before a shortening row is written.
 
 ## Next
 - Phase 6 chrome, per screen: cold route to the screen (`tools/routes/`), `p6_atlasmap.py`
@@ -61,6 +68,11 @@
 - Name-entry marquee (16 bpp band at HG05 0x37E5E4): glyph tiles located verbatim
   (0x3A3E24, 0x3A3BE4, 0x37F214, 0x3544D4) but the string->tile-index table is not found;
   repaint tile-by-tile in map order is the fallback (`docs/re/compose.md` (c)).
+  **Queued slice** (`tools/gfx_marquee.py` + `patches/gfx_marquee.tsv` + tests): a worker ran
+  21 min on it and was cancelled when the user capped concurrency at 2; unverified lead it
+  left: an OBJ 16bpp pool at **0x4FD9A0-0x4FDCA0** answers a `--set 0xFF` sweep on the band
+  (transcript `history://MarqueePaint`). Re-dispatch with the same ownership brief when a
+  slot frees; keep build.py wiring with the main session.
 - Multiplayer menu and match-setup labels, plus the CRT map and the archive panel: no cold
   route reaches them (`tools/routes/`); route authoring in progress by a dispatched worker
   (findings to `docs/re/multiplayer.md`, shots `work/gfx/p19/`). The Nov-21 nav for the
