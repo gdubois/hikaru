@@ -36,7 +36,8 @@ def pack(rows, w, bits):
     for r in rows:
         if bits == 1:
             for byte in range((w + 7) // 8):
-                out.append((r >> (w - 8 * (byte + 1))) & 0xFF)
+                sh = w - 8 * (byte + 1)
+                out.append((r << -sh if sh < 0 else r >> sh) & 0xFF)
     return bytes(out)
 
 
