@@ -501,10 +501,13 @@ section above (those sit on `addr % 32 == 0x00`); these windows hold whole tiles
   a different palette — index 15 renders white there, 14 renders dark — so label ink cannot
   go above y144; the JP kana occupy y146-155 and the face has 12 usable rows.
 - `tools/p12_labelpaint.py` blanks each face pixel with that tile's **modal** index (the
-  face colour is not the same palette index in every tile) and draws `HIRA`/`GANA`,
-  `KATA`/`KANA`, `A-Z`/`0-9`, `OK` from `gfx5x7.FONT6` (5x6) at y144-149 and y150-155.
-  `--out *.tsv` emits the byte-run diff in `patches/gfx_labels.tsv` format
-  (472 bytes, 102 runs); `build.py` applies it after the labels stage, same drift assert.
+  face colour is not the same palette index in every tile) and draws each word from
+  `gfx5x7.FONT6` (5x6). The words sit in `FACES` as `(x, y, w, h, lines)` rects, so any
+  word can go at any pixel position the sweep map covers, centred in its rect (pass 26:
+  `HIRA`/`KANA`, `KATA`/`KANA` - the second line reads as a word, not as the tail of one -
+  and `OK` centred vertically). Writing `*.tsv` emits the byte-run diff in
+  `patches/gfx_labels.tsv` format (460 bytes, 101 runs); `build.py` applies it after the
+  labels stage, same drift assert.
 - Effect verified against the same route unpatched: diff bbox (114,144)-(235,156), nothing
   else moves. (Rows y26-39 differ between frames 5500 and 6000 on the *unpatched* ROM:
   that band animates, it is not patch fallout.)
@@ -632,3 +635,90 @@ Six 16x16 labels, one 0x80 ROM block each, read **directly** (no atlas/type-02 r
   certainly tiles, so the layer-map method (or the band) is wrong for this screen and the
   "composited, not paintable" conclusion is **unconfirmed**. Re-map the name-entry layers
   before planning a repaint. Found by `tools/qa_shots.py`, the drawn-text battery.
+
+## Main-menu row and archive panel chrome (pass 25, 2026-11-23): closed - already English
+Both items on the "unswept chrome" list resolve to nothing to paint. Evidence, per row.
+
+**Title/menu row (`start`, `option`).** The JP base draws it in Latin letters: the base-ROM
+shot of `tools/routes/modes.txt` at f4400, cropped `0,100,240,60` with the `p25_grid.py`
+overlay, reads `★ start` at x88-128 y148-162 and `option` at x163-200 y148-162. No stage of
+our patch touches it (nothing to touch), and `hikago.xml` has no slot there - upstream left
+it alone too. The logo above it is keep-Japanese (ruling #8).
+
+**Mode / location banner row.** The seven mode labels (freeplay, story, multiplayer, archive,
+exit, tsumego, home) plus the sixteen location plates live in the `hikago.xml` slots
+`0x7E8948-0x7EEDE8`, 8x4 tiles, palette bank 4. `tools/p25_locsheet.py OUT.png JP EN` renders
+all 23 straight out of both ROMs, one per row, JP left / EN right
+(`work/gfx/p25/loc_labels.png`): every one is English in the build - the v0.3 BPS carries the
+art. Live check: `p6_sentinel.py "build/…" --route tools/routes/p16_crt.txt --shot 7000
+--from 0x7E8948 --to 0x7EE188 --step 0x400` = "23 windows, 3 boots, **0 on screen**", i.e.
+the room hub does not display them; they are story/mode intro plates. So the row is English
+art but the hub frame is not where it shows - do not spend a route hunting it there.
+
+**Room hub (the game's real "main menu").** Its labels are the glove's bubble words, which
+are Shift-JIS text rows (`text/script.tsv`: `ランク` row 100, `通信対局` 109/3513, etc.), not
+tile art. The computer monitor's desktop (books/files on shelves) carries pseudo-labels:
+zoom `28,24,40,52` x10 of a hub frame and the "labels" under the icons are 3-4 px dashes -
+decorative marks, not glyphs, and the JP base and the build are pixel-identical there.
+Nothing in the hub is paintable chrome.
+
+**Archive / record panel** (`tools/routes/archive.txt`, panel stable at f8400): the JP-vs-EN
+frame diff is 5417 px in exactly five bands - `y8-23 x90-150` (title 対局記録 -> RECORDS),
+`y37-52`, `y56-71`, `y75-90` (the three stat rows, text-table strings) and `y119-134`
+(個別データ/棋譜/終了 -> DETAILS/GAMES/END). The art bands are the pass-6 rows in
+`patches/gfx_labels.tsv`; the stat rows are translated text. The panel is done, contrary to
+the "no cold route for the archive panel" note - `archive.txt` reaches it in one cold boot.
+- New dead end on the *deeper* tabs (ランク/ギャラリー/イベント/ちびキャラ):
+  `tools/routes/p25_arc_btn.txt` walks the glove onto 個別データ (it moves, unlike pass 16's
+  taps) and A does nothing - the button is drawn dimmed because the record list is empty.
+  The gallery is gated behind played games, so those tabs stay unreachable cold. Their names
+  are text-table strings (`text/untranslated.tsv` rows 94, 97-98-99 -> Rank/Gallery/Events/
+  Chibi), so they are text, not tile art; no label block exists to sweep.
+
+**Warp tooling (fixes a stale claim).** `save_states/*.ss0` DO load:
+`tools/p25_state.py ROM STATE --route ROUTE --shot F,.. [--save S.ss0]` warps and then drives
+keys (`Session(rom, plan_of(route), state)`), and `--save` writes a fresh `.ss0` at the end.
+Frames count from the load and the state freezes RAM, not the ROM - a looker, never proof;
+confirm any edit cold. The Nov-21 `work/qa/nav/*.mstate` files are MSS v1 and still reject.
+
+`tools/p25_grid.py SHOT OUT --crop x,y,w,h --zoom N` overlays a 16 px grid with coordinates -
+use it instead of guessing crop boxes when reading label boxes off a shot.
+
+## Match-setup labels enlarged + OBJ position patching (pass 26, 2026-11-23)
+
+The pass-24 labels read as thin 5x7 capitals in the JP ink colour: too light next to the
+JP kanji. The cell's palette bank (OBJ palette 1, `tools/p6_blobs.py` on a palette dump)
+says what the kanji actually use: **index 0 transparent** (the metal panel BG shows
+through), 1..7 an outline-to-fill ramp with **7 = the kanji body** (white on the menu
+bank, yellow on the two centre buttons 対局/開始) and **1 = the darkest entry**
+((33,33,33) grey on the menus, orange on the buttons). Repainting body 7 + 1 px edge 1
+reproduces the weight of the JP word and matches the `OFF`/`ON` art the ROM already
+draws in Latin.
+
+`tools/gfx_matchlabels.py` now:
+- clears the JP ink box (rec[4]) and may paint anywhere in the cell - `rec[8]` is the
+  English box, default the whole canvas, not the JP ink box;
+- picks the largest whole-number scale that fits (3, 2, 1), 1 px letter spacing first,
+  centred in the box: `9X9`, `FX`, `5.5`, `START` come out at 2x, the longer words at 1x;
+- stretches the 3 px `FONT3` set 2x taller than wide, because 目半's cell is 16x32:
+  `KOMI` is 15x12 instead of 15x6.
+
+**Label position is patchable.** Every used-OBJ placement record carries its on-screen
+x,y as two u16s (docs/re/multiplayer.md pass 25; the eight option dots appear with the
+same layout in three tables at 0x2C7DD0 / 0x2C8310 / 0x2CA850). `POSITIONS` in the same
+tool patches such a pair; the rows land after the 18 label rows of
+`patches/gfx_matchlabels.tsv`. Patching the 路盤 record at **0x2C984C** (x,y = 207,0 ->
+170,0) moved `BOARD` from the top-right corner to under `9X9`, beside the board-size dot
+at (148,36): `work/gfx/p25/cur3/3x.png` (route `match_setup.txt`, f11200) against the
+pass-24 shot `work/gfx/p25/cur2/3x.png`. Only one copy of that (x,y) pair exists in
+0x200000-0x300000 of the post-text image, unlike the dots' three.
+
+Limit (shortcut): painted text must stay inside the run's own canvas - its tile count -
+because the run's VRAM window is what that OBJ draws. A word needing more room than its
+cell has needs a bigger run (or the record's tile-grid fields, never swept) or a code
+patch. Auto-scale plus the full canvas covers every word in this table.
+
+Test: `tests/test_gfx_matchlabels.py` pins the rows against the painter, the body/edge
+index pair, that no Japanese ink outside a record's JP box moves, that `9X9` really is
+scaled up, and that every position row patches the x,y of a cell this table knows and
+leaves it on screen.

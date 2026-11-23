@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
-"""Repaint the name-entry mode buttons with English lettering.
+"""Place English lettering at pixel positions on BG-tile label surfaces.
 
-Tile geometry comes from a tile-aligned zeroing sweep (`tools/mgba_sweep.py --step 0x20`,
+The tile map comes from a tile-aligned zeroing sweep (`tools/mgba_sweep.py --step 0x20`,
 windows on the tile grid where `addr % 32 == 0x14`): each window is one 4bpp 8x8 tile and
-the sweep prints the box of the pixels it killed. The tile's screen cell is that box
-rounded down to the 8 px grid.
+the sweep prints the box of the pixels it killed, floored to the 8 px grid. That map is
+the whole link between the ROM and the screen, so the FACES table below can put any word
+at any pixel position the sweep covered - a face rect plus its lines, centred in the rect.
 
-    python3 tools/p12_labelpaint.py "build/Hikaru no Go (English).gba" work/qa/sweep_tiles.txt out.gba
+    python3 tools/p12_labelpaint.py <unstaged rom> tools/p12_tiles.txt out.tsv
 """
 from collections import Counter
 import re
@@ -17,8 +18,13 @@ from gfx5x7 import FONT6
 
 TILE = re.compile(r"^(0x[0-9A-Fa-f]+) \+0x20\s+\d+ px\s+bbox \((\d+), ?(\d+), ?(\d+), ?(\d+)\)")
 BG, INK = 0, 0xE
-# line 1 at y144-149, line 2 at y150-155: the face rows the tile map can reach
-BOXES = [(112, "HIRA", "GANA"), (144, "KATA", "KANA"), (176, "A-Z", "0-9"), (208, "OK", None)]
+# Button faces from the sweep map: (x, y, w, h, lines). HIRA/KANA rather than HIRA/GANA:
+# the second line should read as a word, not as the tail of one - the JP is a single
+# 4-kana word, and the face has room for two 6 px text rows (y144-149, y150-155).
+FACES = [(112, 144, 32, 12, ("HIRA", "KANA")),
+         (144, 144, 32, 12, ("KATA", "KANA")),
+         (176, 144, 32, 12, ("A-Z", "0-9")),
+         (208, 144, 32, 12, ("OK",))]
 
 
 def load_tiles(path):
@@ -75,20 +81,20 @@ def main():
                     last[off] = rom[off]
                     return
         missing.add((x, y))
-    for bx, top, bot in BOXES:
-        for y in range(12):
-            for x in range(32):
-                put(bx + x, 144 + y, None)
-        for word, dy in ((top, 0), (bot or "", 6)):
-            if not word:
-                continue
-            x0 = bx + (32 - ((len(word) - 1) * 6 + 5)) // 2
+    for fx, fy, fw, fh, lines in FACES:
+        for y in range(fh):
+            for x in range(fw):
+                put(fx + x, fy + y, None)
+        gap = (fh - 6 * len(lines)) // (len(lines) - 1) if len(lines) > 1 else 0
+        top = fy + (fh - (6 * len(lines) + gap * (len(lines) - 1))) // 2
+        for row, word in enumerate(lines):
+            x0 = fx + (fw - ((len(word) - 1) * 6 + 5)) // 2
             for i, ch in enumerate(word):
                 g = FONT6[ch]
                 for gy in range(6):
                     for gx in range(5):
                         if g[gy][gx] == "#":
-                            put(x0 + i * 6 + gx, 144 + dy + gy, INK)
+                            put(x0 + i * 6 + gx, top + row * (6 + gap) + gy, INK)
 
     print("tiles %d, unmapped pixels %d%s"
           % (len(tiles), len(missing),

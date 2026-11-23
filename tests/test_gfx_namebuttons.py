@@ -5,7 +5,7 @@ import os
 import sys
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "tools"))
-from p12_labelpaint import BOXES, load_tiles
+from p12_labelpaint import load_tiles
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 TABLE = os.path.join(HERE, "..", "patches", "gfx_namebuttons.tsv")

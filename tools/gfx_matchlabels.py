@@ -26,14 +26,15 @@ table printed), and 九路盤 is two OBJ cells, the value glyph 九 at (175,2) 4
 and the fixed half 路/盤 at (207,0) 4x8.
 
 Every one of these canvases holds nothing but the word: index 0 is transparent
-(the metal-panel BG shows through) and indices 1..7 are the outline-to-fill ramp,
-so the whole Japanese ink box is cleared to 0 and the English is drawn with 5x7
-capitals (tools/gfx5x7.py), centred per line in that box and the block centred
-vertically at the Japanese line rhythm - the bubble layout rule. INK = 1, the
-darkest ramp entry: (33,33,33) on the two screens' menu bank, the orange outline
-on the two setup buttons; the JP fill (index 7 = white/yellow) would vanish
-against the light metal BG, and a 1-px-wide capital stroke has no interior to
-fill, so the English takes the outline colour.
+(the metal-panel BG shows through) and indices 1..7 are the outline-to-fill ramp -
+7 is the kanji body (white on the menu bank, yellow on the two centre buttons) and
+1 the darkest entry ((33,33,33) grey on the menus, orange on the buttons) that
+edges it; a pixel bar of indices 1..7 driven through the live OBJ entry gives those
+colours on screen. So the whole Japanese ink box is cleared to 0 and the English is
+drawn with 5x7 capitals (tools/gfx5x7.py) at the largest whole-number scale the cell
+takes, centred in the cell (the JP ink box is only the fallback), body index 7 and a
+1 px outline at index 1 - the kanji colours, the same treatment as the OFF/ON art
+the ROM already draws in Latin.
 
 Words follow v0.3 (`hikago.xml`: 9x9, board, komi, handicap, beginner, game, black,
 None) and glossary.md; 演出 and 通信設定 have no v0.3 wording. House rule (Main,
@@ -57,14 +58,16 @@ patches/gfx_matchlabels.tsv --out work/gfx/p23/prestage.gba
 """
 import argparse
 import os
+import struct
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from gfx5x7 import FONT3, GLYPHS  # noqa: E402
 
 TILE = 0x20
-FILL = 0   # index 0: transparent, the BG panel shows through
-INK = 1    # darkest ramp entry (outline colour on both screens)
+FILL = 0      # index 0: transparent, the BG panel shows through
+WHITE = 7     # kanji body: white on the menu bank, yellow on the two buttons
+OUTLINE = 1   # darkest ramp entry: the kanji edge (grey menus / orange buttons)
 
 # (JP, payload, span, blocks, JP ink box (x0,y0,x1,y1 in canvas px),
 #  JP line tops, English lines). Box and tops come off the decoded canvas
@@ -114,6 +117,18 @@ RECORDS = (
 )
 
 
+# Used-OBJ placement records: every used entry carries its on-screen (x, y) as two
+# u16s (docs/re/multiplayer.md pass 25; the eight option dots appear as the same
+# layout in three tables at 0x2C7DD0 / 0x2C8310 / 0x2CA850, all three patched
+# together). Patching one moves that label on every screen that reuses it, which is
+# the only way to give the English a roomier cell than the Japanese ink took.
+# (label, record offset, JP xy, English xy)
+POSITIONS = (
+    # BOARD's 32x64 cell sat in the top-right corner, 45 px right of the board-size
+    # dot (148,36) with the lattice between; under 9X9 it sits beside that dot.
+    ("路盤 BOARD", 0x2C984C, (207, 0), (170, 0)),
+)
+
 def tile_xy(blocks):
     """Tile index in the strip -> screen (x, y)."""
     m = {}
@@ -140,36 +155,60 @@ def canvas(rom, rec):
     return cv, xy, ox, oy
 
 
-def block(rom, rec, ink=INK, fill=FILL):
-    """span bytes: the strip with its Japanese cleared and the English centred."""
+def block(rom, rec):
+    """span bytes: the strip with its Japanese cleared and the English blown up to
+    fill the cell in the kanji colours (body 7, dark edge 1)."""
     jp, pay, span, blocks, (x0, y0, x1, y1), tops, lines = rec[:7]
     # optional: rec[7] = font (5x7 capitals, or the 3px set for 16 px cells),
-    # rec[8] = box the English sits in when that is not the whole Japanese box.
-    glyphs, pitch = (FONT3, 4) if len(rec) > 7 and rec[7] == 3 else (GLYPHS, 6)
+    # rec[8] = box the English sits in when that is not the whole canvas.
+    glyphs, gw = (FONT3, 3) if len(rec) > 7 and rec[7] == 3 else (GLYPHS, 5)
     gh = len(next(iter(glyphs.values())))
-    ex0, ey0, ex1, ey1 = rec[8] if len(rec) > 8 else (x0, y0, x1, y1)
     cv, xy, ox, oy = canvas(rom, rec)
+    ex0, ey0, ex1, ey1 = rec[8] if len(rec) > 8 else (0, 0, len(cv[0]) - 1, len(cv) - 1)
     for row in cv[y0:y1 + 1]:  # the whole JP word; index 0 = show the BG again
         for c in range(x0, x1 + 1):
-            row[c] = fill
-    gap = tops[1] - tops[0] if len(tops) > 1 else 14
-    block_h = gh + gap * (len(lines) - 1)
-    top0 = ey0 + (ey1 - ey0 + 1 - block_h) // 2
-    if top0 < ey0 or top0 + block_h > ey1 + 1:
-        sys.exit("%s: %d lines do not fit the box" % (jp, len(lines)))
+            row[c] = FILL
+    box_w, box_h = ex1 - ex0 + 1, ey1 - ey0 + 1
+    # biggest whole-number scale whose lines fit the cell, 1 px spacing preferred
+    gap = height = 0
+    sy = 1
+    for scale in (3, 2, 1):
+        gap = next((g for g in (1, 0)
+                    if all(len(t) * (gw * scale + g) - g <= box_w for t in lines)), None)
+        if gap is None:
+            continue
+        # the 3 px set lives in 16 px-wide cells, so it stretches taller to fill them
+        sy = scale if gw != 3 else max(scale, min(2 * scale, box_h // gh))
+        height = len(lines) * gh * sy + (len(lines) - 1) * (sy + 1)
+        if height <= box_h:
+            break
+    else:
+        sys.exit("%s: %r does not fit the %dx%d cell" % (jp, lines, box_w, box_h))
+    top0 = ey0 + (box_h - height) // 2
+    body = set()
     for row, text in enumerate(lines):
-        px = ex0 + (ex1 - ex0 + 1 - (pitch * len(text) - 1)) // 2
-        if px < ex0:
-            sys.exit("%s: line %r does not fit the box" % (jp, text))
-        top = top0 + row * gap
+        px = ex0 + (box_w - (len(text) * (gw * scale + gap) - gap)) // 2
+        top = top0 + row * (gh * sy + sy + 1)
         for ch in text:
             if ch not in glyphs:
                 sys.exit("no glyph %r in gfx5x7" % ch)
-            for r, bitmap in enumerate(glyphs[ch]):
-                for c, bit in enumerate(bitmap):
-                    if bit == "#":
-                        cv[top + r][px + c] = ink
-            px += pitch
+            for r in range(gh):
+                for c in range(gw):
+                    if glyphs[ch][r][c] == "#":
+                        for dy in range(sy):
+                            for dx in range(scale):
+                                body.add((px + c * scale + dx, top + r * sy + dy))
+            px += gw * scale + gap
+    for x, y in body:
+        cv[y][x] = WHITE
+    for x, y in body:  # 1 px dark edge, dropped where the cell leaves no room
+        for dy in (-1, 0, 1):
+            for dx in (-1, 0, 1):
+                q = (x + dx, y + dy)
+                if q in body or not (ex0 <= q[0] <= ex1 and ey0 <= q[1] <= ey1):
+                    continue
+                if cv[q[1]][q[0]] == FILL:
+                    cv[q[1]][q[0]] = OUTLINE
     out = bytearray(rom[pay:pay + span])
     for t, (x, y) in xy.items():
         for r in range(8):
@@ -201,15 +240,19 @@ def main():
     for rec in RECORDS:
         off, span = rec[1], rec[2]
         old = bytes(rom[off:off + span])
-        new = block(rom, rec, INK)
+        new = block(rom, rec)
         rows.append("%d\t%s\t%s" % (off, old.hex(), new.hex()))
         rom[off:off + span] = new
+    for label, off, (jpx, jpy), (enx, eny) in POSITIONS:
+        old = struct.pack("<HH", jpx, jpy)
+        assert bytes(rom[off:off + 4]) == old, "%s: record moved off %06X" % (label, off)
+        rows.append("%d\t%s\t%s" % (off, old.hex(), struct.pack("<HH", enx, eny).hex()))
     if a.tsv:
         with open(a.tsv, "w", encoding="utf-8") as f:
             f.write("# rom_offset\told_hex\tnew_hex - match-setup + link-menu OBJ label "
-                    "strips, 5x7 capitals; 目半's 16 px cell uses gfx5x7.FONT3 (3 px). "
-                    "Regenerate from the unstaged image, see the module docstring "
-                    "(tools/gfx_matchlabels.py)\n")
+                    "strips (English blown up to fill each cell), then the OBJ records "
+                    "that move a label to a better cell. Regenerate from the unstaged "
+                    "image, see the module docstring (tools/gfx_matchlabels.py)\n")
             f.write("\n".join(rows) + "\n")
         print("wrote %s (%d rows)" % (a.tsv, len(rows)))
     if a.scratch:

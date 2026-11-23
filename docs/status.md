@@ -86,22 +86,27 @@
   at boot / HG type-03 codec" theory for menu chrome: those labels were plain BG tiles from
   a compressed atlas run, found by a **cold-boot bus-read sweep**. Same recipe for the rest —
   `docs/re/graphics.md` §Options labels.
-- Open bug, text not graphics: the in-match right-panel top label renders a lone `i` in the
-  build where JP showed a partly-hidden 2-glyph label (`work/qa/shots/qa20/hud_cmp.png`,
-  crop 196,50,44,96 at freeplay f13400, box on screen about (208,58)-(240,66)). Both are
-  clipped by Sai's sprite and the panel edge, so nothing regressed, but the v0.3 string in
-  that slot is too long for it. Not in `text/untranslated.tsv` (that is our second set), so it
-  is an upstream v0.3 label: candidates `hikago.xml` `GA` @0x27e574 / `GAME` @0x27e58c. Needs
-  a pointer-level look (find which string the panel reads) before a shortening row is written.
+- Resolved, not a text bug (pass 25, `HudLabel`): that label is the **name record** ROM
+  `0x679F8` (JP `藤崎あかり` -> EN `Akari`, `text/script.tsv` row 53, pointer `0x67888`) — the
+  `hikago.xml` candidates `GA` @0x27e574 / `GAME` @0x27e58c are rejected. The 5 name glyphs are
+  8x8 OBJs at x193/201/209/217/225, y71, **OBJ priority 3**, behind BG1 (priority 0, opaque to
+  x226): only the 5th cell shows and only ~6 px of it. Byte probes on `0x679F8` (`Akarz`,
+  ` Akar`, `Z`) prove the visible glyph is always the string's 5th character and that a shorter
+  string lands entirely under the art, so **no English word of any length can read in that slot** —
+  JP shows one glyph (`り`) for the same reason, nothing regressed. Proof: `work/qa/hud/label_cmp.png`
+  and `label_cmp_mesen.png` (JP | EN at f13400), `tools/p24_layers.py`, `p24_poke.py`,
+  `p24_hunt.py`; write-up `docs/re/text.md` §In-match right-panel top label. Making the name
+  readable means a code patch (OBJ priority/position), out of text scope and a JP-visible change.
 
 ## Next
 - Phase 6 chrome, per screen: cold route to the screen (`tools/routes/`), `p6_atlasmap.py`
   over candidate ROM runs → `p6_bgmap.py` for the cell map → `p6_labelbands.py` to repaint
-  (or `p6_labels.py` for OBJ/atlas-block cases). Remaining: main-menu tab row, archive tab
-  row/buttons, in-match bars.
+  (or `p6_labels.py` for OBJ/atlas-block cases). Remaining: the in-match top-right
+  対局 plate (x196-235, y4-31, still JP in the build - pass 15 never found its art).
 - Where the art is complete 8x8 BG tiles, skip the atlas pass: sweep with
   `mgba_sweep.py --step 0x20 --set 0xFF`, map cells from the diff bboxes and repaint with
-  `p12_labelpaint.py` (`docs/re/graphics.md` §Name-entry mode buttons).
+  `p12_labelpaint.py`, whose `FACES` table places any word at any pixel position the
+  sweep map covers (`docs/re/graphics.md` §Name-entry mode buttons).
 - Done (pass 24): match-setup and link-cable tile labels - 18 rows, `tools/gfx_matchlabels.py` ->
   `patches/gfx_matchlabels.tsv`, last entry in build.py's gfx stage tuple. Match setup reads
   AUTO SETUP OFF / FX ON / 9X9 BOARD / GAME / START / BLACK / 5.5 KOMI / BEGINNER SETUP /
@@ -114,6 +119,26 @@
   the label cells, `AUTO` measured at x7-29 so not clipped (the earlier `UTO` was a crop artifact).
   Regenerate the rows ONLY from the unstaged image (`tools/gfx_unstage.py`) - running the painter on
   the built ROM bakes English into `old_hex`.
+- Done (pass 26): the pass-24 match/link labels are **enlarged and re-coloured** to the
+  JP weight, and one label was **moved on screen by patching its OBJ record**. Painter
+  changes (`tools/gfx_matchlabels.py`): the JP ink box (rec[4]) is now only the eraser -
+  the English may use the whole cell (rec[8], default = full canvas) - and it picks the
+  largest whole-number scale that fits (1 px letter spacing first), centres in the cell,
+  paints the body at palette index 7 (kanji body: white on the menu bank, yellow on the
+  two centre buttons) with a 1 px edge at index 1 (darkest ramp entry), and stretches the
+  3 px `FONT3` set 2x taller so `KOMI` fills its 16x32 cell instead of sitting 6 px high.
+  Same ramp, same look as the OFF/ON art the ROM already draws in Latin.
+  `POSITIONS` (same tool, rows 19+ of the TSV) patches the u16 x,y pair inside a
+  used-OBJ placement record: the 路盤 cell moved (207,0) -> (170,0) so `BOARD` sits under
+  `9X9` beside its board-size dot (148,36) instead of 45 px away in the corner. Verified
+  cold (`tools/routes/match_setup.txt` f11200, `work/gfx/p25/cur3/`): 9X9/FX/5.5/START at
+  2x, BLACK/SETUP/HANDICAP/AUTO/RETURN HOME at 1x, nothing else on screen changed.
+  Limit: OBJ text can only be painted inside the run's own canvas (its tile count); a
+  word that needs more room than the cell has must reuse a bigger run or a code patch.
+- Done (pass 26): name-entry mode buttons - `HIRA`/`KANA`, `KATA`/`KANA` (was HIRA/GANA:
+  the second line must read as a word, not the tail of one), `OK` now centred vertically
+  in its face. `p12_labelpaint.py` regenerated `patches/gfx_namebuttons.tsv` (101 runs,
+  460 B); cold `name_entry.txt` f6300, crop `work/gfx/p25/name_en2/btn.png`.
 - Unproven by design: the other value states. Arrows on the setup screen change no cell (frame diffs
   f12400-16120, `work/gfx/p23/cyc*/`) and the first A press starts the match, so 十三/十九 board
   sizes, komi other than 五目半, handicap counts under 無 and 白番 have never been seen on screen -
@@ -122,12 +147,20 @@
   / 三 / 十 (0x4E6A74, 0x4E6C74, 0x4E6E74, 0x4E7074) so 十三/十九 need the never-swept cell cleared
   first; komi number cell = 32 px digit family at 0x4E9A74-0x4EA674 on a non-uniform stride; the
   records at 0x4E7E9C-0x4E9204 are the dead-twin family.
-- Unswept chrome left: the main-menu tab row and the archive tab row/buttons. Still no cold route
-  for the CRT map or the archive panel; the Nov-21 `.mstate` nav is dead (`mgba_run.py` has no
-  `--state-in`/`--route-str`, and `Session.load_raw_state` rejects MSS v1 `.mstate` files) - cold
-  routes are the only supported way in.
-- The HUD label bullet under "Open bug" is dispatched (`HudLabel`): pointer-level look at which
-  string the in-match right panel reads, then an equal-length shortening row or a re-point.
+- Closed, nothing to paint (pass 25): the main-menu row and the archive panel chrome are already
+  English. `start`/`option` are Latin letters in the JP base itself; the seven mode + sixteen
+  location banner labels (`hikago.xml` 0x7E8948-0x7EEDE8) ship English from the v0.3 BPS
+  (`tools/p25_locsheet.py` JP|EN sheet) and a sentinel probe shows the room hub draws none of
+  them; the hub's own labels are bubble text and its monitor-desktop "labels" are 3-4 px
+  pseudo-text. The archive panel is reachable cold (`tools/routes/archive.txt`, stable f8400)
+  and its JP->EN diff is 5417 px confined to the RECORDS title, the three text stat rows and the
+  DETAILS/GAMES/END buttons. Its deeper gallery tabs (Rank/Gallery/Events/Chibi) are gated
+  behind an empty record list - `tools/routes/p25_arc_btn.txt` parks the glove on 個別データ
+  (drawn dimmed) and A is inert - and their names are text rows, not tile art.
+  `docs/re/graphics.md` §Main-menu row and archive panel chrome has the evidence and the dead ends.
+- Warp nav works for mGBA `.ss0` states after all: `tools/p25_state.py ROM STATE --route R
+  --shot F [--save S.ss0]` warps then drives keys (looker only - the state freezes RAM, not the
+  ROM; confirm edits cold). The Nov-21 `*.mstate` files are MSS v1 and still reject.
 - Phase 8 QA (pass 18, done for what is routable): `jp_left.py --sjis --gba-ptrs` on the
   build = 0 reachable JP runs; `tools/qa_shots.py` (now shooting `qa_tour.SCREENS`' stable
   frames) and the visual-QA read of those pairs - see pass-18 section. `textcover.py` is
