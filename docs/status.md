@@ -66,6 +66,26 @@
   untouched; isolating the stage (`tools/gfx_unstage.py` -> `work/gfx/p20/no_marquee.gba`) puts
   every diff pixel in the band rows y26-40 and nowhere else. Smoke ok.
 
+- Phase 6 match-setup / link-menu labels (passes 24-26): the 18 tile labels from the
+  pass-22 tables repainted by `tools/gfx_matchlabels.py` -> `patches/gfx_matchlabels.tsv`,
+  each auto-fit to the largest whole scale (3, 2, 1) inside its own cell and painted with
+  body colour index 7 plus a 1 px edge at index 1, the ramp the JP kanji actually use
+  (`work/gfx/p25/cur3/3x.png` vs `cur2/3x.png`, route `match_setup.txt` f11200).
+  `9X9`, `FX`, `5.5`, `START` come out at 2x; `KOMI` stretches the 3 px set 2x taller.
+  Label **position** is patchable too: the placement records carry on-screen x,y as two
+  u16s, so `POSITIONS` rows move them - 路盤 at 0x2C984C (207,0 -> 170,0) puts `BOARD`
+  under `9X9` next to its dot. Guarded by `tests/test_gfx_matchlabels.py`.
+- Pass 25 (main-menu row + archive panel chrome): closed, already English in our build -
+  v0.3 ships that art (`docs/re/graphics.md` §Main-menu row and archive panel chrome).
+- Pass 26 follow-up (2026-11-23): `tools/p13_oam.py` decoded the OAM wrong (shape from
+  attr0 bits 12-13, size from attr1 13-14, attr0 bit15 as an off flag). Fixed to the GBA
+  layout - shape attr0 14-15, size attr1 14-15, shape 11b = not drawn, no disable bit,
+  256-colour OBJs skipped, `--1d` for 1D mapping. Re-decoded in-match freeplay OAM:
+  the right-edge HUD row (six 16x16 at y26) is RAM-built system font - no ROM blob, so
+  the flagged lone `i` is a text/font-table issue, not a tile search; the vertical 対局
+  plate is BG (no OBJ covers it); the right-column name/stat rows do match ROM
+  0x6D094-0x715FC. Notes: `docs/re/graphics.md` §OAM decode fixed.
+
 ## In progress
 - Scene lettering (tatami-room hanging scroll, club-room 将棋部 banner and blackboard,
   located in `docs/re/chrome.md`) is background signage/prop art: KEPT Japanese per
@@ -622,4 +642,7 @@
   - flagged, not graphics: the right-edge in-match HUD renders in the system 8x8 font and the
     JP 「り」 slot now shows a lone `i` above `0 / 7 OFF / 0 / OFF` - clipped by Sai's sprite
     and the panel edge in JP too, but the EN label may be truncated; wants a route check.
-- `python3 -X utf8 tools/check.py`: 31 passed, 1 skipped.
+  - resolved (pass 26 follow-up): that HUD row is six 16x16 OBJ cells at y26 (x33-192,
+    pal 8) drawn from the game's system font, decompressed into VRAM - its tiles match no
+    ROM blob, so the lone `i` is a text/table question, not missing tile art.
+- `python3 -X utf8 tools/check.py`: 36 passed, 1 skipped.

@@ -722,3 +722,18 @@ Test: `tests/test_gfx_matchlabels.py` pins the rows against the painter, the bod
 index pair, that no Japanese ink outside a record's JP box moves, that `9X9` really is
 scaled up, and that every position row patches the x,y of a cell this table knows and
 leaves it on screen.
+
+**OAM decode fixed** (`tools/p13_oam.py`, 2026-11-23). Pass 13 read shape from attr0
+bits 12-13 and size from attr1 bits 13-14 and treated attr0 bit15 as an off flag. The
+GBA layout (gbadoc `sprites.md`, matching mGBA's `GBAObjAttributes*` accessors) is
+attr0 `y:0-7 rot:8 dbl:9 mode:10-11 mosaic:12 256col:13 shape:14-15`, attr1
+`x:0-8 rotidx:9-13 yflip:12 xflip:13 size:14-15`; shape `11b` = not drawn, and there is
+no separate disable bit - unused entries are parked with `x >= 240` (this game uses
+x=256) or `y >= 160`. Re-decoded, the in-match freeplay OAM at f13850 has 41 live
+entries: six 16x16 at y26 (x33,63,93,132,162,192, pal 8) - the right-edge in-match HUD
+row, whose tiles match no ROM blob, so they are the system font decompressed into VRAM
+(see the flagged `i` in docs/status.md: fix the font/table, not a tile search); the
+right-column name/stat rows at x193-233 in 8x8 pal 0 prio 3 (y71, 87, 103, 116, 132,
+148), which do match ROM at 0x6D094-0x715FC; and five 256-colour blocks (32x16, 64x32,
+64x64) at x96-183 y61-129. Nothing paints the vertical 対局 plate (x190-242, y0-40) -
+the only OBJ reaching that box is the HUD cell at (192,26), so the plate is BG.
