@@ -598,21 +598,23 @@ def main():
                     print("%s tile#%d len%d: %s" % (f, pi, len(pat), " ".join("0x%X" % h for h in hits[:40])))
     else:
         vram = open(a.vram, "rb").read()
-        pal = read_pal(a.pal) if a.pal else [(i * 17, i * 17, i * 17) for i in range(16)]
-        base = a.palidx * 16
+        pal = read_pal(a.pal) if a.pal else [(i * 255 // 511,) * 3 for i in range(512)]
         W, H = a.w * 8, a.h * 8
         rgb = bytearray(W * H * 3)
+        TS = 64 if a.fmt == "gba8" else 32
+        FBITS = 12 if TS == 64 else 10
         for y in range(a.h):
             for x in range(a.w):
                 e = struct.unpack_from("<H", vram, a.map + 2 * (y * a.w + x))[0]
-                t = (e & 0x3FF) * 32
-                px = decode(a.fmt, vram[t + a.chr:t + a.chr + 32])
-                flipx, flipy = e >> 10 & 1, e >> 11 & 1
+                t = (e & (0xFFF if TS == 64 else 0x3FF)) * TS
+                px = decode(a.fmt, vram[(t + a.chr) % len(vram):(t + a.chr) % len(vram) + TS])
+                base = a.palidx * 16 if not a.pal else (((e >> 12) & 7) * 16 if TS == 32 else 0)
+                flipx, flipy = e >> FBITS & 1, e >> (FBITS + 1) & 1
                 for yy in range(8):
                     for xx in range(8):
                         sx = 7 - xx if flipx else xx
                         sy = 7 - yy if flipy else yy
-                        c = pal[base + px[sy * 8 + sx] & 15]
+                        c = pal[base + px[sy * 8 + sx] & (15 if TS == 32 else 255)]
                         o = ((y * 8 + yy) * W + x * 8 + xx) * 3
                         rgb[o:o + 3] = bytes(c)
         write_png(a.out, W, H, rgb)
