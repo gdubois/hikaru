@@ -33,13 +33,15 @@ def apply_tsv(path):
             continue
         off, old, new = row.rstrip("\n").split("\t")
         off, old, new = int(off), bytes.fromhex(old), bytes.fromhex(new)
+        assert len(new) == len(old), f"gfx row would change ROM size at {off:#x}"
         assert rom[off:off + len(old)] == old, f"gfx label drift at {off:#x}"
         rom[off:off + len(new)] = new
         allowed[off:off + len(new)] = b"\1" * len(new)
 
 
 for stage in ("patches/gfx_labels.tsv", "patches/gfx_namebuttons.tsv",
-              "patches/gfx_tabs.tsv", "patches/gfx_barwords.tsv"):
+              "patches/gfx_tabs.tsv", "patches/gfx_barwords.tsv",
+              "patches/gfx_bubbles.tsv"):
     apply_tsv(stage)
 # Every byte the gfx stages changed must sit inside a declared run: this catches a
 # row whose offset is wrong but whose old bytes happen to match somewhere else.

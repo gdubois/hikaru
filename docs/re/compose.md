@@ -63,32 +63,35 @@ stages. Centred text, 5x7 capitals, 112 px canvas fits ~18 capitals. Live proof 
 the built ROM (`tools/routes/freeplay.txt` f13850 -> PASS, `match_tabs.txt` f18000
 -> RESIGN): work/gfx/p17/bar_en.png, bar_en2.png.
 
-## (b) Sai's bubble — baked strips, offsets known, tile order not yet swept
+## (b) Sai's bubble - seven baked sentence strips (repainted, pass 21)
 
-Same family, one baked strip (or two chunks) per sentence, copied into OBJ VRAM
-0x10880-0x10C00. At f15400 (`tools/routes/match_tabs.txt`, 「1回 パスします」) the
-contiguous verbatim runs are:
+Seven sentences, each one baked 4bpp strip - an `HG\\x05\\x00` record whose header is
+`0x10 + 8*chunks` bytes, payload at record + 0x38 - copied verbatim into OBJ VRAM
+0x10880 with the action bar's OBJ cells. The records are the word-3 pointers of the
+action-menu node table at **0x2CDB30** (20-byte nodes, word 2 = the 5x7 bar word,
+word 3 = its sentence strip). The record pointers are at
+**0x4F7B84 0x4F8254 0x4F8B8C 0x4F9C34 0x4FB05C 0x4FC104**; node 0 (0x2CDB30) holds its
+pointer inline. Payloads (record + 0x38) and spans:
 
-    OBJ VRAM 0x10980-0x10B00 (12 tiles)  <- ROM 0x4F7384
-    OBJ VRAM 0x10B20-0x10BC0 ( 5 tiles)  <- ROM 0x4F7524
+    0x4F7284 0x900  1回 パスします              0x4F8BB4 0x1080  終局しても良いか…
+    0x4F7BB4 0x6A0  投了します                  0x4F9C5C 0x1400  前回の自分の手番を…
+    0x4F828C 0x900  対局を 中断します            0x4FB084 0x1080  初心者設定を…
+    0x4FC12C 0x1400 現在このメニューは…
 
-Sentence ink measured at screen **(63,103)-(159,151)** (zero-window sweep
-0x4F7400+0x200 on freeplay). OAM cells sit on a 32 px pitch grid at y=103 and
-y=135 (plus 8x8 cells at x127) — rows y103/119/135/151 are the text lines.
-Sentence strip bases found by verbatim-tile grep (`tools/p16_blockmap.py`):
-0x4F7304, 0x4F7C34, 0x4F830C, 0x4F8C34, 0x4F9134, 0x4F9434, 0x4F9534, 0x4F9CDC,
-0x4FB204, 0x4FB904 (sizes not individually confirmed; chunked, so a sentence may
-be several blocks).
+(`0x4F5C7C`, the record the first tile-match found, is the bar frame - 9 blocks of
+blank fill, no text.) The earlier strip list - 0x4F7304, 0x4F7C34, 0x4F830C, 0x4F8C34,
+0x4F9134, 0x4F9434, 0x4F9534, 0x4F9CDC, 0x4FB204, 0x4FB904 - is WRONG: it read the
+first byte of the little-endian word-3 pointer as part of the address
+(+0x4F7C34 -> 0x4F7BB4, +0x4F8C34 -> 0x4F8BB4, +0x4FB904 -> 0x4FB084, +0x4FB204 ->
+0x4FC12C, +0x4F830C -> 0x4F828C, +0x4F7304 -> 0x4F7284, +0x4F9CDC -> 0x4F9C5C;
+0x4F9134/0x4F9434/0x4F9534 are bar-word records, not strips).
 
-To finish (b) the same way as (a), per-tile sweep one bubble block (12 tiles =
-0x180, ~0x40 step windows):
-
-    python3 tools/mgba_sweep.py ROM --route tools/routes/match_tabs.txt --shot 15400 \
-        --from 0x4F7384 --to 0x4F7504 --step 0x20 --set 0xFF
-
-Patch: repaint each sentence strip in place — the English sentences are shorter
-than the JP, so no layout/OAM change; the budget is the existing tile count
-(12+5 tiles = 17 tiles for 「1回 パスします」 over 96x48 px).
+Repainted in place (same tile count, no OAM change): `tools/gfx_bubbles.py` ->
+`patches/gfx_bubbles.tsv`, applied by `build.py`, guarded by
+`tests/test_gfx_bubbles.py`. Per-strip block maps and tile order are in
+`docs/re/graphics.md` §Bubble sentence records. Bubble ink is OBJ palette index 1,
+interior 15, index 0 transparent; the English is centred in the JP ink box (largest
+8-connected component of index <= 6 not touching the canvas edge).
 
 ## (c) name-entry marquee — 16bpp baked tiles + palette, string table NOT found
 

@@ -28,16 +28,27 @@
   on the 112x16 canvas (`tools/gfx_barwords.py` -> `patches/gfx_barwords.tsv`, applied by
   `build.py`, guarded by `tests/test_gfx_barwords.py`). Verified live: freeplay f13850
   reads PASS, match_tabs f18000 reads RESIGN (work/gfx/p17/bar_en.png, bar_en2.png).
+- Phase 6 Sai's bubble sentences (pass 21): the seven baked 4bpp sentence strips - `HG\\x05`
+  records reached from the action-menu node table at 0x2CDB30, payloads 0x4F7284 0x4F7BB4
+  0x4F828C 0x4F8BB4 0x4F9C5C 0x4FB084 0x4FC12C - repaint to 5x7 capitals centred in the JP
+  ink box, in place (`tools/gfx_bubbles.py` -> `patches/gfx_bubbles.tsv`, build.py stage,
+  `tests/test_gfx_bubbles.py`; rows are drift-asserted and length-checked). Verified live on
+  the built ROM: PASS THIS TURN / TAKE BACK / CHANGE THE BEGINNER SETTINGS / CONFIRM WITH
+  YOUR OPPONENT / PAUSING THE GAME / I RESIGN read centred at f15400/17800/19700/20400/25500
+  (work/gfx/p21/centred*.png); the unreachable "THIS MENU CANNOT BE USED RIGHT NOW." strip
+  (0x4FC12C) verified by render (`tools/gfx_strippng.py`). Smoke ok. `docs/re/compose.md` (b)
+  corrected - the pass-16 ten-offset list was wrong (low byte of the word-3 pointer read as
+  part of the address). Re-paint a shipped stage with `tools/gfx_unstage.py`.
 
 ## In progress
-- Phase 6 graphics, remaining chrome: Sai's in-match bubble (ten sentence strips from
-  0x4F7304, tile order swept, `docs/re/compose.md` (b)) - in progress by a dispatched
-  worker; `tools/gfx_bubbles.py` + `patches/gfx_bubbles.tsv` land with its hand-back.
 - Scene lettering (tatami-room hanging scroll, club-room 将棋部 banner and blackboard,
   located in `docs/re/chrome.md`) is background signage/prop art: KEPT Japanese per
   decisions.md #8, flag to the user if they want it redrawn.
-- The top-right 対局 column is the 16 bpp marquee: only the tint ramp at 0x37EFC0 answers
-  a zero sweep, its glyph table is unfound (`docs/re/compose.md` (c)).
+- The name-entry instruction band: the `HG\\x05` record at 0x37E5E4 (payload
+  0x37E5F4-0x37EFF3) is the static NEW/LOAD/EXIT word; the 16 bpp pool at
+  **0x4FD9A0-0x4FDCA0** sits empty in JP and EN alike, right after the bubble record family
+  (0x4FCC04-0x4FCF74) - the likely runtime marquee strip. Its string table is still unfound
+  (`docs/re/compose.md` (c)); in-progress by a dispatched worker.
 - Out of scope, verified: the 23 location/mode labels (`hikago.xml <graphics>`,
   0x7e8948-0x7ee988) already render English in our build - the v0.3 BPS carries that art.
   Done: the archive screen (pass 6, `p6_labels.py`), the options screen labels

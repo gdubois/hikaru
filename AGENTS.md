@@ -31,6 +31,9 @@ Hard limit of 2 subagents at a time
 - Pre-approved run: continue through phase checkpoints, report at the end; update `docs/status.md` at every phase end.
 - Never push/publish without the user's say-so.
 - Max 2 subagents running at once; queue further slices in `docs/status.md` and dispatch as slots free.
+- Keep analysis code: anything reusable goes into `tools/` and gets committed (see
+  `tools/gfx_unstage.py`, `tools/gfx_strippng.py`); never delete a probe once it answered a
+  question - the next strip needs it again.
 
 ## Status
 `docs/status.md`: done, next, open bugs. Update it at the end of every session.
