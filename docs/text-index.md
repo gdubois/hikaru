@@ -53,7 +53,7 @@ text.leftovers | HUD, gallery, menu, tsumego | engine | shift_jis | second-set J
 text.upstream | all screens | engine | upstream v0.3 BPS | - | - | n/a | - | patches/hikago_v0.3_text.bps | file:docs/re/hikago/hikago.xml | shipped
 gfx.banners.v03 | mode/location banners (23 labels) | BG tile art shipped by the upstream patch | 4bpp | - | English already in the v0.3 BPS | - | 0x7E8948-0x7EE988 | patches/hikago_v0.3_text.bps | file:docs/re/hikago/graphics/ | shipped
 
-## open (6)
+## open (5)
 
 ID | SCREEN | KIND | ENCODING | JP | EN | PALETTE | BOX | STAGE | RANGES | STATUS
 --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
@@ -62,7 +62,6 @@ gfx.match.komi | match-setup komi values | (unreached) OBJ labels | 32 px digit 
 gfx.hud.tsumoji | in-match top-right plate | unknown | unknown | 対局 | - | - | (196,4)-(235,31) | - | - | open
 gfx.linkmsg | link-cable dialog message | plate + glyph tile atlas | 4bpp tiles copied verbatim to VRAM 0x80EC (OBJ indices 1031+ via 1D-mapping wrap) | three lines of kana system message | - | - | (32,40)-(208,104) | - | 0x3C2FA4+0x185C | open
 gfx.linkname.plate | name plate on the link menu | runtime text | BG layer (codec unresolved) | kana name | - | - | (32,40)-(208,104) | - | - | open
-gfx.rank.letters | gallery Rank plate | OBJ tile art inside a shared plate tileset | 4bpp interleaved with illustration tiles | Rank (Latin already) | - | - | - | - | 0x06A400+0x800 | open
 
 ## dead (1)
 
@@ -82,9 +81,10 @@ ID | SCREEN | KIND | ENCODING | JP | EN | PALETTE | BOX | STAGE | RANGES | STATU
 --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
 gfx.hud.namelabel | in-match right panel top | engine name record under OBJ priority 3 | shift_jis name record | 藤崎あかり | Akari (text/script.tsv row 53, pointer 0x67888) | - | 5 OBJ cells x193-225 y71 | - | - | out-of-scope
 
-## nothing (1)
+## nothing (2)
 
 ID | SCREEN | KIND | ENCODING | JP | EN | PALETTE | BOX | STAGE | RANGES | STATUS
 --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
+gfx.rank.letters | gallery Rank plate | OBJ tile art inside a shared plate tileset | 4bpp interleaved with illustration tiles | Rank (Latin already) | - | - | - | - | 0x06A400+0x800 | nothing
 gfx.hub.pseudotext | room hub monitor | decorative pseudo-text | 3-4 px pseudo-glyphs | - | nothing to paint | - | - | - | - | nothing
 
