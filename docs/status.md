@@ -30,24 +30,25 @@
   reads PASS, match_tabs f18000 reads RESIGN (work/gfx/p17/bar_en.png, bar_en2.png).
 
 ## In progress
-- Phase 6 graphics, remaining chrome: Sai's in-match bubble is ten sentence strips from
-  0x4F7304 - baked, repaint in place, tile order still to sweep (`docs/re/compose.md` (b));
-  that is the next job. Scene
-  lettering (tatami-room hanging scroll, club-room 将棋部 banner and blackboard) is
-  located in `docs/re/chrome.md`. The top-right 対局 column is the 16 bpp marquee,
-  still only partly located (ramp at 0x37EFC0). Multiplayer menu and match-setup labels
-  are not yet routed. The six SELECT-bar tabs are done (passes 13-14).
-  Out of scope, verified: the 23 location/mode labels (`hikago.xml <graphics>`,
+- Phase 6 graphics, remaining chrome: Sai's in-match bubble (ten sentence strips from
+  0x4F7304, tile order swept, `docs/re/compose.md` (b)) - in progress by a dispatched
+  worker; `tools/gfx_bubbles.py` + `patches/gfx_bubbles.tsv` land with its hand-back.
+- Scene lettering (tatami-room hanging scroll, club-room 将棋部 banner and blackboard,
+  located in `docs/re/chrome.md`) is background signage/prop art: KEPT Japanese per
+  decisions.md #8, flag to the user if they want it redrawn.
+- The top-right 対局 column is the 16 bpp marquee: only the tint ramp at 0x37EFC0 answers
+  a zero sweep, its glyph table is unfound (`docs/re/compose.md` (c)).
+- Out of scope, verified: the 23 location/mode labels (`hikago.xml <graphics>`,
   0x7e8948-0x7ee988) already render English in our build - the v0.3 BPS carries that art.
   Done: the archive screen (pass 6, `p6_labels.py`), the options screen labels
   RENAME / ERASE DATA / END (pass 8), and the name-entry mode buttons (pass 12). The options result kills the "art is staged into RAM
   at boot / HG type-03 codec" theory for menu chrome: those labels were plain BG tiles from
   a compressed atlas run, found by a **cold-boot bus-read sweep**. Same recipe for the rest —
   `docs/re/graphics.md` §Options labels.
-- Name-entry prompt 「名前を入力し、決定ボタンを押して」 is still Japanese in the build
-  (found by `tools/qa_shots.py`): JP and EN shots of `main.txt` at f5790 are identical, and
-  the layer map for that screen is not yet understood - `docs/re/graphics.md`
-  §Name-entry prompt.
+- Name-entry prompt 「名前を入力し、決定ボタンを押してください」 is still Japanese in the build
+  (visual QA, pass 18): scrolling band y26-43, ink x31-239 at f6335 and x0-210 at f6375
+  (the band scrolls, so each frame shows a different window). It is the 16 bpp marquee of
+  `docs/re/compose.md` (c) - glyph tiles located, string->tile-index table not found.
 
 ## Next
 - Phase 6 chrome, per screen: cold route to the screen (`tools/routes/`), `p6_atlasmap.py`
@@ -57,13 +58,22 @@
 - Where the art is complete 8x8 BG tiles, skip the atlas pass: sweep with
   `mgba_sweep.py --step 0x20 --set 0xFF`, map cells from the diff bboxes and repaint with
   `p12_labelpaint.py` (`docs/re/graphics.md` §Name-entry mode buttons).
-- In-match bar word + Sai bubble: runtime strings drawn from a kana glyph atlas as OBJ
-  (pass 15); the task is the glyph index, not a sweep - `docs/re/graphics.md`
-  §SELECT-bar word. `HG\x05` blobs are a 4-byte tag plus data, no length field.
-- Phase 7: romdiff vs v0.3 — review change ranges; commit.
-- Phase 8 QA tour: `jp_left.py --sjis --gba-ptrs` on the build reports 0 reachable JP runs
-  (text is done); `python3 tools/qa_shots.py` for drawn text per screen, then sheets over
-  title, menus, match, tutorial; then user playtest.
+- Name-entry marquee (16 bpp band at HG05 0x37E5E4): glyph tiles located verbatim
+  (0x3A3E24, 0x3A3BE4, 0x37F214, 0x3544D4) but the string->tile-index table is not found;
+  repaint tile-by-tile in map order is the fallback (`docs/re/compose.md` (c)).
+- Multiplayer menu and match-setup labels, plus the CRT map and the archive panel: no cold
+  route reaches them (`tools/routes/`); route authoring in progress by a dispatched worker
+  (findings to `docs/re/multiplayer.md`, shots `work/gfx/p19/`). The Nov-21 nav for the
+  archive panel (`docs/re/graphics.md`: `--state-in work/re/states/menu_try2.mstate` +
+  `--route-str`) no longer works: `mgba_run.py` has neither flag today and
+  `Session.load_raw_state` rejects those `.mstate` files (MSS v1 container, magic
+  `MSS\x01`, not the raw core states `tools/mgba_state.py` writes) - cold routes are the
+  only supported way in.
+- Phase 8 QA (pass 18, done for what is routable): `jp_left.py --sjis --gba-ptrs` on the
+  build = 0 reachable JP runs; `tools/qa_shots.py` (now shooting `qa_tour.SCREENS`' stable
+  frames) and the visual-QA read of those pairs - see pass-18 section. `textcover.py` is
+  N/A: this harness has no TEXT-address hook, the drawn-text gate is `qa_shots.py`.
+  Next gate = user playtest.
 - Phase 9 release: bps (patch + README zip only).
 
 ## Recent (committed 0d4c0110)
@@ -485,3 +495,39 @@
   exactly what the painter produces for its word.
 - `.gitignore` covers `save_states/` and `*.ss0`: the pre-commit hook refuses savestate
   binaries, so the three states stay regenerable artifacts (`tools/mgba_state.py`).
+
+## Pass 18 (2026-11-23): QA battery fixed to shoot real screens; visual QA over it
+- `tools/qa_shots.py` was shooting the *total frame count* of each route plan, which lands
+  on the wrong screen: `main` f6335 and `name_entry` f6375 are both the name-entry screen,
+  and `modes`/`archive`/`hub` were all the desk room - so its `SAME` verdicts proved
+  nothing. It now iterates `qa_tour.SCREENS` (`from qa_tour import tour`) and shoots each
+  screen's last documented frame; CLI args filter by screen name. `qa_tour.SCREENS["hub"]`
+  frames 4500/6000 -> 8300/10000 (4500/6000 is still name entry; `hub_desk.txt`'s last A is
+  at f8060).
+- Battery on base JP vs build (`work/qa/shots/<screen>_{jp,en}.png`):
+  title SAME (logo kept JP) / modes SAME (desk) / hub SAME (desk, glove on phone) /
+  name_entry DIFF 821 / options DIFF 2457 / freeplay DIFF 1221 / match_tabs DIFF 2231 /
+  archive SAME. Archive `SAME` is a **route gap, not a lost patch**: `archive.txt` never
+  opens the CRT panel (f7380/f7450/f8300/f9500 all show the desktop, JP-vs-EN 0 px), while
+  the shipped label blocks do differ in the built ROM (0x4FEC74 52/64 B, 0x4FED74 41,
+  0x4FF6B4 30, 0x4FF7B4 29, 0x4FF8CC 51, 0x4FF9E4 50 changed bytes vs base JP).
+- Text gate: `jp_left.py --sjis --gba-ptrs` on the build = **0 reachable JP runs**.
+  `textcover.py` (release-ships-unseen-text gate) is N/A here: no TEXT-address hook exists
+  in this harness, and the drawn-text equivalent is `qa_shots.py` + the shot read.
+- Visual QA over the eight pairs (crops `work/qa/shots/qa18/`, `qa20/`):
+  - options: RENAME (61,17)-(127,29), ERASE DATA (81,53)-(203,65), END (60,89)-(86,101) all
+    legible, no clipping; the cyan underline crosses the capitals' bottom row, ink on top.
+    Glossary gap found and filled: 名前変更→RENAME, バックアップ初期化→ERASE DATA rows.
+  - name_entry: HIRA/GANA, KATA/KANA, A-Z/0-9, OK correct and glossary-exact; the kana keypad
+    is Japanese by design (HIRAGANA mode) - accepted. Open bug stays the prompt marquee.
+  - freeplay: tabs read PASS / END GAME / GIVE UP / PA·USE / UN·DO / SET UP, bar word PASS at
+    (93,62)-(146,77). Side effect found: the six 0x380 word blocks are **also** a wall placard
+    prop in the room - JP パス became EN PASS at (32,32)-(54,44), clipped by the screen edge
+    exactly as the JP art was. Accepted (English prop text is not a regression).
+  - accepted JP: title logo, brush name splashes, room props (manga cover (77,100)-(120,140)),
+    the vertical 対局 marquee (213,0)-(223,160). Known open: Sai bubble 「1回 パスします」
+    (bubble strips, in progress).
+  - flagged, not graphics: the right-edge in-match HUD renders in the system 8x8 font and the
+    JP 「り」 slot now shows a lone `i` above `0 / 7 OFF / 0 / OFF` - clipped by Sai's sprite
+    and the panel edge in JP too, but the EN label may be truncated; wants a route check.
+- `python3 -X utf8 tools/check.py`: 31 passed, 1 skipped.

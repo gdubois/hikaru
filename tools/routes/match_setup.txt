@@ -1,0 +1,41 @@
+# match setup (対局設定): title -> name entry -> room hub -> 3 up + 2 right + A
+# (travel to the go salon) -> A (Ishikawa's welcome) -> A (opponent card) ->
+# A (her send-off) = the board/opponent setup screen.
+# f9400 on the same run is the opponent card (藤崎あかり rank page 1/2).
+900 -
+20 a
+3600 -
+20 start
+300 -
+20 a
+300 -
+20 a
+900 -
+120 down
+60 -
+200 right
+60 -
+20 a
+150 -
+20 up
+150 -
+20 up
+150 -
+20 up
+150 -
+20 right
+150 -
+20 right
+150 -
+20 a
+800 -
+20 a
+600 -
+20 a
+600 -
+20 a
+600 -
+20 a
+600 -
+20 a
+600 -

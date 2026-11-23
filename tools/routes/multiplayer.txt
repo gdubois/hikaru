@@ -1,0 +1,27 @@
+# multiplayer (link-cable) menu: title -> name entry -> room hub -> 3 hand taps LEFT
+# (the hand lands on the telephone) -> A. The 通信設定 screen is up from ~f7150 and
+# stays indefinitely; shot/dump frame f7970 (docs/re/multiplayer.md).
+# No d-pad keys after that: taps move the hand and close the screen.
+900 -
+20 a
+3600 -
+20 start
+300 -
+20 a
+300 -
+20 a
+900 -
+120 down
+60 -
+200 right
+60 -
+20 a
+150 -
+20 left
+150 -
+20 left
+150 -
+20 left
+150 -
+20 a
+900 -

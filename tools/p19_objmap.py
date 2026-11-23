@@ -1,0 +1,118 @@
+#!/usr/bin/env python3
+"""p19_objmap.py - decode the OBJ layer of a dumped frame: boxes, VRAM windows and
+the ROM offset of every tile, plus a render of what the OBJs actually paint.
+
+tools/p16_objmap.py walks the OBJ tile grid with a BG-map stride (`tile + ry*32`),
+which puts the second row of every multi-row OBJ in the wrong VRAM block; GBA OBJ
+tiles are consecutive, row-major inside the shape. This uses that rule and renders
+the layer so a drawn label can be matched to its OBJs by eye.
+
+    python3 tools/p19_objmap.py VRAM.BIN OAM.BIN PAL.BIN ROM [--out PREFIX]
+        [--box x:y:w:h] [--rom-pool lo:hi]
+"""
+import argparse
+from collections import defaultdict
+
+from PIL import Image
+
+ap = argparse.ArgumentParser()
+ap.add_argument("vram")
+ap.add_argument("oam")
+ap.add_argument("pal")
+ap.add_argument("rom")
+ap.add_argument("--out", help="write PREFIX_objs.png (layer, and a 2x copy)")
+ap.add_argument("--box", help="keep OBJs whose box intersects x:y:w:h")
+ap.add_argument("--rom-pool", default="0:0", help="ROM range to index (0:0 = whole)")
+a = ap.parse_args()
+
+vram = open(a.vram, "rb").read()
+oam = open(a.oam, "rb").read()
+pal = open(a.pal, "rb").read()
+rom = open(a.rom, "rb").read()
+lo, hi = (int(v, 0) for v in a.rom_pool.split(":"))
+hi = hi or len(rom)
+pool = defaultdict(list)
+for off in range(lo, hi - 31):
+    blk = rom[off:off + 32]
+    if blk.strip(b"\0"):
+        pool[blk].append(off)
+
+bx, by, bw, bh = 0, 0, 240, 160
+if a.box:
+    bx, by, bw, bh = (int(v, 0) for v in a.box.split(":"))
+
+
+def rgb(bank, idx):
+    c = int.from_bytes(pal[512 + bank * 32 + idx * 2:514 + bank * 32 + idx * 2], "little")
+    return ((c & 31) * 8, (c >> 5 & 31) * 8, (c >> 10 & 31) * 8)
+
+
+def decode(i):
+    """(x, y, w, h, bpp, bank, prio, tile, [vram offsets]) for OAM entry i."""
+    a0, a1, a2 = (int.from_bytes(oam[i * 8 + j * 2:i * 8 + j * 2 + 2], "little")
+                  for j in (0, 1, 2))
+    size = (a0 >> 14) & 3
+    wide = (a1 >> 13) & 1
+    w = h = 8 << size
+    if size:
+        w *= 1 + wide
+    elif wide:
+        w = 16
+    bpp8 = (a1 >> 12) & 1
+    step = 0x40 if bpp8 else 0x20
+    tile = a2 & 0x3FF
+    cols = w // 8
+    wins = [0x10000 + (tile + ry * cols + rx) * step
+            for ry in range(h // 8) for rx in range(cols)]
+    return (a1 & 0x1FF, a0 & 0xFF, w, h, 8 if bpp8 else 4, (a2 >> 10) & 3,
+            (a2 >> 12) & 3, tile, wins)
+
+
+def hits(off, bpp):
+    """ROM offsets holding this OBJ tile's bytes verbatim ("" = blank tile)."""
+    blk = vram[off:off + (0x40 if bpp == 8 else 0x20)]
+    if not blk.strip(b"\0"):
+        return None
+    if bpp == 8:
+        k = rom.find(blk)
+        return [] if k < 0 else [k]
+    return pool.get(blk, [])
+
+
+layer = Image.new("RGBA", (240, 160), (0, 0, 0, 0))
+cells = []
+for i in range(128):
+    if not any(oam[i * 8:i * 8 + 8]):
+        continue
+    x, y, w, h, bpp, bank, prio, tile, wins = decode(i)
+    if x >= 240 or y >= 160:                       # hidden / off-screen
+        continue
+    if not (bx <= x + w and x <= bx + bw and by <= y + h and y <= by + bh):
+        continue
+    parts = []
+    for off in wins:
+        src = hits(off, bpp)
+        parts.append("%05X:%s" % (off, ",".join(hex(o) for o in src[:3])
+                                  if src else ("- " if src is not None else ".")))
+    print("obj#%-3d box(%3d,%3d) %2dx%-2d tile%03X %dbpp pal%d prio%d %s"
+          % (i, x, y, w, h, tile, bpp, bank, prio, " ".join(parts)))
+    cols = w // 8
+    for n, off in enumerate(wins):
+        blk = vram[off:off + (0x40 if bpp == 8 else 0x20)]
+        if not blk.strip(b"\0"):
+            continue
+        ox, oy = x + (n % cols) * 8, y + (n // cols) * 8
+        for py in range(8):
+            for px in range(8):
+                if bpp == 8:
+                    idx = blk[py * 8 + px]
+                else:
+                    idx = blk[py * 4 + px // 2] >> (4 * (px & 1)) & 15
+                if idx:
+                    layer.putpixel((ox + px, oy + py), (*rgb(bank, idx), 255))
+    cells.append((x, y, w, h, i))
+
+if a.out:
+    layer.save(a.out + "_objs.png")
+    layer.resize((480, 320), Image.NEAREST).save(a.out + "_objs2x.png")
+    print("cells:", " ".join("%d:%d:%dx%d(#%d)" % c for c in sorted(cells)))

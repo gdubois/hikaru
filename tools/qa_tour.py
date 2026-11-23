@@ -23,8 +23,8 @@ from mgba_run import Session, plan_of  # noqa: E402
 # screen -> (route file or save_states/*.ss0, [shot frames])
 SCREENS: dict[str, tuple[str, list[int]]] = {
     "title": ("tools/routes/title.txt", [900, 1200]),
-    "modes": ("tools/routes/modes.txt", [9900]),
-    "hub": ("tools/routes/hub_desk.txt", [4500, 6000]),
+    "modes": ("tools/routes/modes.txt", [9900]),  # also the desk: no route opens the CRT map
+    "hub": ("tools/routes/hub_desk.txt", [8300, 10000]),  # desk scene, glove on phone
     "name_entry": ("tools/routes/name_entry.txt", [4000, 6300]),
     "options": ("tools/routes/options.txt", [5300]),
     "freeplay": ("tools/routes/freeplay.txt", [13400, 13850]),
