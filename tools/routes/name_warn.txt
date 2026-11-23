@@ -1,0 +1,20 @@
+# name entry: type two kana, erase them, press OK with an empty field
+900 -
+20 a
+3600 -
+20 start
+300 -
+20 a
+300 -
+20 a
+1200 -
+20 b
+300 -
+20 b
+300 -
+20 b
+300 -
+120 down
+200 right
+20 a
+3200 -

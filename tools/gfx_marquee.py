@@ -23,14 +23,18 @@ bubble/bar-word records). Verified against a VRAM dump at f5800 of the JP ROM.
     chunks 0-6   blue   「名前を入力し、決定ボタンを押してください」  ink ramp 1..7
     chunks 7-13  yellow 「名前が入力されていません」                  ink ramp 9..15
 
-Both use OBJ palette 5; the JP stroke body is mostly index 1 (blue) / 15 (yellow), so
-that is what the English capitals use. The yellow message is baked but never displayed in
-the runs I made (its chunks are absent from VRAM on the name_entry and name_decide routes,
-and the seven cells only ever carry names 32..80) - it is repainted so no JP remnant can
-survive if some screen does load it. Scroll: the seven cells keep their 32 px pitch and
-slide LEFT ~1 px/frame (measured f5800 x52 -> f6000 x-148); a cell with x >= 240 or x < 0
-is simply clipped (the game keeps x in 0..511, so hidden cells report x + 512), and after
-the canvas has passed there is a blank gap, then a new pass. The tile names never change
+Both use OBJ palette 5. Message A's JP stroke body is index 1; the warning's body is the ramp
+9-14 ringed by an outline of 15 (measured at f8400: 1180 of 2768 ink pixels are index 15), so
+the English capitals take the body's brightest index flat - 1 for A, 9 for B - like every other
+painted label; index 15 would render the warning in JP's outline colour (orange) instead of
+yellow. Both messages are reachable: A on `tools/routes/name_entry.txt`, B once the name field
+is emptied (B three times) and OK is pressed - `tools/routes/name_warn.txt`, where B is resident
+in the slot from f7700 and the whole sentence is on screen at f8400. The game does not re-point
+the slot: it copies the 0x700-byte slice of whichever message is up into 0x10400 (at f8400 slot
+j holds chunk 7+j, slots 0-1 being the blank chunks 7-8). Scroll: the seven cells keep their
+32 px pitch and slide LEFT ~1 px/frame (measured f5800 x52 -> f6000 x-148); a cell with x >= 240
+or x < 0 is simply clipped (the game keeps x in 0..511, so hidden cells report x + 512), and
+after the canvas has passed there is a blank gap, then a new pass. The tile names never change
 while a message is up, so the strip is painted once, in place.
 
 Byte length is fixed by the copy (a straight 0xE00 load into a fixed VRAM slot) and by
@@ -54,7 +58,7 @@ CANVAS = (224, 16)             # px per message
 PAD = 2                        # left margin of the text inside the canvas
 # (first chunk of the message, text, ink index in OBJ palette 5)
 MSGS = ((0, "ENTER A NAME AND PRESS THE OK BUTTON", 1),
-        (7, "NO NAME HAS BEEN ENTERED", 15))
+        (7, "NO NAME HAS BEEN ENTERED", 9))
 PAY = REC + 0x10 + 8 * CELLS * len(MSGS)   # payload start; payload_of() checks the header
 
 
