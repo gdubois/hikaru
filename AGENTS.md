@@ -23,6 +23,7 @@ Hard limit of 2 subagents at a time
 - Upstream source of truth: `docs/re/hikago/` — `hikago.xml` (every string + its pointer address), `graphics/*.bmp` (their redrawn scene labels), `menu.act`.
 - Project scope: REDRAW GRAPHICS TEXT (titles, menus, banners, scene labels, credits) that v0.3 left in Japanese.
 - Glossary: `glossary.md`. RE notes: `docs/re/README.md`. Decisions: `docs/decisions.md`. Fonts/licences: `docs/fonts.md`. Status: `docs/status.md`.
+- Every text target in one place: `docs/text-index.tsv` (view: `docs/text-index.md`); `python3 -X utf8 tools/textindex.py --check` cross-checks it against the shipped `patches/gfx_*.tsv` stages (pytest-gated). Add a row when a probe finds art; add a row when you ship a stage.
 
 ## Rulings
 - Edit source files only with the file-edit tool; scripts here read/analyse, never sed/heredoc rewrites.

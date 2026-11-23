@@ -1,0 +1,90 @@
+# Text index
+
+Every piece of text in the patch in one place. Source of truth: `docs/text-index.tsv`, cross-checked against the shipped patch stages by `tools/textindex.py` (run from `tools/check.py`'s pytest suite).
+`RANGES` are ROM offsets in the post-text image; `*` means the whole write-set of `STAGE`. Notes are in the TSV only (`tools/textindex.py --dump ID`).
+
+## painted (36)
+
+ID | SCREEN | KIND | ENCODING | JP | EN | PALETTE | BOX | STAGE | RANGES | STATUS
+--- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
+gfx.archive.records | archive panel | BG tile art | 4bpp run, 32x16 label | 対局記録 | RECORDS | OBJ bank: 7/6 white, 4 grey | archive title slot | patches/gfx_labels.tsv | 0x4FEC74+0x200 | painted
+gfx.archive.buttons | archive panel | BG tile art | 4bpp runs, 32x16 labels | 個別データ / 棋譜 / 終了 | DETAILS / GAMES / END | OBJ bank: 7/6 white | archive button row | patches/gfx_labels.tsv | 0x4FF6B4+0x200,0x4FF8CC+0x100,0x4FF9E4+0x100 | painted
+gfx.options.labels | options screen | BG tile art | 4bpp, 119 BG cells | 名前変更 / バックアップ初期化 / 終了 | RENAME / ERASE DATA / END | 1,2,3 outline; 4,5 AA; 6,7 body | 0x3C2044-0x3C2F84 | patches/gfx_labels.tsv | 0x3C2064+0xF40 | painted
+gfx.namebuttons | name-entry screen | OBJ labels | 4bpp 8x8 tiles | 平仮名 / 片仮名 / 英数字 / 決定 | HIRA KANA / KATA KANA / A-Z 0-9 / OK | body 7, bg 0 | (114,144)-(235,156) | patches/gfx_namebuttons.tsv | * | painted
+gfx.tabs | in-match SELECT bar | OBJ labels | 4bpp chunky (low nibble = left pixel), 4 tiles per 16x16 label | パス / 終局 / 投了 / 中断 / 待った / 初手 | PASS / END GAME / GIVE UP / PAUSE / UNDO / SET UP | ink 7 | (64,61) 16x16 cells | patches/gfx_tabs.tsv | 0x4F597D+0x83,0x4F5A00+0x80,0x4F5A80+0x80,0x4F5B00+0x80,0x4F5B80+0x80,0x4F5C00+0x80 | painted
+gfx.barwords | in-match SELECT bar | OBJ strips | 4bpp 0x380 B baked strips | パス / 終局 / 投了 / 中断 / 待った / 初手 | PASS / END / RESIGN / PAUSE / UNDO / FIRST | ink 7 | (64,61) 112x16 canvas | patches/gfx_barwords.tsv | 0x4F5D4C+0x1500 | painted
+gfx.bubble.pass | in-match bubble | HG\x05 record payload | 4bpp sentence strip | 1回 パスします | I WILL PASS THIS TURN. | body 15, stroke 1 | ink box (10,8,74,34) | patches/gfx_bubbles.tsv | 0x4F7284+0x900 | painted
+gfx.bubble.resign | in-match bubble | HG\x05 record payload | 4bpp sentence strip | 投了します | I RESIGN. | body 15, stroke 1 | ink box (3,10,82,22) | patches/gfx_bubbles.tsv | 0x4F7BB4+0x6A0 | painted
+gfx.bubble.pause | in-match bubble | HG\x05 record payload | 4bpp sentence strip | 対局を 中断します | PAUSING THE GAME. | body 15, stroke 1 | ink box (8,10,76,36) | patches/gfx_bubbles.tsv | 0x4F828C+0x900 | painted
+gfx.bubble.confirm | in-match bubble | HG\x05 record payload | 4bpp sentence strip | 終局しても良いか 相手に確認します | I WILL CONFIRM WITH YOUR OPPONENT. | body 15, stroke 1 | ink box (6,9,119,35) | patches/gfx_bubbles.tsv | 0x4F8BB4+0x1080 | painted
+gfx.bubble.takeback | in-match bubble | HG\x05 record payload | 4bpp sentence strip | 前回の自分の手番を 打ち直すことができます | YOU CAN TAKE BACK YOUR LAST MOVE. | body 15, stroke 1 | ink box (5,9,142,35) | patches/gfx_bubbles.tsv | 0x4F9C5C+0x1400 | painted
+gfx.bubble.beginner | in-match bubble | HG\x05 record payload | 4bpp sentence strip | 初心者設定を変更 することができます | YOU CAN CHANGE THE BEGINNER SETTINGS. | body 15, stroke 1 | ink box (6,9,119,35) | patches/gfx_bubbles.tsv | 0x4FB084+0x1080 | painted
+gfx.bubble.unreachable | in-match bubble | HG\x05 record payload | 4bpp sentence strip | 現在このメニューは 使うことができません | THIS MENU CANNOT BE USED RIGHT NOW. | body 15, stroke 1 | ink box (5,10,131,36) | patches/gfx_bubbles.tsv | 0x4FC12C+0x1400 | painted
+gfx.marquee.nameentry | name-entry marquee | OBJ chunks | 4bpp 32x16 chunks, 7 per message | - | ENTER A NAME AND PRESS THE OK BUTTON | ink 1 (OBJ pal 5) | 224x16 canvas | patches/gfx_marquee.tsv | 0x4FD5AC+0x700 | painted
+gfx.marquee.noname | name-entry marquee | OBJ chunks | 4bpp 32x16 chunks, 7 per message | - | NO NAME HAS BEEN ENTERED | ink 9 (OBJ pal 5) | 224x16 canvas | patches/gfx_marquee.tsv | 0x4FDCAC+0x700 | painted
+gfx.rankup.left | rank-up banner | hikago.xml slot rankup1 | rankup1 | chunky 4bpp, row-major 8x8 tiles | rank name | - | 64x64 left block at 0x4FFF04 | patches/gfx_labels.tsv | 0x4FFF04+0x800 | painted
+gfx.rankup.right | rank-up banner | hikago.xml slot rankup2 | rankup2 | chunky 4bpp, row-major 8x8 tiles | rank name | - | 32x64 right cap at 0x4FFB04 | patches/gfx_labels.tsv | 0x4FFB04+0x400 | painted
+gfx.link.setup | match-setup menu | OBJ labels | 4bpp strip runs | 自動 | AUTO | body 7, edge 1 | ink box (1,0,31,15) | patches/gfx_matchlabels.tsv | 0x4EB1EC+0x100 | painted
+gfx.link.setting | match-setup menu | OBJ labels | 4bpp strip runs | 設定 | SETUP | body 7, edge 1 | ink box (0,0,28,15) | patches/gfx_matchlabels.tsv | 0x4EB0EC+0x100 | painted
+gfx.link.fx | match-setup menu | OBJ labels | 4bpp strip runs | 演出 | FX | body 7, edge 1 | ink box (1,1,30,58) | patches/gfx_matchlabels.tsv | 0x4EAABC+0x400 | painted
+gfx.link.board9 | match-setup menu | OBJ labels | 4bpp strip runs | 九 | 9X9 | body 7, edge 1 | ink box (2,2,30,29) | patches/gfx_matchlabels.tsv | 0x4E6A74+0x200 | painted
+gfx.link.boardword | match-setup menu | OBJ labels | 4bpp strip runs | 路盤 | BOARD | body 7, edge 1 | cell moved (207,0)->(170,0) | patches/gfx_matchlabels.tsv | 0x4E6634+0x400 | painted
+gfx.link.black | match-setup menu | OBJ labels | 4bpp strip runs | 黒番 | BLACK | body 7, edge 1 | ink box (2,2,30,62) | patches/gfx_matchlabels.tsv | 0x4E729C+0x400 | painted
+gfx.link.komi55 | match-setup menu | OBJ labels | 4bpp strip runs | 五 | 5.5 | body 7, edge 1 | ink box (1,3,31,28) | patches/gfx_matchlabels.tsv | 0x4EA474+0x200 | painted
+gfx.link.komi | match-setup menu | OBJ labels | 3px FONT3 stretched 2x | 目半 | KOMI | body 7, edge 1 | 16x32 cell | patches/gfx_matchlabels.tsv | 0x4E9CF4+0x100 | painted
+gfx.link.beginner | match-setup menu | OBJ labels | 4bpp strip runs | 初心者 | BEGINNER | body 7, edge 1 | ink box (2,2,62,31) | patches/gfx_matchlabels.tsv | 0x4E96DC+0x300 | painted
+gfx.link.setup2 | match-setup menu | OBJ labels | 4bpp strip runs | 設定 | SETUP | body 7, edge 1 | ink box (0,0,31,15) | patches/gfx_matchlabels.tsv | 0x4E95DC+0x100 | painted
+gfx.link.handicap | match-setup menu | OBJ labels | 4bpp strip runs | 置き石 | HANDICAP | body 7, edge 1 | ink box (0,0,47,15) | patches/gfx_matchlabels.tsv | 0x4E9434+0x180 | painted
+gfx.link.none | match-setup menu | OBJ labels | 4bpp strip runs | 無 | NONE | body 7, edge 1 | ink box (1,2,29,30) | patches/gfx_matchlabels.tsv | 0x4E9234+0x200 | painted
+gfx.link.game | match-setup menu | OBJ labels | 4bpp strip runs | 対局 | GAME | body 7, edge 1 | ink box (0,0,30,15) | patches/gfx_matchlabels.tsv | 0x7EF0A0+0x100 | painted
+gfx.link.start | match-setup menu | OBJ labels | 4bpp strip runs | 開始 | START | body 7, edge 1 | ink box (4,1,60,29) | patches/gfx_matchlabels.tsv | 0x7EF1A0+0x400 | painted
+gfx.link.linksetup | link-cable menu | OBJ labels | 4bpp strip runs | 設定 | SETUP | body 7, edge 1 | ink box (0,0,29,15) | patches/gfx_matchlabels.tsv | 0x4F30BC+0x100 | painted
+gfx.link.link | link-cable menu | OBJ labels | 4bpp strip runs | 通信 | LINK | body 7, edge 1 | ink box (1,0,31,15) | patches/gfx_matchlabels.tsv | 0x4F31BC+0x100 | painted
+gfx.link.connect | link-cable menu | OBJ labels | 4bpp strip runs | 接続 | CONNECT | body 7, edge 1 | ink box (3,1,60,29) | patches/gfx_matchlabels.tsv | 0x4F32D4+0x400 | painted
+gfx.link.returnhome | link-cable menu | OBJ labels | 4bpp strip runs | 自宅へ戻る | RETURN HOME | body 7, edge 1 | ink box (1,0,73,15) | patches/gfx_matchlabels.tsv | 0x4F36FC+0x280 | painted
+gfx.obj.board | match-setup menu | OBJ placement record | u16 x,y pair inside a used-OBJ record | - | - | - | cell (207,0)->(170,0) | patches/gfx_matchlabels.tsv | 0x2C984C+0x4 | painted
+
+## shipped (4)
+
+ID | SCREEN | KIND | ENCODING | JP | EN | PALETTE | BOX | STAGE | RANGES | STATUS
+--- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
+text.script | all screens | engine | shift_jis, 4-byte GBA pointers | every script/HUD string | see text/script.tsv | n/a | - | text/script.tsv | file:text/script.tsv | shipped
+text.leftovers | HUD, gallery, menu, tsumego | engine | shift_jis | second-set JP strings | see text/untranslated.tsv | n/a | - | text/untranslated.tsv | file:text/untranslated.tsv | shipped
+text.upstream | all screens | engine | upstream v0.3 BPS | - | - | n/a | - | patches/hikago_v0.3_text.bps | file:docs/re/hikago/hikago.xml | shipped
+gfx.banners.v03 | mode/location banners (23 labels) | BG tile art shipped by the upstream patch | 4bpp | - | English already in the v0.3 BPS | - | 0x7E8948-0x7EE988 | patches/hikago_v0.3_text.bps | file:docs/re/hikago/graphics/ | shipped
+
+## open (6)
+
+ID | SCREEN | KIND | ENCODING | JP | EN | PALETTE | BOX | STAGE | RANGES | STATUS
+--- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
+gfx.match.sizes | match-setup board sizes | (unreached) OBJ labels | 4bpp strip runs | 三 / 十 | - | - | - | - | 0x4E6C74+0x200,0x4E6E74+0x400 | open
+gfx.match.komi | match-setup komi values | (unreached) OBJ labels | 32 px digit family | 五目半 etc | - | - | - | - | 0x4E9A74+0x280,0x4E9DF4+0x680 | open
+gfx.hud.tsumoji | in-match top-right plate | unknown | unknown | 対局 | - | - | (196,4)-(235,31) | - | - | open
+gfx.linkmsg | link-cable dialog message | plate + glyph tile atlas | 4bpp tiles copied verbatim to VRAM 0x80EC (OBJ indices 1031+ via 1D-mapping wrap) | three lines of kana system message | - | - | (32,40)-(208,104) | - | 0x3C2FA4+0x185C | open
+gfx.linkname.plate | name plate on the link menu | runtime text | BG layer (codec unresolved) | kana name | - | - | (32,40)-(208,104) | - | - | open
+gfx.rank.letters | gallery Rank plate | OBJ tile art inside a shared plate tileset | 4bpp interleaved with illustration tiles | Rank (Latin already) | - | - | - | - | 0x06A400+0x800 | open
+
+## dead (1)
+
+ID | SCREEN | KIND | ENCODING | JP | EN | PALETTE | BOX | STAGE | RANGES | STATUS
+--- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
+gfx.match.deadtwins | match-setup menu | (dead) duplicate label runs | 4bpp strip runs | - | - | - | - | - | 0x4E7E9C+0x1368 | dead
+
+## kept-jp (1)
+
+ID | SCREEN | KIND | ENCODING | JP | EN | PALETTE | BOX | STAGE | RANGES | STATUS
+--- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
+gfx.scene.signage | tatami room, club room | prop/background art | BG tiles | 掛け軸 scroll, 将棋部 banner, blackboard | KEPT Japanese | - | - | - | - | kept-jp
+
+## out-of-scope (1)
+
+ID | SCREEN | KIND | ENCODING | JP | EN | PALETTE | BOX | STAGE | RANGES | STATUS
+--- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
+gfx.hud.namelabel | in-match right panel top | engine name record under OBJ priority 3 | shift_jis name record | 藤崎あかり | Akari (text/script.tsv row 53, pointer 0x67888) | - | 5 OBJ cells x193-225 y71 | - | - | out-of-scope
+
+## nothing (1)
+
+ID | SCREEN | KIND | ENCODING | JP | EN | PALETTE | BOX | STAGE | RANGES | STATUS
+--- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
+gfx.hub.pseudotext | room hub monitor | decorative pseudo-text | 3-4 px pseudo-glyphs | - | nothing to paint | - | - | - | - | nothing
+
