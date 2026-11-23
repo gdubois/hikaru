@@ -602,15 +602,13 @@ Six 16x16 labels, one 0x80 ROM block each, read **directly** (no atlas/type-02 r
   text path: find where these runtime strings come from (`パスします`, `1回`, `１回` have zero
   SJIS hits in the ROM, `します` has 87 hits and they are all story dialogue) plus the
   atlas glyph index. That one task covers the bar word *and* the bubble.
-- The strings region is framed by `HG\x05\0` records whose boundaries line up with the art:
-  the record at `0x4F593C` ends exactly where the next starts (`0x4F5C7C`), spanning
-  `0x4F5940-0x4F5C7B` = strip plate + the six 0x80 tab blocks; the record at `0x4F5C7C`
-  covers the glyph atlas. `HG\x05` headers recur every ~0xD0-0x500 across
-  `0x4EE7D4-0x4FFAE4`; the u16s at +4 are not width/height for this type. Observed header
-  (`48 47 05 00 | u16 02-08 | 04 CD | 3 bytes | u8 u8 | CD CD | 00 00 00 00`): the u8 pair
-  at +11/+12 looks like tile width/height (e.g. `0x4EEAFC` = `04 08`, size `0x450` =
-  16 + 32 tiles + 64 spare), `CD` looks like a fill/marker byte, and record size never
-  appears as a field — records are contiguous, so length comes from the next header.
+- `HG\x05\0` is a **4-byte tag; the data starts immediately after it**. Verified on the tab
+  record: `0x4F593C + 4 + 0x340 = 0x4F5C7C`, the next tag, and `0x340` is exactly the strip
+  plate (`0x40`) plus the six `0x80` tab blocks. The bytes that read like header fields in
+  an earlier note (`04 CD`, the trailing `CD CD`, the "u8 pair = tile w/h") are plate
+  pixels. No length field: a record ends where the next tag starts (~0xD0-0x500 apart
+  across `0x4EE7D4-0x4FFAE4`). The glyph atlas is the record at `0x4F5C7C`; how a runtime
+  string picks its glyph tiles is still uncracked, and that is the task.
 - Top-right 対局 column (x196-235, y4-31): not the tab family, not pass 4's `0x4F0934`, and
   nothing in `0x4EE000-0x4F5900` or `0x4F6100-0x4F7B00` maps there. `tools/p14_layermap.py`
   (cold-boot, one BG enabled, 8 px cell -> VRAM tile -> ROM grep) returns only map-region
@@ -620,3 +618,16 @@ Six 16x16 labels, one 0x80 ROM block each, read **directly** (no atlas/type-02 r
   8 px tile = a rotated/scaled BG0 plane). The label's own art is still unfound; the
   rotated-plane sweep below `0x4DE000` was abandoned at ~120 s/window under emulator
   contention.
+  A fine sweep confirms the range is dead at this frame: `--from 0x4EE000 --to 0x4F5900
+  --step 0x20` (608 windows, ~4-8 s each under contention, cut off at 1500 s) changed **no
+  window** - that 30 KB is unloaded at f13800, so do not re-sweep it.
+
+## Name-entry prompt (pass 16, open)
+- 「名前を入力し、決定ボタンを押して」 (about x43-230, y42-56) is still Japanese in the
+  shipped build: the base-JP and English shots of `tools/routes/main.txt` at f5790 are
+  byte-identical, so no stage of our patch touches it. `p14_layermap.py --band 44,44,180,12`
+  matches nothing on BG0/BG3 and only 9-10 bit coincidences on BG1/BG2, and no OAM entry
+  covers the band - but the same probe fails to match the *kana grid* below it, which is
+  certainly tiles, so the layer-map method (or the band) is wrong for this screen and the
+  "composited, not paintable" conclusion is **unconfirmed**. Re-map the name-entry layers
+  before planning a repaint. Found by `tools/qa_shots.py`, the drawn-text battery.

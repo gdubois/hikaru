@@ -69,7 +69,7 @@ for off, ln, val in offs:
                     "--route", "tools/routes/freeplay.txt", "--frames", "13810",
                     "--shot", "13800", "--shot-out", "work/gfx/where"],
                    check=True, capture_output=True)
-    _, _, cur = read_png("work/gfx/where/f013800.png")
+    _, _, cur = read_png("work/gfx/where/tmp_where_gba_f013800.png")
     pts = [(x, y) for y in range(H) for x in range(W)
            if cur[(y * W + x) * 3:(y * W + x) * 3 + 3] != ref[(y * W + x) * 3:(y * W + x) * 3 + 3]]
     xs, ys = [p[0] for p in pts], [p[1] for p in pts]

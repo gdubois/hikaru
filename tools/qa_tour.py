@@ -3,22 +3,25 @@
 one contact sheet per screen for the visual-QA reviewers (qa_gate.py).
 
     python3 tools/qa_tour.py [--rom "build/Hikaru no Go (English).gba"] [--out work/qa/tour]
-    python3 tools/qa_tour.py --rom "rom/Hikaru no Go (Japan).gba" --out work/qa/tour_jp   # reference
+    python3 tools/qa_tour.py --rom "rom/Hikaru no Go (Japan).gba" --out work/qa/tour_jp
 
 Shot frames are the ones documented in docs/re/graphics.md for each screen; routes that
-stale-land on another screen are recorded as shots, so a human (or reviewer) sees it.
-Run with LD_PRELOAD=tools/mgba-build/mgba-shim.so.
+stale-land on another screen still produce shots, so a reviewer sees it. Run with
+LD_PRELOAD=tools/mgba-build/mgba-shim.so.
 """
+from __future__ import annotations
+
 import argparse
 import os
 import subprocess
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from mgba_run import capture, plan_of  # noqa: E402
+from skill import SKILL  # noqa: E402
+from mgba_run import Session, plan_of  # noqa: E402
 
-# screen -> (route, [shot frames])
-SCREENS = {
+# screen -> (route file or save_states/*.ss0, [shot frames])
+SCREENS: dict[str, tuple[str, list[int]]] = {
     "title": ("tools/routes/title.txt", [900, 1200]),
     "modes": ("tools/routes/modes.txt", [9900]),
     "hub": ("tools/routes/hub_desk.txt", [4500, 6000]),
@@ -30,31 +33,64 @@ SCREENS = {
     "archive": ("tools/routes/archive.txt", [8300, 9500]),
 }
 
+Sheet = tuple[str, str, list[int]]  # name, route, shot frames
 
-def main():
+
+def tour(only: list[str] | None = None) -> list[Sheet]:
+    """Route/shot plan for the tour, restricted to the names in ONLY if given.
+
+    Args:
+        only: screen names to keep, or None for every screen in SCREENS.
+
+    Returns:
+        (name, route path, shot frames) for each screen to shoot.
+
+    Raises:
+        ValueError: if ONLY names a screen that is not in SCREENS.
+    """
+    if only is None:
+        return [(name, route, shots) for name, (route, shots) in SCREENS.items()]
+    unknown = sorted(set(only) - set(SCREENS))
+    if unknown:
+        raise ValueError(f"unknown screen(s): {', '.join(unknown)}")
+    return [(name, SCREENS[name][0], SCREENS[name][1]) for name in only]
+
+
+def sheet(directory: str) -> subprocess.CompletedProcess[str]:
+    """Contact-sheet every PNG in DIRECTORY into DIRECTORY/sheet.png."""
+    return subprocess.run(
+        [sys.executable, os.path.join(SKILL, "scripts", "sheet.py"),
+         directory, "--out", os.path.join(directory, "sheet.png"), "--div", "1"],
+        capture_output=True, text=True, check=False)
+
+
+def main() -> int:
+    """Shoot every tour screen and build its contact sheet."""
     ap = argparse.ArgumentParser()
     ap.add_argument("--rom", default="build/Hikaru no Go (English).gba")
     ap.add_argument("--out", default="work/qa/tour")
     ap.add_argument("--only", help="comma list of screen names")
-    a = ap.parse_args()
-    want = set(a.only.split(",")) if a.only else None
-
-    for name, (route, shots) in SCREENS.items():
-        if want and name not in want:
-            continue
-        plan = plan_of(route)
-        d = os.path.join(a.out, name)
-        os.makedirs(d, exist_ok=True)
-        for f in shots:
-            img = capture(a.rom, f, plan, f)
-            img.save(os.path.join(d, "f%06d.png" % f))
-        sheet = os.path.join(d, "sheet.png")
-        r = subprocess.run([sys.executable, ".agents/skills/translate-retro-game/scripts/"
-                            "sheet.py", d, "--out", sheet, "--div", "1"],
-                           capture_output=True, text=True)
-        print("%-12s %s %s" % (name, " ".join("f%d" % f for f in shots),
-                               r.stdout.strip() or r.stderr.strip()), flush=True)
+    args = ap.parse_args()
+    failed = False
+    for name, source, shots in tour(args.only.split(",") if args.only else None):
+        out = os.path.join(args.out, name)
+        os.makedirs(out, exist_ok=True)
+        # routes are cold boots and prove the patched art; .ss0 states warp past
+        # screens no key route reaches (frames then count from the state load)
+        if source.endswith(".ss0"):
+            run = Session(args.rom, [(max(shots), "-")], source)
+        else:
+            run = Session(args.rom, plan_of(source))
+        for shot in run.run(shots):
+            shot.image.save(os.path.join(out, f"f{shot.number:06d}.png"))
+        done = sheet(out)
+        print(f"{name:<12} {' '.join(f'f{f}' for f in shots)} "
+              f"{done.stdout.strip() or done.stderr.strip()}", flush=True)
+        if done.returncode:
+            print(f"{name}: sheet.py failed", file=sys.stderr)
+            failed = True
+    return 1 if failed else 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

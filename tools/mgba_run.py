@@ -11,10 +11,13 @@ whole route in ~2 s and lets Python read RAM/ROM directly.
 Set LD_PRELOAD to tools/mgba-build/mgba-shim.so (stubs for the eReader symbols
 libmgba drops when it is built without PNG).
 """
+from __future__ import annotations
 import argparse
 import glob
 import os
 import sys
+from collections.abc import Iterator, Sequence
+from typing import NamedTuple
 
 TOOLS = os.path.dirname(os.path.abspath(__file__))
 BUILD = os.path.join(TOOLS, "mgba-build")
@@ -25,6 +28,8 @@ from mgba import log as _log  # noqa: E402
 import mgba.image  # noqa: E402
 
 import mgba.core  # noqa: E402
+
+from PIL import Image
 
 _log.silence()  # the HLE BIOS logs one line per SWI; 8000 lines per run
 from mgba._pylib import ffi  # noqa: E402
@@ -41,8 +46,9 @@ REGS = [0x00, 0x08, 0x0A, 0x0C, 0x0E, 0x10, 0x12, 0x14, 0x16, 0x18, 0x1A, 0x1C, 
 
 
 def ppu(core, frame):
+    """Print the PPU registers at FRAME (DISPCNT, BGCNTs, windows, blend, keys)."""
     io = core.memory.io.u16
-    print("f=%-5d " % frame + " ".join("%02X:%04X" % (r, io[r]) for r in REGS))
+    print(f"f={frame:<5} " + " ".join(f"{r:02X}:{io[r]:04X}" for r in REGS))
 
 
 def plan_of(path):
@@ -55,30 +61,96 @@ def plan_of(path):
     return out
 
 
-def capture(rom, frames, plan, shot):
-    """Cold-boot ROM, run PLAN, return frame SHOT as a PIL RGB image."""
-    core = mgba.core.load_path(rom)
-    if core is None:
-        raise RuntimeError("mGBA could not load %s" % rom)
-    fb = mgba.image.Image(*core.desired_video_dimensions())
-    core.set_video_buffer(fb)
-    core.reset()  # the software renderer binds to the core at reset
-    n = 0
-    for span, keys in plan:
+class Frame(NamedTuple):
+    """One captured frame: the screenshot plus the memory read with it."""
+
+    number: int
+    image: Image.Image
+    memory: dict[str, bytes]
+
+
+class Session:
+    """One cold boot of a ROM, driven by a key route, screenshotted on demand.
+
+    Cold boot is the reliable view for ROM-edit experiments: the game stages code and
+    art into RAM at boot, so a save-state run can hide gfx edits (docs/re/graphics.md).
+    Save states are the other direction: STATE warps straight into a mid-game screen no
+    key route reaches (save_states/*.ss0), and frames then count from the state load.
+    """
+
+    def __init__(self, rom: str, plan: Sequence[tuple[int, str]],
+                 state: str | None = None) -> None:
+        """Load ROM with route PLAN; STATE is an mGBA .ss0 to warp into, if given.
+
+        Raises:
+            RuntimeError: if mGBA cannot load the ROM.
+        """
+        self.core = mgba.core.load_path(rom)
+        if self.core is None:
+            raise RuntimeError(f"mGBA could not load {rom}")
+        self.plan = list(plan)
+        self.state = state
+
+    def run(self, shots: Sequence[int], regions: Sequence[str] = (),
+            stop: int | None = None) -> Iterator[Frame]:
+        """Yield each frame in SHOTS after PLAN, with whole REGIONS read alongside.
+
+        Args:
+            shots: frame numbers to screenshot, counted from the boot or state load.
+            regions: mGBA memory region names (vram, palette, oam, wram, iwram).
+            stop: cap on frames run; the route's own spans bound the run if None.
+
+        Yields:
+            Frame for every requested shot, in increasing frame order.
+        """
+        left = sorted(set(shots))
+        fb = mgba.image.Image(*self.core.desired_video_dimensions())
+        self.core.set_video_buffer(fb)
+        self.core.reset()  # the software renderer binds to the core at reset
+        if self.state:
+            with open(self.state, "rb") as handle:
+                if not self.core.load_raw_state(handle.read()):
+                    raise RuntimeError(f"{self.state} is not an mGBA state for this ROM")
+        frame = 0
+        for span, keys in self.plan:
+            mask = self.mask(keys)
+            for _ in range(span):
+                if stop is not None and frame >= stop:
+                    return
+                self.core.set_keys(raw=mask)
+                self.core.run_frame()
+                frame += 1
+                if frame in left:
+                    left.remove(frame)
+                    yield Frame(frame, fb.to_pil().convert("RGB"), self.memory(regions))
+                    if not left:
+                        return
+            self.core.set_keys(raw=0)
+
+    def memory(self, regions: Sequence[str]) -> dict[str, bytes]:
+        """Read whole memory regions (vram, palette, oam, wram, iwram) by name."""
+        return {name: bytes(bytearray(getattr(self.core.memory, name).u8[0:]))
+                for name in regions}
+
+    def save_state(self, path: str) -> None:
+        """Write the current core state; Session(..., state=PATH) warps back into it.
+
+        States freeze RAM, not the ROM: regenerate them after any code, font or gfx
+        edit, or they replay the old build's memory against the new ROM.
+        """
+        state = self.core.save_raw_state()
+        if state is None:
+            raise RuntimeError("mGBA could not save a state for this core")
+        with open(path, "wb") as handle:
+            handle.write(bytes(state))
+
+    def mask(self, keys: str) -> int:
+        """Route key names ("a|start") -> mGBA key bitmask ("-" and unknown = none)."""
         mask = 0
-        for k in keys.split("|"):
-            if k in KEYS:
-                mask |= 1 << getattr(core, KEYS[k])  # KEY_* are bit indices
-        for _ in range(min(span, frames - n)):
-            core.set_keys(raw=mask)
-            core.run_frame()
-            n += 1
-            if n == shot:
-                break
-        core.set_keys(raw=0)
-        if n >= shot:
-            break
-    return fb.to_pil().convert("RGB")
+        for key in keys.split("|"):
+            if key in KEYS:
+                mask |= 1 << getattr(self.core, KEYS[key])  # KEY_* are bit indices
+        return mask
 
 
 def main():
@@ -130,7 +202,8 @@ def main():
         if frame in probes:
             ppu(core, frame)
         if frame in shots:
-            p = os.path.join(a.shot_out, "f%06d.png" % frame)
+            tag = "".join(c if c.isalnum() else "_" for c in os.path.basename(a.rom))
+            p = os.path.join(a.shot_out, "%s_f%06d.png" % (tag, frame))
             fb.to_pil().convert("RGB").save(p)
             print("shot f=%d -> %s" % (frame, p))
         if sig and sig in vbuf[:]:

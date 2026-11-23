@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Repo check: tests + text/graphic lint. Runs from anywhere; used by tools/hooks/pre-commit."""
+"""Repo check: the pytest suite, which carries the text/graphic table lints.
+Runs from anywhere; used by tools/hooks/pre-commit."""
 import subprocess, sys, os
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
