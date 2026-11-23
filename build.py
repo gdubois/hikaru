@@ -23,6 +23,8 @@ subprocess.run([sys.executable, "tools/text2.py", "insert", OUT, "text/script.ts
 # Regenerate with tools/p6_labels.py and tools/p12_labelpaint.py (docs/re/graphics.md);
 # offsets are post-patch, so the drift assert below catches base-ROM changes.
 rom = bytearray(open(OUT, "rb").read())
+text_only = bytes(rom)   # pre-gfx image, for the write-range gate
+allowed = bytearray(len(rom))
 
 
 def apply_tsv(path):
@@ -33,11 +35,16 @@ def apply_tsv(path):
         off, old, new = int(off), bytes.fromhex(old), bytes.fromhex(new)
         assert rom[off:off + len(old)] == old, f"gfx label drift at {off:#x}"
         rom[off:off + len(new)] = new
+        allowed[off:off + len(new)] = b"\1" * len(new)
 
 
 for stage in ("patches/gfx_labels.tsv", "patches/gfx_namebuttons.tsv",
               "patches/gfx_tabs.tsv"):
     apply_tsv(stage)
+# Every byte the gfx stages changed must sit inside a declared run: this catches a
+# row whose offset is wrong but whose old bytes happen to match somewhere else.
+for off, (a, b) in enumerate(zip(text_only, rom)):
+    assert a == b or allowed[off], "gfx write outside declared runs at 0x%X" % off
 open(OUT, "wb").write(rom)
 
 sha = hashlib.sha1(open(OUT, "rb").read()).hexdigest()
