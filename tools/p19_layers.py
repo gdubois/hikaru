@@ -28,7 +28,8 @@ r = core._native.video.renderer
 
 
 def to(frame):
-    f = 0
+    core.reset()                      # replay from a cold core; a partial replay
+    f = 0                             # would keep pressing into a live screen
     for span, ks in R.plan_of(a.route):
         m = 0
         for k in ks.split("|"):
@@ -37,7 +38,7 @@ def to(frame):
         while span and f < frame:
             core.set_keys(raw=m)
             core.run_frame()
-            f += 1
+            f, span = f + 1, span - 1
         core.set_keys(raw=0)
     while f < frame:
         core.set_keys(raw=0)

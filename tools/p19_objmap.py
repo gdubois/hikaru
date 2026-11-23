@@ -51,13 +51,8 @@ def decode(i):
     """(x, y, w, h, bpp, bank, prio, tile, [vram offsets]) for OAM entry i."""
     a0, a1, a2 = (int.from_bytes(oam[i * 8 + j * 2:i * 8 + j * 2 + 2], "little")
                   for j in (0, 1, 2))
-    size = (a0 >> 14) & 3
-    wide = (a1 >> 13) & 1
-    w = h = 8 << size
-    if size:
-        w *= 1 + wide
-    elif wide:
-        w = 16
+    h = 8 << ((a0 >> 14) & 3)          # 2D size codes live in attr0 (height) and attr1 (width)
+    w = 8 << ((a1 >> 14) & 3)          # attr1 bit13 is the rotation double-size bit: unused here
     bpp8 = (a1 >> 12) & 1
     step = 0x40 if bpp8 else 0x20
     tile = a2 & 0x3FF
@@ -108,7 +103,7 @@ for i in range(128):
                     idx = blk[py * 8 + px]
                 else:
                     idx = blk[py * 4 + px // 2] >> (4 * (px & 1)) & 15
-                if idx:
+                if idx and 0 <= ox + px < 240 and 0 <= oy + py < 160:
                     layer.putpixel((ox + px, oy + py), (*rgb(bank, idx), 255))
     cells.append((x, y, w, h, i))
 

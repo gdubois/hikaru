@@ -1,0 +1,118 @@
+# Multiplayer + match-setup screens (pass 19, 2026-11-23, agent `RouteMP`)
+
+Both screens are reachable cold from the title, no hardware link needed.
+
+| screen | route | stable frame | shot |
+|---|---|---|---|
+| 通信設定 (link-cable menu) | `tools/routes/multiplayer.txt` | up from f7150, holds indefinitely; shot at **f7970** | `work/gfx/p19/mp/Hikaru_no_Go__English__gba_f007970.png` (3x: `work/gfx/p19/mp/shot7970_3x.png`) |
+| 対局設定 (match setup: board / komi / strength) | `tools/routes/match_setup.txt` | up from f10600, stable through f12000; shot at **f11200** | `work/gfx/p19/ms/Hikaru_no_Go__English__gba_f011200.png` (3x: `work/gfx/p19/ms/shot11200_3x.png`) |
+
+Reproduce:
+
+```
+python3 tools/mgba_run.py "build/Hikaru no Go (English).gba" --frames 7970 \
+    --route tools/routes/multiplayer.txt --shot 7970 --shot-out work/gfx/p19/mp
+python3 tools/mgba_run.py "build/Hikaru no Go (English).gba" --frames 11200 \
+    --route tools/routes/match_setup.txt --shot 11200 --shot-out work/gfx/p19/ms
+```
+
+The link menu enters with no partner: it shows the "check the cable" dialog, so every
+drawn label on it is probeable solo. The match-setup screen is the free-play path
+(hub → go salon → Ishikawa → opponent card → "Akari-chan?" → send-off); the setup
+screen itself shows no visible reaction to A (the buttons need the d-pad).
+
+Layer state at the shot frames (`tools/p19_layers.py`, dumps under
+`work/gfx/p19/{mp,ms}/layf_*.png`):
+
+* 通信設定 `DISPCNT=1740` → BG0+BG1+BG2 + OBJ (1D mapping). Metal grid + purple panels
+  = BG; all readable JP words = OBJ tiles.
+* 対局設定 `DISPCNT=1140` → BG0+BG2 + OBJ. Same split.
+
+Every ROM run below was found by OAM decode (`tools/p16_objmap.py` /
+`tools/p19_objmap.py`, dumps `oam7970.bin`, `oam11200.bin`) then confirmed live by
+`tools/mgba_sweep.py --step 0x20 --set 0xFF` (per-window bboxes in
+`work/gfx/p19/{mp,ms}/sw_*.txt`). Encoding is the archive-family one already documented
+in `docs/re/graphics.md`: 4 bpp chunky, 8x8 tiles, 32 B/tile, low nibble = left pixel,
+index 0 transparent, ink ramp 1..7, blocks DMA'd into OBJ VRAM verbatim (no LZ77).
+OBJ palette bank: 2 for both screens' menu text (3 for the dot/star icons, 1 for the
+name-plate star, 0 for the blank text slots).
+
+Tile order is written as *measured from the sweep* (cols x rows of the tile grid that the
+run actually paints, row-major, left-to-right, top-to-bottom). Caveat: `p16_objmap`'s
+size decode is unreliable for non-square OBJ entries here — it under-reports the drawn
+box of several glyphs (e.g. 「初」 prints 32x8 but paints 32x32, 「目半」 prints 32x32 but
+paints 16x32). Tile counts / grids below come from the sweep, not from the attr bits.
+
+## 通信設定 (link-cable menu), f7970
+
+Label boxes are screen pixels `(x, y, w, h)`.
+
+| JP label | screen box | OBJ entry (VRAM window) | ROM base + size | tile order | in-place repaint |
+|---|---|---|---|---|---|
+| 設定 (title, right half) | (200,4,32,16) | #0 @ 0x10C00-0x10CFF | **0x4F30BC +0x100** | 4x2 (8 tiles) | yes |
+| 通信 (title, left half) | (168,4,32,16) | #1 @ 0x10D00-0x10DFF | **0x4F31BC +0x100** | 4x2 (8) | yes |
+| 接続 (menu row, big) | (20,104,64,32) | #2 @ 0x10400-0x107FF | **0x4F32D4 +0x400** | 8x4 (32) | yes |
+| 自宅へ戻る (whole line, one run stored right-to-left) | (20,136,80,16) | #5 @ 0x10980, #4 @ 0x10880, #3 @ 0x10800 | **0x4F36FC +0x280** contiguous: 0x4F36FC+0x80 = る (16x16), 0x4F377C+0x100 = へ戻 (32x16, 4x2), 0x4F387C+0x100 = 自宅 (32x16, 4x2) | per word 4x2; words in ROM order る→へ戻→自宅 | yes |
+| 「Rank」 (already Latin, name plate) | 4 letters (18,25,8,16) (26,26,8,16) (34,26,8,16) (42,26,8,16) | #54-#57 (8x32) @ 0x12B80/0x12BC0/0x12C00/0x12C40 | **0x06A3FC +0x40**, **0x06A7BC +0x40**, **0x06AAFC +0x40**, **0x06AA3C +0x40** (2 tiles each, non-contiguous, from the 0x06A400-0x06AC00 plate sheet) | each letter 1x2 | yes, but 8 px-wide cells only |
+| ★ rank star | (82,25,8,8) | #29 @ 0x10080 | **0x50138C +0x40** (identical bytes at 0x501974 are inert) | 2x1 | art, not text |
+| name kana (「ああ」 placeholder) | (26,9,24,8) | #6/#7 @ 0x12000/0x12080 | no verbatim per-screen run; atlas tiles 0x93304 family (sweep 0x93300-0x93360 repaints exactly this box) | — | **no** — engine (atlas) work |
+| cyan dialog 「通信を開始します / ケーブルが正しく接続されているか確認してください」 | ~(30,58,186,48) | no OBJ covers it; the 16x8 slots #10-#25 over the panel (y105-113, y137-145) hold **all-zero tiles** | not tile art: sweeping the 0x93300-0x93420 atlas on this route changes 0 px; BG0/BG1/BG2 are live at this frame | — | **no** — BG text engine |
+| cursor ball (yellow) | (2,112,8,8) | #51 @ 0x15C00 | 0x4E1FB4 +0x80 | 2x1 | icon |
+| purple panel + metal grid | whole screen | BG0/BG1/BG2 | not OBJ | — | BG chrome |
+
+Label sheets: `work/gfx/p19/mp/labels_mp.png`; per-label crops `work/gfx/p19/mp/g_通信設定.png`,
+`g_接続.png`, `g_自宅へ戻る.png`, `g_card.png`; OBJ-only renders `mp_objs2x.png`, `mp7970_objs2x.png`.
+Sweep logs: `sw_E1.txt` (title words), `sw_E2.txt` (接続), `sw_F.txt` (自宅へ戻る),
+`sw_G/H/I.txt` (star, cursor, atlas name), `sw_N5.txt`, `sw_S2-S4.txt` (Rank letters;
+0x44D9D4 candidate is inert).
+
+## 対局設定 (match setup), f11200
+
+| JP label | screen box | OBJ entry (VRAM window) | ROM base + size | tile order | in-place repaint |
+|---|---|---|---|---|---|
+| 自動 | (2,4,32,16) | #18 @ 0x11600-0x116FF | **0x4EB1EC +0x100** | 4x2 | yes |
+| 設定 | (34,4,32,16) | #17 @ 0x11500-0x115FF | **0x4EB0EC +0x100** | 4x2 | yes |
+| OFF | (70,4,32,16) | #16 @ 0x11400-0x114FF | **0x4EB2EC +0x100** (byte-identical copies at 0x4EAEB8 and 0x4EF7A4 are inert: swept, 0 px) | 4x2 | yes |
+| ON | (32,42,32,16) | #14 @ 0x13400-0x134FF | **0x4EA9BC +0x100** (8bpp-atlas lookalikes at 0x7F0DC8 inert) | 4x2 | yes |
+| 演出 | (0,26,32,64) | #15 @ 0x13500-0x138FF | **0x4EAABC +0x400** | 4x8 (32) | yes |
+| 九路盤 (top-right column; object extends off-screen, only x207-239 visible) | (207,0,32,64) | #0 @ 0x10000-0x103FF | **0x4E6634 +0x400** | 4x8 (32) | yes |
+| 黒番 (lower-right column) | (192,62,32,64) | #3 @ 0x12800-0x12BFF | **0x4E729C +0x400** | 4x8 (32) | yes |
+| 五 (komi, big) | (24,92,32,32) | #12 @ 0x11080-0x110FF | **0x4EA474 +0x200** (the first VRAM cell's bytes also sit at 0x4E857C / 0x4E8C84 / 0x4E9B6C — all inert when painted) | 4x4 (16) | yes |
+| 目半 (komi, small, stacked) | (56,108,16,32) | #13 @ 0x11280-0x11460 | **0x4E9CF4 +0x100** (the 4 slots whose bytes match 0x727D60 are inert) | 2x4 (8) | yes |
+| 初 (big) | (2,126,32,32) | #10 @ 0x10D80-0x10DFF | **0x4E97DC +0x200** | 4x4 (16) | yes |
+| 心者 | (34,142,32,16) | #9 @ 0x10C80-0x10D7F | **0x4E96DC +0x100** | 4x2 | yes |
+| 設定 (bottom row) | (66,142,32,16) | #8 @ 0x10B80-0x10C7F | **0x4E95DC +0x100** (some tile bytes duplicated at 0x4F27EC/0x4F286C/0x4F313C — those belong to the link-menu family) | 4x2 | yes |
+| 置 | (156,142,16,16) | #7 @ 0x10B00-0x10B3F | **0x4E9534 +0x80** (identical bytes at 0x4E8104 inert) | 2x1 | yes |
+| き | (172,142,16,16) | #6 @ 0x10A80-0x10ABF | **0x4E94B4 +0x80** | 2x1 | yes |
+| 石 | (188,142,16,16) | #5 @ 0x10A00-0x10A3F | **0x4E9434 +0x80** | 2x1 | yes |
+| 無 (big) | (204,126,32,32) | #4 @ 0x10800-0x1087F | **0x4E9234 +0x200** | 4x4 (16) | yes |
+| 対局 (button) | (103,48,32,16) | #20 @ 0x15400-0x154FF (prio3) | **0x7EF0A0 +0x100** | 4x2 | yes |
+| 開始 (button) | (87,64,64,16) | #21 @ 0x15500-0x156FF (slot 0x155E0 blank) | **0x7EF1A0 +0x200** | 8x2 (16) | yes |
+| yellow cursor dot | (111,16,8,8) | #19 @ 0x15C00 | 0x4E1FB4 +0x80 | 2x1 | icon |
+| grey option dots x8 | (57,72) (111,16) (148,36) (165,72) (147,106) (111,125) (75,106) (76,36) | #22-#29 all share tile 0x2C8 @ 0x15900 | 0x7EF000 +0x40 | 2x1 | icon |
+
+Label sheet: `work/gfx/p19/ms/labels_ms.png`; komi crops `g_komi.png`, `g_komi2.png`;
+OBJ-only renders `ms_objs2x.png`, `ms11200_objs2x.png`. Sweep logs:
+`sw_C/C2` (自動/設定/OFF/ON/演出), `sw_A/A1/A2/A3` (九路盤, 黒番, panel),
+`sw_B/N3/P1/P2/P3/Q3/R1/R3/S1` (bottom band, 五, 目半, 初, buttons),
+`sw_D` (対局/開始), `sw_K/M/N1/N2/N4/P4/R2` (negative controls: duplicate copies that
+paint 0 px), `sw_Q1/Q2` (atlas + cursor family on this screen = no label hits).
+
+## Repaintability
+
+Every readable label on both screens is a contiguous, uncompressed 4 bpp run in ROM with
+row-major tile order (the runs sit in one family: 0x4E6634-0x4EB400 for both screens'
+words, plus 0x7EF0A0-0x7EF3A0 for the two setup buttons and 0x4F30BC-0x4F397B for the
+link-menu words). So each repaints in place at equal tile count, same as the
+options/archive labels. Nothing on these screens needs a length change.
+
+Two things do **not** repaint as tile art:
+1. the link menu's cyan dialog block and the name plate's kana — runtime text (atlas /
+   BG engine, the codec already flagged as unresolved in `docs/re/graphics.md`);
+2. the 8 px-wide 「Rank」 letters (Latin already) sit inside a shared plate tileset
+   (0x06A400-0x06AC00) — painting them means editing interleaved illustration tiles.
+
+Duplicate-copy hazard for whoever paints: several label tiles are byte-identical to tiles
+elsewhere in ROM (0x4E8104, 0x4E857C, 0x4E8C84, 0x4E9B6C, 0x4EAEB8, 0x4EF7A4, 0x4F27EC,
+0x4F428C, 0x501974, 0x727D60, 0x7F0DC8, 0x44D9D4). The list above marks which copy is
+live by sweep; patching a dead copy silently does nothing.

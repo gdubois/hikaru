@@ -1,7 +1,8 @@
 # match setup (対局設定): title -> name entry -> room hub -> 3 up + 2 right + A
-# (travel to the go salon) -> A (Ishikawa's welcome) -> A (opponent card) ->
-# A (her send-off) = the board/opponent setup screen.
-# f9400 on the same run is the opponent card (藤崎あかり rank page 1/2).
+# (travel to the go salon) -> A (Ishikawa's welcome) -> A (card page) -> A (Yes on
+# "Akari-chan?") -> A (her send-off) -> A (lands on the setup screen, no visible
+# effect) = the 対局設定 screen: up from f10600 and stable to f12000 (verified
+# f10600/f11200/f12000, docs/re/multiplayer.md). f9400 = opponent card + Yes/No.
 900 -
 20 a
 3600 -
@@ -38,4 +39,4 @@
 20 a
 600 -
 20 a
-600 -
+1200 -
