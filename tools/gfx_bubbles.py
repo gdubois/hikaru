@@ -20,7 +20,7 @@ bar frame and carries no text):
 Tile order inside a strip (measured per-tile with tools/mgba_sweep.py --step 0x20
 --set 0xFF on tools/routes/match_tabs.txt - shots f15400/f18500/f19700/f20900/
 f22100 - then pinned to screen pixels with the OBJ cells read out of the OAM dump
-from tools/p16_snap.py at the same frames): tiles run in row-major order inside
+from tools/mgba_snap.py at the same frames): tiles run in row-major order inside
 each OBJ cell, and the cells are laid right-to-left, biggest block first:
 
   72 tiles (12 x 6 cells of 8 px, canvas 96x48 at screen x63 y103):
@@ -40,7 +40,7 @@ row, low nibble = left pixel. Here the bubble interior is index 15 (white), the
 Japanese stroke is index 1, indices 2-8 are the baked antialiasing and 0 is
 transparent (kept transparent, so the strips stay out of the bubble outline).
 Inside the measured text box each strip is cleared to 15 and the English is drawn
-with 5x7 capitals (tools/gfx5x7.py) at pitch 6, left-aligned at the same margin as
+with 5x7 capitals (tools/gfx_font.py) at pitch 6, left-aligned at the same margin as
 the Japanese. Words follow glossary.md (PASS / PAUSE / RESIGN, "Beginner settings")
 and keep Sai's plain polite register; nothing is abbreviated.
 
@@ -52,7 +52,7 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from gfx5x7 import GLYPHS  # noqa: E402
+from gfx_font import GLYPHS  # noqa: E402
 
 TILE = 0x20
 FILL = 15  # bubble interior
@@ -127,7 +127,7 @@ def block(rom, rec, ink=INK, fill=FILL):
         top = top0 + row * gap
         for ch in text:
             if ch not in GLYPHS:
-                sys.exit("no glyph %r in gfx5x7" % ch)
+                sys.exit("no glyph %r in gfx_font" % ch)
             for r, bitmap in enumerate(GLYPHS[ch]):
                 for c, bit in enumerate(bitmap):
                     if bit == "#":

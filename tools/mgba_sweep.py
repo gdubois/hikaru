@@ -6,7 +6,7 @@
 
 One cold boot per window, so this is the slow fallback: it finds art whose bytes are
 compressed or shared with code (a nibble sentinel would destroy those), but a whole-ROM
-8 KB sweep costs minutes. For raw tile art use tools/p6_sentinel.py, which maps 15
+8 KB sweep costs minutes. For raw tile art use tools/sentinel.py, which maps 15
 windows per boot and names the exact screen box of each.
 
 Each window that changes the frame is printed with a changed-pixel count and the diff

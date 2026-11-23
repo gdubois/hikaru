@@ -3,8 +3,8 @@ import os
 import sys
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "tools"))
-from gfx5x7 import FONT3
-from p13_tabpaint import LABELS, PITCH, GW
+from gfx_font import FONT3
+from gfx_tabs import LABELS, PITCH, GW
 
 TABLE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "patches", "gfx_tabs.tsv")
 
@@ -21,7 +21,7 @@ def test_table_shape():
         seen.add(off)
         o, n = bytes.fromhex(old), bytes.fromhex(new)
         assert len(o) == len(n), "run length changed"
-        # blocks reach the screen skewed by -4 (see tools/p13_tabpaint.py)
+        # blocks reach the screen skewed by -4 (see tools/gfx_tabs.py)
         assert any(base - 4 <= off and off + len(n) <= base + 0x7C
                    for base, _, _ in LABELS), "run %d leaves a label block" % off
 

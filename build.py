@@ -20,7 +20,7 @@ subprocess.run([sys.executable, "tools/text2.py", "insert", OUT, "text/untransla
 subprocess.run([sys.executable, "tools/text2.py", "insert", OUT, "text/script.tsv", OUT], check=True)
 
 # Drawn-label stages: tile-byte swaps in the post-text ROM.
-# Regenerate with tools/p6_labels.py and tools/p12_labelpaint.py (docs/re/graphics.md);
+# Regenerate with tools/gfx_labels.py and tools/gfx_labelpaint.py (docs/re/graphics.md);
 # offsets are post-patch, so the drift assert below catches base-ROM changes.
 rom = bytearray(open(OUT, "rb").read())
 text_only = bytes(rom)   # pre-gfx image, for the write-range gate

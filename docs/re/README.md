@@ -10,6 +10,10 @@ proven, so a later session doesn't build on a guess:
 
 Addresses are for the dump in `rom.sha1` unless a note says otherwise.
 
+Commands in these writeups cite the old pass-prefixed tool names (`p6_gfx`, `p12_tiles`,
+`p16_io`, `p24_box`, …). `tools/README.md` maps every one to its current name - check the
+name exists before running a copied command.
+
 | File | Covers | State |
 |---|---|---|
 | <text.md> | <encoding, control codes, pointer tables> | <verified / partly guessed> |

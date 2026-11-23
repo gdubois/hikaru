@@ -1,4 +1,4 @@
-"""Sentinel mapper (tools/p6_sentinel.py): batch planning, nibble painting and the
+"""Sentinel mapper (tools/sentinel.py): batch planning, nibble painting and the
 colour-to-window credit, all on synthetic data - no emulator."""
 import os
 import sys
@@ -6,7 +6,7 @@ import sys
 import numpy as np
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "tools"))
-from p6_sentinel import TILE, batches, color_indexes, hits, marks, paint  # noqa: E402
+from sentinel import TILE, batches, color_indexes, hits, marks, paint  # noqa: E402
 
 
 def bank0_palette(colors: dict[int, tuple[int, int, int]]) -> bytes:

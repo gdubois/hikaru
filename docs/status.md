@@ -119,19 +119,19 @@
   readable means a code patch (OBJ priority/position), out of text scope and a JP-visible change.
 
 ## Next
-- Phase 6 chrome, per screen: cold route to the screen (`tools/routes/`), `p6_atlasmap.py`
-  over candidate ROM runs → `p6_bgmap.py` for the cell map → `p6_labelbands.py` to repaint
-  (or `p6_labels.py` for OBJ/atlas-block cases). Remaining: the in-match top-right
+- Phase 6 chrome, per screen: cold route to the screen (`tools/routes/`), `atlasmap.py`
+  over candidate ROM runs -> `atlasgrid.py` for the cell map -> `gfx_labelbands.py` to repaint
+  (or `gfx_labels.py` for OBJ/atlas-block cases). Remaining: the in-match top-right
   対局 plate (x196-235, y4-31, still JP in the build - pass 15 never found its art).
 - Where the art is complete 8x8 BG tiles, skip the atlas pass: sweep with
   `mgba_sweep.py --step 0x20 --set 0xFF`, map cells from the diff bboxes and repaint with
-  `p12_labelpaint.py`, whose `FACES` table places any word at any pixel position the
+  `gfx_labelpaint.py`, whose `FACES` table places any word at any pixel position the
   sweep map covers (`docs/re/graphics.md` §Name-entry mode buttons).
 - Done (pass 24): match-setup and link-cable tile labels - 18 rows, `tools/gfx_matchlabels.py` ->
   `patches/gfx_matchlabels.tsv`, last entry in build.py's gfx stage tuple. Match setup reads
   AUTO SETUP OFF / FX ON / 9X9 BOARD / GAME / START / BLACK / 5.5 KOMI / BEGINNER SETUP /
   HANDICAP NONE; the link menu reads LINK SETUP / CONNECT / RETURN HOME. 演出 -> `FX` (11 px in
-  the 30 px cell, lower cell painted blank), 目半 -> `KOMI` in the 3 px family `gfx5x7.FONT3`
+  the 3 px family `gfx_font.FONT3`
   (15 px in a 16 px cell), 初心+心者+設定 -> one contiguous run `BEGINNER` (0x4E96DC +0x300) plus
   `SETUP`. House rule pinned in the test: no hyphen in any painted line, EN pixels inside an
   explicit EN box. Verified on the built ROM (sha1 1ef4915e) at f11200 / f7970 against the JP base
@@ -157,7 +157,7 @@
   word that needs more room than the cell has must reuse a bigger run or a code patch.
 - Done (pass 26): name-entry mode buttons - `HIRA`/`KANA`, `KATA`/`KANA` (was HIRA/GANA:
   the second line must read as a word, not the tail of one), `OK` now centred vertically
-  in its face. `p12_labelpaint.py` regenerated `patches/gfx_namebuttons.tsv` (101 runs,
+  in its face. `gfx_labelpaint.py` regenerated `patches/gfx_namebuttons.tsv` (101 runs,
   460 B); cold `name_entry.txt` f6300, crop `work/gfx/p25/name_en2/btn.png`.
 - Unproven by design: the other value states. Arrows on the setup screen change no cell (frame diffs
   f12400-16120, `work/gfx/p23/cyc*/`) and the first A press starts the match, so 十三/十九 board
@@ -170,15 +170,15 @@
 - Closed, nothing to paint (pass 25): the main-menu row and the archive panel chrome are already
   English. `start`/`option` are Latin letters in the JP base itself; the seven mode + sixteen
   location banner labels (`hikago.xml` 0x7E8948-0x7EEDE8) ship English from the v0.3 BPS
-  (`tools/p25_locsheet.py` JP|EN sheet) and a sentinel probe shows the room hub draws none of
+  (`tools/gfx_locsheet.py` JP|EN sheet) and a sentinel probe shows the room hub draws none of
   them; the hub's own labels are bubble text and its monitor-desktop "labels" are 3-4 px
   pseudo-text. The archive panel is reachable cold (`tools/routes/archive.txt`, stable f8400)
   and its JP->EN diff is 5417 px confined to the RECORDS title, the three text stat rows and the
   DETAILS/GAMES/END buttons. Its deeper gallery tabs (Rank/Gallery/Events/Chibi) are gated
-  behind an empty record list - `tools/routes/p25_arc_btn.txt` parks the glove on 個別データ
+  behind an empty record list - `tools/routes/record_details_keys.txt` parks the glove on 個別データ
   (drawn dimmed) and A is inert - and their names are text rows, not tile art.
   `docs/re/graphics.md` §Main-menu row and archive panel chrome has the evidence and the dead ends.
-- Warp nav works for mGBA `.ss0` states after all: `tools/p25_state.py ROM STATE --route R
+- Warp nav works for mGBA `.ss0` states after all: `tools/mgba_warp.py ROM STATE --route R
   --shot F [--save S.ss0]` warps then drives keys (looker only - the state freezes RAM, not the
   ROM; confirm edits cold). The Nov-21 `*.mstate` files are MSS v1 and still reject.
 - Phase 8 QA (pass 18, done for what is routable): `jp_left.py --sjis --gba-ptrs` on the
@@ -684,3 +684,30 @@
   palette dump is given; tile index is 12-bit for 8bpp. The old code ignored the bank,
   which is why the pass-26 OBJ probes rendered the wrong ink colour.
 - `python3 -X utf8 tools/check.py`: 39 passed, 1 skipped.
+
+## Pass 29 (2026-11-23): tool names cleaned, plate hunt narrowed
+- Tool/route renames: every `tools/pN_*.py` is now named for what it does
+  (`p6_gfx`->`gbagfx`, `p12_labelpaint`->`gfx_labelpaint`, `p16_io`->`ppu_regs`,
+  `p24_box`->`box`, `p22_sentinel`->`sentinel`, ...). `tools/README.md` is the map: one line
+  per tool plus the old->new table, so pass-prefixed names still cited in `docs/re/*.md` and
+  the older status sections resolve. `AGENTS.md` and `docs/re/README.md` point at it.
+  Pass-named routes renamed the same way (`p16_crt`->`crt_record`, `p25_arc_btn`->
+  `record_details_keys`, ...); `p25_st_arc`, `main2`, `main3`, `menu2` deleted (superseded by
+  `boot`/`menu*`/the warp route); `tools/mgba_zero_sweep.py` deleted - `mgba_sweep.py` sweeps
+  the same zeroed-window experiment in-process at ~2 s/window instead of ~25 s.
+- Docstrings/usage lines updated to the new names; every argparse tool smoke-runs
+  (`--help`); hand-rolled-argv tools (`gfx_labelpaint`, `blobs`, `cellmap`, `vramcodec`,
+  `blockcopy`) treat `--help` as a filename - pre-existing, unchanged.
+  `python3 -X utf8 tools/check.py`: 39 passed, 1 skipped.
+- In-match top-right plate (対局 + clock + 黒番, x196-235 y4-31) hunt:
+  `mgba_sweep.py --step 0x2000` over 0x68000-0x606000 on `freeplay.txt` f13850 (~700 windows,
+  39 changed the frame, log `work/gfx/p29/full.log`): no window paints that 36x16 box tightly.
+  Windows that do touch it change thousands of px (shared atlases): 0x33C000, 0x33E000,
+  0x384000, 0x3A8000, 0x3AA000, 0x44A000, 0x606000. The old 0x0-0x68000 result ("every window
+  changes all 576 px") was code corruption, not art. Byte-aligned planar ink matches
+  (`work/gfx/p29/ink.log`, 29/435 tile signatures) sit at 0x48A06A..0x48B46A (stride 0x400)
+  and 0x34D573/0x34DD43/0x350755 - zeroing those windows moves 0 px, so they are not the plate art.
+- Next: sentinel (`--step 0x20`) over the five touching ranges -> `work/gfx/p29/sent.log` names
+  each window's screen box. [hypothesis] if the digits still don't resolve, the plate is
+  composed like the name record (8x8 OBJ glyphs from the system font + a BG frame), not label
+  art: read `docs/re/compose.md` for the HUD path rather than sweeping more.

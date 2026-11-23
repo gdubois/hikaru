@@ -1,15 +1,15 @@
 """Name-entry mode buttons (patches/gfx_namebuttons.tsv): table shape, and every
 byte it touches must stay inside the button-art tiles mapped by the committed
-sweep log tools/p12_tiles.txt (see tools/p12_labelpaint.py)."""
+sweep log tools/labelpaint_tiles.txt (see tools/gfx_labelpaint.py)."""
 import os
 import sys
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "tools"))
-from p12_labelpaint import load_tiles
+from gfx_labelpaint import load_tiles
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 TABLE = os.path.join(HERE, "..", "patches", "gfx_namebuttons.tsv")
-TILES = os.path.join(HERE, "..", "tools", "p12_tiles.txt")
+TILES = os.path.join(HERE, "..", "tools", "labelpaint_tiles.txt")
 X0, X1, Y0, Y1 = 112, 239, 144, 155  # the four button cells on screen
 
 

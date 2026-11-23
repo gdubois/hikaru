@@ -1,0 +1,93 @@
+# tools/
+
+Names are what they do - no pass numbers. Old RE writeups (`docs/re/*.md`,
+`docs/status.md`) still cite the pre-rename names; the table at the bottom maps them.
+
+## Build / release
+- `check_rom.py` - verify `rom.sha1` before anything else (called by `build.py`)
+- `build.py` (repo root) - apply the pinned text patch + every graphics stage
+- `bps.py` - make/apply/verify BPS patches
+- `check.py` - run tests + lint (what `tools/hooks/pre-commit` runs)
+- `clean.py` - strip build junk from a ROM copy
+
+## Emulator harness (mGBA python bindings; needs `LD_PRELOAD=$PWD/tools/mgba-build/mgba-shim.so`)
+- `mgba_run.py` - cold boot + key route + shots/dumps/probe; also the `Session` class other tools reuse
+- `mgba_snap.py` - dump wram/iwram/vram/oam/palette + shot at many frames in one run
+- `mgba_state.py` - save/load a savestate; `mgba_warp.py` - shoot frames from a savestate (not a proof: confirm edits with a cold route)
+- `mgba_sweep.py` - zero ROM windows, one cold boot each, print what changed on screen (bbox)
+- `sentinel.py` - paint nibble sentinels into many ROM windows per boot; names the exact screen box each window paints
+- `mesen_qa.py` - Mesen renderer/probe (VRAM/palette reads that mGBA's mid-frame PPU state can't give)
+- `routes/*.txt` - key scripts that reach each screen; frame numbers in the comments
+
+## Finding where art lives
+- `hunt.py` - bisect ROM windows by mutation to find what paints a screen box
+- `atlasmap.py` - zeroing sweep that maps every visible tile in a window to its screen rect
+- `atlasgrid.py` - exact 8x8 cell origin per atlas tile from an atlasmap TSV
+- `sweep2tsv.py` - mgba_sweep log -> atlasmap TSV
+- `vramfind.py` - do a screen's VRAM tile blocks exist verbatim in ROM?
+- `vramtiles.py` - every OBJ-VRAM tile -> every ROM offset matching it
+- `bgrom.py` / `bgcells.py` / `bgmap.py` - screen -> VRAM -> ROM through the real BG map + PPU regs
+- `ppu_regs.py` - real DISPCNT/BGCNT/scroll/mosaic snapshot at a route frame
+- `objmap.py` - decode the OBJ layer of a dumped frame (boxes, VRAM windows, ROM offsets)
+- `blockmap.py` / `blockcopy.py` - VRAM chunk -> ROM block; copy blocks in a scratch ROM
+- `bmfind.py` - find an uncompressed bitmap of a screenshot box in ROM
+- `tilefind.py` - byte-search tile patterns in ROM/LZ blocks
+- `codecfind.py` / `vramcodec.py` - which tile codec a block uses / which ROM form reaches VRAM
+- `hg03.py`, `hg03_sheet.py`, `hg03_dma.py`, `hg03_trace.py`, `hg04.py`, `hg04_sheet.py`, `blobs.py` - the `HG` container family: list, render, DMA-trace, palette banks
+- `gbagfx.py` - LZ scan, tile info, byte search, BG/tile rendering (gba/snes/chunky/1bpp)
+- `tiles_png.py` / `rgb555.py` - any byte range as a tile grid / 16bpp sheet
+- `cellmap.py` - cell -> tile report for the room scene from a match/sweep table
+- `ramdiff.py` / `ramhunt.py` / `ramtiles.py` - RAM dumps: composed-string buffers, byte search, ROM blocks in RAM
+- `vram_trace.py` / `vram_watch.py` - who writes a VRAM window (single-step / logged)
+- `layers.py` - one frozen frame re-rendered with each layer group disabled
+- `poke.py` - one-frame runtime pokes (display register variants)
+- `grid.py` - coordinate grid on a shot so label boxes can be read off
+- `box.py` - JP/EN frame diff, ASCII pixel map of a box
+- `band.py` - name-entry marquee cells at a frame, cropped strip
+- `bannerfind.py` - which route loads the rank-up banner asset
+
+## Drawing English text
+- `gfx_font.py` - the 5x7 (and 3x6) capital bitmaps every lettering tool uses
+- `gfx_labels.py` - redraw tile-drawn menu labels (label codec, atlas cells, preview)
+- `gfx_labelbands.py` - typeset one label over a tile-atlased region (atlas cells)
+- `gfx_labelpaint.py` - place lettering at pixel positions on BG-tile surfaces (`labelpaint_tiles.txt` = its sweep log)
+- `gfx_matchlabels.py` - match-setup labels: OBJ cells, white body + JP-colour outline
+- `gfx_bubbles.py` - Sai's speech bubbles in the tutorial match
+- `gfx_barwords.py` - the match top bar's word canvas
+- `gfx_marquee.py` - the name-entry marquee band
+- `gfx_tabs.py` - SELECT-bar tab caps; `gfx_tabsheet.py` renders the JP source blocks
+- `gfx_rankup.py` - the rank-up banner
+- `gfx_locsheet.py` - the 23 mode/location banner labels straight out of a ROM
+- `gfx_strippng.py` - strip PNGs for the bubble/bar canvases
+- `gfx_unstage.py` - rebuild a stage's "unstaged" base ROM (undo one patch)
+- `gfxpatch.py` - apply `offset old_hex new_hex` TSV stages, with selftest
+- `upstream_gfx.py` - diff our graphics stages against upstream's redrawn `docs/re/hikago/graphics/*.bmp`
+- `glyphhunt.py` - find the system-font glyph cells for a screen string
+
+## Text engine (already translated upstream; only for fixing text bugs)
+- `text2.py`, `tbl.py`, `sjis.py`, `scriptmap.py`, `textindex.py`
+
+## QA
+- `qa_tour.py`, `qa_shots.py` - route tours + shots; the skill's `emu.py --smoke` does the boot gate
+- `romdiff.py` - what a patch changed, by region
+
+Pre-rename names (used in older docs): `p6_gfx`->`gbagfx`, `p6_labels`->`gfx_labels`,
+`p6_sheet`->`gfxpatch`, `p6_labels/gfx5x7`->`gfx_font`, `p12_labelpaint`->`gfx_labelpaint`,
+`p13_tabpaint`->`gfx_tabs`, `p13_tabsheet`->`gfx_tabsheet`, `p6_sentinel`->`sentinel`,
+`p6_zero_sweep`->Mesen sweep (gone; use `mgba_sweep`), `p6_probe`->`mesen_qa`,
+`p6_vramfind`->`vramfind`, `p6_blobs`->`blobs`, `p6_bmfind`->`bmfind`, `p6_bgrom`->`bgrom`,
+`p6_tiles_png`->`tiles_png`, `p6_atlasmap`->`atlasmap`, `p6_bgmap`->`atlasgrid`,
+`p6_labelbands`->`gfx_labelbands`, `p9_codecfind`->`codecfind`, `p9_bannerfind`->`bannerfind`,
+`p9_vramcodec`->`vramcodec`, `p8_rankup`->`gfx_rankup`, `p16_io`->`ppu_regs`,
+`p16_snap`->`mgba_snap`, `p16_trace`->`vram_trace`, `p16_watch`->`vram_watch`,
+`p16_hunt`->`ramhunt`, `p16_ramdiff`->`ramdiff`, `p16_ramtiles`->`ramtiles`,
+`p16_16bpp`->`rgb555`, `p16_8bppsheet`->`hg04_sheet`, `p16_hg04`->`hg04`,
+`p16_blockmap`->`blockmap`, `p16_blockcopy`->`blockcopy`, `p16_bgcells`->`bgcells`,
+`p16_cellmap`->`cellmap`, `p16_objmap`->(broken; see `objmap`), `p16_vramtiles`->`vramtiles`,
+`p19_bgmap`->`bgmap`, `p19_objmap`->`objmap`, `p19_layers`->(gone; see `layers`),
+`p24_box`->`box`, `p24_hunt`->`hunt`, `p24_layers`->`layers`, `p24_poke`->`poke`,
+`p24_snap`->`mgba_snap`, `p20_band`->`band`, `p25_grid`->`grid`, `p25_state`->`mgba_warp`,
+`p25_locsheet`->`gfx_locsheet`, `p13_oam`/`p12_tiles`->`objmap`/`labelpaint_tiles.txt`.
+Routes: `p16_crt`->`crt_record`, `p16_det`->`record_details_click`, `p25_arc_btn`->`record_details_keys`,
+`p16_games`->`record_games`, `p16_games2`->`record_games_click`, `p16_hub`->`room_hub`,
+`p16_walk`->`room_walk`, `p25_keys`->`room_keys`; `p25_st_arc`, `main2`, `main3`, `menu2` deleted.

@@ -49,7 +49,7 @@ import struct
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from gfx5x7 import GLYPHS  # noqa: E402
+from gfx_font import GLYPHS  # noqa: E402
 
 REC = 0x4FD52C                 # HG\x05 container for the two marquee messages
 CELLS = 7                      # OBJ cells (chunks) per message
@@ -79,7 +79,7 @@ def strip(text, fg):
     px = PAD
     for ch in text:
         if ch not in GLYPHS:
-            sys.exit("no glyph %r in gfx5x7" % ch)
+            sys.exit("no glyph %r in gfx_font" % ch)
         for row, bits in enumerate(GLYPHS[ch]):
             for col, bit in enumerate(bits):
                 if bit == "#":

@@ -15,7 +15,7 @@ if not (os.path.exists(ROM) and "LD_PRELOAD" in os.environ):
                 allow_module_level=True)
 
 from mgba_run import Session, plan_of  # noqa: E402
-from p6_sentinel import batches, color_indexes, hits, marks, paint  # noqa: E402
+from sentinel import batches, color_indexes, hits, marks, paint  # noqa: E402
 
 
 def test_cold_boot_reaches_the_options_labels():
@@ -29,7 +29,7 @@ def test_cold_boot_reaches_the_options_labels():
 
 
 def test_sentinel_maps_known_tile_windows_to_screen_boxes():
-    """Four windows known (tools/p6_sentinel.py on tools/routes/options.txt) to paint
+    """Four windows known (tools/sentinel.py on tools/routes/options.txt) to paint
     the option bars: each must come back as one tight tile box, not a screen smear."""
     windows = [0x3C2060, 0x3C2080, 0x3C20E0, 0x3C2160]
     plan = plan_of("tools/routes/options.txt")

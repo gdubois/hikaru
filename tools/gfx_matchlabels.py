@@ -31,7 +31,7 @@ Every one of these canvases holds nothing but the word: index 0 is transparent
 1 the darkest entry ((33,33,33) grey on the menus, orange on the buttons) that
 edges it; a pixel bar of indices 1..7 driven through the live OBJ entry gives those
 colours on screen. So the whole Japanese ink box is cleared to 0 and the English is
-drawn with 5x7 capitals (tools/gfx5x7.py) at the largest whole-number scale the cell
+drawn with 5x7 capitals (tools/gfx_font.py) at the largest whole-number scale the cell
 takes, centred in the cell (the JP ink box is only the fallback), body index 7 and a
 1 px outline at index 1 - the kanji colours, the same treatment as the OFF/ON art
 the ROM already draws in Latin.
@@ -42,7 +42,7 @@ pass 23): a word is never broken mid-word - one word per cell, or one run across
 cells that touch, or a split only at a real word boundary. So 九路盤 -> "9X9"+"BOARD",
 初心者設定 -> "BEGINNER" across the 初心 band (the 32x32 cell's bottom row and the
 16x16 cell beside it, one contiguous run at 0x4E96DC +0x300) plus "SETUP" in its own
-cell, and 目半's 16 px column takes "KOMI" in the 3 px set (gfx5x7.FONT3, pitch 4 =
+cell, and 目半's 16 px column takes "KOMI" in the 3 px set (gfx_font.FONT3, pitch 4 =
 15 px - the same fit the 16 px SELECT-bar tabs use). 演出 is a ON/OFF toggle in a
 30 px cell: "EFFECTS" is 41 px, so it takes Main's short word "FX". OFF, ON and the
 8 px 「Rank」 plate letters are Latin already and the link menu's cyan dialog +
@@ -62,7 +62,7 @@ import struct
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from gfx5x7 import FONT3, GLYPHS  # noqa: E402
+from gfx_font import FONT3, GLYPHS  # noqa: E402
 
 TILE = 0x20
 FILL = 0      # index 0: transparent, the BG panel shows through
@@ -191,7 +191,7 @@ def block(rom, rec):
         top = top0 + row * (gh * sy + sy + 1)
         for ch in text:
             if ch not in glyphs:
-                sys.exit("no glyph %r in gfx5x7" % ch)
+                sys.exit("no glyph %r in gfx_font" % ch)
             for r in range(gh):
                 for c in range(gw):
                     if glyphs[ch][r][c] == "#":

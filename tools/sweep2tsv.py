@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Convert mgba_sweep log lines to the p6_atlasmap TSV that p6_labelbands reads.
+"""Convert mgba_sweep log lines to the atlasmap TSV that gfx_labelbands reads.
 
     mgba_sweep ... | python3 tools/sweep2tsv.py > map.tsv
 

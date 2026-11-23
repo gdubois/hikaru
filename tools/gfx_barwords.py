@@ -14,7 +14,7 @@ row-major:
     cell D  x64  w32  -> tiles 20..27    (ROM +0x180)
 
 so the visible canvas is x64-176 (112 px) x y61-77 (16 px). Ink is 5x7 capitals
-(tools/gfx5x7.py), index 0 transparent, index 7 = brightest stroke. Words follow
+(tools/gfx_font.py), index 0 transparent, index 7 = brightest stroke. Words follow
 v0.3 prose (pass / resign / end / Pause) and glossary.md.
 
     python3 tools/gfx_barwords.py ROM --tsv patches/gfx_barwords.tsv
@@ -25,7 +25,7 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from gfx5x7 import GLYPHS  # noqa: E402
+from gfx_font import GLYPHS  # noqa: E402
 
 WORD0 = 0x4F5D4C               # first word block (パス); stride 0x380
 STRIDE = 0x380
@@ -58,7 +58,7 @@ def block(text, fg=7):
     px = px0
     for ch in text:
         if ch not in GLYPHS:
-            sys.exit("no glyph %r in gfx5x7" % ch)
+            sys.exit("no glyph %r in gfx_font" % ch)
         for row, bits in enumerate(GLYPHS[ch]):
             for col, bit in enumerate(bits):
                 if bit == "#":
