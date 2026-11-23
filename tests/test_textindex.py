@@ -15,3 +15,28 @@ def test_markdown_view_is_current():
     with open(textindex.MD, encoding="utf-8") as f:
         committed = f.read()
     assert committed == textindex.md(), "regenerate: python3 tools/textindex.py --md"
+
+
+def test_probes_can_record_findings(tmp_path):
+    """--found updates a row in place, keeps the column count, and rolls back a write
+    that would leave the catalogue disagreeing with the shipped stages."""
+    src = tmp_path / "index.tsv"
+    with open(textindex.TSV, encoding="utf-8") as f:
+        original = f.read()
+    src.write_text(original, encoding="utf-8")
+    textindex.found("gfx.hud.tsumoji", {"palette": "7", "notes": "probed again"},
+                    path=str(src))
+    head, rows = textindex.load(str(src))
+    row = [r for r in rows if r["id"] == "gfx.hud.tsumoji"][0]
+    assert row["palette"] == "7" and row["notes"] == "probed again"
+    assert all(len(r) == len(head) for r in rows)
+    assert textindex.check(str(src)) == []
+    kept = src.read_text(encoding="utf-8")
+    try:
+        textindex.found("gfx.hud.tsumoji", {"ranges": "0x4FEC74+0x200"}, path=str(src))
+    except SystemExit:
+        pass
+    else:
+        raise AssertionError("a range overlapping another row's was accepted")
+    assert src.read_text(encoding="utf-8") == kept
+    assert textindex.check(str(src)) == []

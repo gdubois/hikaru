@@ -3,7 +3,9 @@
 open leads and deliberate non-targets. Data lives in docs/text-index.tsv (tab-separated,
 first line after '#' is the header). This tool expands each row's ROM ranges against the
 shipped patch stages and asserts the catalogue agrees with them, so a stale row fails the
-check instead of rotting. Usage: tools/textindex.py [--check | --md | --dump ID]"""
+check instead of rotting. Probes record findings with --found (the write is refused if it
+breaks the contract). Usage: tools/textindex.py [--check | --md | --dump ID | --todo |
+--found ID [--status S] [--ranges R] [--stage S] [--box B] [--palette P] [--notes N] ...]"""
 import os
 import re
 import sys
@@ -15,8 +17,9 @@ STATUSES = {"painted", "shipped", "open", "dead", "kept-jp", "out-of-scope", "no
 RANGE = re.compile(r"^(0x[0-9A-Fa-f]+)\+(0x[0-9A-Fa-f]+)$")
 
 
-def load(path=TSV):
+def load(path=None):
     """Header + rows as dicts; blank and non-header '#' lines are skipped."""
+    path = path or TSV
     lines = [ln.rstrip("\n") for ln in open(path, encoding="utf-8") if ln.strip()]
     head = lines[0].lstrip("#").lstrip().split("\t")
     body = [ln for ln in lines[1:] if not ln.startswith("#")]
@@ -61,9 +64,9 @@ def row_ranges(row):
     return out
 
 
-def check():
+def check(path=None):
     """List every way the catalogue disagrees with the shipped stages."""
-    head, rows = load()
+    head, rows = load(path)
     bad = ["%s: row has %d columns, expected %d" % ((row["id"],) + row["_cols"])
            for row in rows if "_cols" in row]
     ids = [r["id"] for r in rows]
@@ -104,6 +107,52 @@ def check():
     return bad
 
 
+def save(head, rows, path=None):
+    """Rewrite the whole TSV, so a row can never end up with the wrong column count."""
+    path = path or TSV
+    out = ["# " + "\t".join(head)]
+    for row in rows:
+        vals = [row.get(k, "") for k in head]
+        assert not any("\t" in v or "\n" in v for v in vals), vals
+        out.append("\t".join(vals))
+    open(path, "w", encoding="utf-8").write("\n".join(out) + "\n")
+
+
+def found(rid, fields, path=None):
+    """Record what a probe found on row ID (new row if it does not exist yet). The write
+    is rolled back if it would leave the catalogue disagreeing with the stages."""
+    path = path or TSV
+    head, rows = load(path)
+    before = open(path, encoding="utf-8").read()
+    for row in rows:
+        if row["id"] == rid:
+            break
+    else:
+        row = {k: "" for k in head}
+        row["id"] = rid
+        rows.append(row)
+    unknown = [k for k in fields if k not in head or k == "id"]
+    if unknown:
+        raise SystemExit("no such column(s): %s" % ", ".join(unknown))
+    row.update(fields)
+    save(head, rows, path)
+    bad = check(path)
+    if bad:
+        open(path, "w", encoding="utf-8").write(before)
+        for b in bad:
+            print("text-index: " + b, file=sys.stderr)
+        raise SystemExit("%s not recorded: the catalogue would disagree with the stages" % rid)
+    print("%s recorded" % rid)
+
+
+def todo():
+    """The open targets, with where to look."""
+    head, rows = load()
+    for row in rows:
+        if row["status"] == "open":
+            print("%-22s %-18s %s" % (row["id"], row["ranges"] or "-", row["notes"]))
+
+
 def md():
     """Markdown view of the catalogue, grouped by status."""
     head, rows = load()
@@ -138,6 +187,17 @@ def dump(rid):
     raise SystemExit("no such id " + rid)
 
 
+
+def fields_from(argv):
+    """--column VALUE pairs after the id."""
+    out = {}
+    for i in range(0, len(argv), 2):
+        if not argv[i].startswith("--") or i + 1 == len(argv):
+            raise SystemExit("want --column VALUE pairs after the id")
+        out[argv[i][2:]] = argv[i + 1]
+    return out
+
+
 def main():
     arg = sys.argv[1] if len(sys.argv) > 1 else "--check"
     if arg == "--md":
@@ -145,6 +205,10 @@ def main():
         print(MD)
     elif arg == "--dump":
         dump(sys.argv[2])
+    elif arg == "--todo":
+        todo()
+    elif arg == "--found":
+        found(sys.argv[2], fields_from(sys.argv[3:]))
     elif arg == "--check":
         bad = check()
         for b in bad:
@@ -153,7 +217,8 @@ def main():
         print("%d rows, %d statuses" % (len(rows), len({r["status"] for r in rows})))
         sys.exit(1 if bad else 0)
     else:
-        raise SystemExit("usage: textindex.py [--check | --md | --dump ID]")
+        raise SystemExit("usage: textindex.py [--check | --md | --dump ID | --todo | "
+                         "--found ID --column VALUE ...]")
 
 
 if __name__ == "__main__":

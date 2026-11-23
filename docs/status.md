@@ -663,8 +663,14 @@
   inside exactly one row's declared range**, and no `open`/`dead`/`kept-jp`/
   `out-of-scope`/`nothing` row has a stage writing inside it. `--md` regenerates
   `docs/text-index.md` (grouped by status), `--dump ID` prints one row.
-- `tests/test_textindex.py` gates both the cross-check and the md being current, so the
-  pre-commit hook refuses an index that has drifted from the shipped stages.
+- Probes write findings into the index instead of only into prose:
+  `tools/textindex.py --found ID --status S --ranges 0x..+0x.. --box B --palette P --stage S --notes N`
+  updates (or appends) the row, rewrites the whole TSV so column counts cannot drift, then
+  re-runs the cross-check and **rolls the write back** if the catalogue would disagree with
+  the shipped stages. `--todo` lists the open targets with their ranges and next-step notes.
+- `tests/test_textindex.py` gates the cross-check, the md being current, and the writer
+  (a row update keeps the file valid; an impossible range is refused and rolled back), so
+  the pre-commit hook refuses an index that has drifted from the shipped stages.
 - What the checker found on first run (all real): the `0x4FFB04`/`0x4FFF04` rank-up
   banner rows were missing from any list; the 目半->KOMI record (`0x4E9CF4+0x100`) sits
   inside the komi digit family still marked open (`0x4E9A74+0xA00`) - split; the tab
@@ -677,4 +683,4 @@
   12/13 (8bpp) and honour the per-tile 4bpp OBJ palette bank (attr bits 12-14) when a
   palette dump is given; tile index is 12-bit for 8bpp. The old code ignored the bank,
   which is why the pass-26 OBJ probes rendered the wrong ink colour.
-- `python3 -X utf8 tools/check.py`: 38 passed, 1 skipped.
+- `python3 -X utf8 tools/check.py`: 39 passed, 1 skipped.
