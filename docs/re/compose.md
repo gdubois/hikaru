@@ -93,7 +93,12 @@ Repainted in place (same tile count, no OAM change): `tools/gfx_bubbles.py` ->
 interior 15, index 0 transparent; the English is centred in the JP ink box (largest
 8-connected component of index <= 6 not touching the canvas edge).
 
-## (c) name-entry marquee — 16bpp baked tiles + palette, string table NOT found
+## (c) name-entry marquee - RESOLVED pass 23: one 224x16 right-to-left canvas, see `docs/re/marquee.md`
+
+The record is at **0x4FD52C** (payload 0x4FD5AC), not 0x37E5E4 - that other HG05 record is the
+static NEW/LOAD/EXIT word. There is no string->tile-index table: the seven 32x16 cells copy the
+canvas chunks verbatim (`0x10400+0x100*k`), so painting is in-place. Everything below is the
+pass-16 dead end, kept so the same sweep is not repeated.
 
 Container: `HG\x05`-framed record at **0x37E5E4**, payload **0x37E5F4-0x37EFF3**
 (0xA00 B), 16bpp. Band = BG1 y26-39, scrolling, shot at f6200 on

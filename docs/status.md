@@ -51,16 +51,29 @@
   Traps recorded: byte-identical dead twins (0x4E8104 0x4E857C 0x4E8C84 0x4E9B6C 0x4EAEB8 0x4EF7A4
   0x4F27EC 0x4F428C 0x501974 0x727D60 0x7F0DC8 0x44D9D4) paint 0 px; `p16_objmap` under-reports
   non-square OBJ cells. Helpers: `tools/p19_layers.py`, `p19_objmap.py`, `p19_bgmap.py`.
+- Phase 6 name-entry marquee (pass 23, MarqueePaint-2): the scrolling instruction band is seven
+  32x16 OBJ cells (OAM entries 1-7, shared y=26, pitch 32, tile names 32+8k) reading one 224x16
+  canvas stored RIGHT-TO-LEFT (chunk 6 leftmost, chunk 0 rightmost); chunk k copies verbatim into
+  OBJ VRAM `0x10400+0x100*k`, i.e. the payload of the `HG\\x05` record at **0x4FD52C** - NOT the
+  pass-16 lead (`0x4FD9A0-0x4FDCA0` is this same payload's chunks 4-6, 4bpp). Repaint in place:
+  `tools/gfx_marquee.py` -> `patches/gfx_marquee.tsv` (12 rows of 0x100 at `0x4FD5AC+0x100k`;
+  chunks 7-8 are blank in JP and EN so no row), `tests/test_gfx_marquee.py`, `docs/re/marquee.md`.
+  Both messages repainted: 「名前を入力し、決定ボタンを押してください」 -> `ENTER A NAME AND PRESS THE
+  OK BUTTON` (ink idx 1, the cyan we see) and 「名前が入力されていません」 -> `NO NAME HAS BEEN ENTERED`
+  (ink idx 15, chunks 9-13 never reached VRAM in any run, so this half is unproven on screen).
+  Verified on the built ROM, cold `tools/routes/name_entry.txt`: f5300/f5450/f5800/f6200 read
+  English scrolling with the frame and the BG dither (`0x3A3E24`) and tint ramp (`0x37EFC0`)
+  untouched; isolating the stage (`tools/gfx_unstage.py` -> `work/gfx/p20/no_marquee.gba`) puts
+  every diff pixel in the band rows y26-40 and nowhere else. Smoke ok.
 
 ## In progress
 - Scene lettering (tatami-room hanging scroll, club-room 将棋部 banner and blackboard,
   located in `docs/re/chrome.md`) is background signage/prop art: KEPT Japanese per
   decisions.md #8, flag to the user if they want it redrawn.
-- The name-entry instruction band: the `HG\\x05` record at 0x37E5E4 (payload
-  0x37E5F4-0x37EFF3) is the static NEW/LOAD/EXIT word; the 16 bpp pool at
-  **0x4FD9A0-0x4FDCA0** sits empty in JP and EN alike, right after the bubble record family
-  (0x4FCC04-0x4FCF74) - the likely runtime marquee strip. Its string table is still unfound
-  (`docs/re/compose.md` (c)); in-progress by a dispatched worker.
+- Name-entry marquee, second message: `NO NAME HAS BEEN ENTERED` is shipped but no route triggers
+  the empty-name warning, so its colour/ink index (15) is unproven on screen - MarqueePaint-2 is
+  chasing the trigger; if it stays unfound the half stays unverified (its composition is identical
+  to the proven message).
 - Not tile art, needs BG-layer work (queued, not dispatched): the link menu's cyan dialog block and
   its name-plate kana - no OBJ covers those boxes, slots #10-#25 there are all-zero, sweeping the
   0x93300-0x93420 atlas changes 0 px; the text is on BG0/1/2 (DISPCNT 0x1740 / 0x1140). MatchLabels
@@ -72,10 +85,6 @@
   at boot / HG type-03 codec" theory for menu chrome: those labels were plain BG tiles from
   a compressed atlas run, found by a **cold-boot bus-read sweep**. Same recipe for the rest —
   `docs/re/graphics.md` §Options labels.
-- Name-entry prompt 「名前を入力し、決定ボタンを押してください」 is still Japanese in the build
-  (visual QA, pass 18): scrolling band y26-43, ink x31-239 at f6335 and x0-210 at f6375
-  (the band scrolls, so each frame shows a different window). It is the 16 bpp marquee of
-  `docs/re/compose.md` (c) - glyph tiles located, string->tile-index table not found.
 - Open bug, text not graphics: the in-match right-panel top label renders a lone `i` in the
   build where JP showed a partly-hidden 2-glyph label (`work/qa/shots/qa20/hud_cmp.png`,
   crop 196,50,44,96 at freeplay f13400, box on screen about (208,58)-(240,66)). Both are
@@ -92,22 +101,14 @@
 - Where the art is complete 8x8 BG tiles, skip the atlas pass: sweep with
   `mgba_sweep.py --step 0x20 --set 0xFF`, map cells from the diff bboxes and repaint with
   `p12_labelpaint.py` (`docs/re/graphics.md` §Name-entry mode buttons).
-- Name-entry marquee (16 bpp band at HG05 0x37E5E4): glyph tiles located verbatim
-  (0x3A3E24, 0x3A3BE4, 0x37F214, 0x3544D4) but the string->tile-index table is not found;
-  repaint tile-by-tile in map order is the fallback (`docs/re/compose.md` (c)).
-  **Queued slice** (`tools/gfx_marquee.py` + `patches/gfx_marquee.tsv` + tests): a worker ran
-  21 min on it and was cancelled when the user capped concurrency at 2; unverified lead it
-  left: an OBJ 16bpp pool at **0x4FD9A0-0x4FDCA0** answers a `--set 0xFF` sweep on the band
-  (transcript `history://MarqueePaint`). Re-dispatch with the same ownership brief when a
-  slot frees; keep build.py wiring with the main session.
-- Multiplayer menu and match-setup labels, plus the CRT map and the archive panel: no cold
-  route reaches them (`tools/routes/`); route authoring in progress by a dispatched worker
-  (findings to `docs/re/multiplayer.md`, shots `work/gfx/p19/`). The Nov-21 nav for the
-  archive panel (`docs/re/graphics.md`: `--state-in work/re/states/menu_try2.mstate` +
-  `--route-str`) no longer works: `mgba_run.py` has neither flag today and
-  `Session.load_raw_state` rejects those `.mstate` files (MSS v1 container, magic
-  `MSS\x01`, not the raw core states `tools/mgba_state.py` writes) - cold routes are the
-  only supported way in.
+- Name-entry marquee: DONE, pass 23 (see the Done list) - `docs/re/marquee.md` supersedes the
+  pass-16 lead in `docs/re/compose.md` (c).
+- Match-setup and link-cable labels are mapped (`docs/re/multiplayer.md`, pass 22) and in painting
+  hands (pass 23, `tools/gfx_matchlabels.py`). Unswept chrome left: the main-menu tab row and the
+  archive tab row/buttons. Still no cold route for the CRT map or the archive panel; the Nov-21
+  `.mstate` nav is dead (`mgba_run.py` has no `--state-in`/`--route-str`, and
+  `Session.load_raw_state` rejects MSS v1 `.mstate` files) - cold routes are the only supported
+  way in.
 - Phase 8 QA (pass 18, done for what is routable): `jp_left.py --sjis --gba-ptrs` on the
   build = 0 reachable JP runs; `tools/qa_shots.py` (now shooting `qa_tour.SCREENS`' stable
   frames) and the visual-QA read of those pairs - see pass-18 section. `textcover.py` is
