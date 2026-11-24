@@ -1,0 +1,102 @@
+# match setup - value submenus (対局設定): same trip as tools/routes/match_setup.txt
+# (title -> name entry -> room hub -> 3 up + 2 right + A = go salon -> A welcome -> A
+# card page -> A Yes -> A send-off -> setup screen, stable from f10600; the last A at
+# f10860 lands on the setup screen and the ring cursor starts on the top dot).
+#
+# The eight option dots sit on a diamond and the ring cursor walks them SPATIALLY -
+# a press moves to the neighbouring dot in that direction, no wrap (cold runs,
+# work/gfx/p40/{ring,lp,walk,mix}/ + work/gfx/p37/cursor.py reads the yellow ball):
+#   1 (111, 16) 自動設定      2 (148, 36) 盤面選択   3 (165, 72) 手番選択
+#   8 ( 76, 36) (no submenu)  7 ( 57, 72) 演出       4 (147,106) 置き石
+#   6 ( 75,106) コミ          5 (111,125) 初心者設定
+# Proven legs: LEFT,LEFT,DOWN = komi; RIGHT,RIGHT = colour, +DOWN = handicap;
+# LEFT,LEFT = FX; DOWN from the komi dot = beginner, +RIGHT = handicap; UP from the
+# bottom dot = the top dot; UP from the handicap dot = the colour dot. B leaves the
+# setup screen (opponent card), so it is never used mid-route, and A on the beginner
+# sub-page's 対局 item STARTS THE GAME, so that group is last.
+#
+# Inside a dot: A opens its value chooser. コミ opens a 3x3 grid of stones at
+# (94,53)(111,53)(129,53)/(94,71)(111,71)(129,71)/(94,89)(111,89)(129,89) holding
+# -7 -6 -3 / 3 4 5 / 6 7 無 (the JP ROM already draws those nine as Arabic digits);
+# LEFT/RIGHT/UP/DOWN move the cyan selector and the big value plate at (24,92)+(56,108)
+# previews the selected value live. A confirms.
+# Every line with a trailing "# shot <tag>" is a state dumped by
+# work/gfx/p40/run_values.py (PNG + vramfull/oam/palette) at that press frame + 380.
+900 -
+20 a
+3600 -
+20 start
+300 -
+20 a
+300 -
+20 a
+900 -
+120 down
+60 -
+200 right
+60 -
+20 a
+150 -
+20 up
+150 -
+20 up
+150 -
+20 up
+150 -
+20 right
+# probe: RIGHT walks the ring cursor one dot at a time; A opens that dot's value
+# chooser, B closes it again. dot/cho/cloK shots identify the eight dots.
+20 right # shot dot0
+400 -
+20 a # shot cho0
+400 -
+20 b # shot clo0
+400 -
+20 right # shot dot1
+400 -
+20 a # shot cho1
+400 -
+20 b # shot clo1
+400 -
+20 right # shot dot2
+400 -
+20 a # shot cho2
+400 -
+20 b # shot clo2
+400 -
+20 right # shot dot3
+400 -
+20 a # shot cho3
+400 -
+20 b # shot clo3
+400 -
+20 right # shot dot4
+400 -
+20 a # shot cho4
+400 -
+20 b # shot clo4
+400 -
+20 right # shot dot5
+400 -
+20 a # shot cho5
+400 -
+20 b # shot clo5
+400 -
+20 right # shot dot6
+400 -
+20 a # shot cho6
+400 -
+20 b # shot clo6
+400 -
+20 right # shot dot7
+400 -
+20 a # shot cho7
+400 -
+20 b # shot clo7
+400 -
+20 right # shot dot8
+400 -
+20 a # shot cho8
+400 -
+20 b # shot clo8
+400 -

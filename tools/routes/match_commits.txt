@@ -1,0 +1,200 @@
+# match setup - value submenus (対局設定): same trip as tools/routes/match_setup.txt
+# (title -> name entry -> room hub -> 3 up + 2 right + A = go salon -> A welcome -> A
+# card page -> A Yes -> A send-off -> setup screen, stable from f10600; the last A at
+# f10860 lands on the setup screen and the ring cursor starts on the top dot).
+#
+# The eight option dots sit on a diamond and the ring cursor walks them SPATIALLY -
+# a press moves to the neighbouring dot in that direction, no wrap (cold runs,
+# work/gfx/p40/{ring,lp,walk,mix}/ + work/gfx/p37/cursor.py reads the yellow ball):
+#   1 (111, 16) 自動設定      2 (148, 36) 盤面選択   3 (165, 72) 手番選択
+#   8 ( 76, 36) (no submenu)  7 ( 57, 72) 演出       4 (147,106) 置き石
+#   6 ( 75,106) コミ          5 (111,125) 初心者設定
+# Proven legs: LEFT,LEFT,DOWN = komi; RIGHT,RIGHT = colour, +DOWN = handicap;
+# LEFT,LEFT = FX; DOWN from the komi dot = beginner, +RIGHT = handicap; UP from the
+# bottom dot = the top dot; UP from the handicap dot = the colour dot. B leaves the
+# setup screen (opponent card), so it is never used mid-route, and A on the beginner
+# sub-page's 対局 item STARTS THE GAME, so that group is last.
+#
+# Inside a dot: A opens its value chooser. コミ opens a 3x3 grid of stones at
+# (94,53)(111,53)(129,53)/(94,71)(111,71)(129,71)/(94,89)(111,89)(129,89) holding
+# -7 -6 -3 / 3 4 5 / 6 7 無 (the JP ROM already draws those nine as Arabic digits);
+# LEFT/RIGHT/UP/DOWN move the cyan selector and the big value plate at (24,92)+(56,108)
+# previews the selected value live. A confirms.
+# Every line with a trailing "# shot <tag>" is a state dumped by
+# work/gfx/p40/run_values.py (PNG + vramfull/oam/palette) at that press frame + 380.
+900 -
+20 a
+3600 -
+20 start
+300 -
+20 a
+300 -
+20 a
+900 -
+120 down
+60 -
+200 right
+60 -
+20 a
+150 -
+20 up
+150 -
+20 up
+150 -
+20 up
+150 -
+20 right
+150 -
+20 right
+150 -
+20 a
+800 -
+20 a
+600 -
+20 a
+600 -
+20 a
+600 -
+20 a
+600 -
+20 a
+1200 -
+400 -
+20 left
+400 -
+20 left
+400 -
+20 down    # shot komi_dot
+400 -
+20 a       # shot komi5
+400 -
+20 left    # shot komi4
+400 -
+20 left    # shot komi3
+400 -
+20 up      # shot komi_7
+400 -
+20 right   # shot komi_6
+400 -
+20 right   # shot komi_3
+400 -
+20 down    # shot komi5b
+400 -
+20 down    # shot komi_none
+400 -
+20 left    # shot komi7
+400 -
+20 left    # shot komi6
+400 -
+20 up      # shot komi3b
+400 -
+20 right   # shot komi4b
+400 -
+20 a       # shot komi_conf
+# commit ladder (pass 40): A inside a value chooser reopens it on the CURRENTLY
+# committed cell, so one step + A per line walks the whole grid while the big value
+# plate reloads on each commit. Chaining the plate cell (OBJ 32x8 at (24,92), VRAM
+# tile 0x084) after every shot gives the komi value -> ROM canvas table; the same
+# ladder on the 置き石 dot gives the handicap counts (h1..h8). Prefix = the proven
+# match_values.txt walk up to komi_conf (komi committed = 四 at (111,71)).
+400 -
+20 a
+400 -
+20 left
+400 -
+20 a # shot k3
+400 -
+20 a
+400 -
+20 down
+400 -
+20 a # shot k94_89
+400 -
+20 a
+400 -
+20 right
+400 -
+20 a # shot k111_89
+400 -
+20 a
+400 -
+20 right
+400 -
+20 a # shot k7
+400 -
+20 a
+400 -
+20 up
+400 -
+20 a # shot k5
+400 -
+20 a
+400 -
+20 up
+400 -
+20 a # shot k129_53
+400 -
+20 a
+400 -
+20 left
+400 -
+20 a # shot k111_53
+400 -
+20 a
+400 -
+20 left
+400 -
+20 a # shot k94_53
+400 -
+20 down # shot begdot
+400 -
+20 right # shot handot
+400 -
+20 a
+400 -
+20 down
+400 -
+20 a # shot h1
+400 -
+20 a
+400 -
+20 down
+400 -
+20 a # shot h2
+400 -
+20 a
+400 -
+20 down
+400 -
+20 a # shot h3
+400 -
+20 a
+400 -
+20 down
+400 -
+20 a # shot h4
+400 -
+20 a
+400 -
+20 down
+400 -
+20 a # shot h5
+400 -
+20 a
+400 -
+20 down
+400 -
+20 a # shot h6
+400 -
+20 a
+400 -
+20 down
+400 -
+20 a # shot h7
+400 -
+20 a
+400 -
+20 down
+400 -
+20 a # shot h8
+400 -

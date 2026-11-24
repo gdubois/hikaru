@@ -3,7 +3,7 @@
 Every piece of text in the patch in one place. Source of truth: `docs/text-index.tsv`, cross-checked against the shipped patch stages by `tools/textindex.py` (run from `tools/check.py`'s pytest suite).
 `RANGES` are ROM offsets in the post-text image; `*` means the whole write-set of `STAGE`. Notes are in the TSV only (`tools/textindex.py --dump ID`).
 
-## painted (37)
+## painted (38)
 
 ID | SCREEN | KIND | ENCODING | JP | EN | PALETTE | BOX | STAGE | RANGES | STATUS
 --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
@@ -29,6 +29,7 @@ gfx.link.fx | match-setup menu | OBJ labels | 4bpp strip runs | 演出 | FX | bo
 gfx.link.board9 | match-setup menu | OBJ labels | 4bpp strip runs | 九 | 9 | body 7, edge 1 | ink box (2,2,30,29) | patches/gfx_matchlabels.tsv | 0x4E6A74+0x200 | painted
 gfx.link.boardword | match-setup menu | OBJ labels | 4bpp strip runs | 路盤 | BOARD | body 7, edge 1 | cell moved (207,0)->(170,0) | patches/gfx_matchlabels.tsv | 0x4E6634+0x400 | painted
 gfx.link.black | match-setup menu | OBJ labels | 4bpp strip runs | 黒番 | BLACK | body 7, edge 1 | ink box (2,2,30,62) | patches/gfx_matchlabels.tsv | 0x4E729C+0x400 | painted
+gfx.link.white | match-setup menu | OBJ labels | 4bpp strip runs | 白番 | WHITE | body 7, edge 1 | ink box (2,2,30,62) | patches/gfx_matchlabels.tsv | 0x4E769C+0x400 | painted
 gfx.link.komi55 | match-setup menu | OBJ labels | 4bpp strip runs | 五 | 5.5 | body 7, edge 1 | ink box (1,3,31,28) | patches/gfx_matchlabels.tsv | 0x4EA474+0x200 | painted
 gfx.link.komi | match-setup menu | OBJ labels | 3px FONT3 stretched 2x | 目半 | KOMI | body 7, edge 1 | 16x32 cell | patches/gfx_matchlabels.tsv | 0x4E9CF4+0x100 | painted
 gfx.link.beginner | match-setup menu | OBJ labels | 4bpp strip runs | 初心者 | BEGINNER | body 7, edge 1 | ink box (2,2,62,31) | patches/gfx_matchlabels.tsv | 0x4E96DC+0x300 | painted
