@@ -45,13 +45,14 @@ gfx.link.returnhome | link-cable menu | OBJ labels | 4bpp strip runs | 自宅へ
 gfx.obj.board | match-setup menu | OBJ placement record | u16 x,y pair inside a used-OBJ record | - | - | - | cell (207,0)->(170,0) | patches/gfx_matchlabels.tsv | 0x2C984C+0x4 | painted
 gfx.hud.tsumoji | in-match top-right plate | BG art, 8bpp | plain 64-byte blocks, one byte per pixel; byte->pixel map committed as tools/plate_map.tsv | 対局 | GAME | ink byte 54 (the value the Japanese ink used) | label area (196,3)-(218,9) | patches/gfx_plate.tsv | 0x3A9CC0+0x140,0x3A9EC0+0x140 | painted
 
-## shipped (4)
+## shipped (5)
 
 ID | SCREEN | KIND | ENCODING | JP | EN | PALETTE | BOX | STAGE | RANGES | STATUS
 --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
 text.script | all screens | engine | shift_jis, 4-byte GBA pointers | every script/HUD string | see text/script.tsv | n/a | - | text/script.tsv | file:text/script.tsv | shipped
 text.leftovers | HUD, gallery, menu, tsumego | engine | shift_jis | second-set JP strings | see text/untranslated.tsv | n/a | - | text/untranslated.tsv | file:text/untranslated.tsv | shipped
 text.upstream | all screens | engine | upstream v0.3 BPS | - | - | n/a | - | patches/hikago_v0.3_text.bps | file:docs/re/hikago/hikago.xml | shipped
+gfx.linkmsg.dialog | link-cable dialog message | chunky 4bpp tile atlas | chunky 4bpp, low nibble = left pixel, index 0 draws transparent | three lines of kana system message | STARTING LINK PLAY. / CHECK THAT THE CABLE IS / CONNECTED CORRECTLY. | per-cell OBJ palette: white ink, dark-blue outline, index 0 frame | (32,40)-(208,104) | patches/gfx_link_dialog.tsv | 0x3C2FF4+0x1260 | shipped
 gfx.banners.v03 | mode/location banners (23 labels) | BG tile art shipped by the upstream patch | 4bpp | - | English already in the v0.3 BPS | - | 0x7E8948-0x7EE988 | patches/hikago_v0.3_text.bps | file:docs/re/hikago/graphics/ | shipped
 
 ## open (4)
@@ -60,7 +61,7 @@ ID | SCREEN | KIND | ENCODING | JP | EN | PALETTE | BOX | STAGE | RANGES | STATU
 --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
 gfx.match.sizes | match-setup board sizes | (unreached) OBJ labels | 4bpp strip runs | 三 / 十 | - | - | - | - | 0x4E6C74+0x200,0x4E6E74+0x400 | open
 gfx.match.komi | match-setup komi values | (unreached) OBJ labels | 32 px digit family | 五目半 etc | - | - | - | - | 0x4E9A74+0x280,0x4E9DF4+0x680 | open
-gfx.linkmsg | link-cable dialog message | plate + glyph tile atlas | 4bpp tiles copied verbatim to VRAM 0x80EC (OBJ indices 1031+ via 1D-mapping wrap) | three lines of kana system message | - | - | (32,40)-(208,104) | - | 0x3C2FA4+0x185C | open
+gfx.linkmsg | link-cable dialog atlas, unwritten parts | plate + glyph tile atlas | 4bpp tiles copied verbatim to VRAM 0x80EC (OBJ indices 1031+ via 1D-mapping wrap) | three lines of kana system message | - | - | (32,40)-(208,104) | - | 0x3C2FA4+0x50,0x3C4254+0x5AC | open
 gfx.linkname.plate | name plate on the link menu | runtime text | BG layer (codec unresolved) | kana name | - | - | (32,40)-(208,104) | - | - | open
 
 ## dead (1)
