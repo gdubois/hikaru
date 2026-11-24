@@ -38,6 +38,12 @@ SCREENS: dict[str, tuple[str, list[int]]] = {
     "freeplay": ("tools/routes/freeplay.txt", [13400, 13850]),
     "match_tabs": ("tools/routes/match_tabs.txt",
                    [15400, 16700, 18000, 19300, 20600, 21900]),
+    # The ring's value cells (komi digits, handicap digits, NONE) are not on screen at
+    # any frame above, so pad repaints are invisible to the battery - pass 45 shipped 17
+    # rows and all 15 screens still read SAME. These are the settled per-value frames
+    # proven in pass 43 (work/gfx/p43).
+    "komi_values": ("tools/routes/match_komimap.txt", [15540, 18060]),
+    "hcap_values": ("tools/routes/match_hcapmap.txt", [22260, 23520]),
 }
 
 Sheet = tuple[str, str, list[int]]  # name, route, shot frames
