@@ -10,19 +10,24 @@
 - Text index (77 targets): 57 `painted`, 6 `shipped`, 7 `kept-jp`, 2 `out-of-scope`, 1 `dead`,
   2 `open` - `gfx.linkmsg` and `gfx.linkname.plate`, both the link-cable plate atlas, which no
   sweep has reached yet (`docs/re/multiplayer.md` §Repaintability).
-- Two subagents were still running when this was written. `PadCentre` (pass 49): the ring-centre
-  `対局設定` -> `GAME SETUP`, the `gfx.match.padtitles` over-claim, the `三択` `0x4F10AC` stray;
-  touches `tools/gfx_matchlabels.py`, `patches/gfx_matchlabels.tsv`, `tests/test_gfx_matchlabels.py`
-  and the docs. `RankupHunt` (pass 50, issue #1): route or warp to the rank-up banner plus the SRAM
-  rank field; touches `tools/routes/rankup*` and the docs. If `git status` shows those paths dirty,
-  their run was interrupted mid-slice: run `python3 -X utf8 tools/check.py`, read the transcripts at
-  `history://PadCentre` / `history://RankupHunt`, then re-dispatch the slice - do not build on top of
-  a half-stage.
+- No subagents running. The next two slices to dispatch (full briefs to be written from these leads):
+  - pass 49 `PadCentre`: the ring-centre `対局設定` still renders Japanese on the verified build, although
+    `gfx.match.padtitles` is `painted` with ranges `0x4EC3EC+0x100`, `0x4F0864+0x100`, `0x4F0964+0x100`.
+    Find the live DMA copy (a twin outside the list, or a 4-kanji `0x200` canvas), letter it `GAME SETUP`,
+    and either correct or retract the shipped claim in `docs/re/graphics.md`; also register or disprove the
+    `三択` `0x4F10AC` stray. Files: `tools/gfx_matchlabels.py`, `patches/gfx_matchlabels.tsv`,
+    `tests/test_gfx_matchlabels.py`, docs.
+  - pass 50 `RankupHunt` (issue #1): make the rank-up banner reachable. `tools/routes/rankup.txt` wins a ranked
+    game by resignation and still gives 0 hits for `0x4FFF04`, so a rank *transition* is required: find the rank
+    field with `--findram`/`--ramdump`, deliver a route and/or a regenerable state plus the `mgba_warp.py` call,
+    and shot the banner on the build (its 2 `gfx_rankup` rows have never been seen on screen).
+- Dispatch hazard, learned the hard way today: `task` returned two job ids whose agents never registered - no
+  transcript, no result, ~40 minutes lost. Confirm every dispatch with `read proc://` before relying on it.
 - Standing rules: at most 2 subagents; a live subagent never builds and never runs `qa_shots.py`
   (scratch ROMs only), the coordinator owns `build/` + battery + smoke + BPS; after every `commit()`
   check `git show --stat HEAD` against the expected path list, because generated/regenerated files
   (stage TSVs, `docs/text-index.md`) land under "Unrecorded" and are easy to leave out.
-- Next, in order: land and battery passes 49-50; rank-up banner in-game once routed; the ink bevel
+- Next, in order: dispatch passes 49-50 above, then build + 18-screen battery + smoke + BPS; the ink bevel
   (purple body / cyan rim, the inverse of the JP kanji bevel, all shipped titles) is a user ruling -
   `docs/decisions.md` 25; then the link-plate atlas RE.
 - Traps that already cost hours: `docs/skill-gotchas.md` (block tile ranges collide silently in
