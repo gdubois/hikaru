@@ -34,7 +34,7 @@ def nibbles(span_bytes, rec):
 def test_matchlabel_rows_match_the_painter():
     rows = [r.rstrip("\n").split("\t") for r in open(TSV, encoding="utf-8")
             if r.strip() and not r.startswith("#")]
-    assert len(rows) == len(RECORDS) + len(POSITIONS) == 19
+    assert len(rows) == len(RECORDS) + len(POSITIONS) == 21
     spans = []
     for k, (off, old, new) in enumerate(rows[:len(RECORDS)]):
         rec = RECORDS[k]
@@ -88,11 +88,11 @@ def test_label_moves_land_on_a_real_cell_and_stay_on_screen():
 
 
 def test_short_words_are_blown_up():
-    """a 3-letter word in a 32x32 cell is drawn bigger than raw 5x7 capitals."""
-    rec = next(r for r in RECORDS if r[6] == ("9X9",))
+    """the size digit in a 32x32 cell is drawn bigger than raw 5x7 capitals."""
+    rec = next(r for r in RECORDS if r[6] == ("9",))
     pay, span = rec[1], rec[2]
     rom = bytearray(pay + span)
     for j in range(pay, pay + span):  # pretend Japanese ink, so the canvas decodes
         rom[j] = 0x11
     body = sum(1 for v in nibbles(block(rom, rec), rec).values() if v == WHITE)
-    assert body > 3 * 5 * 7, "9X9 is not scaled up to fill its cell"
+    assert body > 2 * 5 * 7, "the 9 digit is not scaled up to fill its cell"

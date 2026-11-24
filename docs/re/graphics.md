@@ -701,7 +701,8 @@ draws in Latin.
 - clears the JP ink box (rec[4]) and may paint anywhere in the cell - `rec[8]` is the
   English box, default the whole canvas, not the JP ink box;
 - picks the largest whole-number scale that fits (3, 2, 1), 1 px letter spacing first,
-  centred in the box: `9X9`, `FX`, `5.5`, `START` come out at 2x, the longer words at 1x;
+  centred in the box: `FX`, `5.5`, `START` come out at 2x, the board-size digits at 3x,
+  the longer words at 1x;
 - stretches the 3 px `FONT3` set 2x taller than wide, because 目半's cell is 16x32:
   `KOMI` is 15x12 instead of 15x6.
 
@@ -710,7 +711,7 @@ x,y as two u16s (docs/re/multiplayer.md pass 25; the eight option dots appear wi
 same layout in three tables at 0x2C7DD0 / 0x2C8310 / 0x2CA850). `POSITIONS` in the same
 tool patches such a pair; the rows land after the 18 label rows of
 `patches/gfx_matchlabels.tsv`. Patching the 路盤 record at **0x2C984C** (x,y = 207,0 ->
-170,0) moved `BOARD` from the top-right corner to under `9X9`, beside the board-size dot
+170,0) moved `BOARD` from the top-right corner to under the size digit, beside the dot
 at (148,36): `work/gfx/p25/cur3/3x.png` (route `match_setup.txt`, f11200) against the
 pass-24 shot `work/gfx/p25/cur2/3x.png`. Only one copy of that (x,y) pair exists in
 0x200000-0x300000 of the post-text image, unlike the dots' three.
@@ -721,7 +722,7 @@ cell has needs a bigger run (or the record's tile-grid fields, never swept) or a
 patch. Auto-scale plus the full canvas covers every word in this table.
 
 Test: `tests/test_gfx_matchlabels.py` pins the rows against the painter, the body/edge
-index pair, that no Japanese ink outside a record's JP box moves, that `9X9` really is
+index pair, that no Japanese ink outside a record's JP box moves, that the size digit really is
 scaled up, and that every position row patches the x,y of a cell this table knows and
 leaves it on screen.
 
@@ -739,6 +740,31 @@ right-column name/stat rows at x193-233 in 8x8 pal 0 prio 3 (y71, 87, 103, 116, 
 148), which do match ROM at 0x6D094-0x715FC; and five 256-colour blocks (32x16, 64x32,
 64x64) at x96-183 y61-129. Nothing paints the vertical 対局 plate (x190-242, y0-40) -
 the only OBJ reaching that box is the HUD cell at (192,26), so the plate is BG.
+
+### Match-setup board-size digits (pass 37, 2026-11-24): 十三 / 十九 are shared tiles
+
+対局設定's 盤面選択 value is not one label but a **tens + units pair**, each a 0x200 block cut
+from one 4bpp family chained at **0x4E6A74**: `九 | blank | 三 | 十` (0x4E6A74, 0x4E6C74,
+0x4E6E74, 0x4E7074). The game DMA's a pair into OBJ VRAM whenever the setting changes, and
+`tools/objmap.py` over `--dump vramfull`/`oam`/`palette` at a size frame names the two OBJs (their
+printed 32x8 size is the under-report noted above - each draws its full 32x32 block):
+
+| size | tens OBJ at (143,2), VRAM 0x10600 | units OBJ at (175,2), VRAM 0x10400 |
+|------|-------------------------------------|------------------------------------|
+| 9x9 | blank block 0x4E6C74 | 0x4E6A74 (九) |
+| 13x13 | 0x4E7074 (十) | 0x4E6E74 (三) |
+| 19x19 | 0x4E7074 (十) | 0x4E6A74 (九) |
+
+Frames: the tail of `tools/routes/match_setup.txt` (RIGHT onto the size dot, A opens the submenu,
+DOWN steps it, A confirms - the submenu text is runtime, not tile art) at f11200 / f14080 / f15340,
+crops in `work/gfx/p37/en2/plate_*.png`.
+
+So 十九 owns no cell of its own: it shares its tens block with 十三 and its units block with 九.
+That rules out `9X9` / `13X13` / `19X19` - the 9x9 and 19x19 plates would end in the same art and
+`9X9` is not a suffix of `19X19`. The cells carry bare digits the way the Japanese does (九 /
+十三 / 十九): 九 -> `9`, the 9x9 tens cell left blank as in JP, 十 -> `1`, 三 -> `3`, reading
+`9` / `13` / `19` over `BOARD`. The English boxes hug the shared cell boundary - tens (15,0,29,31),
+units (0,0,14,31) - so the pair sits 3 px apart instead of one digit per half-cell.
 
 ## Link-cable dialog message box (pass 32, 2026-11-24)
 

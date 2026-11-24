@@ -39,7 +39,8 @@ the ROM already draws in Latin.
 Words follow v0.3 (`hikago.xml`: 9x9, board, komi, handicap, beginner, game, black,
 None) and glossary.md; 演出 and 通信設定 have no v0.3 wording. House rule (Main,
 pass 23): a word is never broken mid-word - one word per cell, or one run across
-cells that touch, or a split only at a real word boundary. So 九路盤 -> "9X9"+"BOARD",
+cells that touch, or a split only at a real word boundary. So 九路盤 -> "9"+"BOARD" (the
+value cells carry bare digits, the JP digit split - see the 三/十 records),
 初心者設定 -> "BEGINNER" across the 初心 band (the 32x32 cell's bottom row and the
 16x16 cell beside it, one contiguous run at 0x4E96DC +0x300) plus "SETUP" in its own
 cell, and 目半's 16 px column takes "KOMI" in the 3 px set (gfx_font.FONT3, pitch 4 =
@@ -81,8 +82,24 @@ RECORDS = (
      ("SETUP",)),
     ("演出", 0x4EAABC, 0x400, [(0, 0, 26, 4, 8)], (1, 1, 30, 58), (1, 31),
      ("FX",)),
+    # 九路盤 is two OBJ cells: the value half (九) above and the fixed half 路盤/BOARD
+    # below at 0x4E6634. The value is a kanji digit pair - see 三/十 under it.
     ("九", 0x4E6A74, 0x200, [(0, 175, 2, 4, 4)], (2, 2, 30, 29), (2,),
-     ("9X9",)),
+     ("9",), 5, (0, 0, 14, 31)),
+    # 盤面選択 (the board-size setting) shows its value as a tens + units pair, each one
+    # 0x200 block cut from the family chained at 0x4E6A74: 九 | blank | 三 | 十. The game
+    # DMA's a pair into OBJ VRAM: 0x10600 feeds the tens cell (143,2), 0x10400 the units
+    # cell (175,2). 9x9 = blank+九, 13x13 = 十+三, 19x19 = 十+九 - cold shots on
+    # tools/routes/match_setup.txt at f11200 / f14080 / f15340 (docs/re/graphics.md).
+    # So 十九 owns no cell: it shares its tens block with 十三 and its units block with 九.
+    # That makes "9X9"/"13X13"/"19X19" impossible - the 9x9 and 19x19 plates end in the same
+    # art, and 9X9 is not a suffix of 19X19 - so the cells carry bare digits the way the
+    # Japanese does (九 / 十三 / 十九): 九 "9", its tens cell left blank, 十 "1", 三 "3",
+    # reading 9 / 13 / 19 over BOARD. The digits hug the cell boundary so the pairs are tight.
+    ("三", 0x4E6E74, 0x200, [(0, 175, 2, 4, 4)], (1, 3, 29, 27), (3,),
+     ("3",), 5, (0, 0, 14, 31)),
+    ("十", 0x4E7074, 0x200, [(0, 143, 2, 4, 4)], (1, 1, 29, 29), (1,),
+     ("1",), 5, (15, 0, 29, 31)),
     ("路盤", 0x4E6634, 0x400, [(0, 207, 0, 4, 8)], (1, 3, 30, 59), (3,),
      ("BOARD",)),
     ("黒番", 0x4E729C, 0x400, [(0, 192, 62, 4, 8)], (2, 2, 30, 62), (2, 34),
@@ -125,7 +142,7 @@ RECORDS = (
 # (label, record offset, JP xy, English xy)
 POSITIONS = (
     # BOARD's 32x64 cell sat in the top-right corner, 45 px right of the board-size
-    # dot (148,36) with the lattice between; under 9X9 it sits beside that dot.
+    # dot (148,36) with the lattice between; the move puts it under the size digit.
     ("路盤 BOARD", 0x2C984C, (207, 0), (170, 0)),
 )
 

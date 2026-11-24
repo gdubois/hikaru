@@ -138,7 +138,9 @@ word boundary; a 16 px-wide cell takes the 3 px set (`gfx5x7.FONT3`, pitch 4) in
 | 自動 | 0x4EB1EC +0x100 | AUTO | 4 caps in a 31 px box |
 | 設定 | 0x4EB0EC +0x100 | SETUP | 29 px in a 29 px box — exactly full |
 | 演出 | 0x4EAABC +0x400 | FX | ON/OFF toggle in a 30 px box; "EFFECTS" is 41 px. No v0.3 wording for it; short word by Main's ruling |
-| 九 (board-size value) | 0x4E6A74 +0x200 | 9X9 | v0.3 "9x9"; 29 px in 29 |
+| 九 (board-size value) | 0x4E6A74 +0x200 | 9 | the units half of the size plate, so a bare digit (pass 37); v0.3 "9x9" cannot fit three sizes in two shared cells |
+| 三 (board-size units) | 0x4E6E74 +0x200 | 3 | 十三 units half (pass 37); English box (0,0,14,31) hugs the tens cell |
+| 十 (board-size tens) | 0x4E7074 +0x200 | 1 | tens half of 十三 *and* 十九 (pass 37); English box (15,0,29,31) |
 | 路盤 | 0x4E6634 +0x400 | BOARD | v0.3 "board" |
 | 黒番 | 0x4E729C +0x400 | BLACK | v0.3 "Black" |
 | 五 (komi value) | 0x4EA474 +0x200 | 5.5 | the glyph *is* the digit five (the 半 of 目半 = half) |
@@ -183,21 +185,23 @@ Left unpainted on purpose:
   0x06A400-0x06AC00 plate sheet: not safe to repaint in place.
 - The link menu's cyan dialog block and the name-plate kana — runtime text, not tile
   art (see "Repaintability").
-- The *other* states of the value cells (十三 / 十九 board sizes, komi values other
-  than 五目半, the handicap counts under 無, 白番): pass 19 pinned only what the
-  stable frames draw, and the strips the game DMAs in when a value is cycled were never
-  swept, so those cells still show Japanese after the player changes a setting.
-  Pass 23 tried to reach them and could not: the setup screen ignores up/down/left/right
-  (`work/gfx/p23/cyc*/` frame diffs over f12400-f16120 show the value cells unchanged),
-  and the first A press leaves the screen (all-cell diff ~21k px) — the match starts.
-  What pass 24 needs, and what pass 23 found on the way:
+- Board sizes are **painted** (pass 37, 2026-11-24). Pass 23's "the setup screen ignores
+  up/down/left/right" was measured with the ring cursor still parked on the top dot: the
+  d-pad walks a dot grid, so on the setup screen RIGHT steps onto 盤面選択, A opens its
+  submenu (九 / 十三 / 十九 — runtime text, not tile art), DOWN steps the selector, A
+  confirms and the value cells reload — the tail of `tools/routes/match_setup.txt`,
+  13x13 at f14080, 19x19 at f15340 (`work/gfx/p37/en2/`). The value is a tens + units
+  pair of 0x200 blocks DMA'd into OBJ VRAM 0x10600 (cell 143,2) and 0x10400 (cell 175,2)
+  out of the family 九 | blank | 三 | 十 at 0x4E6A74 / 0x4E6C74 / 0x4E6E74 / 0x4E7074;
+  十九 shares 九's units block, so no per-size string can read 9x9 / 13x13 / 19x19 — the
+  cells carry bare digits instead: 9 / 13 / 19 over BOARD, `gfx.link.board9`'s "9X9"
+  dropped with it (docs/re/graphics.md, "Match-setup board-size digits").
+- The *other* states of the value cells (komi values other than 五目半, the handicap
+  counts under 無, 白番): pass 19 pinned only what the stable frames draw, and the strips
+  the game DMAs in when a value is cycled were never swept, so those cells still show
+  Japanese after the player changes a setting. What pass 24 needs:
   - the labels/records are listed in a pointer table at 0x2C7F90-0x2C8178
     (`HG\x05` record headers, each paired with an `HG\x02\xcd` string entry);
-  - the board-size value is **stacked**: 九 at 0x4E6A74 (4x4), a blank 4x4 at
-    0x4E6C74 above it, 三 at 0x4E6E74, 十 at 0x4E7074 — so 十三 / 十九 draw 十 into a
-    second OBJ cell whose position was never swept; painting only the 九 cell would
-    leave 十 on screen. English "13X13" / "19X19" (29 px) fits the single 32 px cell,
-    but the 十 cell has to be found (and cleared) first;
   - the komi number cell takes a family of 32 px digit canvases in 0x4E9A74-0x4EA674
     (七 / 早? / 六 / 二 / 四 / 五 = the live 五目半 digit), not on a uniform stride —
     目半 (4x2) sits inside the stream, so sweep each before painting;

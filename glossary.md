@@ -16,10 +16,27 @@ Binding for every translator and reviewer. Agents propose additions in reports; 
 ## Characters
 | JP | EN | max | notes | Avoid |
 |---|---|---|---|---|
+| 佐為 | Sai | - | the ghost; 309 dialogue lines, the biggest voice in the game | "Sa-i", "Fujiwara" |
+| ヒカル | Hikaru | - | title character; 進藤ヒカル = Shindou Hikaru | |
+| あかり | Akari | - | 藤崎あかり - Fujisaki Akari; `Akari-chan` keeps the honorific (style ruling) | bare "Fujisaki" in menus (the name field holds the player name) |
+| アキラ | Akira | - | 塔矢アキラ - Touya Akira | |
+| 進藤 | Shindou | - | Hikaru's family name; the title-screen brush kanji stays JP (decisions.md #8) | "Shindo", "Shindoh" |
+| 塔矢 | Touya | - | Touya Akira; his father 塔矢行洋 is the Meijin | "Toya" |
+| 名人 | Meijin | - | title used as a name for Touya Kogyo | |
+| 加賀 | Kaga | - | Kaga of the shogi club | |
+| 筒井 | Tsutsui | - | go-club president; 筒井公宏 = Tsutsui Kimihiro | "Tsitsui" - one speaker tag in docs/re/hikago/hikago.xml has that typo, the ROM never does |
+| 三谷 | Mitani | - | 三谷祐輝 = Mitani Yuuki | |
+| 金子 | Kaneko | - | volleyball club | |
+| 岸本 | Kishimoto | - | Touya's secretary; also the opponent name on record screens | |
+| 平八 | Heihachi | - | 進藤平八 - Hikaru's father | |
+| 市河 | Ishikawa | - | one dialogue line (docs/re/hikago/hikago.xml speaker tag) | |
+| イノウエ | Inoue-san | - | one-off opponent of Heihachi, from Kutsuwa | |
 
 ## Places
 | JP | EN | max | notes | Avoid |
 |---|---|---|---|---|
+| クツワ | Kutsuwa | - | town Heihachi beat Inoue in (0x31c5c3, 0x31c7ca) | |
+| 海王中 | Kaio junior high | - | 海王 = Kaio; "打倒海王" = beat Kaio | "Kaiou" |
 
 ## Items / skills / terms
 | JP | EN | max | notes | Avoid |

@@ -3,6 +3,10 @@
 # "Akari-chan?") -> A (her send-off) -> A (lands on the setup screen, no visible
 # effect) = the 対局設定 screen: up from f10600 and stable to f12000 (verified
 # f10600/f11200/f12000, docs/re/multiplayer.md). f9400 = opponent card + Yes/No.
+# The tail then cycles 盤面選択 (board size) on that same screen, keys found cold by
+# frame diffs: RIGHT moves the ring cursor onto the size dot, A opens its submenu
+# (九 / 十三 / 十九 - runtime text), DOWN steps the selector, A confirms and the
+# top-right value cells reload. Size shots: f11200 = 9x9, f14080 = 13x13, f15340 = 19x19.
 900 -
 20 a
 3600 -
@@ -40,3 +44,18 @@
 600 -
 20 a
 1200 -
+400 -
+20 right
+400 -
+20 a
+400 -
+20 down
+400 -
+20 a
+400 -
+20 a
+400 -
+20 down
+400 -
+20 a
+400 -

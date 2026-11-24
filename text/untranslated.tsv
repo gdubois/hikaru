@@ -13,8 +13,6 @@
 0x6720c	16	中押し勝ちです	Win by resign	0xce14
 0x6721c	16	中押し負けです	Lose by resign	0xce30
 0x67abc	44	棋譜データを上書きしてもよろしいですか？	Overwrite the game record?	0x144ad0
-0x67ae8	8	いいえ	No	0x144ad8
-0x67af0	8	はい	Yes	0x144ad4
 0x67c38	16	通信エラーです	Comm error.	0x17120
 0x67c48	16	お待ちください	Please wait.	0x17164
 0x67ca8	12	塔矢アキラ	Toya Akira	0x144b1c
@@ -81,19 +79,11 @@
 0x680b4	16	目線向かって右	Looking Right	0x144f78
 0x680c4	12	眉を上げる	Brows Up	0x144f70
 0x68460	44	友達データを上書きしてもよろしいですか？	Overwrite the friends data?	0x145284
-0x6848c	8	いいえ	No	0x14528c
-0x68494	8	はい	Yes	0x145288
 0x684b0	16	通信エラーが	Communication	0x1c418
 0x684c0	16	発生しました	error occurred	0x1c41c
-0x68e34	8	しない	Don't	0x145948
-0x68e3c	12	中断する	Pause	0x145944
-0x68e58	8	しない	Don't	0x145954
-0x68e60	12	中断する	Pause	0x145950
 0x28d6ec	37	するにはどのように打てば良いですか？	What is the correct move?	0x1d7900
 0x2cbdc0	39	奇数か偶数のどちらかを選んでください。	Choose odd or even.	0x2ccbfc
 0x2cf4a4	15	ランク	Rank	0x2cfe1c
-0x2d4e0b	5	はい	Yes	0x2d506c
-0x2d4e10	7	いいえ	No	0x2d5070
 0x2d4f10	11	ギャラリー	Gallery	0x2d4fa8
 0x2d4f22	9	イベント	Events	0x2d4fac
 0x2d4f2b	11	ちびキャラ	Chibi	0x2d4fb4

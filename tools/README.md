@@ -96,6 +96,7 @@ means new `tools/routes/` files and new lettering tables - not new probe tools.
 ## QA
 - `qa_tour.py`, `qa_shots.py` - route tours + shots; the skill's `emu.py --smoke` does the boot gate
 - `romdiff.py` - what a patch changed, by region
+- `audit.py` - whole-build byte audit: every changed byte must be a declared write (record span, pointer slot, free area or gfx run), no text record overlaps another or the free area, no gfx run lands on a text record, all pointers and in-place records decode to their EN. Gated by `tests/test_audit.py`.
 
 Pre-rename names (used in older docs): `p6_gfx`->`gbagfx`, `p6_labels`->`gfx_labels`,
 `p6_sheet`->`gfxpatch`, `p6_labels/gfx5x7`->`gfx_font`, `p12_labelpaint`->`gfx_labelpaint`,

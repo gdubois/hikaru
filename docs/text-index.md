@@ -3,7 +3,7 @@
 Every piece of text in the patch in one place. Source of truth: `docs/text-index.tsv`, cross-checked against the shipped patch stages by `tools/textindex.py` (run from `tools/check.py`'s pytest suite).
 `RANGES` are ROM offsets in the post-text image; `*` means the whole write-set of `STAGE`. Notes are in the TSV only (`tools/textindex.py --dump ID`).
 
-## painted (36)
+## painted (37)
 
 ID | SCREEN | KIND | ENCODING | JP | EN | PALETTE | BOX | STAGE | RANGES | STATUS
 --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
@@ -26,7 +26,7 @@ gfx.rankup.right | rank-up banner | hikago.xml slot rankup2 | rankup2 | chunky 4
 gfx.link.setup | match-setup menu | OBJ labels | 4bpp strip runs | 自動 | AUTO | body 7, edge 1 | ink box (1,0,31,15) | patches/gfx_matchlabels.tsv | 0x4EB1EC+0x100 | painted
 gfx.link.setting | match-setup menu | OBJ labels | 4bpp strip runs | 設定 | SETUP | body 7, edge 1 | ink box (0,0,28,15) | patches/gfx_matchlabels.tsv | 0x4EB0EC+0x100 | painted
 gfx.link.fx | match-setup menu | OBJ labels | 4bpp strip runs | 演出 | FX | body 7, edge 1 | ink box (1,1,30,58) | patches/gfx_matchlabels.tsv | 0x4EAABC+0x400 | painted
-gfx.link.board9 | match-setup menu | OBJ labels | 4bpp strip runs | 九 | 9X9 | body 7, edge 1 | ink box (2,2,30,29) | patches/gfx_matchlabels.tsv | 0x4E6A74+0x200 | painted
+gfx.link.board9 | match-setup menu | OBJ labels | 4bpp strip runs | 九 | 9 | body 7, edge 1 | ink box (2,2,30,29) | patches/gfx_matchlabels.tsv | 0x4E6A74+0x200 | painted
 gfx.link.boardword | match-setup menu | OBJ labels | 4bpp strip runs | 路盤 | BOARD | body 7, edge 1 | cell moved (207,0)->(170,0) | patches/gfx_matchlabels.tsv | 0x4E6634+0x400 | painted
 gfx.link.black | match-setup menu | OBJ labels | 4bpp strip runs | 黒番 | BLACK | body 7, edge 1 | ink box (2,2,30,62) | patches/gfx_matchlabels.tsv | 0x4E729C+0x400 | painted
 gfx.link.komi55 | match-setup menu | OBJ labels | 4bpp strip runs | 五 | 5.5 | body 7, edge 1 | ink box (1,3,31,28) | patches/gfx_matchlabels.tsv | 0x4EA474+0x200 | painted
@@ -42,6 +42,7 @@ gfx.link.link | link-cable menu | OBJ labels | 4bpp strip runs | 通信 | LINK |
 gfx.link.connect | link-cable menu | OBJ labels | 4bpp strip runs | 接続 | CONNECT | body 7, edge 1 | ink box (3,1,60,29) | patches/gfx_matchlabels.tsv | 0x4F32D4+0x400 | painted
 gfx.link.returnhome | link-cable menu | OBJ labels | 4bpp strip runs | 自宅へ戻る | RETURN HOME | body 7, edge 1 | ink box (1,0,73,15) | patches/gfx_matchlabels.tsv | 0x4F36FC+0x280 | painted
 gfx.obj.board | match-setup menu | OBJ placement record | u16 x,y pair inside a used-OBJ record | - | - | - | cell (207,0)->(170,0) | patches/gfx_matchlabels.tsv | 0x2C984C+0x4 | painted
+gfx.match.sizes | match-setup board sizes | OBJ labels | 4bpp strip runs | 三 / 十 | 3 / 1 | body 7, edge 1 | 十 (143,2) 4x4, 三 (175,2) 4x4 | patches/gfx_matchlabels.tsv | 0x4E6E74+0x200,0x4E7074+0x200 | painted
 gfx.hud.tsumoji | in-match top-right plate | BG art, 8bpp | plain 64-byte blocks, one byte per pixel; byte->pixel map committed as tools/plate_map.tsv | 対局 | GAME | ink byte 54 (the value the Japanese ink used) | label area (196,3)-(218,9) | patches/gfx_plate.tsv | 0x3A9CC0+0x140,0x3A9EC0+0x140 | painted
 
 ## shipped (6)
@@ -55,11 +56,10 @@ gfx.archive.records | archive panel | OBJ tile art | 4bpp run, 32x16 label | 対
 gfx.linkmsg.dialog | link-cable dialog message | chunky 4bpp tile atlas | chunky 4bpp, low nibble = left pixel, index 0 draws transparent | three lines of kana system message | STARTING LINK PLAY. / CHECK THAT THE CABLE IS / CONNECTED CORRECTLY. | per-cell OBJ palette: white ink, dark-blue outline, index 0 frame | (32,40)-(208,104) | patches/gfx_link_dialog.tsv | 0x3C2FF4+0x1260 | shipped
 gfx.banners.v03 | mode/location banners (23 labels) | BG tile art shipped by the upstream patch | 4bpp | - | English already in the v0.3 BPS | - | 0x7E8948-0x7EE988 | patches/hikago_v0.3_text.bps | file:docs/re/hikago/graphics/ | shipped
 
-## open (4)
+## open (3)
 
 ID | SCREEN | KIND | ENCODING | JP | EN | PALETTE | BOX | STAGE | RANGES | STATUS
 --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
-gfx.match.sizes | match-setup board sizes | (unreached) OBJ labels | 4bpp strip runs | 三 / 十 | - | - | - | - | 0x4E6C74+0x200,0x4E6E74+0x400 | open
 gfx.match.komi | match-setup komi values | (unreached) OBJ labels | 32 px digit family | 五目半 etc | - | - | - | - | 0x4E9A74+0x280,0x4E9DF4+0x680 | open
 gfx.linkmsg | link-cable dialog atlas, unwritten parts | plate + glyph tile atlas | 4bpp tiles copied verbatim to VRAM 0x80EC (OBJ indices 1031+ via 1D-mapping wrap) | three lines of kana system message | - | - | (32,40)-(208,104) | - | 0x3C2FA4+0x50,0x3C4254+0x5AC | open
 gfx.linkname.plate | name plate on the link menu | runtime text | BG layer (codec unresolved) | kana name | - | - | (32,40)-(208,104) | - | - | open
@@ -70,17 +70,19 @@ ID | SCREEN | KIND | ENCODING | JP | EN | PALETTE | BOX | STAGE | RANGES | STATU
 --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
 gfx.match.deadtwins | match-setup menu | (dead) duplicate label runs | 4bpp strip runs | - | - | - | - | - | 0x4E7E9C+0x1368 | dead
 
-## kept-jp (1)
+## kept-jp (2)
 
 ID | SCREEN | KIND | ENCODING | JP | EN | PALETTE | BOX | STAGE | RANGES | STATUS
 --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
 gfx.scene.signage | tatami room, club room | prop/background art | BG tiles | 掛け軸 scroll, 将棋部 banner, blackboard | KEPT Japanese | - | - | - | - | kept-jp
+gfx.title.brushkanji | title screen | logo + splash art | BG tiles | ヒカルの碁 GO! logo, yellow brush kanji 進藤 at (10,10)-(60,110) | KEPT Japanese | - | (10,10)-(60,110) | - | - | kept-jp
 
-## out-of-scope (1)
+## out-of-scope (2)
 
 ID | SCREEN | KIND | ENCODING | JP | EN | PALETTE | BOX | STAGE | RANGES | STATUS
 --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
 gfx.hud.namelabel | in-match right panel top | engine name record under OBJ priority 3 | shift_jis name record | 藤崎あかり | Akari (text/script.tsv row 53, pointer 0x67888) | - | 5 OBJ cells x193-225 y71 | - | - | out-of-scope
+gfx.name.keypad | name-entry screen | kana keypad grid | BG/OBJ tiles | ひらがな/カタカナ grid (いうえおか…) | kept as the input method | - | (10,60)-(230,140) | - | - | out-of-scope
 
 ## nothing (2)
 
