@@ -451,12 +451,17 @@ the game converts on load (C2K / `SWI 0x0E` class); the conversion itself is not
 traced. Pass-8's menu windows really are planar, so both are right - the codec is
 per asset, and `tools/p9_codecfind.py` is how to tell.
 
-Art content: one big bubble (strip rows 0-35) holding `ランクが上がりました`, split
-across the two objects, plus three small bubbles (rows 43-56) each holding one pop
-SFX mark - no kana, so they need no lettering. `tools/p8_rankup.py` repaints in
-place: keep the bubble outline, erase interior ink, letter the largest interior
-component using the bubble *body* (rows >= 60% of the widest row, so the tail is
-skipped), and draw a spark in the small bands.
+Art content: one big bubble (strip rows 0-35) holding the kana `ランクが上がりました` ("your rank
+went up") **baked into the art**, split across the two objects, plus three small bubbles (rows
+43-56) each holding one pop SFX mark - those need no lettering.
+Retraction (pass 41): this section used to say "no kana, so they need no lettering". Wrong -
+rendering the block chunky with `--tw 8 --th 8` (`work/qa/rk_A_z4.png`, 4x) shows `った` and more
+kana inside the bubble. The sentence is tile art and is in scope.
+`tools/p8_rankup.py` repaints in place: keep the bubble outline, erase interior ink, letter the
+largest interior component using the bubble *body* (rows >= 60% of the widest row, so the tail is
+skipped), and draw a spark in the small bands. **Nothing is shipped**: there is no
+`patches/gfx_rankup.tsv`, and `0x4FFF04`/`0x4FFB04` appear in no stage - the earlier pass produced
+`work/qa/rk_{left,right}_en.png` renders that were never staged.
 
 ### Never observed on screen: the trigger is a rank-up *event*, not a screen (pass 41)
 

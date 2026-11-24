@@ -98,7 +98,7 @@ for i in range(128):
                        for k, w in enumerate(wins))]
         print("obj#%-3d box(%3d,%3d) %2dx%-2d tile%03X %dbpp pal%d prio%d %s"
               % (i, x, y, w, h, tile, bpp, bank, prio,
-                 "run " + " ".join(hex(o) for o in runs[:4]) if runs else "no contiguous run"))
+                 "run " + " ".join(hex(o) for o in runs[:8]) if runs else "no contiguous run"))
         continue
     print("obj#%-3d box(%3d,%3d) %2dx%-2d tile%03X %dbpp pal%d prio%d %s"
           % (i, x, y, w, h, tile, bpp, bank, prio, " ".join(parts)))
