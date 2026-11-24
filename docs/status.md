@@ -920,7 +920,8 @@
   the ROM and no entry in `text/jp_ptrs2.txt` references them, so they are dead duplicate
   copies of strings already translated. shortcut: pointer-scan proof only, no zero-window
   sweep; upgrade to a `tools/mgba_sweep.py` pass over those ranges if a screen ever shows one.
-- Visual QA, all 16 routed screens, JP vs EN battery pairs: every painted label reads English -
+- Visual QA, all 15 battery screens (`tools/qa_shots.py` = `qa_tour.SCREENS`), JP vs EN pairs:
+  every painted label reads English -
   options (RENAME/ERASE DATA/END), archive (RECORDS + DETAILS/GAMES/END + `Name ああ /Rank /
   Total/Tmg./Comp.` board), name entry (marquee + HIRA KANA/KATA KANA/A-Z 0-9/OK), match setup
   (AUTO SETUP OFF, FX, 9 / 13 / 19 BOARD, BLACK, 5.5 KOMI, BEGINNER SETUP, HANDICAP, NONE), multiplayer
@@ -930,12 +931,17 @@
   - Name-entry kana keypad: added `gfx.name.keypad` (`out-of-scope` - the grid is the kana input
     method, the A-Z 0-9 key is already English). Same reasoning as #8; veto if it should be
     romanized.
+  - Ranked-match intro opponent splash (brush kanji 塔矢 / アキラ + face, `archive.txt` f3000,
+    then a `GO!` circle at f4000): kept-JP by #8, but uncatalogued - added
+    `gfx.splash.opponent` (`kept-jp`).
   - Polish only, not fixed: `AUTO SETUP`, `BEGINNER SETUP` and `HANDICAP` sit flush with the
     match-setup panel border (possible 1 px cap); freeplay tab cells stack `PA/USE` and `UN/DO`
     because the cell is 16x16.
-  - Process gap: `work/qa/battery.log` had no `boot` or `archive` row (13 rows for 16 routes) -
-    it is a stale artifact, now flagged in `AGENTS.md`; the battery is re-run over all 16 routes
-    at the end of this pass.
+  - Tool gap found: `qa_tour.SCREENS` had no `boot` or `archive` entry, so the battery only ever
+    covered 13 of the routed screens. Both added (`boot` f150 KONAMI / f500 Konami Computer
+    Entertainment Japan - all Latin; `archive` f8300 room chrome), both pairs SAME and read: no
+    Japanese drawn art. `work/qa/battery.log` itself is a stale gitignored artifact - re-run the
+    battery after every route or stage change and read the whole set of rows.
 - Board-size selector fixed (this pass, shipped): the value cells composite **shared** digit
   tiles - units `0x4E6A74` (九: 9x9 + 19x19) and `0x4E6E74` (三: 13x13); tens `0x4E7074` (十:
   13 + 19), blank `0x4E6C74` (9x9); units OBJ at (175,2) <- VRAM 0x10400, tens OBJ at (143,2) <-
