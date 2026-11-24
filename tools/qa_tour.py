@@ -44,6 +44,8 @@ SCREENS: dict[str, tuple[str, list[int]]] = {
     # proven in pass 43 (work/gfx/p43).
     "komi_values": ("tools/routes/match_komimap.txt", [15540, 18060]),
     "hcap_values": ("tools/routes/match_hcapmap.txt", [22260, 23520]),
+    # Pass 47's whole page was invisible to the battery too - no route reached it.
+    "beginner_page": ("tools/routes/beg_page.txt", [13000, 13400]),
 }
 
 Sheet = tuple[str, str, list[int]]  # name, route, shot frames
