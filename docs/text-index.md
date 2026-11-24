@@ -70,12 +70,13 @@ ID | SCREEN | KIND | ENCODING | JP | EN | PALETTE | BOX | STAGE | RANGES | STATU
 --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
 gfx.match.deadtwins | match-setup menu | (dead) duplicate label runs | 4bpp strip runs | - | - | - | - | - | 0x4E7E9C+0x1368 | dead
 
-## kept-jp (2)
+## kept-jp (3)
 
 ID | SCREEN | KIND | ENCODING | JP | EN | PALETTE | BOX | STAGE | RANGES | STATUS
 --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
 gfx.scene.signage | tatami room, club room | prop/background art | BG tiles | 掛け軸 scroll, 将棋部 banner, blackboard | KEPT Japanese | - | - | - | - | kept-jp
 gfx.title.brushkanji | title screen | logo + splash art | BG tiles | ヒカルの碁 GO! logo, yellow brush kanji 進藤 at (10,10)-(60,110) | KEPT Japanese | - | (10,10)-(60,110) | - | - | kept-jp
+gfx.splash.opponent | ranked-match intro | manga-style name splash | BG art + face illustration | brush kanji 塔矢 / アキラ (Touya Akira) | KEPT Japanese | - | (0,0)-(90,160) | - | - | kept-jp
 
 ## out-of-scope (2)
 
