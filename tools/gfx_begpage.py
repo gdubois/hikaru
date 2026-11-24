@@ -29,11 +29,14 @@ Wording is v0.3 + glossary.md (初心者設定 -> BEGINNER + SETUP, 無 -> NONE,
 The two 32 px columns the 5x7 set cannot hold - 警告 and the 16 px 有 value cell - take the
 3 px set (gfx_font.FONT3, pitch 4), the fit the 16 px SELECT-bar tabs and 目半 -> KOMI use.
 ヒント and 警告 are stacked kana in 32x64 columns; the English goes horizontally in the row
-of the value cell beside them (docs/decisions.md). The page's Latin ON/OFF canvases are left
-alone (kept-jp rows) and so are their neighbours: every record here stays inside its own
-canvas, so the big OFF at 0x4F1F8C, the small OFF at 0x4EF7A4 and the ON at 0x4F26EC are
-untouched. 有 has a byte-identical copy at 0x7F18C8 inside the padstone table - both get the
-same canvas (the 置 rule; tools/objfind.py --dupes keeps it honest).
+of the value cell beside them (docs/decisions.md). The page's Latin ON/OFF canvases were left
+as drawn by pass 47; ruling 26 re-letters them in this cap family (body 7 / edge 1), because
+the JP drew them in its own hand and they jar against the capitals beside them. objmap on the
+JP frame pins every byte-identical copy: big ON 0x4F26EC (box (32,20)) with twin 0x4EAFEC;
+big OFF 0x4F1F8C (box (0,58), 64x32); small OFF 0x4EF7A4 (box (176,100), the WARNING value)
+with four more copies - two here (0x4F2BEC, padstone-table 0x7F0F68) and two on the ring/menu
+(0x4EAEBC, 0x4EB2EC -> tools/gfx_matchlabels.py). 有 has a byte-identical copy at 0x7F18C8
+inside the padstone table - both get the same canvas (the 置 rule; tools/objfind.py --dupes).
 
     python3 tools/gfx_begpage.py "rom/Hikaru no Go (Japan).gba" --tsv patches/gfx_begpage.tsv
     python3 tools/gfx_begpage.py "rom/Hikaru no Go (Japan).gba" --scratch work/gfx/p47/scratch.gba
@@ -80,6 +83,16 @@ RECORDS = (
     # gfx.match.padtitles (GAME + SETUP).
     ("対局", 0x4F0444, 0x400, [(0, 34, 126, 8, 4)], ("GAME",)),
     ("設定 (green)", 0x4F0344, 0x100, [(0, 98, 142, 4, 2)], ("SETUP",)),
+    # ruling 26: the JP drew ON / OFF as Latin art in its own hand; re-lettered in this cap
+    # family (body 7 / edge 1) so they match the COUNT / WARNING capitals. Every byte-identical
+    # copy is written. Scale: big ON 32x16 and the small OFFs auto-pick scale 2 (fill the cell
+    # like the JP footprint did); the 64x32 big OFF is pinned to scale 2 (ruling 26) via a
+    # 14 px-tall box, centred in the value cell.
+    ("ON", 0x4F26EC, 0x100, [(0, 32, 20, 4, 2)], ("ON",)),
+    ("OFF", 0x4F1F8C, 0x400, [(0, 0, 58, 8, 4)], ("OFF",), 5, (0, 9, 63, 22)),
+    ("OFF", 0x4EF7A4, 0x100, [(0, 176, 100, 4, 2)], ("OFF",)),
+    ("OFF (copy)", 0x4F2BEC, 0x100, [(0, 0, 0, 4, 2)], ("OFF",)),
+    ("OFF (copy)", 0x7F0F68, 0x100, [(0, 0, 0, 4, 2)], ("OFF",)),
 )
 
 

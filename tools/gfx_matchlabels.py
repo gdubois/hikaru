@@ -51,9 +51,11 @@ pad's title: three cells, 32+32+16, and the 16 px 定 cell holds no English (see
 so the phrase "HANDICAP SETUP" - glossary 設定 -> SETUP, decisions.md ruling 19 - is one run in the
 contiguous 64 px band. 一 has no row of its own word: it is the handicap digit family's missing
 value, lettered "1" to match its 二..九 siblings (unverifiable on screen - see its record note).
-OFF, ON and the 8 px 「Rank」 plate letters are Latin already and the link menu's cyan dialog +
-name-plate kana are runtime text, not tile art - none of them get a row (see
-docs/re/multiplayer.md, "Painted (pass 23)").
+The 8 px 「Rank」 plate letters and the link menu's cyan dialog + name-plate kana are runtime
+text, not tile art - they get no row (docs/re/multiplayer.md, "Painted (pass 23)"). The menu/
+ring ON / OFF value canvases ARE tile art and get rows under ruling 26: they were left as drawn
+by pass 23 ("Latin already") but the JP drew them in its own hand, so they re-letter in the 7/1
+family beside AUTO / SETUP (the ring centre is always the current value, so they show on screen).
 
 ROM is the image before this stage. The stage is wired into build.py, so undo it
 first: tools/gfx_unstage.py "build/Hikaru no Go (English).gba" --tsv
@@ -259,6 +261,14 @@ RECORDS = (
     # 置+子 STONES tail run - so the digit takes the 32x16 glyph half at scale 2, not the
     # 15x21/32x32 of its 二..九 siblings.
     ("一", 0x4E8004, 0x100, [(0, 172, 126, 4, 2)], (2, 3, 29, 7), (0,), ("1",)),
+    # ruling 26: the AUTO / SETUP value canvases the match menu and ring DMA (the ring centre is
+    # always the current value, so this family's ON/OFF show beside the AUTO / SETUP capitals).
+    # byte-identical to the beginner page's big ON / small OFF (tools/objfind.py --dupes) and
+    # painted in the same 7/1 family - objmap shows these cells render the 7/1 menu ramp, like
+    # their AUTO / SETUP neighbours, NOT the 15/8 pad-title ink.
+    ("ON", 0x4EAFEC, 0x100, [(0, 70, 4, 4, 2)], (0, 0, 31, 15), (0,), ("ON",), 5, (0, 0, 31, 15)),
+    ("OFF", 0x4EAEBC, 0x100, [(0, 70, 4, 4, 2)], (0, 0, 31, 15), (0,), ("OFF",), 5, (0, 0, 31, 15)),
+    ("OFF", 0x4EB2EC, 0x100, [(0, 70, 4, 4, 2)], (0, 0, 31, 15), (0,), ("OFF",), 5, (0, 0, 31, 15)),
 )
 
 

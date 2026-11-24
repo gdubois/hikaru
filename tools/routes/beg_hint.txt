@@ -1,0 +1,85 @@
+# beg_hint: the 初心者設定 (BEGINNER SETUP) page with the HINT value cycled by the shoulder
+# buttons, to pin the third option's canvas (the pass-46/47 note calls it 三択 and pins it at
+# 0x4F10AC, which is not a tile boundary). Prefix copied verbatim from tools/routes/beg_page.txt
+# (page up at f11800, settled by f13000). Tail: L then R presses, snapshot at every stop, so
+# tools/objmap.py --runs on (0,90)-(80,130) prints the canvas behind the value cell (27,99).
+900 -
+20 a
+3600 -
+20 start
+300 -
+20 a
+300 -
+20 a
+900 -
+120 down
+60 -
+200 right
+60 -
+20 a
+150 -
+20 up
+150 -
+20 up
+150 -
+20 up
+150 -
+20 right
+150 -
+20 right
+150 -
+20 a
+800 -
+20 a
+600 -
+20 a
+600 -
+20 a
+600 -
+20 a
+600 -
+20 a
+100 -
+# ring, cursor on B(118,24)
+400 -
+20 down
+400 -
+20 a
+1600 -
+# page up, ring cursor on F(118,132) = 対局開始 (yellow dot obj at (111,125)). `left` ->
+# G(82,114) = the ヒント node (label (2,94), value 無 at (27,99)); L/R hunt its other values —
+# pass 46/47 call the third one 三択 and pin it at 0x4F10AC, which is not a tile boundary.
+240 -
+20 left
+240 -
+20 r
+240 -
+20 r
+240 -
+20 r
+240 -
+20 l
+240 -
+20 l
+# still no canvas change: hunt the rest of the plausible toggles (A on the node, START/SELECT,
+# up/down + left/right), snapshotting at every stop.
+240 -
+20 a
+240 -
+20 right
+240 -
+20 b
+240 -
+20 select
+240 -
+20 start
+240 -
+20 up
+240 -
+20 right
+240 -
+20 down
+240 -
+20 r
+240 -
+20 l|r

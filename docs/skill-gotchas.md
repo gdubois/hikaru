@@ -38,3 +38,14 @@
   bytes, not 1024. Fed to `gfx_blocksheet.py --pal`, a 4bpp sheet then reads one entry short and every
   colour is shifted - the sheet still proves shape and blanking, but its hues are meaningless on OBJ
   canvases. Pad the dump to 1024 or read colour off the screenshot.
+- emulator-qa: mGBA >= 0.11 quick saves (`.ss0`) are **PNG files**: a screenshot plus the state zlib-compressed in a custom `gbAs` chunk (SRAM in `gbAx`). `core.load_raw_state` rejects them with "is not an mGBA state for this ROM". Inflating `gbAs` gives exactly the 397312-byte v7 raw stream mgba 0.10 writes, so unwrap and hand it to `mgba_warp.py` (`tools/ss_png2raw.py`, `tests/test_ss_png2raw.py`).
+- emulator-qa: a **scratch** ROM carries one painter stage, so Japanese art from *another* stage
+  inside that pass's shot is no evidence about the built image. Pass 49 chased "the ring centre is
+  still Japanese" through two wrong hypotheses before comparing the built ROM (`build/…gba`) against
+  a JP run of the **same route at the same frame numbers** - `objmap.py --runs` then named the live
+  runs in one line, and both hypotheses died.
+- tooling: a "the painter touched only its own bytes" check must compare changed runs against the
+  **merged** union of declared stage spans: two records of one family can sit adjacent in the ROM
+  (`0x4EB854+0x80` then `0x4EB8D4+0x200`), so a single changed run (`0x4EB8C8+0x12`) legitimately
+  straddles their seam and a per-row containment test reports a false positive
+  (`tools/gfx_stagescan.py diff`).

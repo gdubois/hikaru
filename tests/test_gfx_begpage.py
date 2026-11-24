@@ -32,7 +32,7 @@ def rows():
 
 def test_begpage_rows_match_the_painter():
     table = rows()
-    assert len(table) == len(RECORDS) == 13
+    assert len(table) == len(RECORDS) == 18
     jp_rom = open(JP_ROM, "rb").read()
     spans = []
     for k, (off, old, new) in enumerate(table):
@@ -81,6 +81,23 @@ def test_undoyes_twin_is_written_at_both_offsets():
     assert len(a[1]) == len(b[1]) == 0x80 * 2, "the 有 copies are not both full 16x16 canvases"
     assert a[1] == b[1] and a[2] == b[2], "the 有 copies were painted differently"
 
+
+def test_onoff_copies_are_byte_identical_in_the_jp_rom():
+    """ruling 26 re-letters every byte-identical ON/OFF copy; the JP ROM keeps them equal, so
+    the paint must too (the big ON twins 0x4F26EC/0x4EAFEC, the five small OFFs)."""
+    jp = open(JP_ROM, "rb").read()
+    assert jp[0x4F26EC:0x4F27EC] == jp[0x4EAFEC:0x4EB0EC], "the big ON twins drifted"
+    base = jp[0x4EF7A4:0x4EF8A4]
+    for off in (0x4EAEBC, 0x4EB2EC, 0x4F2BEC, 0x7F0F68):
+        assert jp[off:off + 0x100] == base, "small OFF copy %06X is not the JP twin" % off
+    # the copies THIS stage writes (0x4F2BEC, padstone 0x7F0F68) must carry the same canvas as
+    # the WARNING copy, and the body must be the cap family (body 7 / edge 1) at the full cell.
+    table = {int(r[0]): r for r in rows()}
+    for off in (0x4EF7A4, 0x4F2BEC, 0x7F0F68):
+        assert set(table[off][2]) <= set("017"), \
+            "small OFF copy %06X left a stroke outside the cap family" % off
+    assert table[0x4EF7A4][2] == table[0x4F2BEC][2] == table[0x7F0F68][2], \
+        "the small OFF copies this stage writes were painted differently"
 
 def test_page_wording_matches_the_glossary():
     """the words the ring already uses must read the same here (glossary.md)."""

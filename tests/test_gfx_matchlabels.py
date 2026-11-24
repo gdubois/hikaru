@@ -36,7 +36,7 @@ def nibbles(span_bytes, rec):
 def test_matchlabel_rows_match_the_painter():
     rows = [r.rstrip("\n").split("\t") for r in open(TSV, encoding="utf-8")
             if r.strip() and not r.startswith("#")]
-    assert len(rows) == len(RECORDS) + len(POSITIONS) == 64
+    assert len(rows) == len(RECORDS) + len(POSITIONS) == 67
     jp_rom = open(JP_ROM, "rb").read()
     spans = []
     for k, (off, old, new) in enumerate(rows[:len(RECORDS)]):
@@ -80,6 +80,22 @@ def test_matchlabel_rows_match_the_painter():
         assert a1 <= b0, "rows %06X and %06X overlap" % (a0, b0)
 
 
+def test_onoff_value_rows_match_the_begpage_twins_in_the_cap_family():
+    """ruling 26 re-letters the menu/ring AUTO-SETUP value canvases - big ON 0x4EAFEC and small
+    OFF 0x4EAEBC / 0x4EB2EC, byte-identical to the beginner page's big ON / small OFF - in the
+    7/1 menu family (their AUTO / SETUP neighbours), not the 15/8 pad-title ink."""
+    jp = open(JP_ROM, "rb").read()
+    assert jp[0x4EAFEC:0x4EB0EC] == jp[0x4F26EC:0x4F27EC], "big ON twin drifted from the page"
+    base = jp[0x4EF7A4:0x4EF8A4]
+    for off in (0x4EAEBC, 0x4EB2EC):
+        assert jp[off:off + 0x100] == base, "small OFF twin %06X drifted from the page" % off
+    tsv = {int(r[0]): r for r in (line.rstrip("\n").split("\t")
+                                  for line in open(TSV, encoding="utf-8"))
+           if r and r[0].strip() and not r[0].startswith("#")}
+    for off in (0x4EAFEC, 0x4EAEBC, 0x4EB2EC):
+        assert set(tsv[off][2]) <= set("017"), \
+            "value canvas %06X used an index outside the 7/1 menu family" % off
+
 def test_label_moves_land_on_a_real_cell_and_stay_on_screen():
     """position rows patch the (x, y) of a record this table knows, on-screen."""
     rows = [r.rstrip("\n").split("\t") for r in open(TSV, encoding="utf-8")
@@ -118,6 +134,21 @@ def test_ring_rows_paint_the_live_copy_only():
     assert [r[6][0] for r in RECORDS if r[1] in (0x4EC60C, 0x4EC6F4, 0x4EC8BC, 0x4ECA84,
                                                  0x4ECC4C, 0x4ECE9C, 0x4ECE1C)] == \
         ["9", "13", "19", "BLACK", "WHITE", "NIGIRI", "NONE"]
+
+
+def test_ring_centre_cells_are_the_painted_canvas():
+    """The centre strip of the setup ring reads AUTO SETUP on the ring page and GAME SETUP on
+    the beginner page. objmap.py --runs --rom-pool 0:0 on the scratch (work/gfx/p49/) resolves
+    (87,64)+(119,64) at f021400 and (88,71)+(120,71) at f013400 to exactly these four runs, so
+    no 0x200-wide record is missing and no live cell paints from unpainted art. The 設定 cell
+    has one byte-identical twin (0x4EC3EC = 0x4F0864, both painted); the 対局 canvas has none."""
+    centre = sorted((r[1], r[6][0]) for r in RECORDS
+                    if r[1] in (0x4EC3EC, 0x4EC4EC, 0x4F0864, 0x4F0964))
+    assert centre == [(0x4EC3EC, "SETUP"), (0x4EC4EC, "AUTO"),
+                      (0x4F0864, "SETUP"), (0x4F0964, "GAME")]
+    jp = open(JP_ROM, "rb").read()
+    assert jp[0x4EC3EC:0x4EC4EC] == jp[0x4F0864:0x4F0964], "the 設定 copies are not twins"
+    assert jp.count(jp[0x4F0964:0x4F0A64]) == 1, "the 対局 canvas has an unpainted twin"
 
 
 def test_short_words_are_blown_up():

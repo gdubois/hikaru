@@ -1406,10 +1406,13 @@ Findings worth keeping:
   `0x4F0664+0x1A0`, "not one contiguous run". They are per-tile hits **inside a single cell run**:
   the green breadcrumb is 設定 `0x4F0344+0x100` (32x16) and 対局 `0x4F0444+0x400` (64x32), i.e. one
   span `0x4F0344+0x500`. Ranges fixed in the text index.
-- The breadcrumb is **not** the ring-centre title. The cyan 対局設定 in the ring centre is
-  `0x4EC3EC` / `0x4F0864` / `0x4F0964` and already painted (`gfx.match.padtitles`); the green copy at
-  `0x4F0344+0x500` is separate art with the same words, still Japanese. English wording for the two
-  has to agree.
+- The breadcrumb is **not** the ring-centre title, and the centre word is not one 4-kanji canvas:
+  the strip is the *selected pad* title, made of 32x16 (`0x100`) OBJ canvases - on the ring
+  自動 `0x4EC4EC` + 設定 `0x4EC3EC` (byte-identical twin `0x4F0864`), on the beginner page
+  対局 `0x4F0964` + 設定 (the `0x4F0864` copy). All four are painted by `gfx.match.padtitles`;
+  pass 49 proved it on the verified build (see "Ring centre re-checked" below). The green copy at
+  `0x4F0344+0x500` is separate art with the same words, English since pass 47
+  (`gfx.match.begheader`). The two agree on wording: `GAME SETUP`.
 - 10 of the 19 canvases are beginner-page-only: they show up in exactly the 12 beginner dumps
   (`p41/ap/f022200`, `p41/jpad/f019000`, `p41/jpsp/f019100`+`f019300`, `p41/jpt2/f022200`,
   `p42/en-titles/f022200`, `p46/jp/*`) and nowhere else. `p42/en-titles` is an **English-build**
@@ -1465,9 +1468,11 @@ here carries the full 0..7 ramp in its JP art, so no palette entry is invented):
 Words run across the JP's own cell seams (BEGINNER over 初+心者, NORMAL over ノ+ーマル, UNDO over
 待+った, TERRITORY over 地合+表示), and the two 32x64 stacked-kana columns (ヒント, 警告) now hold the
 word horizontally in the row of their value cell, so the pairs read `HINT NONE` / `WARNING OFF`.
-Left exactly as drawn: the JP's Latin `ON` (`0x4F26EC`, `0x4EAFEC`), the big `OFF` (`0x4F1F8C+0x400`),
-the five small `OFF` copies, and the cyan ring-centre 対局設定 (`0x4EC3EC` / `0x4F0864` / `0x4F0964`,
-`gfx.match.padtitles`) - that one is still Japanese in every pass-47 scratch shot.
+Left exactly as drawn: the JP's Latin `ON` (`0x4F26EC`, `0x4EAFEC`), the big `OFF`
+(`0x4F1F8C+0x400`) and the five small `OFF` copies. The cyan ring-centre 対局設定
+(`0x4EC3EC` / `0x4F0864` / `0x4F0964`) shows Japanese in these pass-47 shots **only because this
+scratch carries one stage**; `gfx_matchlabels.tsv` paints it, and pass 49 showed it English in the
+built image.
 
 Twins: 有 `0x4EFBFC+0x80` is byte-identical to `0x7F18C8+0x80` inside the padstone table; both rows
 carry the same bytes (`objfind.py --dupes` now brackets `0x7f18c8` with `gfx_begpage.tsv` and prints
@@ -1500,3 +1505,48 @@ obj#7 -> `0x4EFBFC 0x7f18c8` (both copies listed), obj#10/11 -> `0x4F0344`/`0x4F
 `ON`/`OFF` OBJs still resolve to their JP runs, obj#22/23 to the padtitles canvas, and obj#2/#12 are
 the all-blank OBJs pass 46 already flagged. JP-vs-EN pair: `work/gfx/p47/compare_f013400.png`
 (`.agents/skills/translate-retro-game/scripts/sheet.py ... --compare ...`).
+
+### Ring centre re-checked (pass 49, 2026-11-24): no missing 0x200 canvas, one dead JP leftover
+
+The report was that the cyan ring-centre 対局設定 still rendered Japanese on the verified build
+`a77cfa31`, even though `gfx.match.padtitles` claims `painted`. Both hypotheses were tested on the
+**built** ROM and on a `gfx_matchlabels`-only scratch, each side by side with the JP ROM on the same
+route: `tools/routes/match_ring.txt` sampled f12160/f14020/f15880/f17960/f20000/f21400
+(dumps `work/gfx/p49/jp_ring/` JP, `en_ring/` built, `sc_ring_f021400_*` scratch) and
+`tools/routes/beg_page.txt` f12000/f13400 (`jp_beg/`, `en_beg/`, `sc_beg_f013400_*`).
+
+- **No `0x200` record is missing.** Every centre cell DMA-s a `0x100` canvas. `objmap.py --runs
+  --rom-pool 0:0` resolves the ring centre (87,64) to `0x4EC4EC` (自動 -> `AUTO`) and (119,64) to
+  `0x4EC3EC`/`0x4F0864` (設定 -> `SETUP`); the beginner-page centre (88,71) to `0x4F0964` (対局 ->
+  `GAME`) and (120,71) to the same `SETUP` pair. Reading the three index ranges as one 4-kanji
+  word was the mistake - the centre word changes with the selected pad.
+- **No live twin is unpainted.** `objfind.py --dupes`: `0x4EC3EC` and `0x4F0864` are each other's
+  byte-identical copy (both are shipped rows, so that pair is covered, not a miss); `0x4F0964` has
+  no copy anywhere in the ROM (`rom.count(canvas) == 1`, pinned by
+  `tests/test_gfx_matchlabels.py::test_ring_centre_cells_are_the_painted_canvas`). The other 設定
+  in the ROM is the green breadcrumb `0x4F0344`, painted by pass 47.
+- On screen (built image): `work/gfx/p49/en_ring/f021400.png`, centre crop
+  `en_ring_centre_f021400.png` - `AUTO SETUP`, no kanji left in the cell, ring / cursor / stone /
+  `BLACK` value intact; `en_beg/f013400.png` centre crop `en_beg_centre_f013400.png` - `GAME SETUP`.
+  JP-vs-EN frame pairs: `compare_f021400.png` (`jp_ring/f021400.png` vs `en_ring/f021400.png`) and
+  `compare_f013400.png` (`jp_beg/f013400.png` vs `en_beg/f013400.png`); JP-vs-EN centre pair
+  `centre_pair.png`. The scratch paints the same cells (`sc_ring/scratch_gba_f021400.png`,
+  `sc_ring_centre_crop.png`, `sc_beg/scratch_gba_f013400.png`, `sc_beg_centre.png`).
+- Painter unchanged; `tools/gfx_matchlabels.py "rom/Hikaru no Go (Japan).gba"
+  --scratch work/gfx/p49/scratch.gba` is byte-identical on repeat (sha1
+  `a68579e14b1a9362f6aa86871db72775aa1e1398`). New `tools/gfx_stagescan.py` proves the stage stays
+  in its lane: **503 stage rows across 12 stages, 0 range collisions**, and all 2965 changed runs /
+  17053 bytes of the pass-49 scratch fall inside a declared row. Neighbouring art confirmed by
+  block read-back from the scratch: `sc_readback_ring_z2.png` (padtitle band `0x4EB40C+0xA70`) and
+  `sc_readback_beg4.png` + `readback_beg4_pair.png` (beginner-page bands, JP pair
+  `jp_readback_beg4.png`). Note a containment check must run against the **merged** union of rows:
+  the `0x4EB854+0x80` and `0x4EB8D4+0x200` records are adjacent in the ROM, so one changed run
+  (`0x4EB8C8+0x12`) legitimately straddles their seam.
+- **The 三択 at `0x4F10AC+0x100` is real art and dead.** Pass 46 pinned the offset without
+  decoding it; `gfx_blocksheet.py 0x4F10AC 0x100 --cols 4` (tile grid aligned like the value
+  neighbour `0x4F122C`) reads 三択 - `work/gfx/p49/jp_4f10ac_z8.png`. `objfind.py 0x4F10AC+0x100`
+  finds no OBJ box painting it in the ~200 frame dumps under `work/gfx/` (passes 16-49), and
+  `tools/routes/beg_hint.txt` (cursor held on the HINT node, D-pad, L/R, A, B, START, SELECT, L+R,
+  snapshots f013660-f017540) never moves the value canvas off `0x4F122C` 無. Registered as
+  `gfx.match.beghint3choice`, status **dead**; the centre word 選択 (`gfx.match.begchoice`) is
+  confirmed dead again by the same sweep.

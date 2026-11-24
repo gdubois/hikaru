@@ -16,6 +16,8 @@ Names are what they do - no pass numbers. Old RE writeups (`docs/re/*.md`,
   RAM probes: `--poke FRAME:ADDR:VAL` (u32 into EWRAM/IWRAM), `--findram FRAME:VAL`, `--ramdump FRAME:REGION=out.bin`; `--sav FILE` loads SRAM before and writes it after the run (unconditionally - never point it at a real save).
 - `mgba_snap.py` - dump wram/iwram/vram/oam/palette + shot at many frames in one run
 - `mgba_state.py` - save/load a savestate; `mgba_warp.py` - shoot frames from a savestate (not a proof: confirm edits with a cold route)
+  - `ss_png2raw.py` - unwrap a GUI quick save from mGBA >= 0.11 (a PNG with the state zlib'd in a `gbAs` chunk) into the raw stream the bindings load; the states `mgba_state.py` writes are already raw
+  - `ss_obj.py` - warp a savestate (GUI PNG states accepted) and print `objmap.py --runs` for that frame: the ROM run behind each OBJ on a screen no key route reaches; `--box` filters
 - `mgba_sweep.py` - zero ROM windows, one cold boot each, print what changed on screen (bbox)
 - `sentinel.py` - paint nibble sentinels into many ROM windows per boot; names the exact screen box each window paints
 - `tilecells.py` - one window filled per boot: every 8x8 screen cell that tile feeds (sentinel drops cells whose colour is shared by several palette indices)
@@ -89,6 +91,7 @@ Names are what they do - no pass numbers. Old RE writeups (`docs/re/*.md`,
 - `gfx_locsheet.py` - the 23 mode/location banner labels straight out of a ROM
 - `gfx_strippng.py` - strip PNGs for the bubble/bar canvases
 - `gfx_unstage.py` - rebuild a stage's "unstaged" base ROM (undo one patch)
+  - `gfx_stagescan.py` - `overlaps`: no two stage TSV rows claim the same ROM bytes; `diff BASE SCRATCH`: every byte the scratch changes falls inside the merged union of declared spans. Gated by `tests/test_gfx_stagescan.py`
 - `gfxpatch.py` - apply `offset old_hex new_hex` TSV stages, with selftest
 - `upstream_gfx.py` - diff our graphics stages against upstream's redrawn `docs/re/hikago/graphics/*.bmp`
 
