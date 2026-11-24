@@ -457,11 +457,51 @@ went up") **baked into the art**, split across the two objects, plus three small
 Retraction (pass 41): this section used to say "no kana, so they need no lettering". Wrong -
 rendering the block chunky with `--tw 8 --th 8` (`work/qa/rk_A_z4.png`, 4x) shows `った` and more
 kana inside the bubble. The sentence is tile art and is in scope.
-`tools/p8_rankup.py` repaints in place: keep the bubble outline, erase interior ink, letter the
-largest interior component using the bubble *body* (rows >= 60% of the widest row, so the tail is
-skipped), and draw a spark in the small bands. **Nothing is shipped**: there is no
-`patches/gfx_rankup.tsv`, and `0x4FFF04`/`0x4FFB04` appear in no stage - the earlier pass produced
-`work/qa/rk_{left,right}_en.png` renders that were never staged.
+The pass-8 plan (`tools/p8_rankup.py`, since renamed `tools/gfx_rankup.py`) was never staged: its
+renders `work/qa/rk_{left,right}_en.png` shipped nothing. A copy of its lettering *was* shipped, as
+two rows in `patches/gfx_labels.tsv` - pass 44 removed them, they mangled the outline and read
+`RANK / UP!` + three sparks (see "Painted (pass 44)": the sparks were a stride bug, not art).
+
+### Painted (pass 44): `patches/gfx_rankup.tsv`, `YOUR RANK / WENT UP`
+
+`tools/gfx_rankup.py` reads both objects as one 96x64 strip and writes two in-place rows:
+`0x4FFF04+0x800` (64x64, 395 of 2048 bytes changed) and `0x4FFB04+0x400` (32x64, 84 of 1024).
+Copy: `YOUR RANK` / `WENT UP` - 5x7 caps, pitch 6, index 1 = the kana's own stroke index. The
+banner's palette has never been seen, so the paint keeps JP indices throughout: body 15,
+outline/tail gradient 5-14, stroke 1-4, 0 transparent.
+Fit: the JP kana occupy strip rows 7-32, x 9-81, centred on x=45; the two line bands are rows
+7-18 and 21-32 and the body interior at those rows spans x 2-88, so 53 px (`YOUR RANK`) and 41 px
+(`WENT UP`) centred on x=45 land at x 21-69 (rows 9-15) and x 27-63 (rows 23-29) - the full
+sentence fits, so no abbreviation is taken (house style, `glossary.md`).
+
+Method, every step asserted in `tests/test_gfx_rankup.py`:
+- `strip_get` decodes both objects with `block_get(..., "chunky")` into one canvas;
+  `kana()` keeps the 8-connected components of pixels that are neither transparent (0) nor body
+  (15). The one component touching the canvas border is outline+tail; the other 11 (618 px) are
+  the kana strokes and fragments, cleared to body.
+- Caps are drawn centred in each JP line band and the blit asserts every pixel it touches was body
+  after the erase, so ink can never nick the outline.
+- **Chunky encode proof**: `block_put(block_get(rom, off, w, 64, "chunky"))` reproduces both JP
+  blocks byte-for-byte (all 69 tiles) - the same tile-identity argument as the table above, now
+  inside a gated test, so the stage bytes are provably chunky row-major 8x8, low nibble left.
+- **Ink-only proof**: every canvas pixel outside the erased kana set keeps its JP byte (outline,
+  tail, body, transparency), and the English canvas has no index 1-4 pixel except the 224 drawn
+  letter pixels - so no kana ink survives and nothing else moved.
+
+Pass-44 correction to this section: there are no "three small bubbles (rows 43-56) each holding one
+pop SFX mark" in the art. Every non-outline component in the JP pair sits in rows 7-32; rows 43-53
+hold only the bubble's own tail. What *was* shipped at these offsets - two rows in
+`patches/gfx_labels.tsv`, 543 differing bytes of unreadable `RANK UP!` - was pass 8 painting through
+a sheared canvas (`p8_rankup` concatenated the 64- and 32-wide pixel buffers and re-read them 96 px
+wide); pass 44 deleted those rows.
+
+Read-back - the scene is unreachable, so the built bytes are the verification:
+
+    python3 -X utf8 tools/gfx_rankup.py "build/Hikaru no Go (English).gba" \
+        --dump work/gfx/p44/en_strip.png
+
+renders both shipped blocks as a grey ramp (index x 17) at 5x: `YOUR RANK / WENT UP` over an intact
+bubble, no kana (`work/gfx/p44/jp_strip.png` is the same render before painting).
 
 ### Never observed on screen: the trigger is a rank-up *event*, not a screen (pass 41)
 
@@ -1028,17 +1068,23 @@ shipped value plates use, so the existing `gfx_matchlabels` ink convention carri
 
 | pad (JP frame) | entries: cell -> canvas |
 |---|---|
-| board (f012100) | 九 (112,53) 16x8 -> 0x4EC60C+0x40, 十三 (129,71) -> 0x4EC6F4, 十九 (147,89) -> 0x4EC8BC |
-| colour (f014100) | 黒番 (112,53) -> 0x4ECA84, 白番 (129,71) -> 0x4ECC4C, ニギリ (147,89) -> 0x4ECE9C, 無 (179,89) 16x8 -> 0x4ECE1C+0x40 |
+| board (f012100) | 九 (112,53) 16x16 -> 0x4EC60C+0x80, 十三 (129,71) -> 0x4EC6F4, 十九 (147,89) -> 0x4EC8BC |
+| colour (f014100) | 黒番 (112,53) -> 0x4ECA84, 白番 (129,71) -> 0x4ECC4C, ニギリ (147,89) -> 0x4ECE9C, 無 (179,89) 16x16 -> 0x4ECE1C+0x80 |
 
-The prio3 cells that repeat four times per pad (0x4EC7F4 8x8, 0x4EC814 16x16, also at 0x4ECA3C /
+The prio3 cells that repeat per pad (0x4EC7F4 8x8, 0x4EC814 32x8, also at 0x4ECA3C /
 0x4EC9BC / 0x4ECB84 / 0x4ECBA4 / 0x4ECD4C / 0x4ECD6C) are the lattice grid's circles, not words.
 
-**Digit stones** (handicap f015950, komi f018100): each 16x8 half-stone is contiguous at
-0x7F12C8 / 0x7F1360 / 0x7F13F8 / 0x7F1490 / 0x7F1528 / 0x7F15C0 / 0x7F1658 / 0x7F16F0 / 0x7F1820 -
-records striding 0x98 through a table that runs 0x7EF000-0x7F1900, the family that also holds the
-already-painted GAME/START buttons at 0x7EF0A0. The numerals on the stones are Latin in JP, so
-there is nothing to repaint there; `pal3` 0x7EF000 is the shared blank-stone tile.
+Sizes here were re-read with the fixed OBJ decode: attr0 shape bits and attr1 size bits select a
+**pair** (GBATEK `sprites.md`), and the old code read them as separate height/width, which logged
+every square cell too short - 九 and 無 are 16x16, not 16x8 (KomiMap's fix, pass 43).
+
+**Digit stones** (handicap f015950, komi f018100): each stone is a **16x16** OBJ cell (0x80 canvas,
+four 8x8 tiles) contiguous at 0x7F12C8 / 0x7F1360 / 0x7F13F8 / 0x7F1490 / 0x7F1528 / 0x7F15C0 /
+0x7F1658 / 0x7F16F0 / 0x7F1820 - records striding 0x98 through a table that runs 0x7EF000-0x7F1900,
+the family that also holds the already-painted GAME/START buttons at 0x7EF0A0. "16x8 half-stone" was
+`objmap.py` mis-decoding shape 00 / size 01 as 16x8 (fixed in pass 43, see the value-canvas section
+below). The digit faces are Latin in JP; the `無` stone is a kanji and the komi pad also has
+`-3 / -6 / -7` stones (0x7F1100 / 0x7F1198 / 0x7F1788).
 
 Word -> canvas identity is not inferred from position: decoding each run with the frame's own
 palette (`tools/gfx_blocksheet.py ROM OFF LEN --pal FRAME_palette.bin --bank 2`, and `--bank 1`
@@ -1052,10 +1098,13 @@ What the next (painting) slice has to know:
   0x4EBAFC / 0x4EC42C / 0x4F08A4. Repaint every copy or the pads disagree. No tile of any of
   these canvases occurs anywhere else in 0x300000-0x800000 (exhaustive byte compare), so unlike
   `gfx.match.deadtwins` a repaint here cannot bleed into another screen.
-- shortcut: the trailing 定 is a half-height canvas and the DMA source of its lower half was not
-  pinned (no OBJ in the f016420 OAM lists 0x4EB874/0x4EB894); pin it before painting that pad.
+- Answered in pass 43: the handicap title's trailing 定 is a plain **16x16** canvas `0x4EB854+0x80`
+  (tiles 0x4EB854/74/94/B4 land contiguously in OBJ VRAM 0x11C80-0x11CE0), duplicate copy
+  `0x4EBAFC+0x80`. There is no separate lower-half record - the "lower half unpinned" note was the
+  same `objmap.py` 16x8 size bug. `gfx.match.hcaptitle`'s two `+0x40` ranges are half-canvases.
 - Titles are 2 kanji per 32x16 canvas, bank 2 upper nibbles; entries are 2 kanji per 32x16 canvas
-  (16x8 for the one-glyph 九 / 無), bank 1 lower nibbles. Suggested English: BOARD SETUP, COLOUR
+  (a one-glyph 九 / 無 cell is 16x16, not 16x8 - see pass 43), bank 1 lower nibbles. English used:
+  BOARD SETUP, COLOUR
   SETUP, HANDICAP SETUP, KOMI SETUP, AUTO SETUP, FX; entries 9 / 13 / 19 and BLACK / WHITE /
   NIGIRI / none.
 
@@ -1076,8 +1125,8 @@ in their 16x8 cells, EFFECTS is the only word that needs 3 px.
 | 0x4EC1C4 / 0x4EC0C4 / 0x4EBFC4 | 演出 / 表示 / 切替 | `EFFECTS` / blank / blank | f020400: (87,64) -> 0x4EC1C4 |
 | 0x4EC4EC / 0x4EC3EC / 0x4EC2EC | 自動 / 設定 / 選択 | `AUTO` `SETUP` / blank | en-auto2 f016900: (87,64) -> 0x4EC4EC, (119,64) -> 0x4EC3EC |
 | 0x4F0964 / 0x4F0864 | 対局 / 設定 | `GAME` `SETUP` | f022200: (88,71) -> 0x4F0964, (120,71) -> 0x4EC3EC/0x4F0864 |
-| 0x4EC60C / 0x4EC6F4 / 0x4EC8BC | 九 / 十三 / 十九 | `9` `13` `19` | en-pads f012100: (112,53) 16x8, (129,71), (147,89) |
-| 0x4ECA84 / 0x4ECC4C / 0x4ECE9C / 0x4ECE1C | 黒番 / 白番 / ニギリ / 無 | `BLACK` `WHITE` `NIGIRI` `NONE` | en-pads f013960: (112,53), (129,71), (147,89), (179,89) 16x8 |
+| 0x4EC60C / 0x4EC6F4 / 0x4EC8BC | 九 / 十三 / 十九 | `9` `13` `19` | en-pads2 f12100: (112,53) **16x16**, (129,71), (147,89) |
+| 0x4ECA84 / 0x4ECC4C / 0x4ECE9C / 0x4ECE1C | 黒番 / 白番 / ニギリ / 無 | `BLACK` `WHITE` `NIGIRI` `NONE` | en-pads2 f13960: (112,53), (129,71), (147,89), (179,89) **16x16** |
 
 Because every DMA in this game is verbatim (pass 40), resolving the *new* bytes in the frame is the
 whole proof: `objmap.py FRAME_vram FRAME_oam FRAME_palette build/Hikaru\ no\ Go\ (English).gba
@@ -1087,10 +1136,119 @@ the ROM bytes too: `gfx_blocksheet.py BUILDROM OFF LEN --pal FRAME_palette.bin -
 the no-regression check (ring value cells, handicap pad, link-cable menu) are
 `work/gfx/p42/shots_cmp.png`, built off `sha1 5a5e6ae701e7745598163b2bf1ae8ca338ecc9b8`.
 
+**Correction after that build (pass 43):** the two cells objmap had logged as 16x8 - 九 at 0x4EC60C
+and 無 at 0x4ECE1C - are 16x16 canvases, so their rows only cleared the top half and the kanji's lower
+strokes stayed on screen under the English. Both rows now span 0x80 (four tiles, ink box 0,0-15,15),
+which also lets `9` blow up x2 like its `13` / `19` neighbours and `NONE` sit centred in its 16 px
+cell. Proof without a build: `gfx_matchlabels.py JP --scratch` + `gfx_blocksheet.py SCRATCH 0x4EC60C
+0x80 --cols 2 --bank 1 --pal FRAME_palette.bin` (and 0x4ECE1C with the f013960 palette) decodes the
+stage's own bytes to `9` / `NONE` filling the cells - `work/gfx/p42/halfcanvas_cmp.png`. Engine-side,
+`objmap --runs` at `work/gfx/p42/en-pads2/f12100` / `f13960` reports each cell as one contiguous
+4-tile run at the painted offset (frames from `sha1 092cd69aacc85bc1074186aeb5b6ca52de255d8e`, which
+also carries the rank-up stage; those two canvases there are byte-identical to the stage output).
+
 Two notes for whoever picks up the rest:
 - 0x4F08A4+0x40 (the "trailing 定 half" in the bullet above) is the middle of the 0x4F0864 canvas,
-  so the beginner pair is covered; what stays unpinned is only the handicap pad's 定 lower half.
+  so the beginner pair is covered. The handicap pad's 定 is pinned too (pass 43): one 16x16 canvas
+  0x4EB854+0x80 (duplicate 0x4EBAFC+0x80) - the old +0x40 ranges were its halves.
 - Still Japanese on this screen: the handicap pad's `gfx.match.hcaptitle` title cells, the beginner
   page's big `gfx.match.begheader` header (0x4F0464+0x1C0 / 0x4F0664+0x1A0, per-tile hits at
   f022200 - not one contiguous run) and that page's body words (目算 / ヒント / 警告 / ノーマル /
   地合表示 / 待った), which are unpinned OBJ cells of the same frame.
+
+### Komi and handicap value canvases (pass 43, 2026-11-24): every offered value pinned
+
+Pass 39's open question - which canvas belongs to which komi / handicap value - is closed, and so is
+the "the h1..h8 ladder walks off the ring" blocker: the ring itself cycles a node's value with
+`left`/`right`, so no pad walk is needed. Two cold routes on the **JP base ROM** commit every offered
+value one press at a time and dump `vramfull`/`oam`/`palette` at a settled frame each:
+`tools/routes/match_komimap.txt` (5 f013020, 4 f014280, 3 f015540, 6 f016800, 7 f018060, 無 f019320,
+back to 5 f020580, -3 f021840, -6 f023100, -7 f024360; pad open f012600) and
+`tools/routes/match_hcapmap.txt` (in cursor order 無 f013440, 9 f014700, 8 f015960, 5 f017220,
+6 f018480, 7 f019740, 4 f021000, 3 f022260, 2 f023520; pad open f013020, title f024360).
+Shots + per-frame dumps: `work/gfx/p43/{komi,hcap}/`. What the pads offer, measured on screen:
+**komi** `無, -3, -6, -7, 3, 4, 5, 6, 7` (cursor starts on 5 = the committed 5.5), **handicap**
+`無, 2, 3, 4, 5, 6, 7, 8, 9` (cursor starts on 無, its committed default). No 1-stone handicap, and the
+komi pad tops out at 7 - pass 38/39's note said `3..8`.
+
+Geometry, correcting pass 39/40:
+- The value cell is **32x32** (`+0x200`, sixteen 8x8 tiles, tile k at `src+k*0x20`), not 32x16 with a
+  32x8 digit box. Pass 39's candidates were *tile* addresses inside these records: 0x4E9B14 =
+  0x4E9AF4+0x20 (tile 1 of 七), 0x4E9E14 = 0x4E9DF4+0x20 (六), 0x4EA014 = 0x4E9FF4+0x20 (三),
+  0x4EA494 = 0x4EA474+0x20 (五).
+- `tools/objmap.py` decoded OBJ shape 00 / size 01 as **16x8**; it is 16x16. Fixed. Every 16x8
+  half-cell claim in this file (the 定 title, the digit stones, the pad-entry 九 / 無) came from that
+  bug - those canvases are 16x16 (`+0x80`) and their JP ink runs to the bottom row.
+- The komi "negative" values are not a minus sign: the ring writes **逆** ("reverse komi") before the
+  digit, e.g. 逆三目半 at km3 (crop `work/gfx/p43/plates/km3_plate.png`); only the pad's *stones* carry a real
+  minus (0x7F1100 / 0x7F1198 / 0x7F1788).
+
+Proof per row: `tools/objmap.py FRAME_vramfull FRAME_oam FRAME_palette ROM --rom-pool
+0x4E6000:0x4EB000 --runs` (stones: `--rom-pool 0x7F0000:0x7F2000`) resolves the OBJ cell to one
+contiguous run, and `tools/gfx_blocksheet.py ROM OFF LEN --pal FRAME_palette.bin --bank 2` (`--bank 1`
+for the stones) reads that run out as the digit it stands for - sheets
+`work/gfx/p43/plates/{komiplates,hcapplates,stones}.png`. `tools/gfx_present.py`
+(ROM canvas ranges x `*_vramfull.bin` dumps -> the VRAM address each canvas lands at, or `-`) closes
+the timing side: each canvas is in VRAM at exactly the frames whose value it is (`0x4EA474` 五 also at
+the pad-open and re-commit frames, `0x4E9A74` 逆 only at the three reverse frames, `0x4E9CF4` 目半 at
+every numeric-komi frame and never at komi 無).
+`tools/vramtilewatch.py` cannot make this check here: it converts its `--sig` chunky->planar and these
+canvases are already planar in ROM, so it reports `0 tile hits` (run over the whole komi route).
+
+| pad | value shown on screen | canvas (offset+len) | OBJ box x,y,w,h | tile size | pal bank | how proven (route / frame) |
+| --- | --- | --- | --- | --- | --- | --- |
+| komi ring | 三目半 | 0x4E9FF4+0x200 | 24,92,32,32 | 16 x 8x8 | OBJ pal2 (body 15, outline 13, halo 12, 0 clear) | match_komimap k3 f015540 |
+| komi ring | 四目半 | 0x4EA274+0x200 | 24,92,32,32 | 16 x 8x8 | OBJ pal2 | k4 f014280 |
+| komi ring | 五目半 (English already) | 0x4EA474+0x200 | 24,92,32,32 | 16 x 8x8 | OBJ pal2 | k5 f013020, k5b f020580 |
+| komi ring | 六目半 | 0x4E9DF4+0x200 | 24,92,32,32 | 16 x 8x8 | OBJ pal2 | k6 f016800 |
+| komi ring | 七目半 | 0x4E9AF4+0x200 | 24,92,32,32 | 16 x 8x8 | OBJ pal2 | k7 f018060 |
+| komi ring | 逆 (reverse marker) | 0x4E9A74+0x80 | 8,106,16,16 | 4 x 8x8 | OBJ pal2 | km3 f021840, km6 f023100, km7 f024360 |
+| komi ring | 目半 (English already) | 0x4E9CF4+0x100 | 56,108,16,32 | 8 x 8x8 | OBJ pal2 | every numeric-komi frame |
+| komi ring | コミ (no-komi label) | 0x4EA894+0x100 | 24,91,16,32 | 8 x 8x8 | OBJ pal2 | knone f019320 |
+| komi ring | 無 (no komi) | 0x4EA694+0x200 | 40,107,32,32 | 16 x 8x8 | OBJ pal2 | knone f019320 |
+| komi pad stone | -7 | 0x7F1788+0x80 | 94,53,16,16 | 4 x 8x8 | OBJ pal1 | k5_open f012600 |
+| komi pad stone | -6 | 0x7F1198+0x80 | 111,53,16,16 | 4 x 8x8 | OBJ pal1 | k5_open f012600 |
+| komi pad stone | -3 | 0x7F1100+0x80 | 129,53,16,16 | 4 x 8x8 | OBJ pal1 | k5_open f012600 |
+| komi pad stone | 3 | 0x7F1360+0x80 | 94,71,16,16 | 4 x 8x8 | OBJ pal1 | k5_open f012600 |
+| komi pad stone | 4 | 0x7F13F8+0x80 | 111,71,16,16 | 4 x 8x8 | OBJ pal1 | k5_open f012600 |
+| komi pad stone | 5 | 0x7F1490+0x80 | 129,71,16,16 | 4 x 8x8 | OBJ pal1 | k5_open f012600 |
+| komi pad stone | 6 | 0x7F1528+0x80 | 94,89,16,16 | 4 x 8x8 | OBJ pal1 | k5_open f012600 |
+| komi pad stone | 7 | 0x7F15C0+0x80 | 111,89,16,16 | 4 x 8x8 | OBJ pal1 | k5_open f012600 |
+| komi pad stone | 無 | 0x7F1820+0x80 | 129,89,16,16 | 4 x 8x8 | OBJ pal1 | k5_open f012600 (same stone as handicap) |
+| handicap ring | 二子置 | 0x4E8204+0x200 | 172,126,32,32 | 16 x 8x8 | OBJ pal2 | match_hcapmap h2 f023520 |
+| handicap ring | 三子置 | 0x4E8404+0x200 | 172,126,32,32 | 16 x 8x8 | OBJ pal2 | h3 f022260 |
+| handicap ring | 四子置 | 0x4E8604+0x200 | 172,126,32,32 | 16 x 8x8 | OBJ pal2 | h4 f021000 |
+| handicap ring | 五子置 (English already) | 0x4E8804+0x200 | 172,126,32,32 | 16 x 8x8 | OBJ pal2 | h5 f017220 |
+| handicap ring | 六子置 | 0x4E8A04+0x200 | 172,126,32,32 | 16 x 8x8 | OBJ pal2 | h6 f018480 |
+| handicap ring | 七子置 | 0x4E8C04+0x200 | 172,126,32,32 | 16 x 8x8 | OBJ pal2 | h7 f019740 |
+| handicap ring | 八子置 | 0x4E8E04+0x200 | 172,126,32,32 | 16 x 8x8 | OBJ pal2 | h8 f015960 (ring text read back off the shot) |
+| handicap ring | 九子置 | 0x4E9004+0x200 | 172,126,32,32 | 16 x 8x8 | OBJ pal2 | h9 f014700 (ring text read back off the shot) |
+| handicap ring | 無 (no handicap; English already) | 0x4E9234+0x200 | 204,126,32,32 | 16 x 8x8 | OBJ pal2 | hnone f013440, hcap_open f013020 |
+| handicap ring | 子 (of N子置) | 0x4E8184+0x80 | 204,142,16,16 | 4 x 8x8 | OBJ pal2 | every numeric-handicap frame |
+| handicap ring | 置 (of N子置) | 0x4E8104+0x80 (byte-identical copy 0x4E9534) | 220,142,16,16 | 4 x 8x8 | OBJ pal2 | every numeric-handicap frame |
+| handicap pad stone | 2 | 0x7F12C8+0x80 | 94,53,16,16 | 4 x 8x8 | OBJ pal1 | hcap_open f013020 |
+| handicap pad stone | 3 | 0x7F1360+0x80 | 111,53,16,16 | 4 x 8x8 | OBJ pal1 | hcap_open f013020 |
+| handicap pad stone | 4 | 0x7F13F8+0x80 | 129,53,16,16 | 4 x 8x8 | OBJ pal1 | hcap_open f013020 |
+| handicap pad stone | 5 | 0x7F1490+0x80 | 94,71,16,16 | 4 x 8x8 | OBJ pal1 | hcap_open f013020 |
+| handicap pad stone | 6 | 0x7F1528+0x80 | 111,71,16,16 | 4 x 8x8 | OBJ pal1 | hcap_open f013020 |
+| handicap pad stone | 7 | 0x7F15C0+0x80 | 129,71,16,16 | 4 x 8x8 | OBJ pal1 | hcap_open f013020 |
+| handicap pad stone | 8 | 0x7F1658+0x80 | 94,89,16,16 | 4 x 8x8 | OBJ pal1 | hcap_open f013020 |
+| handicap pad stone | 9 | 0x7F16F0+0x80 | 111,89,16,16 | 4 x 8x8 | OBJ pal1 | hcap_open f013020 |
+| handicap pad stone | 無 | 0x7F1820+0x80 | 129,89,16,16 | 4 x 8x8 | OBJ pal1 | hcap_open f013020 |
+
+Notes for the painting slice:
+- The digits 3-9 stones are **shared by both pads** (0x7F1360..0x7F16F0); `2` (0x7F12C8) is handicap
+  only, `-3/-6/-7` komi only, `無` (0x7F1820) shared. Faces are Latin except the `無` kanji.
+  `[INFERENCE]` the record between -6 and 2, 0x7F1230+0x80, decodes as a black stone ringed in gold =
+  the pad cursor stone; no OBJ in any frame I dumped points at it.
+- `一` (0x4E8004, 32x16, head of the handicap family) decodes as a single stroke but no pad offers a
+  1-stone handicap, so it is never DMA'd on this screen - pinned by stride + decode, not by a frame.
+- Still kanji after pass 42, now pinned: the four komi digits 三/四/六/七, 逆, the no-komi pair
+  コミ+無, the seven handicap digits 二/三/四/六/七/八/九, 子 and 置, and the `無` stone. Already
+  English: 五 + 目半 (`gfx.link.komi55`, `gfx.link.komi`), 五 + 無 (`gfx.link.hcap5`, `gfx.link.none`).
+- The komi ring reads one phrase across three cells - 逆 (8,106) + digit (24,92) + 目半 (56,108) - and
+  the handicap ring across three more: digit (172,126) + 子 (204,142) + 置 (220,142). Paint them as
+  phrases (e.g. `3.5`, `REV 3.5`, `H 9 stones`), not as independent words. 置 also exists as a
+  **byte-identical** second canvas at 0x4E9534, used by the no-handicap label row and already inside
+  `gfx.link.handicap`'s painted 0x4E9434+0x180 - the JP bytes at 0x4E8104 are a separate write, so the
+  English art has to be dropped at both offsets.

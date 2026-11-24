@@ -1113,10 +1113,111 @@
   entry rows resolve to the pad cells the fill probes proved live, JP ink outside each paint box
   is either untouched or blanked, no two rows overlap. `docs/text-index.tsv`: `gfx.match.padentries`
   and `gfx.match.padtitles` -> `painted`; two open rows added for what is left on this screen -
-  `gfx.match.hcaptitle` (handicap pad 手合割設定, 4 canvases, live copy of the 定 lower half still
-  unpinned) and `gfx.match.begheader` (beginner page big 対局設定 header, 0x4F0464+0x1C0 /
-  0x4F0664+0x1A0 - per-tile hits, not one contiguous run).
+  `gfx.match.hcaptitle` (handicap pad 手合割設定, 4 canvases; pass 43 pinned the 定 as one 16x16
+  canvas 0x4EB854+0x80 with duplicate 0x4EBAFC+0x80) and `gfx.match.begheader` (beginner page big
+  対局設定 header, 0x4F0464+0x1C0 / 0x4F0664+0x1A0 - per-tile hits, not one contiguous run).
 - Next slice on this screen: the 初心者 pad (big header + 目算 / ヒント / 警告 / ノーマル /
   地合表示 / 待った body cells, all OBJ cells of the same frame - pin them at
   `work/gfx/p42/en-titles/f022200`), then the handicap pad title. Same recipe as this pass:
   fill-probe the live copy, one row per canvas, bank-2 ink.
+- Correction after that build (pass 43's probing found it): objmap's OBJ size decode was wrong - attr0
+  shape bits and attr1 size bits pick a **pair** - so 九 (0x4EC60C) and 無 (0x4ECE1C) were logged 16x8
+  while they are 16x16 cells; those two rows cleared only their top halves and the kanji's lower
+  strokes stayed on screen under the English. Both rows now span 0x80 (four tiles, ink box 0,0-15,15),
+  which also lets `9` blow up x2 like its `13` / `19` neighbours and `NONE` sit centred in its 16 px
+  cell. Read-back with no build involved: `gfx_matchlabels.py rom/… --scratch` writes a JP image with
+  only this stage applied, and `gfx_blocksheet.py SCRATCH 0x4EC60C 0x80 --cols 2 --bank 1 --pal
+  FRAME_palette.bin` (same for 0x4ECE1C, frame palettes f012100 / f013960) decodes the stage bytes as
+  `9` and `NONE` filling their cells - `work/gfx/p42/halfcanvas_cmp.png`; the scratch image's bytes at
+  both offsets are exactly the TSV `new` columns. Engine-side, `objmap --runs` reports each whole cell
+  as one contiguous 4-tile DMA source at the painted offset (`work/gfx/p42/en-pads2/f12100` /
+  `f13960`) - that dump came off `sha1 092cd69aacc85bc1074186aeb5b6ca52de255d8e`, which also carries
+  RankupPaint's rank-up rows, so treat the scratch decode as the paint proof; the canvas bytes in that
+  build are byte-identical to the stage output.
+
+## Pass 43 (2026-11-24): komi/handicap value canvases mapped
+
+- Every value the two numeric pads offer now has a pinned canvas, proven cold on the JP base ROM
+  (`rom/Hikaru no Go (Japan).gba`, never the build). New routes `tools/routes/match_komimap.txt`
+  (komi 5,4,3,6,7,無,-3,-6,-7 + the pad-open frame) and `tools/routes/match_hcapmap.txt` (handicap
+  無,9,8,5,6,7,4,3,2 in cursor order + pad-open + title frame). Pass 39's blocker died here: the ring
+  *node* cycles its own value under left/right, so no pad-ladder walk is needed. Per frame
+  `tools/mgba_run.py --dump vramfull oam palette`, then `tools/objmap.py --runs` for the contiguous DMA
+  source and `tools/gfx_blocksheet.py --pal FRAME_palette.bin --bank {2,1}` to read each canvas out as
+  the digit it stands for (`work/gfx/p43/plates/{komiplates,hcapplates,stones}.png`),
+  plus `tools/gfx_present.py` (new: ROM canvas x frame VRAM dump -> present/absent and the VRAM address
+  it lands at; `tools/README.md` line added). Shots/dumps `work/gfx/p43/{komi,hcap,plates}/`;
+  the table (canvas+len, OBJ box, tile size, palette bank, route + frame per row) is
+  `docs/re/graphics.md` "Komi and handicap value canvases (pass 43)".
+- Offered sets measured on screen: komi `無 -3 -6 -7 3 4 5 6 7` (cursor starts on 5), handicap
+  `無 2 3 4 5 6 7 8 9` (the handicap cursor starts on 無, its committed default); no 1-stone handicap,
+  no komi 8/9 (pass 38/39's note said komi `3..8` - the pad tops out at 7). The value cell is
+  **32x32** (`+0x200`, OBJ (24,92) for komi, (172,126) for handicap) - pass 39's "32x16 canvases /
+  32x8 digit cell" and its eight candidate offsets were tile addresses inside these records
+  (0x4E9B14 = 0x4E9AF4+0x20 = tile 1 of 七). Komi negatives are not a minus sign: the ring writes
+  逆 + digit + 目半 ("reverse komi"); only the pad stones carry a real minus.
+- `tools/objmap.py` bug fixed: OBJ shape 00 / size 01 decoded as 16x8, it is **16x16**. That bug is the
+  whole of pass 40's "the 手合割設定 title's lower half has no DMA source": the trailing 定 is one
+  16x16 canvas `0x4EB854+0x80` (tiles 0x4EB854/74/94/B4 land in OBJ VRAM 0x11C80-0x11CE0, live at
+  f016420 and at my `hcap_title` f024360), duplicate copy `0x4EBAFC+0x80`. Same bug produced the
+  "16x8 half-stone" stones and the 16x8 pad-entry cells; the 九 (0x4EC60C) and colour-pad 無 (0x4ECE1C)
+  rows painted in pass 42 write only `+0x40` of 16x16 canvases whose JP ink reaches the bottom row -
+  reported to the owner of that stage, not fixed by me.
+- `docs/text-index.tsv` (+ regenerated `docs/text-index.md`): new open rows `gfx.match.komirev` (逆),
+  `gfx.match.hcapvalues` (the 7 unpainted handicap digits), `gfx.match.hcapwords` (子 / 置, 置 also
+  live at 0x4E9534), `gfx.match.padstone.none` (the 無 stone, kanji, shared by both pads);
+  `gfx.match.komi` re-ranged to its six digit/コミ/無 canvases with the proof in the notes;
+  `gfx.match.padstones` re-ranged to the real 0x80 records (kept-jp for the Latin digit faces);
+  `gfx.match.hcaptitle` ranges fixed to the full canvases.
+- Still to do for the paint slice: a wording call on 逆 (REV?) and on the no-komi pair コミ+無, and the
+  phrases must be lettered across cells - komi = 逆 (8,106) + digit (24,92) + 目半 (56,108), handicap =
+  digit (172,126) + 子 (204,142) + 置 (220,142) - so `3.5` / `REV 3.5` / `9 stones` read as one unit.
+  `一` (0x4E8004) is pinned by stride + decode only (never DMA'd: no 1-stone handicap on this pad), and
+  `vramtilewatch.py --sig` cannot watch these cells at all - it converts its signature chunky->planar
+  and they are already planar in ROM (0 hits over the whole komi route), so the presence matrix stands
+  in for the timing check.
+
+## Pass 44 (2026-11-24): rank-up banner lettered (in-game proof still blocked)
+
+- The 「ランクが上がりました」 bubble - `0x4FFF04` (64x64, hikago.xml `rankup1`) + `0x4FFB04`
+  (32x64, `rankup2`), **chunky 4bpp** row-major 8x8 - is English now: `YOUR RANK` / `WENT UP`,
+  5x7 caps at pitch 6 in index 1 = the kana's own stroke index. The banner palette has never been
+  seen on screen, so the paint is index-preserving (body 15, outline/tail 5-14, stroke 1-4,
+  0 transparent), the same route as the in-match bubbles. New stage `patches/gfx_rankup.tsv`
+  (2 rows: `0x4FFF04+0x800`, 395 of 2048 bytes changed; `0x4FFB04+0x400`, 84 of 1024), wired into
+  `build.py` and `tools/audit.py` GFX_STAGES.
+- `tools/gfx_rankup.py` (the renamed pass-8 tool, `p8_rankup.py`, rewritten: its plan was never staged):
+  read both objects as one 96x64 strip; the outline+tail is the only component touching the canvas
+  edge, keep it; the other 11 components (618 px of kana stroke + antialias halo, all inside rows
+  7-32) clear
+  to body; letter 5x7 caps centred in the JP line bands, asserting every landed pixel was body.
+  `--dump PNG` renders any ROM's shipped banner bytes as a grey ramp (the read-back tool).
+- Wording: the full sentence fits, so no abbreviation (decisions.md #11). JP kana rows 7-32, x 9-81,
+  centre x=45; body interior x 2-88 at the two bands; 53 px / 41 px land at x 21-69 (rows 9-15) and
+  x 27-63 (rows 23-29).
+- Superseded: two `patches/gfx_labels.tsv` rows at these offsets carried pass 8's repaint through a
+  sheared canvas (543 differing bytes, unreadable `RANK UP!`) - deleted, `tests/test_gfx_labels.py`
+  still green. Pass-41's "three small pop-SFX bubbles at rows 43-56" is not in the art: rows 43-53
+  are the bubble tail inside the outline component.
+- Byte-level proof (the scene is unreachable, so bytes are the proof) - `tests/test_gfx_rankup.py`:
+  `old` columns equal the JP ROM bytes at both offsets (no text stage touches them);
+  `block_put(block_get(..., "chunky"))` reproduces both JP blocks byte-for-byte (69/69 tiles), which
+  is the chunky-encode gate; the painter reproduces the shipped `new` columns; and only kana pixels
+  change - outline/tail/body/transparency keep their JP bytes, and the only index 1-4 pixels in the
+  English canvas are the 224 drawn letter pixels. Read-back off the built ROM
+  (`sha1 70c658b3e009463124d72363b2be5414bd6a0ef7`): `gfx_rankup.py <built> --dump` ->
+  `work/gfx/p44/en_strip.png` reads `YOUR RANK / WENT UP` over an intact bubble, no kana.
+- QA on that build: `tools/check.py` green (75 passed, 5 skipped, incl. the new stage test and
+  `textindex --check`); `tools/qa_shots.py` battery 15 rows identical to pass 42 - match_setup 9878,
+  multiplayer 10090, match_tabs 3937, records 5392 (all three), options 2457, name_entry 2436,
+  name_warn 2173, freeplay 1951, boot/archive/title/modes/hub SAME: no bleed from the new stage;
+  mesen boot smoke ok (`work/qa/smoke`).
+- Still blocked: in-game proof. The banner needs a rank/points *transition* and that field is still
+  unidentified (pass 41's wall stands); the next attack is the pass-41 plan - find the `SWI 0x0E`
+  chunky->planar DMA that feeds `0x4FFF04`, read its branch, force it with `mgba_run.py --poke`.
+- Docs: `docs/re/graphics.md` §Rank-up banner gains **Painted (pass 44)** (offsets, byte counts,
+  wording, fit numbers, chunky + ink-only proofs, read-back command) and the pass-41 spark claim is
+  corrected; `docs/text-index.tsv` rows `gfx.rankup.{left,right}` now point at
+  `patches/gfx_rankup.tsv` / `painted` with the codec and jp/en columns fixed (was `rankup1` as an
+  "encoding"), `docs/text-index.md` regenerated; `docs/decisions.md` #11; `tools/README.md` line
+  updated.

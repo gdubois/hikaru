@@ -24,3 +24,7 @@
 - tooling: a catalogue tool that refuses a write while *any* row disagrees with the shipped stages
   deadlocks mid-slice - installing stage rows for new offsets and flipping the index rows that cover
   them have to land together (write both rows through the tool's own load/save, then check).
+- platform-gba: OBJ attr0 shape bits and attr1 size bits select a **pair** (GBATEK `sprites.md`);
+  decoding them as separate height/width logs every square cell too short - 16x16 read as 16x8 - and a
+  paint row sized that way leaves kanji ink in the cell's lower half. objmap now carries the SIZES
+  table, and `--runs` only matches when the whole WxH tile window is contiguous: that is the check.

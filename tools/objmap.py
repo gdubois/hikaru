@@ -27,6 +27,12 @@ ap.add_argument("--runs", action="store_true",
                 help="print per-OBJ contiguous ROM sources (tile k at src+k*block) instead of per-tile hits")
 a = ap.parse_args()
 
+# (attr0 shape bits, attr1 size bits) -> (w, h); GBATEK sprites.md, matching mGBA's
+# GBAObjAttributesWidth/Height. Shape 3 is not rendered, so it has no entry.
+SIZES = {(0, 0): (8, 8), (0, 1): (16, 16), (0, 2): (32, 32), (0, 3): (64, 64),
+         (1, 0): (16, 8), (1, 1): (32, 8), (1, 2): (32, 16), (1, 3): (64, 32),
+         (2, 0): (8, 16), (2, 1): (8, 32), (2, 2): (16, 32), (2, 3): (32, 64)}
+
 vram = open(a.vram, "rb").read()
 oam = open(a.oam, "rb").read()
 pal = open(a.pal, "rb").read()
@@ -53,8 +59,12 @@ def decode(i):
     """(x, y, w, h, bpp, bank, prio, tile, [vram offsets]) for OAM entry i."""
     a0, a1, a2 = (int.from_bytes(oam[i * 8 + j * 2:i * 8 + j * 2 + 2], "little")
                   for j in (0, 1, 2))
-    h = 8 << ((a0 >> 14) & 3)          # 2D size codes live in attr0 (height) and attr1 (width)
-    w = 8 << ((a1 >> 14) & 3)          # attr1 bit13 is the rotation double-size bit: unused here
+    # attr0 bits 14-15 (shape) and attr1 bits 14-15 (size) select the WxH PAIR
+    # together; reading them as height and width separately under-reports every
+    # square shape - a 16x16 OBJ is shape 00 size 01, not "16 wide, 8 tall".
+    w, h = SIZES.get(((a0 >> 14) & 3, (a1 >> 14) & 3), (0, 0))
+    if (a0 >> 8) & 1 and (a0 >> 9) & 1:          # rotation obj with double-size bit
+        w, h = w * 2, h * 2
     bpp8 = (a1 >> 12) & 1
     step = 0x40 if bpp8 else 0x20
     tile = a2 & 0x3FF
@@ -82,7 +92,7 @@ for i in range(128):
     if not any(oam[i * 8:i * 8 + 8]):
         continue
     x, y, w, h, bpp, bank, prio, tile, wins = decode(i)
-    if x >= 240 or y >= 160:                       # hidden / off-screen
+    if x >= 240 or y >= 160 or not w:               # hidden / off-screen / shape 3
         continue
     if not (bx <= x + w and x <= bx + bw and by <= y + h and y <= by + bh):
         continue
@@ -93,7 +103,10 @@ for i in range(128):
                                   if src else ("- " if src is not None else ".")))
     if a.runs:
         size = 0x40 if bpp == 8 else 0x20
-        runs = [o for o in (hits(wins[0], bpp) or [])
+        # a canvas often starts with a fully transparent tile, so candidate cell
+        # starts come from every non-blank tile, not just the first one
+        starts = {o - k * size for k, off in enumerate(wins) for o in (hits(off, bpp) or [])}
+        runs = [o for o in sorted(starts)
                 if all(rom[o + size * k:o + size * k + size] == vram[w:w + size]
                        for k, w in enumerate(wins))]
         print("obj#%-3d box(%3d,%3d) %2dx%-2d tile%03X %dbpp pal%d prio%d %s"

@@ -35,6 +35,7 @@ Names are what they do - no pass numbers. Old RE writeups (`docs/re/*.md`,
 - `sweep2tsv.py` - mgba_sweep log -> atlasmap TSV
 - `vramfind.py` - do a screen's VRAM tile blocks exist verbatim in ROM?
 - `vramtiles.py` - every OBJ-VRAM tile -> every ROM offset matching it
+- `gfx_present.py` - ROM canvas ranges x frame VRAM dumps -> which canvases are live in which frame, and the VRAM address they land at. Stands in for `vramtilewatch.py --sig`, which chunky->planar-converts its signature and so misses art that is already planar in ROM.
 - `bgrom.py` / `bgcells.py` / `bgmap.py` - screen -> VRAM -> ROM through the real BG map + PPU regs (GBATEK bit maps, cross-checked by `regscan.py` enable-bit toggles)
 - `ppu_regs.py` - DISPCNT/BGCNT/scroll/mosaic snapshot at a route frame, GBATEK bit maps. End-of-frame values, and the `io.u16` and bus-address views can disagree by a bit, so a snapshot cannot attribute art - use `regscan.py`.
 - `regscan.py` - kill one display register for one frame, or clear one DISPCNT enable bit (`DISPCNT!BG0` rows): the box of pixels that moves says which layer owns that art (f9500: BG0 = archive plate, OBJ = its labels, BG1-3 nothing).
@@ -79,7 +80,7 @@ Names are what they do - no pass numbers. Old RE writeups (`docs/re/*.md`,
 - `gfx_barwords.py` - the match top bar's word canvas
 - `gfx_marquee.py` - the name-entry marquee band
 - `gfx_tabs.py` - SELECT-bar tab caps; `gfx_tabsheet.py` renders the JP source blocks
-- `gfx_rankup.py` - the rank-up banner
+- `gfx_rankup.py` - the rank-up banner (`patches/gfx_rankup.tsv`); `--dump PNG` reads a ROM's shipped banner bytes back as a grey ramp
 - `gfx_locsheet.py` - the 23 mode/location banner labels straight out of a ROM
 - `gfx_strippng.py` - strip PNGs for the bubble/bar canvases
 - `gfx_unstage.py` - rebuild a stage's "unstaged" base ROM (undo one patch)

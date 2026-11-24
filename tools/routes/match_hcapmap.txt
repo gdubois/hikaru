@@ -1,0 +1,116 @@
+# match_hcapmap: canvas -> value map for the 対局設定 ring's HANDICAP pad (node E).
+# Same prefix as match_setuppad.txt (cursor on B(118,24) GAME START at f10920); then
+# `right` -> C(盤面選択), `right` -> D(手番選択), `down` -> E(置き石/手合割) = the
+# handicap node, `A` opens the pad. (Pass 39's h1..h8 ladder pressed `down` inside the
+# chooser, which does nothing from the bottom row - that is why it "walked off".)
+#
+# The handicap chooser is the same 3x3 stone grid at (94,53)(111,53)(129,53) /
+# (94,71)(111,71)(129,71) / (94,89)(111,89)(129,89), holding 2 3 4 / 5 6 7 / 8 9 無
+# (read off work/gfx/p43/hcap/hcap_open_f*.png), cursor starts on 無 at (129,89).
+# Only A (commit) reloads the value plate, so each value is committed and the settled
+# ring state dumped: 無 9 8 5 6 7 4 3 2.
+#
+# Every `# shot TAG` line is dumped by tools/mgba_shots.py (shot + vramfull/oam/palette)
+# at that press frame + 380. The last two presses reopen and then cancel the pad so
+# hcap_title catches the 手合割設定 title fading over the ring (the pass-41 f016420 state).
+900 -
+20 a
+3600 -
+20 start
+300 -
+20 a
+300 -
+20 a
+900 -
+120 down
+60 -
+200 right
+60 -
+20 a
+150 -
+20 up
+150 -
+20 up
+150 -
+20 up
+150 -
+20 right
+150 -
+20 right
+150 -
+20 a
+800 -
+20 a
+600 -
+20 a
+600 -
+20 a
+600 -
+20 a
+600 -
+20 a
+100 -
+# ring, cursor on B(118,24)
+400 -
+20 right
+400 -
+20 right
+400 -
+20 down
+400 -
+20 a          # shot hcap_open   pad opens, cursor on the committed 無
+400 -
+20 a          # shot hnone       commit 無, pad closes
+400 -
+20 a
+400 -
+20 left
+400 -
+20 a          # shot h9
+400 -
+20 a
+400 -
+20 left
+400 -
+20 a          # shot h8
+400 -
+20 a
+400 -
+20 up
+400 -
+20 a          # shot h5
+400 -
+20 a
+400 -
+20 right
+400 -
+20 a          # shot h6
+400 -
+20 a
+400 -
+20 right
+400 -
+20 a          # shot h7
+400 -
+20 a
+400 -
+20 up
+400 -
+20 a          # shot h4
+400 -
+20 a
+400 -
+20 left
+400 -
+20 a          # shot h3
+400 -
+20 a
+400 -
+20 left
+400 -
+20 a          # shot h2
+400 -
+20 a
+400 -
+20 b          # shot hcap_title  cancel out: 手合割設定 title fading over the ring
+400 -

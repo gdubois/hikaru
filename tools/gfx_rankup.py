@@ -1,201 +1,172 @@
 #!/usr/bin/env python3
-"""gfx_rankup.py - redraw the "rank up" banner in English.
+"""gfx_rankup.py - letter the rank-up banner in English (patches/gfx_rankup.tsv).
 
-Banner art (docs/re/hikago/hikago.xml slots rankup1/rankup2): 0x4FFF04 (64x64,
-left part) and 0x4FFB04 (32x64, right cap), stored as **chunky 4bpp 8x8 tiles**
-(the game converts them to planar with DMA C2K) - proven by byte-exact tile
-search: 69/69 non-blank tiles of the banner match verbatim only under chunky.
-In strip order (left block then right cap) it holds one big speech bubble
-(rows 0-35, JP "ランクが上がりました" spanning both objects) and three small
-bubbles (rows 43-56) whose only ink is a one-glyph pop SFX mark.
+The banner is two **chunky 4bpp** objects, row-major 8x8 tiles, low nibble = left
+pixel (the engine converts chunky->planar on load; docs/re/graphics.md §Rank-up
+banner): `0x4FFF04` = 64x64 left part (hikago.xml `rankup1`), `0x4FFB04` = 32x64
+right cap (`rankup2`). Read side by side they hold ONE speech bubble:
+「ランクが上がりました」 "your rank went up", two kana lines (canvas rows 7-32) and
+the tail below them (rows 43-53). Index map: bubble body 15, outline+tail gradient
+5-14, kana stroke 1-4 with an 8-14 antialias halo, 0 transparent.
 
-Per band the ink inside the bubble is erased (dark pixels reachable from the
-band border are outside + bubble outline, so nothing of the outline is touched;
-the glyph antialias halo goes with the strokes), then the big bubble gets
-`--text` lettered and each small bubble gets a spark - no Japanese is left.
+Paint = kana ink only, index-preserving (the banner's palette has never been seen
+on screen, so re-colouring is not an option). The outline+tail is the single
+non-transparent component that touches the canvas edge; every other component
+(11, all inside rows 7-32) is a kana stroke or fragment. Those are cleared to the
+body index and the English is drawn with 5x7 capitals at pitch 6 in index 1 - the
+kana's own stroke index, same as the in-match bubbles (tools/gfx_bubbles.py).
 
-Run against the post-text-patch, pre-gfx ROM so tsv old_hex matches build.py's
-drift assert:
+Correcting the record: there is no pop-SFX/spark art at rows 43-56 - every non-outline
+component in the JP pair sits inside rows 7-32. What pass 8 *did* ship at these offsets was
+a repaint through a sheared canvas (its 64x64 and 32x64 pixel buffers concatenated, then
+re-read 96 px wide): a scrambled `RANK|UP!` inside patches/gfx_labels.tsv. Those two rows
+are deleted; this table replaces them.
+
+    python3 -X utf8 tools/gfx_rankup.py ROM --tsv patches/gfx_rankup.tsv [--png PNG]
+    python3 -X utf8 tools/gfx_rankup.py "build/Hikaru no Go (English).gba" --dump PNG
+ROM must be the post-text, pre-gfx image, so `old` matches build.py's drift assert:
     python3 -X utf8 tools/bps.py apply "rom/Hikaru no Go (Japan).gba" \\
         patches/hikago_v0.3_text.bps work/qa/pre_gfx.gba
-    python3 -X utf8 tools/gfx_rankup.py --apply
+    python3 -X utf8 tools/text2.py insert work/qa/pre_gfx.gba text/untranslated.tsv work/qa/pre_gfx.gba
+    python3 -X utf8 tools/text2.py insert work/qa/pre_gfx.gba text/script.tsv work/qa/pre_gfx.gba
 """
 import argparse
+import os
+import sys
 from collections import deque
 
-from gfx_labels import block_get, block_put, blit, text_w
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from gfx_labels import block_get, block_put, blit, text_w  # noqa: E402
 
-W, H = 96, 64
-LEFT, RIGHT = 0x4FFF04, 0x4FFB04   # strip = left part then right cap
-BUBBLE, INK = 15, 0
-BIG = 24                          # band height that gets lettering, not sparks
-
-
-def get_strip(rom):
-    return (block_get(rom, LEFT, 64, 64, "chunky")
-            + block_get(rom, RIGHT, 32, 64, "chunky"))
+LEFT, RIGHT = 0x4FFF04, 0x4FFB04      # 64x64 left part, 32x64 right cap
+OBJS = ((LEFT, 64), (RIGHT, 32))
+W, H = 96, 64                         # the two objects as one canvas
+BODY, INK = 15, 1                     # bubble body / kana stroke index
+LINES = ("YOUR RANK", "WENT UP")      # 「ランクが上がりました」, full words, 2 lines
 
 
-def bands(img):
-    """Contiguous row runs that hold art, split on all-transparent rows."""
-    out, y = [], 0
-    while y < H:
-        if any(img[y * W:(y + 1) * W]):
-            y0 = y
-            while y < H and any(img[y * W:(y + 1) * W]):
-                y += 1
-            out.append((y0, y))
-        else:
-            y += 1
-    return out
+def strip_get(rom):
+    """The two objects side by side, row by row (never buffer-to-buffer)."""
+    a = block_get(rom, LEFT, 64, H, "chunky")
+    b = block_get(rom, RIGHT, 32, H, "chunky")
+    return [v for y in range(H)
+            for v in a[y * 64:(y + 1) * 64] + b[y * 32:(y + 1) * 32]]
 
 
-def parts(img, w, h):
-    """Interior components of one band: pixel lists inside each bubble."""
-    dark = [v <= 4 for v in img]
-    outside = bytearray(w * h)
-    q = deque(p for p in range(w * h)
-              if dark[p] and (p % w in (0, w - 1) or p // w in (0, h - 1)))
-    for p in q:
-        outside[p] = 1
-    while q:
-        p = q.popleft()
-        x, y = p % w, p // w
-        for nx, ny in ((x - 1, y), (x + 1, y), (x, y - 1), (x, y + 1)):
-            np = ny * w + nx
-            if 0 <= nx < w and 0 <= ny < h and dark[np] and not outside[np]:
-                outside[np] = 1
-                q.append(np)
-    keep = bytearray(w * h)          # bubble outline stays exactly as drawn
-    for p in range(w * h):
-        if not outside[p]:
+def part_of(img, w, x0):
+    return [v for y in range(H) for v in img[y * W + x0:y * W + x0 + w]]
+
+
+def kana(img):
+    """Kana ink pixels: every 8-connected component of non-transparent, non-body
+    pixels except the outline+tail (the one reaching the canvas edge)."""
+    lab = [-1] * (W * H)
+    comps = []
+    for p, v in enumerate(img):
+        if v in (0, BODY) or lab[p] >= 0:
             continue
-        x, y = p % w, p // w
-        for ny in range(max(0, y - 1), min(h, y + 2)):
-            for nx in range(max(0, x - 1), min(w, x + 2)):
-                keep[ny * w + nx] = 1
-    seen = bytearray(w * h)
-    out = []
-    for p in range(w * h):
-        if outside[p] or keep[p] or seen[p]:
-            continue
-        seen[p] = 1
-        q, part = deque([p]), [p]
+        lab[p] = len(comps)
+        comps.append([p])
+        q = deque([p])
         while q:
-            p = q.popleft()
-            x, y = p % w, p // w
-            for nx, ny in ((x - 1, y), (x + 1, y), (x, y - 1), (x, y + 1)):
-                np = ny * w + nx
-                if 0 <= nx < w and 0 <= ny < h and not outside[np] \
-                        and not keep[np] and not seen[np]:
-                    seen[np] = 1
-                    part.append(np)
-                    q.append(np)
-        out.append((outside, keep, part))
+            c = q.popleft()
+            x, y = c % W, c // W
+            for dy in (-1, 0, 1):
+                for dx in (-1, 0, 1):
+                    nx, ny = x + dx, y + dy
+                    n = ny * W + nx
+                    if (0 <= nx < W and 0 <= ny < H and img[n] not in (0, BODY)
+                            and lab[n] < 0):
+                        lab[n] = lab[c]
+                        comps[lab[c]].append(n)
+                        q.append(n)
+    ink = [c for c in comps
+           if not any(p % W in (0, W - 1) or p // W in (0, H - 1) for p in c)]
+    assert len(ink) == 11, "expected 11 kana components, got %d" % len(ink)
+    return [p for c in ink for p in c]
+
+
+def paint(img):
+    """Clear the kana, letter the English, return (cleared, inked) pixel lists."""
+    kp = kana(img)
+    ys = sorted({p // W for p in kp})
+    bands = []                             # the JP line bands: 7-18 and 21-32
+    for v in ys:
+        if bands and v == bands[-1][1] + 1:
+            bands[-1][1] = v
+        else:
+            bands.append([v, v])
+    cx = (min(p % W for p in kp) + max(p % W for p in kp)) // 2   # JP centre line
+    for p in kp:
+        img[p] = BODY
+    inked = []
+    assert len(bands) == len(LINES), "kana sits in %d bands, %d lines to letter" % (
+        len(bands), len(LINES))
+    for (y0, y1), line in zip(bands, LINES):
+        x = cx - text_w(line) // 2
+        y = y0 + (y1 - y0 + 1 - 7) // 2
+        snap = img[:]
+        blit(img, W, H, x, y, line, 1, INK)
+        for p, v in enumerate(img):
+            if v != snap[p]:
+                assert snap[p] == BODY, "ink 0x%X,%d lands off the bubble body" % (p % W, p // W)
+                inked.append(p)
+    left_ink = [p for p, v in enumerate(img) if 0 < v <= 4 and p not in set(inked)]
+    assert not left_ink, "%d pixels of JP kana stroke survived" % len(left_ink)
+    return kp, inked
+
+
+def rows(rom):
+    """[(offset, old_hex, new_hex)] for both objects."""
+    img = strip_get(rom)
+    cleared, inked = paint(img)
+    out = []
+    for off, w in OBJS:
+        new = block_put(part_of(img, w, 0 if off == LEFT else 64), w, H, "chunky")
+        old = rom[off:off + w * H // 2]
+        assert len(new) == len(old) == w * H // 2, "0x%X span drift" % off
+        out.append((off, old.hex(), new.hex()))
     return out
 
 
-def erase(img, w, h, outside, keep):
-    """Erase glyph ink plus its antialias halo inside the bubbles."""
-    ink = [1 if (not outside[p] and not keep[p] and img[p] <= 4) else 0
-           for p in range(w * h)]
-    for p in range(w * h):
-        if img[p] > 11 or outside[p] or keep[p] or ink[p]:
-            continue
-        x, y = p % w, p // w
-        if any(ink[(y + dy) * w + x + dx]
-               for dy in (-2, -1, 0, 1, 2) for dx in (-2, -1, 0, 1, 2)
-               if 0 <= x + dx < w and 0 <= y + dy < h):
-            ink[p] = 1
-    for p in range(w * h):
-        if ink[p]:
-            img[p] = BUBBLE
-
-
-def letter(img, w, h, part, text, scale):
-    rows = {}
-    for p in part:
-        rows.setdefault(p // w, []).append(p % w)
-    wid = {y: max(v) - min(v) + 1 for y, v in rows.items()}
-    mw = max(wid.values())
-    body = [y for y, wd in wid.items() if wd >= mw * 0.6]   # skip the tail
-    y0, y1 = min(body), max(body)
-    x0 = min(min(rows[y]) for y in body)
-    x1 = max(max(rows[y]) for y in body)
-    lines = text.split("|")
-    pad = 2
-    iw, ih = x1 - x0 + 1 - 2 * pad, y1 - y0 + 1 - 2 * pad
-    while scale > 1 and (max(text_w(l, scale) for l in lines) > iw
-                         or len(lines) * 7 * scale + (len(lines) - 1) * scale > ih):
-        scale -= 1
-    gap = max(1, scale)
-    y = y0 + pad + (ih - (len(lines) * 7 * scale + (len(lines) - 1) * gap)) // 2
-    for line in lines:
-        blit(img, w, h, x0 + pad + (iw - text_w(line, scale)) // 2, y, line, scale, INK)
-        y += 7 * scale + gap
-
-
-def spark(img, w, h, part):
-    xs = [p % w for p in part]
-    ys = [p // w for p in part]
-    cx, cy = (min(xs) + max(xs)) // 2, (min(ys) + max(ys)) // 2
-    for dx, dy in ((-2, 0), (-1, -1), (-1, 0), (-1, 1), (0, -2), (0, -1), (0, 0),
-                   (0, 1), (0, 2), (1, -1), (1, 0), (1, 1), (2, 0)):
-        if 0 <= cx + dx < w and 0 <= cy + dy < h:
-            img[(cy + dy) * w + cx + dx] = INK
+def grey(img):
+    """The banner's palette has never been seen, so render indices as a grey ramp."""
+    from PIL import Image
+    im = Image.new("L", (W, H))
+    im.putdata([v * 17 for v in img])
+    return im.resize((W * 5, H * 5), Image.NEAREST)
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("rom", nargs="?", default="work/qa/pre_gfx.gba")
-    ap.add_argument("--text", default="RANK|UP!")
-    ap.add_argument("--scale", type=int, default=2)
+    ap.add_argument("--tsv")
     ap.add_argument("--png")
-    ap.add_argument("--apply", action="store_true")
+    ap.add_argument("--dump", metavar="PNG",
+                    help="render the ROM's shipped banner bytes, no painting")
     a = ap.parse_args()
-
     rom = open(a.rom, "rb").read()
-    img = get_strip(rom)
-    for (y0, y1) in bands(img):
-        sub = img[y0 * W: y1 * W]
-        big = y1 - y0 >= BIG
-        comps = [c for c in parts(sub, W, y1 - y0) if len(c[2]) >= 30]
-        if comps:
-            outside, keep, _ = comps[0]
-            erase(sub, W, y1 - y0, outside, keep)
-            if big:
-                big_part = max(comps, key=lambda c: len(c[2]))[2]
-                letter(sub, W, y1 - y0, big_part, a.text, a.scale)
-            else:
-                for _, _, part in comps:
-                    spark(sub, W, y1 - y0, part)
-        img[y0 * W: y1 * W] = sub
-        print(f"band rows {y0}-{y1}: {'lettered' if big else 'sparked'}")
-    rows = []
-    for off, w, h, s in ((LEFT, 64, 64, img[:64 * 64]), (RIGHT, 32, 64, img[64 * 64:])):
-        new = block_put(s, w, h, "chunky")
-        old = rom[off:off + len(new)]
-        assert len(new) == len(old) == w * h // 2
-        rows.append((off, old.hex(), new.hex()))
-        print(f"0x{off:06X}  {len(new)} B  repainted")
-    if a.png:
-        from PIL import Image
-        im = Image.new("L", (W, H))
-        im.putdata([v * 17 for v in img])
-        im.resize((W * 5, H * 5), Image.NEAREST).save(a.png)
-        print("preview ->", a.png)
-    if not a.apply:
+    if a.dump:
+        grey(strip_get(rom)).save(a.dump)
+        print("dump ->", a.dump)
         return
-    tsv = "patches/gfx_labels.tsv"
-    try:
-        existing = open(tsv, encoding="utf-8").read()
-    except FileNotFoundError:
-        existing = ""
-    if not existing.endswith("\n"):
-        existing += "\n"
-    existing += "".join("\t".join(map(str, r)) + "\n" for r in rows)
-    open(tsv, "w", encoding="utf-8").write(existing)
-    print("appended to", tsv)
+    rs = rows(rom)
+    for off, old, new in rs:
+        print("0x%06X  %d B  %d bytes repainted"
+              % (off, len(bytes.fromhex(old)),
+                 sum(1 for x, y in zip(bytes.fromhex(old), bytes.fromhex(new)) if x != y)))
+    if a.png:
+        img = strip_get(rom)
+        paint(img)
+        grey(img).save(a.png)
+        print("preview ->", a.png)
+    if a.tsv:
+        with open(a.tsv, "w", encoding="utf-8") as f:
+            f.write("# rom_offset\told_hex\tnew_hex - rank-up banner (0x4FFF04 + "
+                    "0x4FFB04), chunky 4bpp, kana ink only (tools/gfx_rankup.py)\n")
+            f.write("\n".join("%d\t%s\t%s" % r for r in rs) + "\n")
+        print("wrote %s (%d rows)" % (a.tsv, len(rs)))
 
 
-main()
+if __name__ == "__main__":
+    main()
