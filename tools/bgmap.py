@@ -20,7 +20,7 @@ from mgba import ffi  # noqa: E402
 
 IO = 0x04000000
 SIZES = {0: (256, 256), 1: (512, 256), 2: (512, 512), 3: (1024, 1024)}
-CBASE = {0: 0, 2: 0x4000, 1: 0x8000, 3: 0xC000}
+CBASE = {0: 0, 1: 0x4000, 2: 0x8000, 3: 0xC000}  # BGCNT bits 6-7, BG0/BG1
 
 ap = argparse.ArgumentParser()
 ap.add_argument("rom")
@@ -65,13 +65,16 @@ while not stop:
     stop = frame == a.frame
 
 u16 = core.memory.u16
-vram = bytes(ffi.buffer(core._native.video.vram, 0x18000))
+vram = bytes(ffi.buffer(core._native.video.vram, 0x20000))  # mGBA keeps the BG maps
+                                                    # past 0x18000 in its own layout
 bg = a.bg
 dispcnt = u16[IO]
 mode = dispcnt & 7
 bgcnt = u16[IO + 0x08 + 2 * bg]
-cbits = (bgcnt >> 6 & 3) if bg < 2 else (dispcnt >> (14 + bg - 2) & 1) * 2
-char_base = CBASE[cbits]
+if bg < 2:
+    char_base = CBASE[bgcnt >> 6 & 3]
+else:
+    char_base = 0x4000 if dispcnt >> (10 + bg - 2) & 1 else 0  # DISPCNT bit 10/11
 map_base = 0x18000 + (bgcnt >> 8 & 0xF) * 0x800
 sx, sy = SIZES[bgcnt >> 14 & 3]
 hofs = u16[IO + 0x10 + 4 * bg] & 511
@@ -80,7 +83,7 @@ bpp16 = bool(bgcnt & 0x80) or (mode in (4, 5) and bg == 2)
 print("f%d DISPCNT %04X BG%d BGCNT %04X charBase %05X mapBase %05X size %dx%d "
       "scroll(%d,%d) %s enabled=%d"
       % (frame, dispcnt, bg, bgcnt, char_base, map_base, sx, sy, hofs, vofs,
-         "16bpp" if bpp16 else "4bpp", bool(dispcnt >> bg & 1)))
+         "16bpp" if bpp16 else "4bpp", bool(dispcnt >> (8 + bg) & 1)))
 kb = rom.find(vram[map_base:map_base + 0x800])
 print("map blob %05X verbatim in ROM: %s" % (map_base, hex(kb) if kb >= 0 else "no"))
 

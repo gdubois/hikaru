@@ -737,3 +737,58 @@ right-column name/stat rows at x193-233 in 8x8 pal 0 prio 3 (y71, 87, 103, 116, 
 148), which do match ROM at 0x6D094-0x715FC; and five 256-colour blocks (32x16, 64x32,
 64x64) at x96-183 y61-129. Nothing paints the vertical 対局 plate (x190-242, y0-40) -
 the only OBJ reaching that box is the HUD cell at (192,26), so the plate is BG.
+
+## Link-cable dialog message box (pass 32, 2026-11-24)
+
+`tools/routes/multiplayer.txt` f7970: the "no cable" system message - three lines of kana
+inside the dialog plate at (32,40)-(208,104). Art is a run of **chunky 4bpp** tiles at
+**0x3C2FD4**; the run's first *tile* is at 0x3C2FF4 - the window at 0x3C2FD4 is the HG
+container header, filling it moves 27185 px (the whole frame), which is how it was
+recognised. The pass-31 menu-label container starts at 0x3C43B4, so the two runs are
+adjacent but unrelated.
+
+**Codec, measured not assumed** (`tools/atlas_codec.py`, pinned by
+`tests/test_atlas_codec.py`): one byte = two pixels of one row, **low nibble = the even
+(left) screen column**, byte order = row order, **index 0 draws transparent**. Probes: a
+`0x0F`-filled window lights even columns only (765 vs 462 mean lum), an
+`enc(row0=15, rest=0)` tile lights only y = cell top, and clearing a text tile to zero
+reproduces the dialog frame there to within 40/255. `dec`/`enc` round-trip all 154 swept
+tiles byte-exactly. A planar read explains 24% of the colour variance at the cell; chunky
+explains 99%.
+
+**Mapping the tiles to cells.** `sentinel.py` loses credit wherever a palette renders the
+sentinel colour through more than one index - the message box shows the same greys from
+several banks, so its map had holes. `tools/tilecells.py` instead fills **one window per
+cold boot** with opaque index 15 and lists every 8x8 cell the paint moved: 151 cell refs,
+only 2 windows feeding more than one cell, so these tiles are 1:1 with cells. Rows found:
+y40/y48 (x64-168, the upper band) and y56,64,72,80,88,96 - six 8 px rows = three 16 px
+text lines. The "wide bboxes" from the earlier 0x80-step sweeps were window-size
+artifacts, not multi-cell tiles. Map committed as `patches/gfx_link_cells.txt`.
+
+**Colour roles come off the shipped screen, never a table**: `roles()` measures what each
+JP index in a tile actually paints at its cell in `docs/re/graphics/link_box_shipped.png`;
+ink = the whitest index, outline = the bluest, everything else becomes **index 0**. A
+painted plate colour always leaves blotches: the JP kana are anti-aliased, so the tile's
+most common index, its corner index, or the index closest to the box grey all turn out to
+be a glyph tone (every variant tried is in the `work/gfx/p31/painted*.png` chain).
+
+Copy lives in `tools/gfx_link.py` (`LINES`, box-fit assert), three caps lines at y56/72/88,
+centred in the 176 px box. Regenerate:
+
+    python3 tools/gfx_unstage.py "build/Hikaru no Go (English).gba" \
+        --tsv patches/gfx_link_dialog.tsv --out work/gfx/p32/pre.gba
+    python3 tools/gfx_link.py --rom work/gfx/p32/pre.gba --out work/gfx/p32/painted.gba
+    python3 tools/gfx_diff2tsv.py work/gfx/p32/painted.gba patches/gfx_link_dialog.tsv \
+        --base work/gfx/p32/pre.gba
+
+(run as written: it reproduces the committed 106-row TSV byte for byte; the unstage step
+matters, because `roles()` needs the JP tiles still in place)
+
+`patches/gfx_link_dialog.tsv` (106 rows, 3625 bytes) is build pass 32.
+`tests/test_gfx_link.py` undoes the stage against the built ROM, re-paints with the
+committed map/lines/shot, and requires the shipped image back, so a stale map or a copy
+edit fails the check.
+
+Still open in this atlas (`gfx.linkmsg`): 0x3C2FA4+0x50 and 0x3C4254+0x5AC. The thin
+bracket at the box's right edge (x~190-206, y88-104) survives as JP decoration - it is
+drawn by tiles outside the swept run.

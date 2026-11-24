@@ -17,6 +17,7 @@ Names are what they do - no pass numbers. Old RE writeups (`docs/re/*.md`,
 - `mgba_state.py` - save/load a savestate; `mgba_warp.py` - shoot frames from a savestate (not a proof: confirm edits with a cold route)
 - `mgba_sweep.py` - zero ROM windows, one cold boot each, print what changed on screen (bbox)
 - `sentinel.py` - paint nibble sentinels into many ROM windows per boot; names the exact screen box each window paints
+- `tilecells.py` - one window filled per boot: every 8x8 screen cell that tile feeds (sentinel drops cells whose colour is shared by several palette indices)
 - `mesen_qa.py` - Mesen renderer/probe (VRAM/palette reads that mGBA's mid-frame PPU state can't give)
 - `routes/*.txt` - key scripts that reach each screen; frame numbers in the comments
 
@@ -50,6 +51,10 @@ Names are what they do - no pass numbers. Old RE writeups (`docs/re/*.md`,
 
 ## Drawing English text
 - `gfx_font.py` - the 5x7 (and 3x6) capital bitmaps every lettering tool uses
+- `atlas_codec.py` - the chunky 4bpp codec for message-box atlases (low nibble = left pixel), pinned against the emulator by tests/test_atlas_codec.py
+- `gfx_atlas_text.py` - typeset a scripted message box: tile map + cap font, colour roles read off the shipped shot, everything else index 0 (transparent)
+- `gfx_link.py` - pass 32 copy: the link-cable dialog (`patches/gfx_link_cells.txt` + `patches/gfx_link_dialog.tsv`)
+- `gfx_diff2tsv.py` - painted ROM -> gfx stage TSV (contiguous runs, old bytes from the ROM the stage applies to)
 - `gfx_labels.py` - redraw tile-drawn menu labels (label codec, atlas cells, preview)
 - `gfx_labelbands.py` - typeset one label over a tile-atlased region (atlas cells)
 - `gfx_labelpaint.py` - place lettering at pixel positions on BG-tile surfaces (`labelpaint_tiles.txt` = its sweep log)
