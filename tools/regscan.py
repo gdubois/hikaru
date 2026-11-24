@@ -19,7 +19,6 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import mgba_run as R  # noqa: E402
-from PIL import Image  # noqa: E402
 
 REGS = [("DISPCNT", 0x00), ("BG0CNT", 0x08), ("BG1CNT", 0x0A), ("BG2CNT", 0x0C),
         ("BG3CNT", 0x0E), ("BG0HOFS", 0x10), ("BG0VOFS", 0x12), ("BG1HOFS", 0x14),
@@ -68,7 +67,7 @@ core = R.mgba.core.load_path(a.rom)
 fb = R.mgba.image.Image(*core.desired_video_dimensions())
 core.set_video_buffer(fb)
 core.reset()
-frame, stop = 0, False
+frame = 0
 for span, keys in R.plan_of(a.route):
     mask = 0
     for k in keys.split("|"):
@@ -79,28 +78,33 @@ for span, keys in R.plan_of(a.route):
         core.run_frame()
         span, frame = span - 1, frame + 1
     core.set_keys(raw=0)
-while not stop:
-    core.set_keys(raw=0)
+while frame < a.frame:              # not `while not stop`: the route loop above can land
+    core.set_keys(raw=0)            # exactly on a.frame and this would then overshoot it
     core.run_frame()
-    frame += 1
-    stop = frame == a.frame
+    frame += 1                      # and never come back, running frames forever
 
 io = core.memory.io.u16
-base = shot(fb)
 print("f%d" % frame, " ".join("%s=%04X" % (n, io[o]) for n, o in REGS))
-print("mean lum %.1f" % diff(base, base)[2])
 keep = {n for n in (a.regs or "").split(",")} - {""}
-for name, off in REGS:
-    if keep and name not in keep:
+# Clearing a whole BGCNT only moves priority/mosaic/blank, so the DISPCNT layer-enable
+# bits get their own rows - those are what say which layer owns which art (bits 8-11 BG0-3,
+# 12 OBJ, 13 windows, 14 OBJ effects, 15 BG3 effects).
+EN = [(8, "BG0"), (9, "BG1"), (10, "BG2"), (11, "BG3"), (12, "OBJ"), (13, "WIN"),
+      (14, "OBJFX"), (15, "BG3FX")]
+disc = io[0x00]
+probes = [(n, o, 0) for n, o in REGS]
+probes += [("DISPCNT!" + nm, 0x00, disc & ~(1 << bit)) for bit, nm in EN if disc >> bit & 1]
+for name, off, val in probes:
+    if keep and not any(k in name for k in keep):
         continue
     orig = io[off]
-    io[off] = 0
+    io[off] = val
     core.set_keys(raw=0)
     core.run_frame()
-    n, box, lum = diff(base, shot(fb))
+    killed = shot(fb)
     io[off] = orig
     core.set_keys(raw=0)
     core.run_frame()
-    back = diff(base, shot(fb))[0]
-    print("%-8s %04X -> 0: px %5d box %s lum %6.1f (restore diff %d)"
-          % (name, orig, n, box, lum, back))
+    n, box, lum = diff(killed, shot(fb))      # killed vs one frame later, restored
+    print("%-11s %04X -> %04X  px %5d box %s lum %6.1f"
+          % (name, orig, val, n, box, lum))

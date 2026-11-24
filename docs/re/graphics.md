@@ -796,47 +796,46 @@ bracket at the box's right edge (x~190-206, y88-104) survives as JP decoration -
 drawn by tiles outside the swept run.
 
 
-## Archive title contrast: OPEN again (pass 33's wall withdrawn, 2026-11-24)
+## Archive title contrast: measured, repaint lever found (pass 34, 2026-11-24)
 
-`gfx.archive.records` (対局記録 -> RECORDS, 0x4FED74 + 0x4FEC74) ships legible but washed:
-light ink on a light plate. Eleven probe ROMs tried to fix it by repainting those two runs.
-What is established, by probe:
+> Corrected by pass 35: the ink lever below is wrong (bank 0 is remapped on this screen) and
+> the shipped rows were planar, not chunky - see §Archive title: the rows were planar.
+
+`gfx.archive.records` (対局記録 -> RECORDS, 0x4FED74 + 0x4FEC74) ships legible but washed.
+Pass 33 called that a colour-path wall; both of its supporting readings were probe artifacts.
+Everything below is measured - `tools/regscan.py` at f9500, `tools/objmap.py` over
+`--dump vramfull/oam/palette` dumps (`work/gfx/p33/f9500_{v,o,p}.bin`), and nibble histograms
+of the JP and EN runs.
 
 - The runs are the displayed art. Filling 0x4FED74 flat (index 5, `work/gfx/p33/mk.gba`)
-  blanks the left two kanji; the right two (from 0x4FEC74) survive. VRAM at f9500 holds the
-  runs verbatim, tile row-major, at 0x10500 / 0x10400, and those 32-byte tiles exist nowhere
-  else in VRAM.
-- No ink index is dark for these objects. Two probes (`work/gfx/p33/ink.gba`, `ink2.gba`)
-  set tile *t* of both runs to a single value, covering all 16 values; in both shots every
-  cell paints at the panel plate colour (shot lum 235-253, `work/gfx/p33/ink_cmp.png`):
-  no value, including 1, 2 and 12 (the tones the JP kanji strokes use by histogram),
-  produces dark ink when its tile is flat.
-- Index 0 is not black: it is the JP art's white keyline. Replacing 0 with 4 or 6
-  (`work/gfx/p33/hole_p4`, `hole_p6`) erodes the white outline around each stroke, the strokes
-  stay. So 0 = transparent over a light backdrop.
-- The runs are not 8bpp (8bpp render = colour noise).
-- **Withdrawn during the next session:** "no BG layer draws the panel, the BG map area is
-  all tile 0" was an artifact. `core.memory.vram` is only 0x18000 bytes, so the documented
-  `--dump vram:0:98304` never contained the BG screen maps (they live at 0x18000-0x1FFFF).
-  With `bgmap.py`'s bit maps fixed, f9500 gives (bus-view DISPCNT 0x1540): BG0 BGCNT 1C03 ->
-  map 0x18000 with 53 distinct tile indices; BG1 1D80 -> 0x18800, 32; BG3 1F80 -> 0x19800, 59;
-  BG2 1E82 -> 0x19000 blank. All four read 4bpp, char base 0x0000, scroll (184,184). Three BG
-  maps carry live art while every layer-enable bit reads clear, so the snapshot is not the
-  state that drew the frame. `mgba_run.py --dump vramfull=` now returns the whole 0x20000.
-- Register snapshots cannot attribute layers here: DISPCNT reads 0x1140 through
-  `core.memory.io.u16[0]` but 0x1540 through `core.memory.u16[0x04000000]`, and neither has
-  a BG or OBJ enable bit set while both BG map data and OBJ tiles are live. Use
-  `tools/regscan.py` (kill one register, see which pixels move).
-- Unresolved, two live models (the "wall" verdict rested on the withdrawn BG claim):
-  (a) the label OBJ tiles are what is seen and their colour comes from a bank/blend path
-  the flat-index probes never reached; (b) the dark parts of the JP kanji are the BG plate
-  showing through transparent OBJ texels - so the JP art is a *light plate with the kanji
-  cut out of it*, and a repaint has to draw holes, not ink. Model (b) fits "filling tile
-  index t paints the plate colour" for all 16 t, and index 0 being neither black nor ink.
-- Next levers, in order: `tools/regscan.py` to say which layer paints the plate;
-  `tools/objmap.py` on a `--dump vramfull` + OAM dump to read the label objects' attribute
-  words (bank bit 12, 16bpp bit 10) - if the OAM DMA table lives in ROM, the palette bank is
-  a ROM byte and dark ink becomes a patchable thing; and Mesen (`tools/mesen_qa.py`) for
+  blanks the left two kanji; the right two (from 0x4FEC74) survive. They reach VRAM verbatim,
+  row-major, at 0x10500 / 0x10400.
+- **Layer attribution (regscan, one DISPCNT enable bit cleared for one frame):** BG0 off ->
+  17,355 px changed, box (0,72)-(239,159): BG0 paints the plate, the lower 88 rows. OBJ off ->
+  5,505 px, box (13,8)-(228,134): OBJ paints the labels. BG1/BG2/BG3 -> 0 px (disabled).
+  DISPCNT reads 0x1140 through `io.u16[0]`: bit 8 BG0, bit 12 OBJ, plus bit 6 (unused on GBA,
+  mGBA keeps it); the bus view adds bit 10 for BG2, which changes nothing. A frame-end snapshot
+  is not the state that drew the frame - the enable-bit toggle is the measurement.
+- The label objects are `obj#2 box(88,8) 32x16 <- 0x4FED74` and `obj#1 box(120,8) 32x16 <-
+  0x4FEC74`, both `4bpp pal0 prio3`: OBJ palette **bank 0**, no blend, no 16bpp, no special
+  bank. The colour path is plain. PAL RAM at f9500, OBJ bank 0 (0x200-0x21F), 5-5-5 RGB:
+  0 transparent, 1 (139,139,139), 2 (197,197,197), 3 (255,255,255), 4 (139,41,57),
+  5 (197,41,65), 6 (255,49,65), 7 (49,139,139), 8 (65,197,197), 9 (98,255,255),
+  10 (139,41,57), 11 (255,49,65), 12 (65,106,164), 13 (0,180,238), 14 (98,98,98),
+  15 (205,205,205). Dark entries exist: 4, 7, 10, 12, 14.
+- Index use (nibble histogram, 256 bytes per run): JP uses {8,9,10,11,12,13,14,15} over index 0
+  - the JP RECORDS title is a cyan/red/grey gradient, not one ink. The EN stage uses **only
+  index 7** (49,139,139 dark teal) over index 0: 454 zeros and 58 sevens per run. That single
+  mid-tone against the BG0 plate is the whole of the "washed" complaint.
+- Why pass 33 said "no index paints dark": those probes set *every* tile of the run to one
+  value, so the entire 32x16 box became that colour. They measured the plate, not ink contrast,
+  and could not separate the two. Nothing about the colour path was ever unknown.
+- Index 0 is transparent - the plate shows through it and forms the JP keyline (replacing it
+  with 4 or 6 erodes the outline: `work/gfx/p33/hole_p4`, `hole_p6`). The runs are not 8bpp.
+- Fix, no RE left: repaint the two runs in JP's index language - stroke ink 14 (98,98,98) or
+  12 (65,106,164), keyline 15/3, background 0. Regenerate with `tools/gfx_labels.py` /
+  `tools/gfx_labelpaint.py`, rebuild, and confirm with `tools/mgba_run.py --route
+  tools/routes/crt_record.txt --frame 9500 --shot 9500`.
   palette/mid-frame reads mGBA will not give.
 
 **Register access is live - the bad maths was mine, not the tool's**
@@ -844,14 +843,47 @@ What is established, by probe:
 is indexed by BYTE offset and is the live register file. Calibrated by writing, not by
 documentation: writing 0x0000 to offset 0 blacks the frame, 0x0080 forces the display off
 (mGBA renders white), writing back what was read reproduces it, and `io[0x130]` (KEYINPUT)
-tracks held keys. DISPCNT bits: 0-3 BG0-3 enable, 4 BG2 16bpp, 5 OBJ 1D mapping, 6 BG3
-16bpp, 7 force display off, 8-10 WIN0/WIN1/OBJWIN, 11 OBJ enable. BGCNT (modes 0-4, which is
+tracks held keys. DISPCNT bits (GBATEK): 0-1 mode, 3 Hblank IRQ, 4 Vblank IRQ, 5 OBJ 1D
+mapping, 7 force display off, **8-11 BG0-BG3 enable**, 12 OBJ, 13 text windows, 14 OBJ effects
+(mosaic/blend, OBJ window), 15 BG3 effects (modes 5/6: BG2 16bpp). BGCNT (modes 0-4, which is
 what this game runs): 0-1 priority, 2-3 char base (0x0000/0x4000/0x8000/0xC000), 4 mosaic,
-5 256-colour, 8-9 map base (two bits, not four), 12 mosaic, 13 blank, 14-15 screen size.
-`tools/bgmap.py` had char base from bits 6-7, the 256-colour flag from bit 7, layer enable from
-DISPCNT bits 8-11, and BG2/BG3 16bpp from DISPCNT bits 10/11 - all fixed, plus the map base
-mask. `tools/ppu_regs.py` had a dead `alt` column and the colour-depth flag read from
-DISPCNT-style bits; fixed.
-`tools/regscan.py` (new) measures instead of decoding: write 0 to one display register at
-the frame and report the box of pixels that change, which is how a layer gets attributed
-to art without trusting any bit map.
+5 256-colour, 8-9 map base, 12 mosaic, 13 blank, 14-15 screen size.
+What was actually wrong in `tools/bgmap.py`: char base from bits 6-7, the 256-colour flag from
+bit 7, BG2/BG3 16bpp from DISPCNT bits 10/11, and a 4-bit map-base mask - all fixed, plus the
+mode-4/5 BG2 16bpp case. Its layer-enable decode (DISPCNT bits 8-11) was correct from the
+start; a mid-session change to bits 0-3 was itself the bug and has been reverted.
+`tools/ppu_regs.py` prints the same GBATEK maps.
+`tools/regscan.py` (new) measures instead of decoding: write 0 to one display register for one
+frame, or clear one DISPCNT enable bit (`DISPCNT!BG0` rows), and report the box of pixels that
+change. That attributed the archive panel: BG0 paints the plate (y 72-159), OBJ paints the
+labels, BG1/BG2/BG3 paint nothing.
+
+## Archive title: the rows were planar, the ink was the ramp (pass 35, 2026-11-24)
+
+Pass 34's lever (ink 14/12) does not darken the settled panel, and the shipped art was
+worse than "washed": at `f13000` (`tools/routes/crt_record.txt`, the panel at rest) it
+drew thin dashes. Restoring the JP bytes of the two runs in an otherwise shipped build
+changed exactly bbox (90,8)-(151,24) and nothing else (`work/gfx/p34/restore.gba`), which
+pinned the site and the extent: the title is 62x16, not 128 px.
+
+- **Encoding**: the runs are chunky (`tools/atlas_codec.py`), so the pass-33 rows - written
+  with the planar default - landed scattered. Repaint with `--fmt chunky`:
+  `tools/gfx_unstage.py build/… --tsv patches/gfx_labels.tsv --out work/gfx/p35/labels_pre.gba`,
+  then `tools/gfx_labels.py label … --off 0x4FED74 --w 32 --h 16 --fmt chunky --stripw 64
+  --xoff 0 …` and the same at `--off 0x4FEC74 --xoff 32`; the two rows are then swapped into
+  the stage (assert `old` matches, 3 columns per row).
+- **Colour at f13000 is not the palette dump.** Fill 4-px column bands with indices 1..15 and
+  measure the screen: on this screen OBJ bank 0 acts as a grey ramp - 8 -> lum 41,
+  9 -> 74, 10 -> 107, 11 -> 132, 12 -> 148, 13 -> 177, 14 -> 214, 15 -> 255; indices 1-7 all
+  land 184-255, index 0 shows the plate (215). JP's kanji are that ramp (histogram 8-15,
+  194 of them 15). Ink = **8**; the pass-34 dump (teals/reds at 0x200-0x21F) is a different
+  moment's table and misleads.
+- **Probe trap**: pack probe art through `block_put`, not by hand. A hand-written row-major
+  chunky write skips the 8x8 tile interleave and measures three nonsense lum buckets
+  (226/190/159) instead of the ramp; `work/gfx/p35/probe.gba` vs `probe2.gba` are the two
+  versions side by side.
+- Result: `RECORDS`, font `3x6` at `--scale 2 --sy 2` (54x12 in the 62x16 slot), ink 8,
+  background 0 - min lum 41 / 292 dark px in the title crop against JP's 41 / 356.
+- `tools/bgmap.py` now prints each band row (cells, flips, palette, ROM block), which is how
+  the BG hypothesis was ruled out: BG0 is enabled at f13000 but its cells over the title are
+  the wall, and BG2's map is empty.

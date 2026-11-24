@@ -68,33 +68,46 @@ FONT = {
  ')': '.#...|..#..|...#.|...#.|...#.|..#..|.#...',
  '+': '.....|..#..|..#..|#####|..#..|..#..|.....',
 }
-# ch -> (7 row bitmasks, bit 4 = left pixel, drawn width)
-G = {}
-for _ch, _spec in FONT.items():
-    _rows = _spec.split("|")
-    assert len(_rows) == 7 and all(len(_r) == 5 for _r in _rows), _ch
-    _b = [int(_r.replace("#", "1").replace(".", "0"), 2) for _r in _rows]
-    _w = 5
-    while _w > 1 and all((r >> (5 - _w)) & 1 == 0 for r in _b):
-        _w -= 1
-    G[_ch] = (_b, _w)
+# ch -> (row bitmasks left-aligned in rw bits, drawn width, height, row width)
+def build(font):
+    """Any rectangular '#'/'.' row font, 3 to 5 px wide, any row count."""
+    g = {}
+    for ch, spec in font.items():
+        rows = spec.split("|")
+        rw = len(rows[0])
+        b = [int(r.replace("#", "1").replace(".", "0"), 2) for r in rows]
+        gw = rw
+        while gw > 1 and all((r >> (rw - gw)) & 1 == 0 for r in b):
+            gw -= 1
+        g[ch] = (b, gw, len(rows), rw)
+    return g
 
 
-def text_w(s, scale=1):
-    return sum(G[c][1] + 1 for c in s) * scale - scale
+G = build(FONT)
+FONTS = {"5x7": G}
+from gfx_font import FONT3, FONT4, FONT6   # condensed sets, 3-4 px wide, 6 rows
+for _n, _f in (("3x6", FONT3), ("4x6", FONT4), ("6", FONT6)):
+    FONTS[_n] = build({c: "|".join(r) for c, r in _f.items()})
 
 
-def blit(img, w, h, x, y, s, scale, fg):
+def text_w(s, scale=1, g=G):
+    return sum(g[c][1] + 1 for c in s) * scale - scale
+
+
+def blit(img, w, h, x, y, s, scale, fg, sy=None, g=G):
+    """Draw `s` at x,y; `scale` sets the letter pitch/width, `sy` the height
+    stretch (defaults to `scale`) - the JP wordmarks are tall, not square."""
+    sy = scale if sy is None else sy
     cx = x
     for c in s:
-        b, gw = G[c]
-        for gy in range(7):
+        b, gw, gh, rw = g[c]
+        for gy in range(gh):
             for gx in range(gw):
-                if not (b[gy] >> (4 - gx)) & 1:
+                if not (b[gy] >> (rw - 1 - gx)) & 1:
                     continue
-                for sy in range(scale):
-                    for sx in range(scale):
-                        px, py = cx + gx * scale + sx, y + gy * scale + sy
+                for j in range(sy):
+                    for i in range(scale):
+                        px, py = cx + gx * scale + i, y + gy * sy + j
                         if 0 <= px < w and 0 <= py < h:
                             img[py * w + px] = fg
         cx += (gw + 1) * scale
@@ -136,6 +149,8 @@ def main():
     lp.add_argument("--obj", type=int, help="object id to take geometry from")
     lp.add_argument("--text", help="lines separated by |; omit to dump the block unchanged")
     lp.add_argument("--scale", type=int, default=1)
+    lp.add_argument("--sy", type=int, help="vertical stretch (default = --scale)")
+    lp.add_argument("--font", choices=sorted(FONTS), default="5x7")
     lp.add_argument("--stripw", type=int, help="virtual width when the label spans blocks")
     lp.add_argument("--xoff", type=int, default=0, help="this block's x inside --stripw")
     lp.add_argument("--fg", type=lambda x: int(x, 0), default=None, help="ink index")
@@ -189,12 +204,13 @@ def main():
                     img[i] = fill
         fg = a.fg if a.fg is not None else max(range(1, ncol), key=lambda i: abs(lum[i] - lum[fill]))
         lines = a.text.split("|")
+        g = FONTS[a.font]
         sw = a.stripw or a.w
-        lh = 8 * a.scale
-        y = (a.h - len(lines) * lh) // 2 + (a.scale - 1)
+        lh = (g[list(g)[0]][2] + 2) * (a.sy or a.scale)
+        y = (a.h - len(lines) * lh) // 2
         for lnn in lines:
-            x = (sw - text_w(lnn, a.scale)) // 2 - a.xoff
-            blit(img, a.w, a.h, x, y, lnn, a.scale, fg)
+            x = (sw - text_w(lnn, a.scale, g)) // 2 - a.xoff
+            blit(img, a.w, a.h, x, y, lnn, a.scale, fg, a.sy, g)
             y += lh
         print("label 0x%X %dx%d %s fill=%d fg=%d" % (a.off, a.w, a.h, a.fmt, fill, fg))
     else:

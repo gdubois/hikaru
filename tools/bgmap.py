@@ -69,7 +69,7 @@ vram = bytes(ffi.buffer(core._native.video.vram, 0x20000))  # mGBA keeps the BG 
                                                     # past 0x18000 in its own layout
 bg = a.bg
 dispcnt = u16[IO]
-mode = dispcnt & 7
+mode = dispcnt & 3
 bgcnt = u16[IO + 0x08 + 2 * bg]
 char_base = CBASE[bgcnt >> 2 & 3]         # BGCNT bits 2-3 (CBB), same for every text BG
 if bg == 2 and mode in (4, 5):
@@ -80,11 +80,11 @@ hofs = u16[IO + 0x10 + 4 * bg] & 511
 vofs = u16[IO + 0x12 + 4 * bg] & 511
 bpp16 = bool(bgcnt & 0x20)                # BGCNT bit 5 = 256-colour (modes 0-4)
 if bg == 2 and mode in (4, 5):
-    bpp16 = True                          # DISPCNT bit 4 only means anything in mode 5/6
+    bpp16 = True                          # modes 4/5 force BG2 to 16bpp (DISPCNT bit 15)
 print("f%d DISPCNT %04X BG%d BGCNT %04X charBase %05X mapBase %05X size %dx%d "
       "scroll(%d,%d) %s enabled=%d"
       % (frame, dispcnt, bg, bgcnt, char_base, map_base, sx, sy, hofs, vofs,
-         "16bpp" if bpp16 else "4bpp", bool(dispcnt >> bg & 1)))   # enables = bits 0-3
+         "16bpp" if bpp16 else "4bpp", bool(dispcnt >> (8 + bg) & 1)))   # enables = bits 8-11
 kb = rom.find(vram[map_base:map_base + 0x800])
 print("map blob %05X verbatim in ROM: %s" % (map_base, hex(kb) if kb >= 0 else "no"))
 
@@ -116,5 +116,6 @@ for py in range(y0, y0 + h, 8):
                                        "v" if ent >> 9 & 1 else "", ent >> 12,
                                        "@%s" % ",".join(hex(o) for o in hits) if hits else "?"))
         seen[idx] = hits
+    print("y%-3d %s" % (py, " ".join(line)))
 print("%d cells; tiles with a verbatim ROM match: %d/%d"
       % (len(line) * ((h + 7) // 8), sum(1 for v in seen.values() if v), len(seen)))

@@ -3,12 +3,11 @@
 Every piece of text in the patch in one place. Source of truth: `docs/text-index.tsv`, cross-checked against the shipped patch stages by `tools/textindex.py` (run from `tools/check.py`'s pytest suite).
 `RANGES` are ROM offsets in the post-text image; `*` means the whole write-set of `STAGE`. Notes are in the TSV only (`tools/textindex.py --dump ID`).
 
-## painted (37)
+## painted (36)
 
 ID | SCREEN | KIND | ENCODING | JP | EN | PALETTE | BOX | STAGE | RANGES | STATUS
 --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
-gfx.archive.records | archive panel | OBJ tile art | 4bpp run, 32x16 label | 対局記録 | RECORDS | panel OBJ bank: no index value paints dark (pass 33, 16/16 flat-tile probes); index 0 = JP white keyline | archive title slot | patches/gfx_labels.tsv | 0x4FEC74+0x200 | painted
-gfx.archive.buttons | archive panel | BG tile art | 4bpp runs, 32x16 labels | 個別データ / 棋譜 / 終了 | DETAILS / GAMES / END | OBJ bank: 7/6 white | archive button row | patches/gfx_labels.tsv | 0x4FF6B4+0x200,0x4FF8CC+0x100,0x4FF9E4+0x100 | painted
+gfx.archive.buttons | archive panel | BG tile art | 4bpp runs, 32x16 labels | 個別データ / 棋譜 / 終了 | DETAILS / GAMES / END | OBJ pal bank 0: 7 = teal (49,139,139), 6 = red (255,49,65) | archive button row | patches/gfx_labels.tsv | 0x4FF6B4+0x200,0x4FF8CC+0x100,0x4FF9E4+0x100 | painted
 gfx.options.labels | options screen | BG tile art | 4bpp, 119 BG cells | 名前変更 / バックアップ初期化 / 終了 | RENAME / ERASE DATA / END | 1,2,3 outline; 4,5 AA; 6,7 body | 0x3C2044-0x3C2F84 | patches/gfx_labels.tsv | 0x3C2064+0xF40 | painted
 gfx.namebuttons | name-entry screen | OBJ labels | 4bpp 8x8 tiles | 平仮名 / 片仮名 / 英数字 / 決定 | HIRA KANA / KATA KANA / A-Z 0-9 / OK | body 7, bg 0 | (114,144)-(235,156) | patches/gfx_namebuttons.tsv | * | painted
 gfx.tabs | in-match SELECT bar | OBJ labels | 4bpp chunky (low nibble = left pixel), 4 tiles per 16x16 label | パス / 終局 / 投了 / 中断 / 待った / 初手 | PASS / END GAME / GIVE UP / PAUSE / UNDO / SET UP | ink 7 | (64,61) 16x16 cells | patches/gfx_tabs.tsv | 0x4F597D+0x83,0x4F5A00+0x80,0x4F5A80+0x80,0x4F5B00+0x80,0x4F5B80+0x80,0x4F5C00+0x80 | painted
@@ -45,13 +44,14 @@ gfx.link.returnhome | link-cable menu | OBJ labels | 4bpp strip runs | 自宅へ
 gfx.obj.board | match-setup menu | OBJ placement record | u16 x,y pair inside a used-OBJ record | - | - | - | cell (207,0)->(170,0) | patches/gfx_matchlabels.tsv | 0x2C984C+0x4 | painted
 gfx.hud.tsumoji | in-match top-right plate | BG art, 8bpp | plain 64-byte blocks, one byte per pixel; byte->pixel map committed as tools/plate_map.tsv | 対局 | GAME | ink byte 54 (the value the Japanese ink used) | label area (196,3)-(218,9) | patches/gfx_plate.tsv | 0x3A9CC0+0x140,0x3A9EC0+0x140 | painted
 
-## shipped (5)
+## shipped (6)
 
 ID | SCREEN | KIND | ENCODING | JP | EN | PALETTE | BOX | STAGE | RANGES | STATUS
 --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
 text.script | all screens | engine | shift_jis, 4-byte GBA pointers | every script/HUD string | see text/script.tsv | n/a | - | text/script.tsv | file:text/script.tsv | shipped
 text.leftovers | HUD, gallery, menu, tsumego | engine | shift_jis | second-set JP strings | see text/untranslated.tsv | n/a | - | text/untranslated.tsv | file:text/untranslated.tsv | shipped
 text.upstream | all screens | engine | upstream v0.3 BPS | - | - | n/a | - | patches/hikago_v0.3_text.bps | file:docs/re/hikago/hikago.xml | shipped
+gfx.archive.records | archive panel | OBJ tile art | 4bpp run, 32x16 label | 対局記録 | RECORDS | OBJ pal bank 0 remapped on the settled panel: 8-15 act as a grey ramp (f13000 probe, 4px bands tile-packed): 8->lum 41, 9->74, 10->107, 11->132, 12->148, 13->177, 14->214, 15->255, 0->plate 215; JP uses 8-15, EN ink 8 | archive title slot | patches/gfx_labels.tsv | 0x4FEC74+0x200 | shipped
 gfx.linkmsg.dialog | link-cable dialog message | chunky 4bpp tile atlas | chunky 4bpp, low nibble = left pixel, index 0 draws transparent | three lines of kana system message | STARTING LINK PLAY. / CHECK THAT THE CABLE IS / CONNECTED CORRECTLY. | per-cell OBJ palette: white ink, dark-blue outline, index 0 frame | (32,40)-(208,104) | patches/gfx_link_dialog.tsv | 0x3C2FF4+0x1260 | shipped
 gfx.banners.v03 | mode/location banners (23 labels) | BG tile art shipped by the upstream patch | 4bpp | - | English already in the v0.3 BPS | - | 0x7E8948-0x7EE988 | patches/hikago_v0.3_text.bps | file:docs/re/hikago/graphics/ | shipped
 

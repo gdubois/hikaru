@@ -4,8 +4,9 @@
 `core.memory.io.u16` is a LIVE view indexed by BYTE offset: writing 0x0000 to offset 0
 blacks the frame, 0x0080 forces the display off (white), and writing back what was read
 reproduces the frame. So the labels below are byte offsets and the values are the ones
-mGBA holds at that frame. DISPCNT bits: 0-3 BG0-3 enable, 4 BG2 16bpp, 5 OBJ 1D mapping,
-6 BG3 16bpp, 7 force display off, 8-10 WIN0/WIN1/OBJWIN, 11 OBJ enable. To attribute
+mGBA holds at that frame. DISPCNT bits (GBATEK): 0-1 mode, 3 Hblank IRQ, 4 Vblank IRQ,
+5 OBJ 1D mapping, 7 force display off, 8-11 BG0-BG3 enable, 12 OBJ, 13 text windows,
+14 OBJ effects (mosaic/blend, OBJ window), 15 BG3 effects (modes 5/6: BG2 16bpp). To attribute
 pixels to a register instead of decoding it, use `tools/regscan.py`.
 
     python3 tools/ppu_regs.py ROM --route tools/routes/room_hub.txt --frame 7000
@@ -63,8 +64,6 @@ for off, name in sorted(NAMES.items()):
                     "16bpp" if v & 0x20 else "4bpp", v & 3, (v >> 12) & 1, (v >> 13) & 1))
     print("%-8s %04X%s" % (name, v, extra))
 d = u16(0)
-print("DISPCNT bits: mode=%d BG0=%d BG1=%d BG2=%d BG3=%d BG2_16bpp=%d OBJ1D=%d "
-      "BG3_16bpp=%d WIN0=%d WIN1=%d WINOBJ=%d OBJ=%d blank=%d"
-      % ((d >> 0) & 3, (d >> 0) & 1, (d >> 1) & 1, (d >> 2) & 1, (d >> 3) & 1,
-         (d >> 4) & 1, (d >> 5) & 1, (d >> 6) & 1, (d >> 8) & 1, (d >> 9) & 1,
-         (d >> 10) & 1, (d >> 11) & 1, (d >> 12) & 1))
+print("DISPCNT bits: mode=%d BG0=%d BG1=%d BG2=%d BG3=%d OBJ=%d WIN=%d OBJFX=%d BG3FX=%d "
+      "OBJ1D=%d blank=%d irq(h/v)=%d%d"
+      % (d & 3, *(d >> s & 1 for s in (8, 9, 10, 11, 12, 13, 14, 15, 5, 7, 3, 4))))

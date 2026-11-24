@@ -28,9 +28,9 @@ Names are what they do - no pass numbers. Old RE writeups (`docs/re/*.md`,
 - `sweep2tsv.py` - mgba_sweep log -> atlasmap TSV
 - `vramfind.py` - do a screen's VRAM tile blocks exist verbatim in ROM?
 - `vramtiles.py` - every OBJ-VRAM tile -> every ROM offset matching it
-- `bgrom.py` / `bgcells.py` / `bgmap.py` - screen -> VRAM -> ROM through the real BG map + PPU regs (DISPCNT bit maps calibrated by writing, 2026-11-24)
-- `ppu_regs.py` - DISPCNT/BGCNT/scroll/mosaic snapshot at a route frame. End-of-frame values, and they disagree with the bus-address view by a bit; the two `io.u16`/`memory.u16` views plus per-scanline rewrites mean a snapshot cannot attribute art - use `regscan.py`.
-- `regscan.py` - write 0 to one display register at a frame; the box of pixels that moves says which register owns that art
+- `bgrom.py` / `bgcells.py` / `bgmap.py` - screen -> VRAM -> ROM through the real BG map + PPU regs (GBATEK bit maps, cross-checked by `regscan.py` enable-bit toggles)
+- `ppu_regs.py` - DISPCNT/BGCNT/scroll/mosaic snapshot at a route frame, GBATEK bit maps. End-of-frame values, and the `io.u16` and bus-address views can disagree by a bit, so a snapshot cannot attribute art - use `regscan.py`.
+- `regscan.py` - kill one display register for one frame, or clear one DISPCNT enable bit (`DISPCNT!BG0` rows): the box of pixels that moves says which layer owns that art (f9500: BG0 = archive plate, OBJ = its labels, BG1-3 nothing).
 - `objmap.py` - decode the OBJ layer of a dumped frame (boxes, VRAM windows, ROM offsets)
 - `blockmap.py` / `blockcopy.py` - VRAM chunk -> ROM block; copy blocks in a scratch ROM
 - `bmfind.py` - find an uncompressed bitmap of a screenshot box in ROM
