@@ -1,37 +1,42 @@
 # Status
 
-## Resume here (2026-11-24, after passes 45-48)
+## Resume here (2026-11-24, after passes 49-51)
 - HEAD: the commit that last rewrote this block - `git log -1 --format=%H` on `main`; treat this block as
   current only while `git status --porcelain` is empty and `origin/main` matches local `main`.
 - Verified playtest image `build/Hikaru no Go (English).gba`
-  sha1 `a77cfa31bbd8ad22affbae1e54b8196c53f99298` (18-screen battery + `emu.py --smoke` clean),
-  patch `dist/hikago_english_incomplete.bps` sha1 `72a5b45be78ab694ad4032a07f4e4727439f4b67`,
-  round-trip proven against the base dump. Free ROM space `0x7fc78b`.
-- Text index (77 targets): 57 `painted`, 6 `shipped`, 7 `kept-jp`, 2 `out-of-scope`, 1 `dead`,
-  2 `open` - `gfx.linkmsg` and `gfx.linkname.plate`, both the link-cable plate atlas, which no
-  sweep has reached yet (`docs/re/multiplayer.md` §Repaintability).
-- No subagents running. The next two slices to dispatch (full briefs to be written from these leads):
-  - pass 49 `PadCentre`: the ring-centre `対局設定` still renders Japanese on the verified build, although
-    `gfx.match.padtitles` is `painted` with ranges `0x4EC3EC+0x100`, `0x4F0864+0x100`, `0x4F0964+0x100`.
-    Find the live DMA copy (a twin outside the list, or a 4-kanji `0x200` canvas), letter it `GAME SETUP`,
-    and either correct or retract the shipped claim in `docs/re/graphics.md`; also register or disprove the
-    `三択` `0x4F10AC` stray. Files: `tools/gfx_matchlabels.py`, `patches/gfx_matchlabels.tsv`,
-    `tests/test_gfx_matchlabels.py`, docs.
-  - pass 50 `RankupHunt` (issue #1): make the rank-up banner reachable. `tools/routes/rankup.txt` wins a ranked
-    game by resignation and still gives 0 hits for `0x4FFF04`, so a rank *transition* is required: find the rank
-    field with `--findram`/`--ramdump`, deliver a route and/or a regenerable state plus the `mgba_warp.py` call,
-    and shot the banner on the build (its 2 `gfx_rankup` rows have never been seen on screen).
-- Dispatch hazard, learned the hard way today: `task` returned two job ids whose agents never registered - no
+  sha1 `e7824c6cf9465f5719777cb44fea5193be32349c` (built from HEAD `917eb12c54`; 18-screen battery +
+  `emu.py --smoke` clean), patch `dist/hikago_english_incomplete.bps` 199249 B sha1
+  `3db6656bbcc411a9f32b92270763fc5e70f4b460`, round-trip proven (base crc32 `5A6C7537` -> result
+  crc32 `DBCA8C6D`). Free ROM space `0x7fc78b`.
+- Text index (78 targets): 60 `painted`, 6 `shipped`, 4 `kept-jp`, 2 `out-of-scope`, 2 `nothing`,
+  2 `dead`, 2 `open` - `gfx.linkmsg` and `gfx.linkname.plate`, both the link-cable plate atlas, which no
+  sweep has reached yet (`docs/re/multiplayer.md` §Repaintability). `tools/textindex.py --check` clean.
+- In flight: `SidePanel` (pass 52) on the free-play **in-match side panel** (`アタマハ` / `モワス` / big
+  `OFF`, 8x8 OBJs OBJ pal 3, runs `0x6D094`-`0x717DC`, all 14 confirmed unpainted). Files it owns:
+  `tools/gfx_sidepanel.py` + `patches/gfx_sidepanel.tsv` (new), `build.py`, `tools/audit.py`,
+  `tests/test_gfx_sidepanel.py`, `docs/re/graphics.md`, `glossary.md`, `docs/text-index.tsv`,
+  `tools/routes/freeplay_side.txt` (new). It proves on `work/gfx/p52/scratch.gba` only.
+- Queue after it: (a) the link-plate atlas RE (the 2 `open` rows); (b) issue #1, the rank-up banner - the
+  wall is measured (SRAM `0x00121` = rank points, +77 a win, but the stats block is validated on load by
+  `0x00105` and the profile CRC `0x00284`, so patching comes back zero; the post-game card's 終了 is inert,
+  and any save-present boot lands in the hub at ~f4500, desyncing every route). Next move: reproduce the
+  checksum, or re-time the win body onto a save-present boot and chain `tools/routes/win9_record.txt`
+  runs through `mgba_run.py --sav` watching `vramtilewatch.py --sig 0x4FFF04:0x800`; (c) a battery screen
+  for the pass-52 side panel once it lands (the existing `freeplay` frames hide the kana behind the Sai
+  tutorial chibi).
+- Two false alarms closed today, same root cause: **a savestate shot reads the VRAM of the build it was
+  saved on**, not the ROM now in the emulator. `tools/ss_obj.py ROM STATE --frame N` re-DMA's tiles from
+  the ROM you pass it, so re-warping an old state onto the current build is a fine looker; never confirm a
+  paint from a state made elsewhere. Both the pass-49 `対局設定` claim and the free-play `FX` canvas claim
+  were this.
+- Dispatch hazard, learned the hard way: `task` returned two job ids whose agents never registered - no
   transcript, no result, ~40 minutes lost. Confirm every dispatch with `read proc://` before relying on it.
 - Standing rules: at most 2 subagents; a live subagent never builds and never runs `qa_shots.py`
   (scratch ROMs only), the coordinator owns `build/` + battery + smoke + BPS; after every `commit()`
   check `git show --stat HEAD` against the expected path list, because generated/regenerated files
   (stage TSVs, `docs/text-index.md`) land under "Unrecorded" and are easy to leave out.
-- Next, in order: dispatch passes 49-50 above, then build + 18-screen battery + smoke + BPS; the ink bevel
-  (purple body / cyan rim, the inverse of the JP kanji bevel, all shipped titles) is a user ruling -
-  `docs/decisions.md` 25; then the link-plate atlas RE.
 - Traps that already cost hours: `docs/skill-gotchas.md` (block tile ranges collide silently in
-  `tile_xy`; `--dump palette:0:1024`, not 1023).
+  `tile_xy`; `--dump palette:0:1024`, not 1023; mGBA >= 0.11 quick saves are PNGs).
 
 ## Done
 - Step 0 (repo setup): template, tools (skill.py, tbl/bps/romdiff), pre-commit hook (`core.hooksPath tools/hooks`), `rom.sha1` pinned (4 dumps), build.py + tests/test_text_patch.py identity test (base JP + `patches/hikago_v0.3_text.bps` == English v0.3 sha1), mesen (MesenQA AppImage + vendored dotnet 10.0.15), gba_bios, smoke boots the original ROM (KONAMI splash, frame 540).
@@ -1458,3 +1463,28 @@
   tile-by-tile kana above, new stage + new battery screen; the battery's `freeplay` frames hide the kana
   behind the Sai tutorial chibi, so it needs a route that clears the tutorial), then the link-plate
   atlas (`gfx.linkmsg`, `gfx.linkname.plate`).
+
+## Passes 49-51 built and verified (coordinator, 2026-11-24)
+- Build `build/Hikaru no Go (English).gba` sha1 `e7824c6cf9465f5719777cb44fea5193be32349c` (free now
+  `0x7fc78b`), `emu.py --smoke` ok (final frame has content), `tools/bps.py make` ->
+  `dist/hikago_english_incomplete.bps` 199249 B sha1 `3db6656bbcc411a9f32b92270763fc5e70f4b460`,
+  self-verified round-trip (base crc32 `5A6C7537` -> result crc32 `DBCA8C6D`).
+- `tools/qa_shots.py` battery, 18 rows: SAME `boot` `archive` `title` `modes` `hub`; DIFF `name_entry` 2436,
+  `name_warn` 2173, `options` 2457, `crt_record`/`record_games`/`record_details` 5392, `match_setup` 10230,
+  `multiplayer` 10090, `freeplay` 1951, `match_tabs` 3937, `komi_values` 9338, `hcap_values` 9350,
+  `beginner_page` 9962. Against the pass-48 baseline the only movers are `komi_values` (+352),
+  `hcap_values` (+352) and `beginner_page` (+1504) - exactly pass 51's `ON`/`OFF` value cells, which live on
+  those three screens too; every other row is byte-for-byte unchanged.
+- Built-ROM beginner page read by eye (f013400, `work/qa/p51build/crop.png`): `ON` over `COUNT`, the big
+  `OFF`, `OFF` over `WARNING`, green `GAME SETUP` centre, `TERRITORY` / `NONE` / `HELP` - one cap family,
+  no JP-drawn Latin left in those cells. Cosmetic only, pre-existing, not caused by pass 51: the `HINT`
+  label and its `NONE` value sit flush against each other (`HINTNONE`) - cell pitch, logged in case the
+  user wants a spacing pass.
+- The 5 SAME rows read as one montage (`work/qa/shots/same_five.png`): the Konami splash, the 進藤
+  brush-kanji title splash (ruling 8, `gfx.title.brushkanji` = KEPT) and the tatami/club room scenes -
+  no interactive Japanese art hiding in them.
+- `tools/textindex.py --check` clean at 78 rows. The 18-warning state `RankupHunt-2` reported (and its
+  rolled-back `--found` writes) was `OnOffStyle` regenerating `patches/gfx_begpage.tsv` mid-flight with the
+  index not yet flipped - a dispatch race, not a repo break. Tell later workers to re-check before treating
+  a dirty `--check` as a blocker.
+- Commits: `0f43e1dcc6` passes 49-51, `55dfac1e80` pass 50 rank-up hunt, `917eb12c54` `mgba_sav` tests.
