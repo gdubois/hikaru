@@ -179,10 +179,18 @@ def main():
                     help="FRAME:VAL print EWRAM/IWRAM addresses holding that u32")
     ap.add_argument("--ramdump", action="append", default=[],
                     help="FRAME:REGION=out.bin write a RAM region at that frame")
+    ap.add_argument("--sav", help="SRAM save file: loaded before the run, written back after")
     a = ap.parse_args()
 
     core = mgba.core.load_path(a.rom)
     core.reset()
+    if a.sav and os.path.exists(a.sav):
+        # cold runs start with blank SRAM, so rank points/wins reset every run;
+        # this carries them over so a rank-up can be reached without a real session
+        sram = core.memory.sram
+        for i, b in enumerate(open(a.sav, "rb").read()):
+            sram.u8[i] = b
+        print("loaded %s into SRAM (%d bytes)" % (a.sav, i + 1))
     print("title:", core.game_title, "| logo word:",
           "%08X" % core.memory.rom.u32[0xC0])
 
@@ -280,6 +288,10 @@ def main():
     while frame < a.frames and not hit:
         step(0)
     print("ran", frame, "frames", ("| VRAM signature hit at f=%d" % hit) if hit else "| no signature hit")
+    if a.sav:
+        os.makedirs(os.path.dirname(a.sav) or ".", exist_ok=True)
+        open(a.sav, "wb").write(region_bytes(core, "sram"))
+        print("wrote SRAM -> %s" % a.sav)
 
     for spec in a.dump:
         where, out = spec.split("=")

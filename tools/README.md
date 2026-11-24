@@ -13,6 +13,7 @@ Names are what they do - no pass numbers. Old RE writeups (`docs/re/*.md`,
 
 ## Emulator harness (mGBA python bindings; needs `LD_PRELOAD=$PWD/tools/mgba-build/mgba-shim.so`)
 - `mgba_run.py` - cold boot + key route + shots/dumps/probe; also the `Session` class other tools reuse. `--dump vramfull=` gives the whole 0x20000 VRAM image; `vram` is only 0x18000 and misses the BG screen maps.
+  RAM probes: `--poke FRAME:ADDR:VAL` (u32 into EWRAM/IWRAM), `--findram FRAME:VAL`, `--ramdump FRAME:REGION=out.bin`; `--sav FILE` loads SRAM before and writes it after the run (unconditionally - never point it at a real save).
 - `mgba_snap.py` - dump wram/iwram/vram/oam/palette + shot at many frames in one run
 - `mgba_state.py` - save/load a savestate; `mgba_warp.py` - shoot frames from a savestate (not a proof: confirm edits with a cold route)
 - `mgba_sweep.py` - zero ROM windows, one cold boot each, print what changed on screen (bbox)

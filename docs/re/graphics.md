@@ -458,6 +458,38 @@ place: keep the bubble outline, erase interior ink, letter the largest interior
 component using the bubble *body* (rows >= 60% of the widest row, so the tail is
 skipped), and draw a spark in the small bands.
 
+### Never observed on screen: the trigger is a rank-up *event*, not a screen (pass 41)
+
+Watching the proven win route (`tools/routes/rankup.txt`: 9 handicap stones + a row-1 wall ->
+the beginner AI plays into atari and resigns; the kifu card proved `14 moves / B +Res`) for
+60410 frames produced **0 tile hits** for both blocks:
+
+    LD_PRELOAD=tools/mgba-build/mgba-shim.so python3 tools/vramtilewatch.py \
+        "build/Hikaru no Go (English).gba" --route tools/routes/rankup.txt --frames 61000 \
+        --sig 0x4FFF04:0x800 --tiles 4
+
+(`mgba_run.py --find` cannot see these blocks at all: ROM is chunky 4bpp, VRAM planar, so the
+watcher's tile-signature route is the only working detector.) Same 0 hits for `0x4FFB04:0x400`.
+
+Why nothing fires, with the evidence gathered:
+- A fresh save is Rank 1 star / Total `0W 0L 0D` (`tools/routes/record_details_click.txt` f8000),
+  and the scripted resignation wins never move a win counter: replaying the win changes only a
+  checksum byte (SRAM `0x0105`) and a flag (SRAM `0x0288`).
+- A counted draw (2-move double pass, `tools/routes/neg_komi.txt` recipe) prints `SCORE:760`; the
+  only EWRAM u16 that goes 0 -> 760 is `0x0200003E`, and that is display scratch — poking 30000
+  there at f300/f15000/f24200 never moves the on-screen number, the engine recomputes it. `760`
+  appears nowhere in the 32 KB SRAM save.
+- The rank-up banner is therefore gated on a rank/points transition, and that field is still
+  unidentified. The chain that would bank a win (post-game kifu card -> `終了`) is also unmapped:
+  moving the hand DOWN,DOWN from the kifu NEXT arrow lands on `棋譜保存`/`終了` (f31600/f32500) but
+  `A` on `終了` did not close the panel, so no second match, no accumulated result.
+
+How to attack it next: find the code that DMAs `0x4FFF04` (chunky->planar, so search for the
+`SWI 0x0E` decompression call sites feeding OBJ VRAM near a scene-id branch), read the branch
+condition, then force it with `mgba_run.py --poke FRAME:ADDR:VAL` (new flags this pass:
+`--poke`, `--findram`, `--ramdump`, `--sav` for SRAM persistence across cold runs — `--sav`
+writes SRAM back unconditionally at run end, never point it at a real save).
+
 ## Name-entry label blocks: verbatim copy with a constant shift
 
 The `HG`-less label blocks around `0x3E3400` are copied into VRAM **byte-for-byte but

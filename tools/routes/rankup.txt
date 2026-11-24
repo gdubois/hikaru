@@ -1,0 +1,215 @@
+# rank-up banner (gfx.rankup.left 0x4FFF04 / gfx.rankup.right 0x4FFB04) - NOT REACHED.
+# This is the win-by-resignation route (same body as work/gfx/p40/routes/win9_resign.txt:
+# 9 handicap stones + a row-1 wall -> the beginner AI plays into atari and resigns; the kifu
+# card proved "14 moves / B +Res"), run long enough to walk the result dialogue, the score
+# panel and the kifu screen: 60410 frames, ~f26000 onwards is the result flow.
+#
+# Detection (mgba_run --find is BLIND here: ROM art is chunky 4bpp, VRAM planar, converted on
+# load - docs/re/graphics.md "Rank-up banner"):
+#   LD_PRELOAD=tools/mgba-build/mgba-shim.so python3 tools/vramtilewatch.py \
+#       "build/Hikaru no Go (English).gba" --route tools/routes/rankup.txt --frames 61000 \
+#       --sig 0x4FFF04:0x800 --tiles 4 --shot 26000,27000,... --shot-out work/gfx/p40/w1
+#   -> 60410 frames watched, 0 tile hits (same for the 0x4FFB04:0x400 block).
+#
+# Missing condition, with the evidence:
+#   the blocks are the 「ランクが上がりました」 ("your rank went up") bubble + 3 spark bubbles,
+#   i.e. the rank-up EVENT banner, and nothing in a cold run raises the rank:
+#   - fresh save: Rank = 1 star, Total 0W 0L 0D (tools/routes/record_details_click.txt f8000);
+#   - a counted draw (2-move double pass, tools/routes/neg_komi.txt recipe) prints SCORE:760;
+#     the only u16 that changes 0 -> 760 in EWRAM is 0x0200003E (display scratch: poking 30000
+#     into it at f300/f15000/f24200 never moves the on-screen number - the engine recomputes it);
+#   - 760 appears nowhere in the 32 KB SRAM save, and a 2nd win changes only a checksum byte
+#     (0x00105) and a flag (0x00288) - these scripted resignation wins never feed a win/rank
+#     counter, so the rank-up transition is never queued.
+# A save warp must set the rank/points field, which is not identifiable until a *recorded* win
+# (answer Yes to "Record this game?", then leave the kifu card with 終了) is banked: pressing A
+# on 終了 at f31600/f32500 (hand on the button, DOWN,DOWN from the kifu NEXT arrow) never closed
+# the card, so the chain-to-a-second-match path is still unmapped.
+# mgba_run.py now carries --sav FILE (SRAM persistence across cold runs), --poke, --findram and
+# --ramdump, which is what this pass used to rule the above out.
+20 a
+3600 -
+20 start
+300 -
+20 a
+300 -
+20 a
+900 -
+120 down
+60 -
+200 right
+60 -
+20 a
+150 -
+20 up
+150 -
+20 up
+150 -
+20 up
+150 -
+20 right
+150 -
+20 right
+150 -
+20 a
+800 -
+20 a
+600 -
+20 a
+600 -
+20 a
+600 -
+20 a
+600 -
+20 a
+400 -
+20 down
+250 -
+20 right
+250 -
+20 a
+400 -
+20 left
+300 -
+20 a
+600 -
+20 up
+250 -
+20 up
+250 -
+20 up
+250 -
+20 a
+800 -
+20 a
+400 -
+20 a
+400 -
+20 a
+400 -
+20 a
+400 -
+20 a
+400 -
+20 up
+220 -
+20 up
+220 -
+20 up
+220 -
+20 left
+220 -
+20 left
+220 -
+20 left
+220 -
+20 left
+220 -
+20 a
+900 -
+20 right
+220 -
+20 a
+900 -
+20 right
+220 -
+20 a
+900 -
+20 right
+220 -
+20 a
+900 -
+20 right
+220 -
+20 a
+900 -
+20 right
+220 -
+20 a
+900 -
+20 right
+220 -
+20 a
+900 -
+20 right
+220 -
+20 a
+900 -
+20 right
+220 -
+20 select
+500 -
+20 a
+1100 -
+20 select
+500 -
+20 a
+1100 -
+20 select
+500 -
+20 a
+1100 -
+20 select
+500 -
+20 a
+1100 -
+20 select
+500 -
+20 a
+1100 -
+20 select
+500 -
+20 a
+1100 -
+20 select
+500 -
+20 a
+1100 -
+20 select
+500 -
+20 a
+1100 -
+20 select
+500 -
+20 a
+1100 -
+20 select
+500 -
+20 a
+1100 -
+20 select
+500 -
+20 a
+1100 -
+20 select
+500 -
+20 a
+1100 -
+20 a
+900 -
+20 a
+900 -
+20 a
+900 -
+20 a
+900 -
+20 a
+900 -
+20 a
+900 -
+20 a
+900 -
+20 a
+900 -
+20 a
+900 -
+20 a
+900 -
+20 a
+900 -
+20 a
+900 -
+20 a
+900 -
+20 a
+900 -

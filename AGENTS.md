@@ -10,10 +10,11 @@ Hard limit of 2 subagents at a time
 - Reach a screen: `tools/mgba_run.py` with `--route tools/routes/<name>.txt` (routes:
   `boot`, `title`, `main`, `modes`, `menu*`, `name_*`, `options`, `archive`, `hub*`,
   `room_*`, `crt_record`, `record_*`, `freeplay*`, `match_*` (setup, tabs, dots, values, color,
-  commits, start = a live ranked 9x9 game), `multiplayer`). Mid-game scenes no key route reaches: save a
-  state with `tools/mgba_state.py`, then `tools/mgba_warp.py ROM STATE --shot F` (looker only -
-  a state freezes RAM, not ROM; confirm any edit with a cold route run). The rank-up banner needs
-  a **won** ranked game - `match_start.txt` reaches the live board; see issue #1 and pass 38.
+  commits, start = a live ranked 9x9 game), `rankup` (a won game, by resignation), `multiplayer`).
+  Mid-game scenes no key route reaches: save a state with `tools/mgba_state.py`, then
+  `tools/mgba_warp.py ROM STATE --shot F` (looker only - a state freezes RAM, not ROM; confirm any
+  edit with a cold route run). The rank-up banner needs a rank *transition*, not just a win:
+  `rankup.txt` wins and still gives 0 hits for 0x4FFF04 - see issue #1 and pass 41.
 - Release:  `python3 -X utf8 tools/bps.py make "rom/Hikaru no Go (Japan).gba" "build/Hikaru no Go (English).gba" dist/NAME.bps` (self-verifying; never publish without the user)
 - Probe:    `python3 tools/mgba_run.py ROM --frames N --route tools/routes/X.txt --shot F --probe F --dump vram:0:98304=v.bin --dump palette:0:1024=p.bin` then `tools/vramfind.py v.bin ROM`, `tools/blobs.py p.bin ROM` (`emu.py` is for `--smoke` only)
 - Sweep cost: `tools/mgba_sweep.py` ~2 s per window at `--step 0x2000` (whole ROM in ~40 min), 4-8 s at `--step 0x20` - read `docs/re/graphics.md` first: some ranges are unloaded at that frame and sweep to nothing. `tools/sentinel.py` maps many windows per boot when you need exact screen boxes.
