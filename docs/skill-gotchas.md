@@ -18,3 +18,9 @@
 - platform-gba: 4 bpp OBJ pixels address the palette bank's **upper half** (nibble n -> entry 16+n).
   Rendering a canvas that uses nibbles 8-15 as if it used 1-7 colours the art wrong; colour from the
   same frame's palette dump, and state which nibble range the family uses.
+- platform-gba / emulator-qa: when a cell's DMA is verbatim, a whole-cell ROM match against the
+  **patched** ROM in the same frame dump is the paint proof - the visible pixels are the ROM bytes;
+  a screenshot only shows layout/palette regressions (`objmap.py --runs`, `gfx_blocksheet.py --pal --bank`).
+- tooling: a catalogue tool that refuses a write while *any* row disagrees with the shipped stages
+  deadlocks mid-slice - installing stage rows for new offsets and flipping the index rows that cover
+  them have to land together (write both rows through the tool's own load/save, then check).

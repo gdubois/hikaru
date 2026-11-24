@@ -3,7 +3,7 @@
 Every piece of text in the patch in one place. Source of truth: `docs/text-index.tsv`, cross-checked against the shipped patch stages by `tools/textindex.py` (run from `tools/check.py`'s pytest suite).
 `RANGES` are ROM offsets in the post-text image; `*` means the whole write-set of `STAGE`. Notes are in the TSV only (`tools/textindex.py --dump ID`).
 
-## painted (38)
+## painted (40)
 
 ID | SCREEN | KIND | ENCODING | JP | EN | PALETTE | BOX | STAGE | RANGES | STATUS
 --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
@@ -45,6 +45,8 @@ gfx.link.returnhome | link-cable menu | OBJ labels | 4bpp strip runs | 自宅へ
 gfx.obj.board | match-setup menu | OBJ placement record | u16 x,y pair inside a used-OBJ record | - | - | - | cell (207,0)->(170,0) | patches/gfx_matchlabels.tsv | 0x2C984C+0x4 | painted
 gfx.match.sizes | match-setup board sizes | OBJ labels | 4bpp strip runs | 三 / 十 | 3 / 1 | body 7, edge 1 | 十 (143,2) 4x4, 三 (175,2) 4x4 | patches/gfx_matchlabels.tsv | 0x4E6E74+0x200,0x4E7074+0x200 | painted
 gfx.hud.tsumoji | in-match top-right plate | BG art, 8bpp | plain 64-byte blocks, one byte per pixel; byte->pixel map committed as tools/plate_map.tsv | 対局 | GAME | ink byte 54 (the value the Japanese ink used) | label area (196,3)-(218,9) | patches/gfx_plate.tsv | 0x3A9CC0+0x140,0x3A9EC0+0x140 | painted
+gfx.match.padtitles | match-setup ring pads | OBJ tile art | 4bpp chunky, 32x16 canvas = 2 kanji (some cells 16x8 half-height) | 盤面選択 / 手番選択 / 手合割設定 / コミ設定 / 自動設定選択 / 演出表示切替 / 対局設定 | BOARD / COLOR / KOMI / AUTO SETUP / EFFECTS / GAME + SETUP per 32x16 cell | OBJ pal bank 2 upper half: 8-9 outline, 12 mid grey, 14-15 body, 0 transparent | ring centre strip (79,64)-(225,96) | patches/gfx_matchlabels.tsv | 0x4EB40C+0x100,0x4EB50C+0x100,0x4EB62C+0x100,0x4EB72C+0x100,0x4EBD9C+0x100,0x4EBE9C+0x100,0x4EBFC4+0x100,0x4EC0C4+0x100,0x4EC1C4+0x100,0x4EC2EC+0x100,0x4EC3EC+0x100,0x4EC4EC+0x100,0x4F0864+0x100,0x4F0964+0x100 | painted
+gfx.match.padentries | match-setup ring pads | OBJ tile art | 4bpp chunky, 32x16 canvas = 2 kanji; 九 / 無 cells are 16x8 | 九 / 十三 / 十九 (board pad) + 黒番 / 白番 / ニギリ / 無 (colour pad) | 9 / 13 / 19 + BLACK / WHITE / NIGIRI / NONE | OBJ pal bank 1: 0 transparent, 7 body, 1 highlight (same bank as the shipped value plates) | pad lattice cells (112,53) (129,71) (147,89) (179,89) | patches/gfx_matchlabels.tsv | 0x4EC60C+0x40,0x4EC6F4+0x100,0x4EC8BC+0x100,0x4ECA84+0x100,0x4ECC4C+0x100,0x4ECE1C+0x40,0x4ECE9C+0x100 | painted
 
 ## shipped (6)
 
@@ -64,8 +66,8 @@ ID | SCREEN | KIND | ENCODING | JP | EN | PALETTE | BOX | STAGE | RANGES | STATU
 gfx.match.komi | match-setup komi values | (unreached) OBJ labels | 32 px digit family | 五目半 etc | - | - | - | - | 0x4E9A74+0x280,0x4E9DF4+0x680 | open
 gfx.linkmsg | link-cable dialog atlas, unwritten parts | plate + glyph tile atlas | 4bpp tiles copied verbatim to VRAM 0x80EC (OBJ indices 1031+ via 1D-mapping wrap) | three lines of kana system message | - | - | (32,40)-(208,104) | - | 0x3C2FA4+0x50,0x3C4254+0x5AC | open
 gfx.linkname.plate | name plate on the link menu | runtime text | BG layer (codec unresolved) | kana name | - | - | (32,40)-(208,104) | - | - | open
-gfx.match.padtitles | match-setup ring pads | OBJ tile art | 4bpp chunky, 32x16 canvas = 2 kanji (some cells 16x8 half-height) | 盤面選択 / 手番選択 / 手合割設定 / コミ設定 / 自動設定選択 / 演出表示切替 / 対局設定 | BOARD SETUP / COLOUR SETUP / HANDICAP SETUP / KOMI SETUP / AUTO SETUP / FX (wording not final) | OBJ pal bank 2 upper half: 8-9 outline, 12 mid grey, 14-15 body, 0 transparent | ring centre strip (79,64)-(225,96) | - | 0x4EB40C+0x100,0x4EB50C+0x100,0x4EB62C+0x100,0x4EB72C+0x100,0x4EB854+0x40,0x4EB8D4+0x100,0x4EB9D4+0x100,0x4EBAFC+0x40,0x4EBD9C+0x100,0x4EBE9C+0x100,0x4EBFC4+0x100,0x4EC0C4+0x100,0x4EC1C4+0x100,0x4EC2EC+0x100,0x4EC3EC+0x100,0x4EC4EC+0x100,0x4F08A4+0x40,0x4F0964+0x100 | open
-gfx.match.padentries | match-setup ring pads | OBJ tile art | 4bpp chunky, 32x16 canvas = 2 kanji; 九 / 無 cells are 16x8 | 九 / 十三 / 十九 (board pad) + 黒番 / 白番 / ニギリ / 無 (colour pad) | 9 / 13 / 19 + BLACK / WHITE / NIGIRI / none (wording not final) | OBJ pal bank 1: 0 transparent, 7 body, 1 highlight (same bank as the shipped value plates) | pad lattice cells (112,53) (129,71) (147,89) (179,89) | - | 0x4EC60C+0x40,0x4EC6F4+0x100,0x4EC8BC+0x100,0x4ECA84+0x100,0x4ECC4C+0x100,0x4ECE1C+0x40,0x4ECE9C+0x100 | open
+gfx.match.hcaptitle | match-setup handicap pad | OBJ tile art | 4bpp chunky, 32x16 canvas = 2 kanji (two 16x8 half cells) | 手合割設定 | HANDICAP SETUP (pad title; wording not final) | OBJ pal bank 2 upper half: 8-9 outline, 12 mid grey, 14-15 body, 0 transparent | ring centre strip (79,64)-(225,96), handicap pad | - | 0x4EB854+0x40,0x4EB8D4+0x100,0x4EB9D4+0x100,0x4EBAFC+0x40 | open
+gfx.match.begheader | match-setup beginner page | OBJ tile art | 4bpp chunky 64x32 cell; tiles at 0x20 stride with two transparent gaps (not one contiguous run) | 対局設定 (big green header) | not decided | OBJ pal bank 2 | (34,126) 64x32 | - | 0x4F0464+0x1C0,0x4F0664+0x1A0 | open
 
 ## dead (1)
 

@@ -1058,3 +1058,39 @@ What the next (painting) slice has to know:
   (16x8 for the one-glyph 九 / 無), bank 1 lower nibbles. Suggested English: BOARD SETUP, COLOUR
   SETUP, HANDICAP SETUP, KOMI SETUP, AUTO SETUP, FX; entries 9 / 13 / 19 and BLACK / WHITE /
   NIGIRI / none.
+
+### Painted: ring pad titles and pad entries (pass 42, 2026-11-24)
+
+21 rows in `tools/gfx_matchlabels.py` RECORDS (`patches/gfx_matchlabels.tsv` is now 43 rows with
+the 4 OBJ position rows). Titles use bank-2 ink - body nibble 15, edge 8 - the same upper-half
+pair the JP titles use, so the words sit on the grey plate like the originals; pad entries use
+bank-1 body 7 / edge 1, exactly like the shipped value plates. `block()` picks the biggest whole
+scale that fits each canvas: 十三 / 十九 get x2 (21 px of a 32 px cell), 九 and 無 stay raw 5x7
+in their 16x8 cells, EFFECTS is the only word that needs 3 px.
+
+| canvas | JP | English | live-DMA proof on the *built* ROM |
+| --- | --- | --- | --- |
+| 0x4EB50C / 0x4EB40C | 盤面 / 選択 | `BOARD` / blank | objmap `--runs` at f012900: (88,71) prio3 -> 0x4EB50C |
+| 0x4EB72C / 0x4EB62C | 手番 / 選択 | `COLOR` / blank | f014800: (88,71) -> 0x4EB72C |
+| 0x4EBE9C / 0x4EBD9C | コミ / 設定 | `KOMI` / blank | f018900: (88,71) -> 0x4EBE9C |
+| 0x4EC1C4 / 0x4EC0C4 / 0x4EBFC4 | 演出 / 表示 / 切替 | `EFFECTS` / blank / blank | f020400: (87,64) -> 0x4EC1C4 |
+| 0x4EC4EC / 0x4EC3EC / 0x4EC2EC | 自動 / 設定 / 選択 | `AUTO` `SETUP` / blank | en-auto2 f016900: (87,64) -> 0x4EC4EC, (119,64) -> 0x4EC3EC |
+| 0x4F0964 / 0x4F0864 | 対局 / 設定 | `GAME` `SETUP` | f022200: (88,71) -> 0x4F0964, (120,71) -> 0x4EC3EC/0x4F0864 |
+| 0x4EC60C / 0x4EC6F4 / 0x4EC8BC | 九 / 十三 / 十九 | `9` `13` `19` | en-pads f012100: (112,53) 16x8, (129,71), (147,89) |
+| 0x4ECA84 / 0x4ECC4C / 0x4ECE9C / 0x4ECE1C | 黒番 / 白番 / ニギリ / 無 | `BLACK` `WHITE` `NIGIRI` `NONE` | en-pads f013960: (112,53), (129,71), (147,89), (179,89) 16x8 |
+
+Because every DMA in this game is verbatim (pass 40), resolving the *new* bytes in the frame is the
+whole proof: `objmap.py FRAME_vram FRAME_oam FRAME_palette build/Hikaru\ no\ Go\ (English).gba
+--rom-pool 0:0 --runs` lists the patched offsets as each OBJ's contiguous source. Read back out of
+the ROM bytes too: `gfx_blocksheet.py BUILDROM OFF LEN --pal FRAME_palette.bin --bank {1,2}` ->
+`work/gfx/p42/painted_cmp.png`, every word legible with no leftover kanji ink. On-screen pairs and
+the no-regression check (ring value cells, handicap pad, link-cable menu) are
+`work/gfx/p42/shots_cmp.png`, built off `sha1 5a5e6ae701e7745598163b2bf1ae8ca338ecc9b8`.
+
+Two notes for whoever picks up the rest:
+- 0x4F08A4+0x40 (the "trailing 定 half" in the bullet above) is the middle of the 0x4F0864 canvas,
+  so the beginner pair is covered; what stays unpinned is only the handicap pad's 定 lower half.
+- Still Japanese on this screen: the handicap pad's `gfx.match.hcaptitle` title cells, the beginner
+  page's big `gfx.match.begheader` header (0x4F0464+0x1C0 / 0x4F0664+0x1A0, per-tile hits at
+  f022200 - not one contiguous run) and that page's body words (目算 / ヒント / 警告 / ノーマル /
+  地合表示 / 待った), which are unpinned OBJ cells of the same frame.

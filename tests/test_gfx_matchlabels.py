@@ -34,7 +34,7 @@ def nibbles(span_bytes, rec):
 def test_matchlabel_rows_match_the_painter():
     rows = [r.rstrip("\n").split("\t") for r in open(TSV, encoding="utf-8")
             if r.strip() and not r.startswith("#")]
-    assert len(rows) == len(RECORDS) + len(POSITIONS) == 22
+    assert len(rows) == len(RECORDS) + len(POSITIONS) == 43
     spans = []
     for k, (off, old, new) in enumerate(rows[:len(RECORDS)]):
         rec = RECORDS[k]
@@ -63,9 +63,11 @@ def test_matchlabel_rows_match_the_painter():
             "row %r: the ink box misses the Japanese" % rec[0]
         assert not any(v and (x, y) not in ebox for (x, y), v in en.items()), \
             "row %r paints outside its English box" % rec[0]
-        assert any(v == WHITE for v in en.values()), "row %r paints no kanji-white body" % k
-        assert not set(en.values()) - {FILL, WHITE, OUTLINE}, \
-            "row %r paints an index outside the body/edge pair" % k
+        body_n, edge_n = rec[9] if len(rec) > 9 else (WHITE, OUTLINE)
+        if "".join(rec[6]):  # a blanked sibling cell carries no ink at all
+            assert any(v == body_n for v in en.values()), "row %r paints no body ink" % k
+        assert not set(en.values()) - {FILL, body_n, edge_n}, \
+            "row %r paints an index outside its body/edge pair" % k
         assert jp.keys() == en.keys() and all(
             p in box or jp[p] == en[p] or jp[p] == FILL for p in jp), \
             "row %r moved Japanese ink outside its ink box" % rec[0]
@@ -89,10 +91,26 @@ def test_label_moves_land_on_a_real_cell_and_stay_on_screen():
 
 def test_colour_plate_paints_both_siblings():
     """the 手番 plate cell (192,62) DMAs one of two sibling canvases; both must paint."""
-    colour = [r for r in RECORDS if r[6] in (("BLACK",), ("WHITE",))]
+    colour = [r for r in RECORDS if r[3] == [(0, 192, 62, 4, 8)]]
     assert [(r[0], r[1], r[4]) for r in colour] == [
         ("黒番", 0x4E729C, (2, 2, 30, 62)), ("白番", 0x4E769C, (2, 2, 30, 62))]
-    assert all(r[3] == [(0, 192, 62, 4, 8)] for r in colour), "colour cell moved"
+
+
+def test_ring_rows_paint_the_live_copy_only():
+    """One canvas per ring pad cell, at the copy the fill probes proved live, in bank-2 ink;
+    the sibling cells of a JP word that wraps two/three cells are blanked."""
+    ring = [r for r in RECORDS if len(r) > 9]
+    assert [r[1] for r in ring] == [0x4EB50C, 0x4EB40C, 0x4EB72C, 0x4EB62C, 0x4EBE9C, 0x4EBD9C,
+                                    0x4EC1C4, 0x4EC0C4, 0x4EBFC4, 0x4EC4EC, 0x4EC3EC, 0x4EC2EC,
+                                    0x4F0964, 0x4F0864]
+    assert all(r[9] == (15, 8) for r in ring), "ring rows must draw bank-2 body/edge nibbles"
+    assert [r[6][0] for r in ring] == ["BOARD", "", "COLOR", "", "KOMI", "", "EFFECTS", "", "",
+                                       "AUTO", "SETUP", "", "GAME", "SETUP"]
+    cells = {(x, y) for r in RECORDS for _, x, y, _, _ in r[3]}
+    assert {(112, 53), (129, 71), (147, 89), (179, 89)} <= cells, "pad entry cells missing"
+    assert [r[6][0] for r in RECORDS if r[1] in (0x4EC60C, 0x4EC6F4, 0x4EC8BC, 0x4ECA84,
+                                                 0x4ECC4C, 0x4ECE9C, 0x4ECE1C)] == \
+        ["9", "13", "19", "BLACK", "WHITE", "NIGIRI", "NONE"]
 
 
 def test_short_words_are_blown_up():

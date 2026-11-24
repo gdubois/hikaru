@@ -136,6 +136,60 @@ RECORDS = (
     ("自宅へ戻る", 0x4F36FC, 0x280,
      [(0, 84, 136, 2, 2), (4, 52, 136, 4, 2), (12, 20, 136, 4, 2)],
      (1, 0, 73, 15), (0,), ("RETURN HOME",)),
+    # --- 対局設定 ring: the pad TITLES (shown in the ring centre after B closes a pad) and
+    # the pad option ENTRIES (the three lattice cells of an open pad). Each is one OBJ canvas
+    # that the game DMA's whole, so the DMA unit is the cell and each cell has exactly one live
+    # source - named below, picked out of byte-identical family twins by fill probes
+    # (tools/mgba_run.py --poke ... --pokefile) read back with tools/objmap.py --runs. Frames:
+    # cold runs of tools/routes/match_titles.txt (titles), match_ring.txt + match_setuppad.txt
+    # (pads) - docs/re/graphics.md.
+    # These canvases live in OBJ tile bank 2 (the ring's bank), where the JP ink is nibble 15
+    # (body) / 8 (edge) - not the bank-1 7/1 the value labels use - so each row declares its
+    # nibbles as the last item (rec[9]). The sibling 選択/設定/表示/切替 cells of a wrapped JP
+    # word are blanked: the English fits in one cell. JP reads and English fit per cell:
+    # 盤面選択 BOARD SIZE | 手番選択 COLOR | コミ設定 KOMI | 自動設定選択 AUTO SETUP |
+    # 演出表示切替 EFFECTS | 対局設定 GAME SETUP.
+    ("盤面", 0x4EB50C, 0x100, [(0, 88, 71, 4, 2)], (0, 0, 31, 15), (0,),
+     ("BOARD",), 5, (0, 0, 31, 15), (15, 8)),
+    ("選択", 0x4EB40C, 0x100, [(0, 120, 71, 4, 2)], (0, 0, 31, 15), (0,),
+     ("",), 5, (0, 0, 31, 15), (15, 8)),
+    ("手番", 0x4EB72C, 0x100, [(0, 88, 71, 4, 2)], (0, 0, 31, 15), (0,),
+     ("COLOR",), 5, (0, 0, 31, 15), (15, 8)),
+    ("選択", 0x4EB62C, 0x100, [(0, 120, 71, 4, 2)], (0, 0, 31, 15), (0,),
+     ("",), 5, (0, 0, 31, 15), (15, 8)),
+    ("コミ", 0x4EBE9C, 0x100, [(0, 88, 71, 4, 2)], (0, 0, 31, 15), (0,),
+     ("KOMI",), 5, (0, 0, 31, 15), (15, 8)),
+    ("設定", 0x4EBD9C, 0x100, [(0, 120, 71, 4, 2)], (0, 0, 31, 15), (0,),
+     ("",), 5, (0, 0, 31, 15), (15, 8)),
+    # 演出表示切替 is one JP word across three cells; 7 letters need the 3px font in 32 px.
+    ("演出", 0x4EC1C4, 0x100, [(0, 87, 64, 4, 2)], (0, 0, 31, 15), (0,),
+     ("EFFECTS",), 3, (0, 0, 31, 15), (15, 8)),
+    ("表示", 0x4EC0C4, 0x100, [(0, 119, 64, 4, 2)], (0, 0, 31, 15), (0,),
+     ("",), 5, (0, 0, 31, 15), (15, 8)),
+    ("切替", 0x4EBFC4, 0x100, [(0, 103, 80, 4, 2)], (0, 0, 31, 15), (0,),
+     ("",), 5, (0, 0, 31, 15), (15, 8)),
+    ("自動", 0x4EC4EC, 0x100, [(0, 87, 64, 4, 2)], (0, 0, 31, 15), (0,),
+     ("AUTO",), 5, (0, 0, 31, 15), (15, 8)),
+    ("設定", 0x4EC3EC, 0x100, [(0, 119, 64, 4, 2)], (0, 0, 31, 15), (0,),
+     ("SETUP",), 5, (0, 0, 31, 15), (15, 8)),
+    ("選択", 0x4EC2EC, 0x100, [(0, 103, 80, 4, 2)], (0, 0, 31, 15), (0,),
+     ("",), 5, (0, 0, 31, 15), (15, 8)),
+    # 対局設定 on the 初心者 page (not a ring pad - the same title layout, different canvases).
+    ("対局", 0x4F0964, 0x100, [(0, 88, 71, 4, 2)], (0, 0, 31, 15), (0,),
+     ("GAME",), 5, (0, 0, 31, 15), (15, 8)),
+    ("設定", 0x4F0864, 0x100, [(0, 120, 71, 4, 2)], (0, 0, 31, 15), (0,),
+     ("SETUP",), 5, (0, 0, 31, 15), (15, 8)),
+    # Pad option entries: the lattice cells of an open pad (bank 1, JP ink 7/1 = the defaults).
+    # board pad: 九 | 十三 | 十九 -> digits in the 16x8 / 32x16 cells;
+    # colour pad: 黒番 | 白番 | ニギリ | 無.
+    ("九", 0x4EC60C, 0x40, [(0, 112, 53, 2, 1)], (0, 0, 15, 7), (0,), ("9",)),
+    ("十三", 0x4EC6F4, 0x100, [(0, 129, 71, 4, 2)], (0, 0, 31, 15), (0,), ("13",)),
+    ("十九", 0x4EC8BC, 0x100, [(0, 147, 89, 4, 2)], (0, 0, 31, 15), (0,), ("19",)),
+    ("黒番", 0x4ECA84, 0x100, [(0, 112, 53, 4, 2)], (0, 0, 31, 15), (0,), ("BLACK",)),
+    ("白番", 0x4ECC4C, 0x100, [(0, 129, 71, 4, 2)], (0, 0, 31, 15), (0,), ("WHITE",)),
+    ("ニギリ", 0x4ECE9C, 0x100, [(0, 147, 89, 4, 2)], (0, 0, 31, 15), (0,),
+     ("NIGIRI",), 3),
+    ("無", 0x4ECE1C, 0x40, [(0, 179, 89, 2, 1)], (0, 0, 15, 7), (0,), ("NONE",), 3),
 )
 
 
@@ -207,6 +261,7 @@ def block(rom, rec):
     else:
         sys.exit("%s: %r does not fit the %dx%d cell" % (jp, lines, box_w, box_h))
     top0 = ey0 + (box_h - height) // 2
+    body_n, edge_n = rec[9] if len(rec) > 9 else (WHITE, OUTLINE)
     body = set()
     for row, text in enumerate(lines):
         px = ex0 + (box_w - (len(text) * (gw * scale + gap) - gap)) // 2
@@ -222,7 +277,7 @@ def block(rom, rec):
                                 body.add((px + c * scale + dx, top + r * sy + dy))
             px += gw * scale + gap
     for x, y in body:
-        cv[y][x] = WHITE
+        cv[y][x] = body_n
     for x, y in body:  # 1 px dark edge, dropped where the cell leaves no room
         for dy in (-1, 0, 1):
             for dx in (-1, 0, 1):
@@ -230,7 +285,7 @@ def block(rom, rec):
                 if q in body or not (ex0 <= q[0] <= ex1 and ey0 <= q[1] <= ey1):
                     continue
                 if cv[q[1]][q[0]] == FILL:
-                    cv[q[1]][q[0]] = OUTLINE
+                    cv[q[1]][q[0]] = edge_n
     out = bytearray(rom[pay:pay + span])
     for t, (x, y) in xy.items():
         for r in range(8):

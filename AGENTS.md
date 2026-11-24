@@ -10,7 +10,8 @@ Hard limit of 2 subagents at a time
 - Reach a screen: `tools/mgba_run.py` with `--route tools/routes/<name>.txt` (routes:
   `boot`, `title`, `main`, `modes`, `menu*`, `name_*`, `options`, `archive`, `hub*`,
   `room_*`, `crt_record`, `record_*`, `freeplay*`, `match_*` (setup, tabs, dots, values, color,
-  commits, start = a live ranked 9x9 game), `rankup` (a won game, by resignation), `multiplayer`).
+  commits, ring, titles, setuppad, start = a live ranked 9x9 game), `rankup` (a won game,
+  by resignation), `multiplayer`).
   Mid-game scenes no key route reaches: save a state with `tools/mgba_state.py`, then
   `tools/mgba_warp.py ROM STATE --shot F` (looker only - a state freezes RAM, not ROM; confirm any
   edit with a cold route run). The rank-up banner needs a rank *transition*, not just a win:
