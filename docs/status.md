@@ -3,7 +3,7 @@
 ## Done
 - Step 0 (repo setup): template, tools (skill.py, tbl/bps/romdiff), pre-commit hook (`core.hooksPath tools/hooks`), `rom.sha1` pinned (4 dumps), build.py + tests/test_text_patch.py identity test (base JP + `patches/hikago_v0.3_text.bps` == English v0.3 sha1), mesen (MesenQA AppImage + vendored dotnet 10.0.15), gba_bios, smoke boots the original ROM (KONAMI splash, frame 540).
 - Recon head start: existing patch is open source — vendored to `docs/re/hikago/` (hikago.xml = all strings + pointer addresses; graphics/*.bmp = redrawn labels; menu.act).
-- Phase 1 recon: SJIS (shift_jis) + 4-byte GBA pointers confirmed; pointer table `text/jp_ptrs2.txt`; free space 14 KB at 0x7FC739; graphics-text survey in `docs/re/graphics.md`; leftover JP list in `docs/re/untranslated.md`.
+- Phase 1 recon: SJIS (shift_jis) + 4-byte GBA pointers confirmed; pointer table `text/jp_ptrs2.txt`; free space 14 KB from 0x7FC748 to ROM end (the last used record is 0x7FC730+24); graphics-text survey in `docs/re/graphics.md`; leftover JP list in `docs/re/untranslated.md`.
 - Phase 3 identity build: `build.py` = base JP + v0.3 bps, sha1-gated by tests/test_text_patch.py.
 - Phase 4 second-set text: `tools/text2.py` (extract/insert/selftest, 5-col TSV `text/untranslated.tsv`, 103 rows incl. repoint-to-free-space when en overflows a record, pointers verified before repatch). All HUD/gallery/menu/tsumego strings translated; score templates keep full-width digit bytes in place (`Black ２４ pts`). Only remaining JP runs are 3 known false-positive mid-record junk runs (ペ機/ヂ喫/麹高メ, `+1` pointers). `build.py` now applies the text2 stage; smoke boot ok (final frame has content); round-trip + overflow tests in tests/test_text2.py.
 
@@ -870,3 +870,25 @@
   rebuild, confirm with `mgba_run.py --route tools/routes/crt_record.txt --frame 9500
   --shot 9500`. Comparison dumps: `work/gfx/p33/{f9500,en9500}_{v,o,p}.bin`; renders
   `work/gfx/p33/{jp,en}_obj_objs2x.png`.
+
+## Pass 36 (2026-11-24): gallery Name/Rank row - two live bugs, and the field is 5 cells
+- The pass-33 leftover (`Name … Rank` reading as garbage on the CRT record screen) is text, not a
+  gfx stage: 0x68418 `Name `, 0x68420 rank label, names 0x67CD8/0x67CE4 repointed to the free area.
+- Root cause 1 (content): `text/script.tsv` row 0x7fc730 (岸本薫) held EN `KishimotoAkari Fujisaki` -
+  23B written into the 24B record, eating its terminator and the bytes after it. Upstream
+  `hikago.xml` uses `Kishimoto`; row is now `Kishimoto` (= what v0.3 already shipped there).
+- Root cause 2 (tool): the two text2 insert stages shared a fixed free-area floor, and
+  `FREE = 0x7FC739` sat **inside** the 0x7FC730 record (it ends 0x7FC748). Stage B's in-place write
+  landed on stage A's overflow strings, so their pointers decoded mid-string (`Akari Fujisaki` ->
+  `kari Fujisaki`). `free_at(rom)` now returns one byte past the trailing NUL run, never below
+  `FREE = 0x7FC748` (the ROM is NUL from there to the end); the stages chain 0x7FC748 -> 0x7FC78b,
+  the second adding nothing now that `/Rank` fits in place. Regression test
+  `tests/test_text2.py::test_text2_stages_chain` (synthetic ROM, two stages, both pointers decode).
+- Rank label width: the field is **5 cells** - JP `/ ランク` = `/` + blank + 3 kana. Direct byte
+  probes (`work/gfx/p35/probe_*.gba`): `/ RankX` and `  Rank` both truncate after cell 5, `/Rank`
+  draws whole. So no space after the slash (user ruling - the star icons sit to the right); row keeps
+  max_len 6 with EN `/Rank`, leaving the record exactly as v0.3 shipped it (the JP leftover
+  `83 4E` at 0x68426 is never reached because the string terminates first).
+- Verified: all 5 repointed pointers and every in-place record decode to their EN (0 mismatches);
+  `crt_record` f13000 renders `Name ああ /Rank` inside the JP footprint (x125-172 vs JP x125-178),
+  star block at JP pixels; build sha1 `503e05e6…`; `tools/check.py` 73 passed 1 skipped.

@@ -40,3 +40,32 @@ def test_text2_rejects_overflow(tmp_path):
                         "insert", BUILT, str(tsv), str(tmp_path / "o.gba")],
                        capture_output=True, text=True)
     assert r.returncode != 0 and "needs 41B, only 8B" in r.stderr + r.stdout
+
+
+def test_text2_stages_chain(tmp_path):
+    """build.py runs two insert stages over the same ROM: the second must chain past the
+    first's overflow strings - a fixed free-area floor let it write on top of them."""
+    import struct
+
+    rom = bytearray(b"\0" * 0x7FC800)
+    rom[0x1000:0x1005] = b"AAAAA"
+    rom[0x1100:0x1105] = b"BBBBB"
+    struct.pack_into("<I", rom, 0x200, 0x08001000)
+    struct.pack_into("<I", rom, 0x204, 0x08001100)
+    src = tmp_path / "src.gba"
+    src.write_bytes(bytes(rom))
+    rows = (("a.tsv", "0x001000\t8\tAAAAA\t" + "A" * 40 + "\t0x200\n", "A" * 40, 0x200),
+            ("b.tsv", "0x001100\t8\tBBBBB\t" + "B" * 40 + "\t0x204\n", "B" * 40, 0x204))
+    for name, row, en, slot in rows:
+        tsv = tmp_path / name
+        tsv.write_text(row, encoding="utf-8")
+        out = tmp_path / name.replace(".tsv", ".gba")
+        r = subprocess.run([sys.executable, os.path.join(ROOT, "tools", "text2.py"),
+                            "insert", str(src), str(tsv), str(out)], capture_output=True, text=True)
+        assert r.returncode == 0, r.stderr
+        src = out
+    rom = src.read_bytes()
+    for _name, _row, en, slot in rows:
+        tgt = int.from_bytes(rom[slot:slot + 4], "little") - 0x08000000
+        got = rom[tgt:rom.index(b"\0", tgt)].decode("ascii")
+        assert got == en, "%s -> %s: %r != %r" % (hex(slot), hex(tgt), got, en)

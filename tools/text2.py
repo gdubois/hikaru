@@ -12,7 +12,8 @@ abut inside their block), writes TSV:
   locations of the 4-byte GBA pointers; en empty = leave row alone)
 
 insert: writes `en` as Shift-JIS + NUL at each offset, NUL-pads to max_len.
-If en doesn't fit in place, it goes to the free area at FREE and every
+If en doesn't fit in place, it goes to the free area at the end of the ROM (chained past
+whatever the previous insert stage put there) and every
 pointer in the row is repointed (values verified to reference the old string).
 Byte-for-byte round trip with en=jp is asserted by selftest.
 """
@@ -21,7 +22,18 @@ import struct
 import sys
 
 TSV_COLS = 5
-FREE = 0x7FC739  # 14 KB NUL run at ROM end, past hikago.xml's 0x7FADE0 block
+FREE = 0x7FC748  # floor: 0x7FC730 + 24 = the last used record (岸本薫); ROM end is NUL from here
+
+
+def free_at(rom):
+    """Where the next overflow string goes: one byte past the start of the trailing NUL
+    run, so the string already there keeps its terminator, never below FREE. build.py runs
+    two insert stages over the same ROM, so the second chains past the first's overflow
+    strings - with a fixed FREE the second wrote on top of the first."""
+    i = len(rom)
+    while i and rom[i - 1] == 0:
+        i -= 1
+    return max(i + 1, FREE)
 
 
 def load_ptrs(path):
@@ -69,7 +81,7 @@ def read_tsv(tsv):
 
 def insert(built, tsv, out):
     rom = bytearray(open(built, "rb").read())
-    free = FREE
+    free = free_at(rom)
     for off_s, max_s, jp, en, ptrs_s in read_tsv(tsv):
         off, max_len = int(off_s, 16), int(max_s)
         if not en.strip():
