@@ -26,7 +26,7 @@ Hard limit of 2 subagents at a time
 - Text: already translated upstream (v0.3) and pinned as `patches/hikago_v0.3_text.bps` — build applies it. Don't re-extract text unless fixing a text bug.
 - Upstream source of truth: `docs/re/hikago/` — `hikago.xml` (every string + its pointer address), `graphics/*.bmp` (their redrawn scene labels), `menu.act`.
 - Project scope: REDRAW GRAPHICS TEXT (titles, menus, banners, scene labels, credits) that v0.3 left in Japanese.
-- Glossary: `glossary.md`. Tool map: `tools/README.md` (names are what they do; `docs/re/*` and old `docs/status.md` sections cite the pre-rename pass-prefixed names - the pre-rename list at the bottom of `tools/README.md` maps them). RE notes: `docs/re/README.md`. Decisions: `docs/decisions.md`. Fonts/licences: `docs/fonts.md`. Status: `docs/status.md`.
+- Glossary: `glossary.md`. Tool map: `tools/README.md` (names are what they do; `docs/re/*` and old `docs/status.md` sections cite the pre-rename pass-prefixed names - the pre-rename list at the bottom of `tools/README.md` maps them). RE notes: `docs/re/README.md`. Decisions: `docs/decisions.md`. Fonts/licences: `docs/fonts.md`. Tool traps already paid for: `docs/skill-gotchas.md`. Status: `docs/status.md`.
 - Every text target in one place: `docs/text-index.tsv` (view: `docs/text-index.md`). `tools/textindex.py --check` cross-checks it against the shipped `patches/gfx_*.tsv` stages (pytest-gated); `--todo` lists open targets with ranges/notes; record a probe finding with `--found ID --ranges ... --status ...` (a write that breaks the contract is rolled back).
 
 ## Rulings
@@ -36,9 +36,16 @@ Hard limit of 2 subagents at a time
 - Pre-approved run: continue through phase checkpoints, report at the end; update `docs/status.md` at every phase end.
 - Never push/publish without the user's say-so.
 - Max 2 subagents running at once; queue further slices in `docs/status.md` and dispatch as slots free.
+- A live subagent never runs `build.py`, never writes `build/`, never runs `tools/qa_shots.py` - it proves
+  its work on a scratch ROM (`--scratch work/gfx/pNN/scratch.gba`) and on-screen shots through `mgba_run.py`.
+  The coordinator owns the build, the battery, smoke and the BPS, so no build ever mixes proven and
+  unproven stages.
 - Keep analysis code: anything reusable goes into `tools/` and gets committed (see
   `tools/gfx_unstage.py`, `tools/gfx_strippng.py`); never delete a probe once it answered a
   question - the next strip needs it again.
 
 ## Status
-`docs/status.md`: done, next, open bugs. Update it at the end of every session.
+`docs/status.md` starts with a `## Resume here` block - read that first: pushed HEAD, the verified build
+and patch shas, index counts, in-flight slices with their file sets, standing rules, next steps. The rest of
+the file is the append-only pass log. Rewrite the `Resume here` block at the end of every session (or every
+phase end), and never edit the log sections below it except to correct a fact.

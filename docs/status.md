@@ -1,5 +1,33 @@
 # Status
 
+## Resume here (2026-11-24, after passes 45-48)
+- HEAD: the commit that last rewrote this block - `git log -1 --format=%H` on `main`; treat this block as
+  current only while `git status --porcelain` is empty and `origin/main` matches local `main`.
+- Verified playtest image `build/Hikaru no Go (English).gba`
+  sha1 `a77cfa31bbd8ad22affbae1e54b8196c53f99298` (18-screen battery + `emu.py --smoke` clean),
+  patch `dist/hikago_english_incomplete.bps` sha1 `72a5b45be78ab694ad4032a07f4e4727439f4b67`,
+  round-trip proven against the base dump. Free ROM space `0x7fc78b`.
+- Text index (77 targets): 57 `painted`, 6 `shipped`, 7 `kept-jp`, 2 `out-of-scope`, 1 `dead`,
+  2 `open` - `gfx.linkmsg` and `gfx.linkname.plate`, both the link-cable plate atlas, which no
+  sweep has reached yet (`docs/re/multiplayer.md` §Repaintability).
+- Two subagents were still running when this was written. `PadCentre` (pass 49): the ring-centre
+  `対局設定` -> `GAME SETUP`, the `gfx.match.padtitles` over-claim, the `三択` `0x4F10AC` stray;
+  touches `tools/gfx_matchlabels.py`, `patches/gfx_matchlabels.tsv`, `tests/test_gfx_matchlabels.py`
+  and the docs. `RankupHunt` (pass 50, issue #1): route or warp to the rank-up banner plus the SRAM
+  rank field; touches `tools/routes/rankup*` and the docs. If `git status` shows those paths dirty,
+  their run was interrupted mid-slice: run `python3 -X utf8 tools/check.py`, read the transcripts at
+  `history://PadCentre` / `history://RankupHunt`, then re-dispatch the slice - do not build on top of
+  a half-stage.
+- Standing rules: at most 2 subagents; a live subagent never builds and never runs `qa_shots.py`
+  (scratch ROMs only), the coordinator owns `build/` + battery + smoke + BPS; after every `commit()`
+  check `git show --stat HEAD` against the expected path list, because generated/regenerated files
+  (stage TSVs, `docs/text-index.md`) land under "Unrecorded" and are easy to leave out.
+- Next, in order: land and battery passes 49-50; rank-up banner in-game once routed; the ink bevel
+  (purple body / cyan rim, the inverse of the JP kanji bevel, all shipped titles) is a user ruling -
+  `docs/decisions.md` 25; then the link-plate atlas RE.
+- Traps that already cost hours: `docs/skill-gotchas.md` (block tile ranges collide silently in
+  `tile_xy`; `--dump palette:0:1024`, not 1023).
+
 ## Done
 - Step 0 (repo setup): template, tools (skill.py, tbl/bps/romdiff), pre-commit hook (`core.hooksPath tools/hooks`), `rom.sha1` pinned (4 dumps), build.py + tests/test_text_patch.py identity test (base JP + `patches/hikago_v0.3_text.bps` == English v0.3 sha1), mesen (MesenQA AppImage + vendored dotnet 10.0.15), gba_bios, smoke boots the original ROM (KONAMI splash, frame 540).
 - Recon head start: existing patch is open source — vendored to `docs/re/hikago/` (hikago.xml = all strings + pointer addresses; graphics/*.bmp = redrawn labels; menu.act).
