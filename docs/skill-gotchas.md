@@ -28,3 +28,13 @@
   decoding them as separate height/width logs every square cell too short - 16x16 read as 16x8 - and a
   paint row sized that way leaves kanji ink in the cell's lower half. objmap now carries the SIZES
   table, and `--runs` only matches when the whole WxH tile window is contiguous: that is the check.
+- platform-gba: a multi-cell OBJ run that is stored right-to-left indexes blocks by **tiles**, so a
+  4x2-tile cell takes tiles 0-7 and the next block must start at 8, not at the 2x2 pattern's 4. Two
+  blocks sharing tile indices collide in the tile->canvas map silently - the paint lands scrambled with
+  JP ink left in one cell, while whole-cell pixel extents still look plausible. The check is decoding
+  the composited OBJ VRAM and comparing tiles 1:1 with the patched strip (here: VRAM 0x11D00 ==
+  `0x4EB8D4`, 16/16 tiles by ink count).
+- platform-gba: `mgba_run.py --dump palette` writes what the game DMA'd, and Hikaru's dumps are 1023
+  bytes, not 1024. Fed to `gfx_blocksheet.py --pal`, a 4bpp sheet then reads one entry short and every
+  colour is shifted - the sheet still proves shape and blanking, but its hues are meaningless on OBJ
+  canvases. Pad the dump to 1024 or read colour off the screenshot.

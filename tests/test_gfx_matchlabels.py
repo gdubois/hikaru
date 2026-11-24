@@ -9,6 +9,8 @@ from gfx_matchlabels import (FILL, OUTLINE, POSITIONS, RECORDS, TILE, WHITE,  # 
 
 TSV = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
                    "patches", "gfx_matchlabels.tsv")
+JP_ROM = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                      "rom", "Hikaru no Go (Japan).gba")
 
 
 def cells(rec):
@@ -34,7 +36,8 @@ def nibbles(span_bytes, rec):
 def test_matchlabel_rows_match_the_painter():
     rows = [r.rstrip("\n").split("\t") for r in open(TSV, encoding="utf-8")
             if r.strip() and not r.startswith("#")]
-    assert len(rows) == len(RECORDS) + len(POSITIONS) == 60
+    assert len(rows) == len(RECORDS) + len(POSITIONS) == 64
+    jp_rom = open(JP_ROM, "rb").read()
     spans = []
     for k, (off, old, new) in enumerate(rows[:len(RECORDS)]):
         rec = RECORDS[k]
@@ -43,9 +46,8 @@ def test_matchlabel_rows_match_the_painter():
         assert len(old) == len(new) == span * 2, "row %d not an in-place swap" % k
         spans.append((pay, pay + span))
         old_b, new_b = bytes.fromhex(old), bytes.fromhex(new)
-        rom = bytearray(pay + span)
-        rom[pay:pay + span] = old_b
-        assert new_b == block(rom, rec), "row %d is not %r" % (k, rec[6])
+        assert old_b == jp_rom[pay:pay + span], "row %d old bytes are not the JP ROM" % k
+        assert new_b == block(jp_rom[:pay + span], rec), "row %d is not %r" % (k, rec[6])
         assert old != new, "row %d paints nothing" % k
 
         jp, en = nibbles(old_b, rec), nibbles(new_b, rec)
@@ -100,14 +102,17 @@ def test_colour_plate_paints_both_siblings():
 
 def test_ring_rows_paint_the_live_copy_only():
     """One canvas per ring pad cell, at the copy the fill probes proved live, in bank-2 ink;
-    the sibling cells of a JP word that wraps two/three cells are blanked."""
+    the sibling cells of a JP word that wraps two/three cells are blanked, and so are both
+    byte-identical 定 copies of the handicap pad's title."""
     ring = [r for r in RECORDS if len(r) > 9]
     assert [r[1] for r in ring] == [0x4EB50C, 0x4EB40C, 0x4EB72C, 0x4EB62C, 0x4EBE9C, 0x4EBD9C,
                                     0x4EC1C4, 0x4EC0C4, 0x4EBFC4, 0x4EC4EC, 0x4EC3EC, 0x4EC2EC,
-                                    0x4F0964, 0x4F0864]
+                                    0x4F0964, 0x4F0864, 0x4EB8D4, 0x4EB854, 0x4EBAFC]
     assert all(r[9] == (15, 8) for r in ring), "ring rows must draw bank-2 body/edge nibbles"
     assert [r[6][0] for r in ring] == ["BOARD", "", "COLOR", "", "KOMI", "", "EFFECTS", "", "",
-                                       "AUTO", "SETUP", "", "GAME", "SETUP"]
+                                       "AUTO", "SETUP", "", "GAME", "SETUP", "HANDICAP", "", ""]
+    jp = open(JP_ROM, "rb").read()
+    assert jp[0x4EB854:0x4EB8D4] == jp[0x4EBAFC:0x4EBB7C], "the 定 copies are not twins"
     cells = {(x, y) for r in RECORDS for _, x, y, _, _ in r[3]}
     assert {(112, 53), (129, 71), (147, 89), (179, 89)} <= cells, "pad entry cells missing"
     assert [r[6][0] for r in RECORDS if r[1] in (0x4EC60C, 0x4EC6F4, 0x4EC8BC, 0x4ECA84,

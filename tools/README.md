@@ -80,6 +80,7 @@ Names are what they do - no pass numbers. Old RE writeups (`docs/re/*.md`,
 - `gfx_labelbands.py` - typeset one label over a tile-atlased region (atlas cells)
 - `gfx_labelpaint.py` - place lettering at pixel positions on BG-tile surfaces (`labelpaint_tiles.txt` = its sweep log)
 - `gfx_matchlabels.py` - match-setup labels: OBJ cells, white body + JP-colour outline
+- `gfx_begpage.py` - the 初心者設定 (beginner setup) page's OBJ canvases (`patches/gfx_begpage.tsv`); `--scratch ROM` paints a copy of the JP ROM without touching `build/`, `--boxes` prints each label's Japanese ink box
 - `gfx_bubbles.py` - Sai's speech bubbles in the tutorial match
 - `gfx_barwords.py` - the match top bar's word canvas
 - `gfx_marquee.py` - the name-entry marquee band

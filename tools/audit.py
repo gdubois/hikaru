@@ -34,7 +34,8 @@ GFX_STAGES = ("patches/gfx_labels.tsv", "patches/gfx_namebuttons.tsv",
               "patches/gfx_tabs.tsv", "patches/gfx_barwords.tsv",
               "patches/gfx_bubbles.tsv", "patches/gfx_marquee.tsv",
               "patches/gfx_matchlabels.tsv", "patches/gfx_plate.tsv",
-              "patches/gfx_link_dialog.tsv", "patches/gfx_rankup.tsv")
+              "patches/gfx_link_dialog.tsv", "patches/gfx_rankup.tsv",
+              "patches/gfx_begpage.tsv")
 
 
 def ranges_of(a, b):

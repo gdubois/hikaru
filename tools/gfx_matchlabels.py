@@ -17,6 +17,7 @@ strips. Two labels are single canvas grids; two are right-to-left cell chains:
 
   置き石   0x4E9434 +0x180: 石 x188 2x2 | き x172 2x2 | 置 x156 2x2   (48x16)
   自宅へ戻る 0x4F36FC +0x280: る x84 2x2 | へ戻 x52 4x2 | 自宅 x20 4x2 (80x16)
+  手合割設定 0x4EB8D4 +0x200: 割設 x111 4x2 | 手合 x79 4x2     (64x16)
 
 The rest are one row-major grid (4x2 = 32x16, 4x8 = 32x64, 8x4 = 64x32,
 4x4 = 32x32, 2x4 = 16x32). Two grids are not what the pass-19 table says - the
@@ -45,8 +46,12 @@ value cells carry bare digits, the JP digit split - see the 三/十 records),
 16x16 cell beside it, one contiguous run at 0x4E96DC +0x300) plus "SETUP" in its own
 cell, and 目半's 16 px column takes "KOMI" in the 3 px set (gfx_font.FONT3, pitch 4 =
 15 px - the same fit the 16 px SELECT-bar tabs use). 演出 is a ON/OFF toggle in a
-30 px cell: "EFFECTS" is 41 px, so it takes Main's short word "FX". OFF, ON and the
-8 px 「Rank」 plate letters are Latin already and the link menu's cyan dialog +
+30 px cell: "EFFECTS" is 41 px, so it takes Main's short word "FX". 手合割設定 is the handicap
+pad's title: three cells, 32+32+16, and the 16 px 定 cell holds no English (see the record note),
+so the phrase "HANDICAP SETUP" - glossary 設定 -> SETUP, decisions.md ruling 19 - is one run in the
+contiguous 64 px band. 一 has no row of its own word: it is the handicap digit family's missing
+value, lettered "1" to match its 二..九 siblings (unverifiable on screen - see its record note).
+OFF, ON and the 8 px 「Rank」 plate letters are Latin already and the link menu's cyan dialog +
 name-plate kana are runtime text, not tile art - none of them get a row (see
 docs/re/multiplayer.md, "Painted (pass 23)").
 
@@ -234,6 +239,26 @@ RECORDS = (
     # says NONE like the ring's painted 無. The whole plate is cleared, not just the 無 ink
     # box: the kanji sits on a stone disc that has no English counterpart.
     ("無", 0x7F1820, 0x80, [(0, 129, 89, 2, 2)], (0, 0, 15, 15), (0,), ("NONE",), 3),
+    # 手合割設定 - the handicap pad's big blue title (pass 48). Its 定 cell cannot hold English
+    # (16 px: the 3 px set tops out at 4 letters), and the 定 art is DMA'd from TWO byte-identical
+    # 0x80 copies, so both are cleared and the phrase sits in the contiguous 手合/割設 run
+    # (0x4EB8D4 +0x200 = cells (111,71)+(79,71), 64x16). Wording follows glossary 設定 -> SETUP,
+    # ruling 25; a third byte-identical 定 copy at 0x4F2E1C sits inside a dense block that no
+    # dumped frame DMA's at (143,71), so it stays Japanese. The run is stored right-to-left: cell
+    # (111,71) is tiles 0-7 and (79,71) tiles 8-15 - a 4x2 tile cell is 8 tiles, so the second
+    # block starts at 8; overlapping block ranges scramble the paint silently.
+    ("手合割設", 0x4EB8D4, 0x200, [(0, 111, 71, 4, 2), (8, 79, 71, 4, 2)], (0, 0, 63, 15), (0,),
+     ("HANDICAP", "SETUP"), 5, (0, 0, 63, 15), (15, 8)),
+    ("定", 0x4EB854, 0x80, [(0, 143, 71, 2, 2)], (0, 0, 15, 15), (0,), ("",), 5, (0, 0, 15, 15),
+     (15, 8)),
+    ("定", 0x4EBAFC, 0x80, [(0, 143, 71, 2, 2)], (0, 0, 15, 15), (0,), ("",), 5, (0, 0, 15, 15),
+     (15, 8)),
+    # 一 - the missing digit of the handicap family (digits at 0x4E8204 + n*0x200). Never DMA'd:
+    # there is no 1-stone handicap, so this paint is pinned by stride+decode only and cannot be
+    # verified on screen. The slot is 0x100, not 0x200 - the next 0x100 (0x4E8104) is the painted
+    # 置+子 STONES tail run - so the digit takes the 32x16 glyph half at scale 2, not the
+    # 15x21/32x32 of its 二..九 siblings.
+    ("一", 0x4E8004, 0x100, [(0, 172, 126, 4, 2)], (2, 3, 29, 7), (0,), ("1",)),
 )
 
 

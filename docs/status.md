@@ -1290,3 +1290,83 @@
 - Gap left on purpose: pass 45 (ink colour -> OBJ palette index) is the other worker's section.
 - Next: the paint slice letters the 10 `open` beginner rows (header, 目算, ヒント, 無, 警告, ノーマル,
   地合表示, 待った, 有, green breadcrumb); wording is its call, and it must honour the twins above.
+
+
+## Pass 47 (2026-11-24): beginner setup page lettered
+- Tool/stage: `tools/gfx_begpage.py` -> `patches/gfx_begpage.tsv` (13 rows), self-contained like
+  `gfx_matchlabels.py`: `RECORDS` table of canvas + word + set/scale, `block_get`/`block_put` ink
+  transfer, `--tsv` regenerates the stage from the JP ROM, `--scratch ROM` paints a copy of the JP ROM
+  (never touches `build/`), `--boxes` prints each JP ink box. Wired into `build.py`'s stage list and
+  `tools/audit.py` `GFX_STAGES`; `tools/README.md` line added.
+- Words (decisions.md 19-24): header `BEGINNER` across 初+心者 + `SETUP` in its cell (glossary's own
+  初心者設定 ruling, no abbreviation); `COUNT` (目算, v0.3 prose "counting"); `HINT` + `NONE`;
+  `WARNING` in the 3 px set (41 px at 5x7 does not fit 32); `NORMAL` scale 2 across ノ+ーマル;
+  `TERRITORY` across 地合+表示 (v0.3's `Evaluated` is the record header, not this switch);
+  `UNDO` scale 2 across 待+った (glossary); green breadcrumb `GAME` + `SETUP` (index row 63's
+  "GAME SETUP" note, matches the shipped `gfx.namebuttons` breadcrumb); `YES`/`NONE` for 有/無. The
+  JP's Latin `ON`/`OFF` canvases (six of them) are left exactly as drawn - they are already English.
+- The two 32x64 stacked-kana columns (ヒント, 警告) are lettered **horizontally in the row of their
+  value cell**, so the pairs read `HINT NONE` / `WARNING OFF`; stacking the caps fits vertically but
+  splits label from value. Whole-cell clears only (pass 42's half-cell bug), body index 7 + 1 px edge
+  at index 1, no palette entry invented.
+- Twins: 有 written at `0x4EFBFC+0x80` **and** its byte-identical copy `0x7F18C8+0x80` in the padstone
+  table; `tools/objfind.py --dupes` on the scratch now brackets that copy as painted by
+  `gfx_begpage.tsv` and prints `none` for the other twelve canvases. No gfx stage range overlaps
+  another (503 ranges checked, 0 collisions), including the twin.
+- Verification, build-free: `python3 -X utf8 tools/gfx_begpage.py "rom/Hikaru no Go (Japan).gba"
+  --scratch work/gfx/p47/scratch.gba` -> sha1 `cf01c784dd0161dceb1b1dc88e1abab331116d5c` (regenerated
+  byte-identical). Canvas read-back out of the scratch with `tools/gfx_blocksheet.py OFF LEN --cols N
+  --pal work/gfx/p47/f013400_palette.bin --bank 2` -> `work/gfx/p47/en_sheet{A,B,C,D}.png`: every word
+  right, every cell whole, neighbouring art (metal panel, ring, cursor, padstones) intact.
+  On screen: `tools/mgba_run.py work/gfx/p47/scratch.gba --route tools/routes/beg_page.txt
+  --frames 13400 --shot 13000,13400` - page settled by f13000, held through f13400 (route input stops
+  at f13380, so the page never left). `tools/objmap.py ... --rom-pool 0:0 --runs` at f013400 resolves
+  every OBJ on the page to a painted run (obj#18-20 header, 16 COUNT, 14/13 HINT/NONE, 6 WARNING,
+  3/4 NORMAL, 0/1 TERRITORY, 8/9 UNDO, 7 YES at both offsets, 10/11 green SETUP/GAME), and
+  `work/gfx/p47/compare_f013400.png` is the JP-vs-EN pair. Frames proved: **f013000 and f013400**.
+  Probe route kept: `tools/routes/beg_values.txt` (opens the page then hunts the value-cycling keys,
+  which is how the HINT page's 三択 field `0x4F10AC` was pinned for the mapping pass).
+- Index: the 10 `gfx.match.beg*` rows + both `begheader` ranges are `painted`;
+  `tools/textindex.py --check` clean, `docs/text-index.md` regenerated. Tests
+  `tests/test_gfx_begpage.py` (row shape/order, `old` == JP ROM, painter reproduces the shipped
+  `new`, ink-only nibbles {0,1,7} in every painted cell).
+- Not run: `build.py`, `tools/qa_shots.py`, `tools/audit.py` (they need the settled build; my stage is
+  in both lists). Still Japanese on the page: the cyan ring-centre 対局設定 canvas
+  (`0x4EC3EC`/`0x4F0864`/`0x4F0964`, `gfx.match.padtitles`) - not this page's own label.
+
+## Pass 48 (2026-11-24): handicap pad title lettered
+- Tool/stage: three label rows added to `tools/gfx_matchlabels.py` -> `patches/gfx_matchlabels.tsv`
+  (63 label rows + 1 position row, was 59 + 1); every pre-existing row is byte-identical, and the test
+  now re-verifies all 63 `old` spans against the JP ROM.
+- Wording is ruling 25: `HANDICAP` over `SETUP` in the contiguous 64x16 run `0x4EB8D4+0x200`
+  (47 px and 29 px of the 64 px canvas; two 7 px lines with a 2 px gap = exactly the 16 rows), and the
+  two byte-identical 16x16 定 copies `0x4EB854+0x80` / `0x4EBAFC+0x80` blanked whole. `HANDICAP
+  SETTING` on one line is 94 px > 64, and stacked `SETTING` would fit but breaks 設定 -> `SETUP`
+  (glossary line 62), which `AUTO SETUP` / `GAME SETUP` / `BEGINNER SETUP` already follow. The third
+  定 twin `0x4F2E1C` is never DMA'd at (143,71) in any dumped frame, so it stays Japanese.
+- `一` `0x4E8004+0x100` -> `1`: head of the digit family (`0x4E8204 + n*0x200`), pinned by stride +
+  decode only. There is no 1-stone handicap, so the canvas is never DMA'd and the paint is
+  **unverifiable on screen** - said in the row comment and in the new index row `gfx.match.hcapone`.
+- Bug found on the way: the title record's second block has to start at tile **8** (a 4x2-tile cell is
+  8 tiles). With `4` the two blocks share tile indices, `tile_xy` overwrites them silently, and the
+  paint lands scrambled with JP ink left in the (79,71) cell - coarse pixel-extent checks passed on
+  that state; the screenshot and the OBJ VRAM tile decode did not. The rule is now in the record comment.
+- Verification, build-free: `gfx_matchlabels.py "rom/Hikaru no Go (Japan).gba" --scratch
+  work/gfx/p48/scratch.gba`; `gfx_blocksheet` read-backs in `work/gfx/p48/` (定 band all index 0 with
+  the title tiles after it intact, the `1` with the `STONES` run beside it intact) - the p43 palette
+  dumps are 1023 bytes, so `--pal/--bank` renders shifted hues on these canvases and only proves shape,
+  gotcha line in `docs/skill-gotchas.md`. On screen: `match_hcapmap.txt --frames 23520
+  --shot 22260,23520 --dump vramfull` -> VRAM 0x11D00 == scratch 0x4EB8D4 with all 16 tiles 1:1 and the
+  0x11C80 cell all index 0; `work/gfx/p48/cmp_title_fix.png` is the JP-vs-EN pair against
+  `work/gfx/p43/hcap/h2_f23520.png`. Ring route `match_ring.txt` f015880/f016600: all 16 English title
+  tiles resident, and no tile of the JP 手合割 art or of any 定 copy anywhere in OBJ VRAM.
+- Index: `gfx.match.hcaptitle` flipped to `painted` (ranges `0x4EB854+0x80`, `0x4EB8D4+0x200`,
+  `0x4EBAFC+0x80`), new `gfx.match.hcapone` painted, `gfx.match.deadtwins` no longer claims 0x4E8004;
+  `tools/textindex.py --check` clean, `docs/text-index.md` regenerated.
+  `tests/test_gfx_matchlabels.py`: row count 64, every `old` byte-verified vs the JP ROM, ring-row list
+  extended to the title and both 定 copies, and the 定 twins asserted equal in the JP ROM.
+- Ink observation (not changed): these rows use the family pair body 15 / edge 8; measured on this
+  frame that is a dark purple (90,16,148) body on a light cyan (222,255,247) rim - what the shipped
+  BOARD / COLOR / KOMI / EFFECTS titles already look like, and the inverse of the JP kanji bevel.
+  Flagged in ruling 25 for a separate global call.
+- Not run: `build.py`, `build/`, `tools/qa_shots.py`, `tools/audit.py`, git.

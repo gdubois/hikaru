@@ -1,0 +1,91 @@
+"""The beginner-page rows must stay in step with the painter."""
+import os
+import sys
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "tools"))
+from gfx_begpage import FILL, OUTLINE, RECORDS, TILE, WHITE, block, tile_xy  # noqa: E402
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+TSV = os.path.join(ROOT, "patches", "gfx_begpage.tsv")
+JP_ROM = os.path.join(ROOT, "rom", "Hikaru no Go (Japan).gba")
+
+
+def nibbles(span_bytes, rec):
+    """canvas pixel values of one span: {canvas (x, y): index}."""
+    xy = tile_xy(rec[3])
+    ox = min(x for x, _ in xy.values())
+    oy = min(y for _, y in xy.values())
+    out = {}
+    for t, (x, y) in xy.items():
+        for r in range(8):
+            for c in range(4):
+                b = span_bytes[t * TILE + r * 4 + c]
+                out[(x - ox + 2 * c, y - oy + r)] = b & 15
+                out[(x - ox + 2 * c + 1, y - oy + r)] = b >> 4
+    return out
+
+
+def rows():
+    return [r.rstrip("\n").split("\t") for r in open(TSV, encoding="utf-8")
+            if r.strip() and not r.startswith("#")]
+
+
+def test_begpage_rows_match_the_painter():
+    table = rows()
+    assert len(table) == len(RECORDS) == 13
+    jp_rom = open(JP_ROM, "rb").read()
+    spans = []
+    for k, (off, old, new) in enumerate(table):
+        rec = RECORDS[k]
+        pay, span = rec[1], rec[2]
+        assert int(off) == pay, "row %d offset drift" % k
+        assert len(old) == len(new) == span * 2, "row %d not an in-place swap" % k
+        spans.append((pay, pay + span))
+        old_b, new_b = bytes.fromhex(old), bytes.fromhex(new)
+        assert old_b == jp_rom[pay:pay + span], "row %d old bytes are not the JP ROM" % k
+        rom = bytearray(jp_rom[:pay + span])
+        assert new_b == block(rom, rec), "row %d is not %r" % (k, rec[0])
+        assert old != new, "row %d paints nothing" % k
+
+        jp, en = nibbles(old_b, rec), nibbles(new_b, rec)
+        assert jp.keys() == en.keys(), "row %r changed its canvas footprint" % rec[0]
+        assert sum(1 for v in jp.values() if v) > 40, "row %r has no Japanese to erase" % rec[0]
+        assert sum(1 for v in en.values() if v == WHITE) > 20, "row %r paints no body ink" % k
+        # index-preserving: only the JP canvas's own ramp entries, and only 0/1/7 survive
+        assert set(en.values()) <= set(jp.values()) | {FILL}, "row %r paints a new palette index" % rec[0]
+        assert not set(en.values()) - {FILL, WHITE, OUTLINE}, \
+            "row %r leaves Japanese strokes in the cell" % rec[0]
+    spans.sort()
+    for (a0, a1), (b0, b1) in zip(spans, spans[1:]):
+        assert a1 <= b0, "rows %06X and %06X overlap" % (a0, b0)
+
+
+def test_english_stays_in_its_canvas_and_on_screen():
+    for rec in RECORDS:
+        xy = tile_xy(rec[3])
+        w = max(x for x, _ in xy.values()) - min(x for x, _ in xy.values()) + 8
+        h = max(y for _, y in xy.values()) - min(y for _, y in xy.values()) + 8
+        assert sum(tw * th for _, _, _, tw, th in rec[3]) * TILE == rec[2], \
+            "%r: blocks do not fill the span" % rec[0]
+        ex0, ey0, ex1, ey1 = rec[6] if len(rec) > 6 else (0, 0, w - 1, h - 1)
+        assert 0 <= ex0 <= ex1 < w and 0 <= ey0 <= ey1 < h, "%r: English box off its canvas" % rec[0]
+        for _, x, y, tw, th in rec[3]:
+            assert 0 <= x and x + 8 * tw <= 240 and 0 <= y and y + 8 * th <= 160, \
+                "%r: cell %s off-screen" % (rec[0], (x, y))
+
+
+def test_undoyes_twin_is_written_at_both_offsets():
+    """有 lives twice, byte-identical: the padstone table copy must carry the same art."""
+    table = {int(r[0]): r for r in rows()}
+    a, b = table[0x4EFBFC], table[0x7F18C8]
+    assert len(a[1]) == len(b[1]) == 0x80 * 2, "the 有 copies are not both full 16x16 canvases"
+    assert a[1] == b[1] and a[2] == b[2], "the 有 copies were painted differently"
+
+
+def test_page_wording_matches_the_glossary():
+    """the words the ring already uses must read the same here (glossary.md)."""
+    words = {rec[0]: rec[4] for rec in RECORDS}
+    assert words["対局"] == ("GAME",) and words["設定 (green)"] == ("SETUP",)
+    assert words["初心"][0].startswith("BEGINNER") and words["設定"][0] == "SETUP"
+    assert words["待"] == ("UNDO",) and words["無"] == ("NONE",)
+    assert all("".join(rec[4]).strip() for rec in RECORDS), "a row paints no word"
