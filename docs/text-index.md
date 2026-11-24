@@ -3,7 +3,7 @@
 Every piece of text in the patch in one place. Source of truth: `docs/text-index.tsv`, cross-checked against the shipped patch stages by `tools/textindex.py` (run from `tools/check.py`'s pytest suite).
 `RANGES` are ROM offsets in the post-text image; `*` means the whole write-set of `STAGE`. Notes are in the TSV only (`tools/textindex.py --dump ID`).
 
-## painted (40)
+## painted (45)
 
 ID | SCREEN | KIND | ENCODING | JP | EN | PALETTE | BOX | STAGE | RANGES | STATUS
 --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
@@ -44,9 +44,14 @@ gfx.link.connect | link-cable menu | OBJ labels | 4bpp strip runs | 接続 | CON
 gfx.link.returnhome | link-cable menu | OBJ labels | 4bpp strip runs | 自宅へ戻る | RETURN HOME | body 7, edge 1 | ink box (1,0,73,15) | patches/gfx_matchlabels.tsv | 0x4F36FC+0x280 | painted
 gfx.obj.board | match-setup menu | OBJ placement record | u16 x,y pair inside a used-OBJ record | - | - | - | cell (207,0)->(170,0) | patches/gfx_matchlabels.tsv | 0x2C984C+0x4 | painted
 gfx.match.sizes | match-setup board sizes | OBJ labels | 4bpp strip runs | 三 / 十 | 3 / 1 | body 7, edge 1 | 十 (143,2) 4x4, 三 (175,2) 4x4 | patches/gfx_matchlabels.tsv | 0x4E6E74+0x200,0x4E7074+0x200 | painted
+gfx.match.komi | match-setup komi values | OBJ tile art (ring komi-node value cell) | 4bpp planar; 32x32 canvas = 16 x 8x8 tiles at 0x20 stride; record = canvas-0x30 header | 三 / 四 / 六 / 七 目半 + コミ 無 | 3.5 / 4.5 / 6.5 / 7.5 + KOMI NONE | OBJ pal bank 2: 0 transparent, 15 body, 13 outline, 12 halo | digit (24,92) 32x32; 目半 (56,108) 16x32; no-komi pair (24,91) 16x32 + (40,107) 32x32 | patches/gfx_matchlabels.tsv | 0x4E9AF4+0x200,0x4E9DF4+0x200,0x4E9FF4+0x200,0x4EA274+0x200,0x4EA694+0x200,0x4EA894+0x100 | painted
 gfx.hud.tsumoji | in-match top-right plate | BG art, 8bpp | plain 64-byte blocks, one byte per pixel; byte->pixel map committed as tools/plate_map.tsv | 対局 | GAME | ink byte 54 (the value the Japanese ink used) | label area (196,3)-(218,9) | patches/gfx_plate.tsv | 0x3A9CC0+0x140,0x3A9EC0+0x140 | painted
 gfx.match.padtitles | match-setup ring pads | OBJ tile art | 4bpp chunky, 32x16 canvas = 2 kanji (some cells 16x8 half-height) | 盤面選択 / 手番選択 / 手合割設定 / コミ設定 / 自動設定選択 / 演出表示切替 / 対局設定 | BOARD / COLOR / KOMI / AUTO SETUP / EFFECTS / GAME + SETUP per 32x16 cell | OBJ pal bank 2 upper half: 8-9 outline, 12 mid grey, 14-15 body, 0 transparent | ring centre strip (79,64)-(225,96) | patches/gfx_matchlabels.tsv | 0x4EB40C+0x100,0x4EB50C+0x100,0x4EB62C+0x100,0x4EB72C+0x100,0x4EBD9C+0x100,0x4EBE9C+0x100,0x4EBFC4+0x100,0x4EC0C4+0x100,0x4EC1C4+0x100,0x4EC2EC+0x100,0x4EC3EC+0x100,0x4EC4EC+0x100,0x4F0864+0x100,0x4F0964+0x100 | painted
 gfx.match.padentries | match-setup ring pads | OBJ tile art | 4bpp chunky, 32x16 canvas = 2 kanji; 九 / 無 cells are 16x16 | 九 / 十三 / 十九 (board pad) + 黒番 / 白番 / ニギリ / 無 (colour pad) | 9 / 13 / 19 + BLACK / WHITE / NIGIRI / NONE | OBJ pal bank 1: 0 transparent, 7 body, 1 highlight (same bank as the shipped value plates) | pad lattice cells (112,53) (129,71) (147,89) (179,89) | patches/gfx_matchlabels.tsv | 0x4EC60C+0x80,0x4EC6F4+0x100,0x4EC8BC+0x100,0x4ECA84+0x100,0x4ECC4C+0x100,0x4ECE1C+0x80,0x4ECE9C+0x100 | painted
+gfx.match.komirev | match-setup ring (komi node) | OBJ tile art (ring komi-node value cell) | 4bpp planar; 16x16 canvas = 4 x 8x8 tiles | 逆 | - (minus: the ring reads -3.5 / -6.5 / -7.5 across the two cells) | OBJ pal bank 2 | (8,106) 16x16, left of the digit | patches/gfx_matchlabels.tsv | 0x4E9A74+0x80 | painted
+gfx.match.hcapvalues | match-setup ring (handicap node) | OBJ tile art (ring handicap-node value cell) | 4bpp planar; 32x32 canvas = 16 x 8x8 tiles at 0x20 stride; record = canvas-0x30 header | 二 / 三 / 四 / 五 / 六 / 七 / 八 / 九 | 2 / 3 / 4 / 5 / 6 / 7 / 8 / 9 (with STONES from gfx.match.hcapwords) | OBJ pal bank 2 | (172,126) 32x32 | patches/gfx_matchlabels.tsv | 0x4E8204+0x200,0x4E8404+0x200,0x4E8604+0x200,0x4E8A04+0x200,0x4E8C04+0x200,0x4E8E04+0x200,0x4E9004+0x200,0x4E8804+0x200 | painted
+gfx.match.hcapwords | match-setup ring (handicap node) | OBJ tile art (ring handicap-node value cell) | 4bpp planar; 16x16 canvas = 4 x 8x8 tiles | 子 / 置 | STONES | OBJ pal bank 2 | (204,142) + (220,142) 16x16 | patches/gfx_matchlabels.tsv | 0x4E8104+0x100 | painted
+gfx.match.padstone.none | match-setup komi / handicap pads | OBJ tile art (pad stone grid) | 4bpp 16x16 canvas (0x80) | 無 | NONE | OBJ pal bank 1 stone body | (129,89) 16x16 in both pads' stone grid | patches/gfx_matchlabels.tsv | 0x7F1820+0x80 | painted
 
 ## shipped (6)
 
@@ -59,27 +64,31 @@ gfx.archive.records | archive panel | OBJ tile art | 4bpp run, 32x16 label | 対
 gfx.linkmsg.dialog | link-cable dialog message | chunky 4bpp tile atlas | chunky 4bpp, low nibble = left pixel, index 0 draws transparent | three lines of kana system message | STARTING LINK PLAY. / CHECK THAT THE CABLE IS / CONNECTED CORRECTLY. | per-cell OBJ palette: white ink, dark-blue outline, index 0 frame | (32,40)-(208,104) | patches/gfx_link_dialog.tsv | 0x3C2FF4+0x1260 | shipped
 gfx.banners.v03 | mode/location banners (23 labels) | BG tile art shipped by the upstream patch | 4bpp | - | English already in the v0.3 BPS | - | 0x7E8948-0x7EE988 | patches/hikago_v0.3_text.bps | file:docs/re/hikago/graphics/ | shipped
 
-## open (9)
+## open (13)
 
 ID | SCREEN | KIND | ENCODING | JP | EN | PALETTE | BOX | STAGE | RANGES | STATUS
 --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
-gfx.match.komi | match-setup komi values | OBJ tile art (ring komi-node value cell) | 4bpp planar; 32x32 canvas = 16 x 8x8 tiles at 0x20 stride; record = canvas-0x30 header | 三 / 四 / 六 / 七 目半 + コミ 無 | 3.5 / 4.5 / 6.5 / 7.5 + NO KOMI (wording not final) | OBJ pal bank 2: 0 transparent, 15 body, 13 outline, 12 halo | digit (24,92) 32x32; 目半 (56,108) 16x32; no-komi pair (24,91) 16x32 + (40,107) 32x32 | - | 0x4E9AF4+0x200,0x4E9DF4+0x200,0x4E9FF4+0x200,0x4EA274+0x200,0x4EA694+0x200,0x4EA894+0x100 | open
 gfx.linkmsg | link-cable dialog atlas, unwritten parts | plate + glyph tile atlas | 4bpp tiles copied verbatim to VRAM 0x80EC (OBJ indices 1031+ via 1D-mapping wrap) | three lines of kana system message | - | - | (32,40)-(208,104) | - | 0x3C2FA4+0x50,0x3C4254+0x5AC | open
 gfx.linkname.plate | name plate on the link menu | runtime text | BG layer (codec unresolved) | kana name | - | - | (32,40)-(208,104) | - | - | open
 gfx.match.hcaptitle | match-setup handicap pad | OBJ tile art | 4bpp chunky, 32x16 canvas = 2 kanji (two 16x8 half cells) | 手合割設定 | HANDICAP SETUP (pad title; wording not final) | OBJ pal bank 2 upper half: 8-9 outline, 12 mid grey, 14-15 body, 0 transparent | ring centre strip (79,64)-(225,96), handicap pad | - | 0x4EB854+0x80,0x4EB8D4+0x100,0x4EB9D4+0x100,0x4EBAFC+0x80 | open
-gfx.match.begheader | match-setup beginner page | OBJ tile art | 4bpp chunky 64x32 cell; tiles at 0x20 stride with two transparent gaps (not one contiguous run) | 対局設定 (big green header) | not decided | OBJ pal bank 2 | (34,126) 64x32 | - | 0x4F0464+0x1C0,0x4F0664+0x1A0 | open
-gfx.match.komirev | match-setup ring (komi node) | OBJ tile art (ring komi-node value cell) | 4bpp planar; 16x16 canvas = 4 x 8x8 tiles | 逆 | reverse komi, wording not final (REV 3.5?) | OBJ pal bank 2 | (8,106) 16x16, left of the digit | - | 0x4E9A74+0x80 | open
-gfx.match.hcapvalues | match-setup ring (handicap node) | OBJ tile art (ring handicap-node value cell) | 4bpp planar; 32x32 canvas = 16 x 8x8 tiles at 0x20 stride; record = canvas-0x30 header | 二 / 三 / 四 / 六 / 七 / 八 / 九 | 2 / 3 / 4 / 6 / 7 / 8 / 9 (stones) | OBJ pal bank 2 | (172,126) 32x32 | - | 0x4E8204+0x200,0x4E8404+0x200,0x4E8604+0x200,0x4E8A04+0x200,0x4E8C04+0x200,0x4E8E04+0x200,0x4E9004+0x200 | open
-gfx.match.hcapwords | match-setup ring (handicap node) | OBJ tile art (ring handicap-node value cell) | 4bpp planar; 16x16 canvas = 4 x 8x8 tiles | 子 / 置 | stones (tail of N子置) | OBJ pal bank 2 | (204,142) + (220,142) 16x16 | - | 0x4E8104+0x80,0x4E8184+0x80 | open
-gfx.match.padstone.none | match-setup komi / handicap pads | OBJ tile art (pad stone grid) | 4bpp 16x16 canvas (0x80) | 無 | none (wording not final) | OBJ pal bank 1 stone body | (129,89) 16x16 in both pads' stone grid | - | 0x7F1820+0x80 | open
+gfx.match.begheader | match-setup beginner page | OBJ tile art | 4bpp OBJ canvas, 0x20 tiles; contiguous in ROM with its neighbours | 対局設定 (big green breadcrumb under the ring) | not decided | OBJ pal bank 2 | (34,126) 64x32 + (98,142) 32x16 | - | 0x4F0344+0x100,0x4F0444+0x400 | open
+gfx.match.begtitle | match-setup beginner page | OBJ tile art | 4bpp OBJ canvas, 0x20 tiles; contiguous in ROM with its neighbours | 初心者設定 (page header: 初 32x32 + 心者 + 設定) | not decided | OBJ pal bank 2 | (0,4) 32x32 + (32,4) 32x16 + (64,4) 32x16 | - | 0x4F29EC+0x200,0x4F28EC+0x100,0x4F27EC+0x100 | open
+gfx.match.begmizan | match-setup beginner page | OBJ tile art | 4bpp OBJ canvas, 0x20 tiles; contiguous in ROM with its neighbours | 目算 (label over the big ON/OFF) | not decided | OBJ pal bank 2 | (4,42) 32x16 | - | 0x4F1E8C+0x100 | open
+gfx.match.beghint | match-setup beginner page | OBJ tile art | 4bpp OBJ canvas, 0x20 tiles; contiguous in ROM with its neighbours | ヒント (vertical label) | not decided | OBJ pal bank 2 | (2,94) 32x64 | - | 0x4F0C2C+0x400 | open
+gfx.match.beghintnone | match-setup beginner page | OBJ tile art (value cell) | 4bpp OBJ canvas, 0x20 tiles; contiguous in ROM with its neighbours | 無 (ヒント off) | not decided | OBJ pal bank 2 | (27,99) 32x16 | - | 0x4F122C+0x100 | open
+gfx.match.begwarn | match-setup beginner page | OBJ tile art | 4bpp OBJ canvas, 0x20 tiles; contiguous in ROM with its neighbours | 警告 (vertical label) | not decided | OBJ pal bank 2 | (208,72) 32x64 | - | 0x4EF3A4+0x400 | open
+gfx.match.begnormal | match-setup beginner page | OBJ tile art | 4bpp OBJ canvas, 0x20 tiles; contiguous in ROM with its neighbours | ノーマル (label) | not decided | OBJ pal bank 2 | (160,2) 16x32 + (176,2) 64x32 | - | 0x4EDFD4+0x100,0x4EDBD4+0x400 | open
+gfx.match.begterr | match-setup beginner page | OBJ tile art | 4bpp OBJ canvas, 0x20 tiles; contiguous in ROM with its neighbours | 地合表示 (label: 地合 + 表示) | not decided | OBJ pal bank 2 | (160,24) 32x16 + (192,24) 32x16 | - | 0x4ED17C+0x100,0x4ED07C+0x100 | open
+gfx.match.begundo | match-setup beginner page | OBJ tile art | 4bpp OBJ canvas, 0x20 tiles; contiguous in ROM with its neighbours | 待った (label: 待 + った) | not decided | OBJ pal bank 2 | (142,126) 32x32 + (174,142) 32x16 | - | 0x4EFD7C+0x200,0x4EFC7C+0x100 | open
+gfx.match.begundoyes | match-setup beginner page | OBJ tile art (value cell) | 4bpp OBJ canvas, 0x20 tiles; contiguous in ROM with its neighbours | 有 (待った on) | not decided | OBJ pal bank 2 | (210,142) 16x16 | - | 0x4EFBFC+0x80,0x7F18C8+0x80 | open
 
 ## dead (1)
 
 ID | SCREEN | KIND | ENCODING | JP | EN | PALETTE | BOX | STAGE | RANGES | STATUS
 --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
-gfx.match.deadtwins | match-setup menu | (dead) duplicate label runs | 4bpp strip runs | - | - | - | - | - | 0x4E7E9C+0x1368 | dead
+gfx.match.deadtwins | match-setup menu | (dead) duplicate label runs | 4bpp strip runs | - | - | - | - | - | 0x4E7E9C+0x268 | dead
 
-## kept-jp (4)
+## kept-jp (7)
 
 ID | SCREEN | KIND | ENCODING | JP | EN | PALETTE | BOX | STAGE | RANGES | STATUS
 --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
@@ -87,6 +96,9 @@ gfx.scene.signage | tatami room, club room | prop/background art | BG tiles | �
 gfx.title.brushkanji | title screen | logo + splash art | BG tiles | ヒカルの碁 GO! logo, yellow brush kanji 進藤 at (10,10)-(60,110) | KEPT Japanese | - | (10,10)-(60,110) | - | - | kept-jp
 gfx.splash.opponent | ranked-match intro | manga-style name splash | BG art + face illustration | brush kanji 塔矢 / アキラ (Touya Akira) | KEPT Japanese | - | (0,0)-(90,160) | - | - | kept-jp
 gfx.match.padstones | match-setup handicap / komi pads | OBJ tile art (pad stone grid) | 4bpp 16x16 canvas (0x80) inside 0x98-stride records, table 0x7EF000-0x7F1900 | digits 1-9 (Latin) on the stones + 無 | no change for the digit faces | OBJ pal bank 1 stone body; pal3 0x7EF000 = shared blank stone | 3x3 stone grid (94,53)-(145,97); komi and handicap pads share one grid | - | 0x7F1100+0x80,0x7F1198+0x80,0x7F12C8+0x80,0x7F1360+0x80,0x7F13F8+0x80,0x7F1490+0x80,0x7F1528+0x80,0x7F15C0+0x80,0x7F1658+0x80,0x7F16F0+0x80,0x7F1788+0x80 | kept-jp
+gfx.match.begon | match-setup beginner page | OBJ tile art (value cell) | 4bpp OBJ canvas, 0x20 tiles; contiguous in ROM with its neighbours | ON | - | OBJ pal bank 2 | (32,20) 32x16 | - | 0x4F26EC+0x100,0x4EAFEC+0x100 | kept-jp
+gfx.match.begoff | match-setup beginner page | OBJ tile art (value cell) | 4bpp OBJ canvas, 0x20 tiles; contiguous in ROM with its neighbours | OFF (big) | - | OBJ pal bank 2 | (0,58) 64x32 | - | 0x4F1F8C+0x400 | kept-jp
+gfx.match.begwarnoff | match-setup beginner page + match-setup ring pads | OBJ tile art (value cell) | 4bpp OBJ canvas, 0x20 tiles; contiguous in ROM with its neighbours | OFF (small) | - | OBJ pal bank 2 | (176,100) 32x16 on the beginner page; (70,4) and (121,55) 32x16 on the ring/pad screens | - | 0x4EF7A4+0x100,0x4EAEBC+0x100,0x4EB2EC+0x100,0x4F2BEC+0x100,0x7F0F68+0x100 | kept-jp
 
 ## out-of-scope (2)
 

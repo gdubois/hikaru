@@ -111,7 +111,29 @@ RECORDS = (
      ("WHITE",)),
     ("五", 0x4EA474, 0x200, [(0, 24, 92, 4, 4)], (1, 3, 31, 28), (3,),
      ("5.5",)),
+    # The komi ring value cell (24,92) 32x32 carries one canvas per committed digit
+    # (docs/re/graphics.md pass 43 table); each JP digit names the pad's half-point step,
+    # so the English is the same X.5 the painted 五 above already says. Same enbox so the
+    # family renders identically.
+    ("七", 0x4E9AF4, 0x200, [(0, 24, 92, 4, 4)], (2, 3, 30, 28), (3,),
+     ("7.5",), 5, (1, 3, 31, 28)),
+    ("六", 0x4E9DF4, 0x200, [(0, 24, 92, 4, 4)], (2, 3, 29, 29), (3,),
+     ("6.5",), 5, (1, 3, 31, 28)),
+    ("三", 0x4E9FF4, 0x200, [(0, 24, 92, 4, 4)], (1, 4, 29, 28), (3,),
+     ("3.5",), 5, (1, 3, 31, 28)),
+    ("四", 0x4EA274, 0x200, [(0, 24, 92, 4, 4)], (3, 4, 30, 28), (3,),
+     ("4.5",), 5, (1, 3, 31, 28)),
+    # 逆 = "reverse": the ring puts this 16x16 marker at (8,106), left of the digit and
+    # mid-height, so the English pair reads "-3.5" (docs/decisions.md pass 45).
+    ("逆", 0x4E9A74, 0x80, [(0, 8, 106, 2, 2)], (0, 0, 15, 15), (0,),
+     ("-"), 5, (5, 0, 15, 15)),
     ("目半", 0x4E9CF4, 0x100, [(0, 56, 108, 2, 4)], (0, 0, 15, 31), (0, 16),
+     ("KOMI",), 3),
+    # komi 無 (no komi): the ring shows the label canvas 0x4EA894 (16x32 at (24,91)) next
+    # to the value canvas 0x4EA694 (32x32 at (40,107)) = "KOMI NONE", the same shape as the
+    # handicap pad label + its painted NONE.
+    ("無", 0x4EA694, 0x200, [(0, 40, 107, 4, 4)], (1, 0, 29, 28), (2,), ("NONE",)),
+    ("コミ", 0x4EA894, 0x100, [(0, 24, 91, 2, 4)], (1, 1, 14, 29), (0, 16),
      ("KOMI",), 3),
     ("初心者", 0x4E96DC, 0x300, [(0, 34, 142, 4, 2), (8, 2, 126, 4, 4)],
      (2, 2, 62, 31), (16,), ("BEGINNER",), 5, (2, 16, 62, 31)),
@@ -122,6 +144,23 @@ RECORDS = (
      (0, 0, 47, 15), (0,), ("HANDICAP",)),
     ("無", 0x4E9234, 0x200, [(0, 204, 126, 4, 4)], (1, 2, 29, 30), (2,),
      ("NONE",)),
+    # The handicap ring value cell (172,126) 32x32 = one canvas per committed number,
+    # followed by the 32x16 tail the ring paints right of it: 子 at (204,142) and 置 at
+    # (220,142), stored right-to-left (置 first) like the bar-word strips. 九's own canvas
+    # 0x4EC60C is the board pad's entry, not this cell, so all eight numbers are here.
+    # 置's byte-identical twin 0x4E9534 is the 置き石 pad label's own cell (inside the
+    # painted 0x4E9434+0x180 span above) - objmap on the staged ROM proves the pad reads
+    # that copy, so only 0x4E8104 needs painting.
+    ("二", 0x4E8204, 0x200, [(0, 172, 126, 4, 4)], (1, 9, 29, 30), (3,), ("2",)),
+    ("三", 0x4E8404, 0x200, [(0, 172, 126, 4, 4)], (2, 6, 30, 30), (3,), ("3",)),
+    ("四", 0x4E8604, 0x200, [(0, 172, 126, 4, 4)], (3, 7, 30, 31), (3,), ("4",)),
+    ("五", 0x4E8804, 0x200, [(0, 172, 126, 4, 4)], (1, 6, 31, 31), (3,), ("5",)),
+    ("六", 0x4E8A04, 0x200, [(0, 172, 126, 4, 4)], (2, 4, 29, 30), (3,), ("6",)),
+    ("七", 0x4E8C04, 0x200, [(0, 172, 126, 4, 4)], (2, 5, 30, 30), (3,), ("7",)),
+    ("八", 0x4E8E04, 0x200, [(0, 172, 126, 4, 4)], (2, 5, 30, 30), (3,), ("8",)),
+    ("九", 0x4E9004, 0x200, [(0, 172, 126, 4, 4)], (1, 4, 29, 31), (3,), ("9",)),
+    ("子置", 0x4E8104, 0x100,
+     [(0, 220, 142, 2, 2), (4, 204, 142, 2, 2)], (0, 0, 31, 15), (0,), ("STONES",)),
     ("対局", 0x7EF0A0, 0x100, [(0, 103, 48, 4, 2)], (0, 0, 30, 15), (0,),
      ("GAME",)),
     ("開始", 0x7EF1A0, 0x400, [(0, 87, 64, 8, 4)], (4, 1, 60, 29), (1,),
@@ -190,6 +229,11 @@ RECORDS = (
     ("ニギリ", 0x4ECE9C, 0x100, [(0, 147, 89, 4, 2)], (0, 0, 31, 15), (0,),
      ("NIGIRI",), 3),
     ("無", 0x4ECE1C, 0x80, [(0, 179, 89, 2, 2)], (0, 0, 15, 15), (0,), ("NONE",), 3),
+    # The open komi and handicap choosers share their no-value plate at cell (129,89); the
+    # other eight cells are stones carrying Latin digits already in the ROM, so the English
+    # says NONE like the ring's painted 無. The whole plate is cleared, not just the 無 ink
+    # box: the kanji sits on a stone disc that has no English counterpart.
+    ("無", 0x7F1820, 0x80, [(0, 129, 89, 2, 2)], (0, 0, 15, 15), (0,), ("NONE",), 3),
 )
 
 

@@ -44,6 +44,10 @@ Names are what they do - no pass numbers. Old RE writeups (`docs/re/*.md`,
   per-tile hits - the DMA unit is a whole cell, so per-tile matching scatters the answer and
   whole-cell matching names it (see docs/re/graphics.md, ring pad titles). Use `--rom-pool 0:0`
   (whole ROM): the label banks live outside the usual 0x3C0000-0x520000 pool.
+- `objfind.py` - ROM canvas ranges x many frame dumps -> which frames paint each canvas and where on
+  screen (objmap answers one frame; objfind sweeps 92 dumps in ~2 s). `--dupes` in place of frame dirs
+  prints every byte-identical copy of each canvas in the ROM, flagged when a stage already paints over
+  it (the 置 0x4E8104 / 0x4E9534 class of miss).
 - `vramtilewatch.py` - run a route and report the frames where a ROM block's tiles land in VRAM (default `--sig 0x4FFF04:0x800`, the rank-up banner); the way to find when a scene's art is even loaded
 - `blockmap.py` / `blockcopy.py` - VRAM chunk -> ROM block; copy blocks in a scratch ROM
 - `bmfind.py` - find an uncompressed bitmap of a screenshot box in ROM

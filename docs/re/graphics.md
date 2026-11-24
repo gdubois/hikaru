@@ -1252,3 +1252,142 @@ Notes for the painting slice:
   **byte-identical** second canvas at 0x4E9534, used by the no-handicap label row and already inside
   `gfx.link.handicap`'s painted 0x4E9434+0x180 - the JP bytes at 0x4E8104 are a separate write, so the
   English art has to be dropped at both offsets.
+
+**Painted (pass 45, 2026-11-24): every canvas in the table above carries English.**
+`tools/gfx_matchlabels.py` grew 17 rows, so `patches/gfx_matchlabels.tsv` is 59 label rows + 1
+position row (was 43). Read-backs run against `work/gfx/p45/scratch.gba`, built by pointing
+`gfx_matchlabels.py` at the JP ROM with `--scratch work/gfx/p45/scratch.gba`; nothing under
+`build/` was touched. Wording is rulings 12-18 of
+`docs/decisions.md`; sizes are whatever `block()` picks (biggest whole-number scale that fits).
+- komi digits 三 `0x4E9FF4` / 四 `0x4EA274` / 六 `0x4E9DF4` / 七 `0x4E9AF4`, each `+0x200`:
+  `3.5` `4.5` `6.5` `7.5` inside the kanji's own ink box (31x26 of the 32x32 cell) - 5x7 caps at
+  scale 2 gap 0 = 30x14. Same form as the already-painted 五 -> `5.5` (0x4EA474).
+- komi sign 逆 `0x4E9A74+0x80` -> a minus `-` (ink 10x14 in the 11x16 box the kanji left), so the
+  ring reads `-3.5` / `-6.5` / `-7.5` across sign + digit + the painted `KOMI` column.
+- the no-komi pair: 無 `0x4EA694+0x200` -> `NONE` (5x7 scale 1 = 23x7; scale 2 would be 39 px in a
+  32 px cell) and its 16x32 コミ sibling `0x4EA894+0x100` -> `KOMI` in the 3 px set (15x12), so the
+  pair reads `KOMI NONE` the way the painted handicap label reads `HANDICAP NONE`.
+- handicap digits 二..九 at `0x4E8204 + n*0x200`, eight `+0x200` rows: `2`..`9` at scale 3 = 15x21
+  centred in the 32x32 cell. 五 `0x4E8804` already carried a baked Latin `5`; it is repainted in
+  the same set so all eight match. 一 `0x4E8004` stays Japanese - no pad offers a 1-stone handicap,
+  so it is never DMA'd (pass 43).
+- handicap tail 置+子 `0x4E8104+0x100` -> `STONES` as ONE run (置 first = the right-hand cell at
+  (220,142), then 子 at (204,142); 30x7 caps in the 32x16 band), so the ring reads `9 STONES`.
+- the pads' no-stone tile `0x7F1820+0x80` -> `NONE` (3 px set, 15x12) with the whole 16x16 cleared:
+  the kanji sat on a cyan disc that means "no stone", and half a disc would read as damage. The
+  stone grids 0x7F1100-0x7F1820 stay out of scope (VRAM state, not ROM art).
+- Every span is the *whole* contiguous run from `objmap.py --runs --rom-pool 0:0` (16x16 = 4 tiles =
+  `0x80`, 32x32 = `0x200`), never a shorter sub-box: a half-run paints English over kanji strokes.
+- Read back with the JP palette of a frame that paints the canvas:
+  `tools/gfx_blocksheet.py work/gfx/p45/scratch.gba 0x4E9AF4 0x200 --pal work/gfx/p43/komi/k3_f15540_palette.bin --bank 2`
+  (for the no-stone tile: `--bank 1` and `--pal work/gfx/p43/hcap/h2_f23520_palette.bin`). The
+  tail run decodes scrambled in a plain 4-tiles-per-band sheet (it is stored right-to-left across
+  two cells): the on-screen shot is the check for it.
+- Screens: `tools/mgba_run.py work/gfx/p45/scratch.gba --route tools/routes/match_komimap.txt
+  --frames 24360 --shot 24360`, likewise with `match_hcapmap.txt --frames 23520 --shot 23520`, and
+  the same routes on the JP ROM for contrast; shots in `work/gfx/p45/{en,jp}/`, pairs
+  `hcap_val_cmp*.png`, `komi_pad_cmp*.png`, `plate_cmp.png`.
+- Shared art (`tools/gfx_present.py` over the pass-43 dumps, `tools/objfind.py --dupes` for copies):
+  a komi digit canvas is DMA'd only at its own value's frames, and the negative frames reuse the
+  positive digit - 三 at km3_f21840 alongside 逆 at 0x11000 - so one paint serves `3.5` and `-3.5`;
+  逆 appears at f21840/f23100/f24360 only; the no-komi pair is also resident at every handicap
+  frame (0x11000 / 0x11200), where it reads `NONE` + `KOMI` on the summary row; the tail run is
+  resident at every handicap frame; the no-stone tile is in VRAM at every frame (0x14180) but only
+  drawn under the cursor, where it now reads `NONE`. `0x4E8104+0x80` has exactly one byte-identical
+  copy in the ROM - 0x4E9534, inside the already-painted `HANDICAP` run - so both copies are
+  English; 子, the komi digits and the no-stone tile have no copies.
+- The sweep's dead-twin range `0x4E7E9C+0x1368` claimed this family; `gfx.match.deadtwins` is now
+  `0x4E7E9C+0x268`, because these canvases have no byte copy anywhere in the ROM and painting them
+  demonstrably changes the ring, while 一 (0x4E8004) stays claimed as never-DMA'd.
+
+### Beginner setup page labels (pass 46, 2026-11-24): every drawn cell pinned
+
+The 初心者設定 page (ring node `F(118,132)` = BEGINNER, `a`) was the last member of the ring family
+with unpinned words: pass 42 listed its header and body labels as "unpinned OBJ cells of the same
+frame" and passes 40/43 never covered them. New cold route on the **JP base ROM**,
+`tools/routes/beg_page.txt`, lands on the page and holds it open (the page only stays up while the
+cursor stays on the node, so the route stops there); the frame settles by f~13000. Frames +
+`vramfull`/`oam`/`palette` dumps: `work/gfx/p46/jp/` (f011900, f012100, f012400, f012800, f013100,
+f013400). Same OBJ-only screen family as the ring (pass 40): every word here is an OBJ canvas, so
+there is nothing left on the page that is not pinnable, and the sweep below finds no canvas I could
+not name.
+
+Commands (all on the JP base ROM):
+
+    tools/objmap.py work/gfx/p46/jp/f013400_vram.bin "rom/Hikaru no Go (Japan).gba" \
+        --rom-pool 0:0 --runs              # 32 OBJs: 19 label runs + ring cells + cursor
+    tools/objfind.py "rom/Hikaru no Go (Japan).gba" CANVASES work/gfx/p4*/ work/gfx/p4*/*/
+    tools/objfind.py "rom/Hikaru no Go (Japan).gba" CANVASES --dupes
+    tools/gfx_blocksheet.py "rom/Hikaru no Go (Japan).gba" OFF LEN \
+        --pal work/gfx/p46/jp/f013400_palette.bin --bank 2      # sheets work/gfx/p46/{cells,words}*.png
+
+`objmap --runs` names the source of each cell at one frame; `objfind.py` (new, pass 46) indexes the
+canvases instead of the ROM pool, so the same question over *all* 92 frame dumps already in
+`work/gfx/` runs in ~2 s and prints the screen box each canvas paints - that is the shared-users
+question, and it is byte-exact (whole-OBJ tile sequence equals the canvas bytes), which is what kills
+the 置 0x4E8104 / 0x4E9534 class of miss. `--dupes` prints every byte-identical copy of a canvas and
+marks the ones an English stage already writes over.
+
+| jp | canvas (ROM) | OBJ box (x,y + size) | tiles | text-index row |
+| -- | -- | -- | -- | -- |
+| 初 | `0x4F29EC+0x200` | (0,4) 32x32 | 16 | `gfx.match.begtitle` |
+| 心者 | `0x4F28EC+0x100` | (32,4) 32x16 | 8 | `gfx.match.begtitle` |
+| 設定 (header) | `0x4F27EC+0x100` | (64,4) 32x16 | 8 | `gfx.match.begtitle` |
+| ON | `0x4F26EC+0x100` (+ twin `0x4EAFEC+0x100`) | (32,20) 32x16 | 8 | `gfx.match.begon` (kept-jp) |
+| 目算 | `0x4F1E8C+0x100` | (4,42) 32x16 | 8 | `gfx.match.begmizan` |
+| OFF (big) | `0x4F1F8C+0x400` | (0,58) 64x32 | 32 | `gfx.match.begoff` (kept-jp) |
+| ヒント | `0x4F0C2C+0x400` | (2,94) 32x64 | 32 | `gfx.match.beghint` |
+| 無 | `0x4F122C+0x100` | (27,99) 32x16 | 8 | `gfx.match.beghintnone` |
+| 警告 | `0x4EF3A4+0x400` | (208,72) 32x64 | 32 | `gfx.match.begwarn` |
+| OFF (small) | `0x4EF7A4+0x100` (+ `0x4EAEBC`, `0x4EB2EC`, `0x4F2BEC`, `0x7F0F68`) | (176,100), (70,4), (121,55) 32x16 | 8 | `gfx.match.begwarnoff` (kept-jp) |
+| ノ | `0x4EDFD4+0x100` | (160,2) 16x32 | 8 | `gfx.match.begnormal` |
+| ーマル | `0x4EDBD4+0x400` | (176,2) 64x32 | 32 | `gfx.match.begnormal` |
+| 地合 | `0x4ED17C+0x100` | (160,24) 32x16 | 8 | `gfx.match.begterr` |
+| 表示 | `0x4ED07C+0x100` | (192,24) 32x16 | 8 | `gfx.match.begterr` |
+| 待 | `0x4EFD7C+0x200` | (142,126) 32x32 | 16 | `gfx.match.begundo` |
+| った | `0x4EFC7C+0x100` | (174,142) 32x16 | 8 | `gfx.match.begundo` |
+| 有 | `0x4EFBFC+0x80` (+ copy `0x7F18C8+0x80`) | (210,142) 16x16 | 4 | `gfx.match.begundoyes` |
+| 対局 (green) | `0x4F0444+0x400` | (34,126) 64x32 | 32 | `gfx.match.begheader` |
+| 設定 (green) | `0x4F0344+0x100` | (98,142) 32x16 | 8 | `gfx.match.begheader` |
+
+All pal bank 2, 4bpp chunky, one contiguous DMA block per canvas (`shape/size` pair per GBATEK, as
+pass 43: 16x16 cell = `0x80` = 4 tiles). Neighbouring labels share a block, so the paint slice can
+write one span per group: header + ON `0x4F26EC+0x440`, 目算 + big OFF `0x4F1E8C+0x500`,
+ーマル + ノ `0x4EDBD4+0x500`, 表示 + 地合 `0x4ED07C+0x200`, 警告 + small OFF `0x4EF3A4+0x500`,
+った + 待 `0x4EFC7C+0x300`, green 設定 + green 対局 `0x4F0344+0x500`.
+
+Findings worth keeping:
+
+- `gfx.match.begheader` was recorded (pass 42) as two odd ranges, `0x4F0464+0x1C0` and
+  `0x4F0664+0x1A0`, "not one contiguous run". They are per-tile hits **inside a single cell run**:
+  the green breadcrumb is 設定 `0x4F0344+0x100` (32x16) and 対局 `0x4F0444+0x400` (64x32), i.e. one
+  span `0x4F0344+0x500`. Ranges fixed in the text index.
+- The breadcrumb is **not** the ring-centre title. The cyan 対局設定 in the ring centre is
+  `0x4EC3EC` / `0x4F0864` / `0x4F0964` and already painted (`gfx.match.padtitles`); the green copy at
+  `0x4F0344+0x500` is separate art with the same words, still Japanese. English wording for the two
+  has to agree.
+- 10 of the 19 canvases are beginner-page-only: they show up in exactly the 12 beginner dumps
+  (`p41/ap/f022200`, `p41/jpad/f019000`, `p41/jpsp/f019100`+`f019300`, `p41/jpt2/f022200`,
+  `p42/en-titles/f022200`, `p46/jp/*`) and nowhere else. `p42/en-titles` is an **English-build**
+  frame, so those canvases are proof that none of this art is painted yet.
+- The small `OFF` is the page's only genuinely shared word: 5 byte-identical ROM copies
+  (`0x4EF7A4`, `0x4EAEBC`, `0x4EB2EC`, `0x4F2BEC`, `0x7F0F68` - the last inside the padstone table at
+  `0x7EF000`-`0x7F1900`) and three live boxes: (176,100) the 警告 row and (121,55) beginner-only,
+  (70,4) the ring/pad OFF value on **78** frames across `p41/{ap,ding,ent,jfx,jp,jpad,jpsp,jpt,jpt2,
+  jring,jt,kp,snap,tp,tp2}` *and* the `p42/en-*` built-ROM shots. Restyling OFF means restyling it on
+  every match-setup screen.
+- `ON` has a byte-identical twin at `0x4EAFEC`, and `有` has one at `0x7F18C8` inside the padstone
+  table. Both twins sit flush against already-painted spans (`0x4EAFEC+0x100` ends where
+  `gfx.link.setting`'s `0x4EB0EC+0x100` starts; `0x4EB2EC`, an OFF copy, starts where
+  `gfx.link.setup`'s `0x4EB1EC+0x100` ends), so an English canvas there must stay inside its cell.
+  objfind matches by bytes, so a frame that DMA'd the copy instead of the original is
+  indistinguishable - paint both copies (the 置 rule), and `--dupes` keeps them honest.
+- Nothing on the page is left unexplained: two OBJs on the settled frame paint nothing at all
+  (obj#2 (208,34) 32x32 and obj#12 (59,99) 16x16 are all-blank tiles with no ROM match). The 無
+  tiles reoccur at `0x4EFF7C` - a glyph fragment of the neighbouring 待/った block, decoded
+  `work/gfx/p46/q_eff7c.png`, and no OBJ in any dumped frame points at a block there. The apparent
+  `OFF` tile reuse at `0x4EAEDC`-`0x4EAF7C` is just sliding windows inside its own copy at
+  `0x4EAEBC`, not extra art.
+- Text index: 12 new rows `gfx.match.beg{title,on,mizan,off,hint,hintnone,warn,warnoff,normal,terr,
+  undo,undoyes}` + the corrected `begheader`; `open` for the 10 kanji labels, `kept-jp` for the three
+  Latin ON/OFF families (`tools/textindex.py --check` clean).

@@ -1,0 +1,50 @@
+# beg_page: the 初心者設定 (BEGINNER SETUP) page, opened from the 対局設定 ring and left up.
+# Journey prefix lines 8-48 of tools/routes/match_setuppad.txt copied verbatim: title ->
+# name entry -> salon -> ring with the cursor on B(118,24) = GAME START; `down` -> F(118,132)
+# = BEGINNER, `a` opens the page. A lands at f12220; the page is settled (fades done) by
+# ~f13000 (tools/routetl.py tools/routes/beg_page.txt).
+# Labels on this page are OBJ tile canvases - docs/re/graphics.md, "Beginner setup page labels
+# (pass 46)"; snapshots work/gfx/p46/jp/.
+900 -
+20 a
+3600 -
+20 start
+300 -
+20 a
+300 -
+20 a
+900 -
+120 down
+60 -
+200 right
+60 -
+20 a
+150 -
+20 up
+150 -
+20 up
+150 -
+20 up
+150 -
+20 right
+150 -
+20 right
+150 -
+20 a
+800 -
+20 a
+600 -
+20 a
+600 -
+20 a
+600 -
+20 a
+600 -
+20 a
+100 -
+# ring, cursor on B(118,24)
+400 -
+20 down
+400 -
+20 a
+1600 -

@@ -63,10 +63,12 @@ Binding for every translator and reviewer. Agents propose additions in reports; 
 | 演出 | FX | 32 px | match-setup ON/OFF toggle for presentation effects (0x4EAABC) - no v0.3 wording for it; one cell, the 30 px box cannot hold "EFFECTS" (41 px) | "EFFECTS", "EF-FECT", "SOUND" |
 | 九路盤 | 9X9 / BOARD | 64 px | match-setup board size, two OBJ cells: the value 九 (0x4E6A74) then the fixed 路/盤 column (0x4E6634); v0.3 `9x9`, `board` | "9x9 BOARD" in one run |
 | 黒番 | BLACK | 32 px | match-setup label by the stone ring (0x4E729C); v0.3 `Black` | "BLACK'S TURN" |
-| 五目半 | 5.5 / KOMI | 32 px | match-setup komi - the big 五 is the digit five, so "5.5" (0x4EA474); the 16 px 目半 column takes "KOMI" in the 3 px set (0x4E9CF4); v0.3 `komi` | "5.5 KOMI" in 5x7 caps (27 px, will not fit), "POINTS" |
+| 五目半 | 5.5 / KOMI | 32 px | match-setup komi - the big 五 is the digit five, so "5.5" (0x4EA474); the 16 px 目半 column takes "KOMI" in the 3 px set (0x4E9CF4); the other digits of the ring family read the same way - 3.5 / 4.5 / 6.5 / 7.5 (0x4E9FF4 / 0x4EA274 / 0x4E9DF4 / 0x4E9AF4) - and a negative komi is spelled by the 逆 cell next to it, see below; v0.3 `komi` | "5.5 KOMI" in 5x7 caps (27 px, will not fit), "POINTS" |
 | 初心者設定 | BEGINNER / SETUP | 96 px | match-setup bottom row: BEGINNER is one run across 初心+心者 (0x4E96DC +0x300), SETUP its own cell (0x4E95DC); v0.3 `beginner` | "BEGIN/NER", "NEW USER", "BEG." |
 | 置き石 | HANDICAP | 48 px | match-setup bottom row, handicap stones (0x4E9434 +0x180, one run stored right-to-left); v0.3 `handicap` | "STONE PLACEMENT" |
-| 無 | NONE | 32 px | match-setup value cell, no handicap (0x4E9234); v0.3 `None` | "NIL", "0" |
+| 無 | NONE | 32 px | match-setup value cell, no handicap (0x4E9234); also the no-komi value cell 0x4EA694, where the pair with the コミ column reads "KOMI NONE", and the pads' no-stone tile 0x7F1820, where the kanji's stone disc is cleared away; v0.3 `None` | "NIL", "0" |
+| 逆 | - (minus) | 16 px | komi sign cell 0x4E9A74: the ring reads "-3.5" / "-6.5" / "-7.5" across sign + digit + the KOMI column | "REV", "REVERSE", "NEG" |
+| 子 (handicap tail) | STONES | 32 px | the ring's handicap tail: 置+子 painted as one run 0x4E8104+0x100 so the value reads "9 STONES"; the bottom-row word 置き石 is HANDICAP above | "STONE", "HCP" |
 | 対局 | GAME | 32 px | match-setup button, starts the match (0x7EF0A0); v0.3 `game` | "MATCH", "PLAY" |
 | 開始 | START | 64 px | match-setup button under 対局 (0x7EF1A0) | "BEGIN" |
 | 通信設定 | LINK / SETUP | 64 px | link-cable menu title, two 32 px cells (0x4F31BC, 0x4F30BC) - v0.3 has no wording for the menu | "MULTIPLAYER" (77 px), "COMM." |

@@ -34,7 +34,7 @@ def nibbles(span_bytes, rec):
 def test_matchlabel_rows_match_the_painter():
     rows = [r.rstrip("\n").split("\t") for r in open(TSV, encoding="utf-8")
             if r.strip() and not r.startswith("#")]
-    assert len(rows) == len(RECORDS) + len(POSITIONS) == 43
+    assert len(rows) == len(RECORDS) + len(POSITIONS) == 60
     spans = []
     for k, (off, old, new) in enumerate(rows[:len(RECORDS)]):
         rec = RECORDS[k]
@@ -57,7 +57,9 @@ def test_matchlabel_rows_match_the_painter():
         ebox = {(x, y) for x in range(ex0, ex1 + 1) for y in range(ey0, ey1 + 1)}
         assert ebox <= {(x, y) for x in range(cw) for y in range(ch)}, \
             "row %r writes English off its canvas" % rec[0]
-        assert "-" not in "".join(rec[6]), "row %r hyphen-splits a word" % rec[0]
+        # a lone "-" is a minus value sign (komi -3.5), not a word split across lines
+        assert not any(ln.endswith("-") and len(ln) > 1 for ln in rec[6]), \
+            "row %r hyphen-splits a word" % rec[0]
         assert sum(1 for v in jp.values() if v), "row %d has no Japanese to erase" % k
         assert sum(1 for (x, y), v in jp.items() if v and (x, y) in box) > 40, \
             "row %r: the ink box misses the Japanese" % rec[0]
