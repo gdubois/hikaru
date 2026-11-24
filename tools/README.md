@@ -18,6 +18,7 @@ Names are what they do - no pass numbers. Old RE writeups (`docs/re/*.md`,
 - `mgba_state.py` - save/load a savestate; `mgba_warp.py` - shoot frames from a savestate (not a proof: confirm edits with a cold route)
   - `ss_png2raw.py` - unwrap a GUI quick save from mGBA >= 0.11 (a PNG with the state zlib'd in a `gbAs` chunk) into the raw stream the bindings load; the states `mgba_state.py` writes are already raw
   - `ss_obj.py` - warp a savestate (GUI PNG states accepted) and print `objmap.py --runs` for that frame: the ROM run behind each OBJ on a screen no key route reaches; `--box` filters
+- `mgba_sav.py` - patch a raw SRAM save (`--set ADDR:VAL [-w 1|2|4] --out`) so a cold run starts from chosen stats; the known field map for this ROM is in its docstring. Gated by `tests/test_mgba_sav.py`
 - `mgba_sweep.py` - zero ROM windows, one cold boot each, print what changed on screen (bbox)
 - `sentinel.py` - paint nibble sentinels into many ROM windows per boot; names the exact screen box each window paints
 - `tilecells.py` - one window filled per boot: every 8x8 screen cell that tile feeds (sentinel drops cells whose colour is shared by several palette indices)
@@ -50,7 +51,7 @@ Names are what they do - no pass numbers. Old RE writeups (`docs/re/*.md`,
   screen (objmap answers one frame; objfind sweeps 92 dumps in ~2 s). `--dupes` in place of frame dirs
   prints every byte-identical copy of each canvas in the ROM, flagged when a stage already paints over
   it (the 置 0x4E8104 / 0x4E9534 class of miss).
-- `vramtilewatch.py` - run a route and report the frames where a ROM block's tiles land in VRAM (default `--sig 0x4FFF04:0x800`, the rank-up banner); the way to find when a scene's art is even loaded
+- `vramtilewatch.py` - run a route and report the frames where a ROM block's tiles land in VRAM (default `--sig 0x4FFF04:0x800`, the rank-up banner); the way to find when a scene's art is even loaded. `--sav FILE` boots with patched SRAM (pair it with `mgba_sav.py`)
 - `blockmap.py` / `blockcopy.py` - VRAM chunk -> ROM block; copy blocks in a scratch ROM
 - `bmfind.py` - find an uncompressed bitmap of a screenshot box in ROM
 - `tilefind.py` - byte-search tile patterns in ROM/LZ blocks
