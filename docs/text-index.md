@@ -7,7 +7,7 @@ Every piece of text in the patch in one place. Source of truth: `docs/text-index
 
 ID | SCREEN | KIND | ENCODING | JP | EN | PALETTE | BOX | STAGE | RANGES | STATUS
 --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
-gfx.archive.records | archive panel | BG tile art | 4bpp run, 32x16 label | 対局記録 | RECORDS | OBJ bank: 7/6 white, 4 grey | archive title slot | patches/gfx_labels.tsv | 0x4FEC74+0x200 | painted
+gfx.archive.records | archive panel | OBJ tile art | 4bpp run, 32x16 label | 対局記録 | RECORDS | panel OBJ bank: no index value paints dark (pass 33, 16/16 flat-tile probes); index 0 = JP white keyline | archive title slot | patches/gfx_labels.tsv | 0x4FEC74+0x200 | painted
 gfx.archive.buttons | archive panel | BG tile art | 4bpp runs, 32x16 labels | 個別データ / 棋譜 / 終了 | DETAILS / GAMES / END | OBJ bank: 7/6 white | archive button row | patches/gfx_labels.tsv | 0x4FF6B4+0x200,0x4FF8CC+0x100,0x4FF9E4+0x100 | painted
 gfx.options.labels | options screen | BG tile art | 4bpp, 119 BG cells | 名前変更 / バックアップ初期化 / 終了 | RENAME / ERASE DATA / END | 1,2,3 outline; 4,5 AA; 6,7 body | 0x3C2044-0x3C2F84 | patches/gfx_labels.tsv | 0x3C2064+0xF40 | painted
 gfx.namebuttons | name-entry screen | OBJ labels | 4bpp 8x8 tiles | 平仮名 / 片仮名 / 英数字 / 決定 | HIRA KANA / KATA KANA / A-Z 0-9 / OK | body 7, bg 0 | (114,144)-(235,156) | patches/gfx_namebuttons.tsv | * | painted
