@@ -18,13 +18,19 @@
 #   - a counted draw (2-move double pass, tools/routes/neg_komi.txt recipe) prints SCORE:760;
 #     the only u16 that changes 0 -> 760 in EWRAM is 0x0200003E (display scratch: poking 30000
 #     into it at f300/f15000/f24200 never moves the on-screen number - the engine recomputes it);
-#   - 760 appears nowhere in the 32 KB SRAM save, and a 2nd win changes only a checksum byte
-#     (0x00105) and a flag (0x00288) - these scripted resignation wins never feed a win/rank
-#     counter, so the rank-up transition is never queued.
-# A save warp must set the rank/points field, which is not identifiable until a *recorded* win
-# (answer Yes to "Record this game?", then leave the kifu card with 終了) is banked: pressing A
-# on 終了 at f31600/f32500 (hand on the button, DOWN,DOWN from the kifu NEXT arrow) never closed
-# the card, so the chain-to-a-second-match path is still unmapped.
+#   - CORRECTION (pass 50): the scripted resignation win DOES bank. Run the same body to
+#     f43000+ and dump SRAM (`--ramdump 43000:sram=OUT`): `0x00121` u16 goes 0 -> 0x4D (77
+#     rank points) with no button press at all, the checksum `0x00105` goes 0xD6 -> 0x83 and
+#     the "played" flag `0x00288` -> 1; pressing A on 棋譜保存 adds `0x0012C` = 0x78 and the
+#     kifu body at `0x01600` (the card then shows `Game 1`). The earlier pass diffed a save
+#     written back before the end-of-game write, so it saw only the two housekeeping bytes.
+#   - 終了 on the kifu card is inert (hand moved onto it with DOWN at f36270, A at f36890 ->
+#     still the card at f37190, and nothing through f41090), so a second match in one session
+#     is unreachable by keys - but the stats are already in SRAM, so chaining is `--sav` work.
+# What is still missing: the rank-points -> star ladder (where a transition fires), whether the
+# 0x00105 checksum is validated on load, and a save-present route: loading ANY save shifts the
+# title-screen key timing, so this route desyncs (48000 frames with `0x121` seeded to 300
+# recorded nothing). Seed with `tools/mgba_sav.py base.bin --set 0x121:VAL --out seed.sav`.
 # mgba_run.py now carries --sav FILE (SRAM persistence across cold runs), --poke, --findram and
 # --ramdump, which is what this pass used to rule the above out.
 20 a

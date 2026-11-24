@@ -457,6 +457,19 @@ went up") **baked into the art**, split across the two objects, plus three small
 Retraction (pass 41): this section used to say "no kana, so they need no lettering". Wrong -
 rendering the block chunky with `--tw 8 --th 8` (`work/qa/rk_A_z4.png`, 4x) shows `った` and more
 kana inside the bubble. The sentence is tile art and is in scope.
+
+Where the unseen-scene wall actually is (pass 50, measured with `tools/mgba_run.py
+--ramdump FRAME:sram=OUT` on `tools/routes/win9_record.txt`, a resignation win banked in a
+scratch copy of the build): SRAM **`0x00121`** (u16) is the rank-points field - 0 on a fresh
+save, `0x4D` (77) after one 9x9 resignation win, written at game end *without* touching the
+kifu card; `0x0012C` (`0x78`) and the kifu body at `0x01600` appear only when 棋譜保存 is
+pressed; `0x00105` is the stats-block checksum (0xD6 fresh -> 0x83), `0x00284` a profile
+checksum, `0x00288` an "a game has been played" flag. The card's 終了 is inert for A/B/START/
+d-pad (f35350-f41090 probes), so no second match is reachable by keys, but chaining wins is a
+`--sav` job. Still unmapped: the points -> star ladder (which decides when the banner fires),
+whether `0x00105` is validated on load, and a save-present key route - any `--sav` load shifts
+the title-screen timing, so `rankup.txt` desyncs (a run seeded to 300 points recorded nothing).
+
 The pass-8 plan (`tools/p8_rankup.py`, since renamed `tools/gfx_rankup.py`) was never staged: its
 renders `work/qa/rk_{left,right}_en.png` shipped nothing. A copy of its lettering *was* shipped, as
 two rows in `patches/gfx_labels.tsv` - pass 44 removed them, they mangled the outline and read

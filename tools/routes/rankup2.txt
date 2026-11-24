@@ -1,0 +1,289 @@
+# rankup2: cold-boot chain of FIVE ranked 9x9 games vs 藤崎あかり (Fujisaki Akari),
+# each ended by DOUBLE PASS with komi = 逆7 (so the count is a Black win) and BANKED
+# ("Record this game?" -> Yes), to cross the rank threshold that fires the rank-up
+# event banner (gfx.rankup.left 0x4FFF04 / gfx.rankup.right 0x4FFB04).
+#
+# Why the pass-40 rankup.txt route never saw it: a *draw* scores +760 but a loss
+# scores -1365, so SCORE is rank points; and nothing was ever banked, because the
+# post-game dialogs were never answered. Measured post-game flow
+# (work/gfx/p50/routes/{flow_after_yes,salon_flow,next_game,salon_walk,kifu_probe}.txt
+# + dense shots):
+#   終局 confirm -> score panel ("Game N / moves / komi / result / SCORE:n") *with* the
+#   "Record this game? Yes No" dialog already up -> one A dismisses the score panel, the
+#   next A answers the prompt -> the go-salon reception ("Who do you want to play next?
+#   ✜select Ⓐconfirm", opponent panel 0W0L1D + rank bar). d-pad keys do nothing on the
+#   prompt. From the salon, A presses on a ~600-frame cadence walk the chain:
+#   A -> opponent panel, A -> "<name>-chan?" Yes/No, A -> "Well then, do your best.",
+#   A -> the 対局設定 ring (cursor already on GAME START, settings kept), A -> live board.
+#   A press landing ~900 frames after the salon instead opens the 棋譜 kifu browser
+#   (棋譜保存 / 終了), which NO key closes (A/B/START/d-pad all fail) - keep the cadence.
+#
+# Komi: the ring's KOMI pad is a 3x3 stone grid holding -7 -6 -3 / 3 4 5 / 6 7 無 with
+# the cursor on the committed 5; a d-pad step moves the selector, A commits (and closes),
+# so the pass-43 KomiMap ladder (pass-43 match_komimap.txt, copied verbatim below) walks
+# 5 -> 4 -> 3 -> 6 -> 7 -> 無 -> 5 -> -3 -> -6 -> -7 and commits -7. komi 無 (the failure
+# mode of pass 40's shortcut) counts as 0.5 and hands the game to White (-1365 points).
+# The komi carries into every chained game, so games 2+ need no ring work.
+#
+# Detection (cold boot, no save, no state):
+#   LD_PRELOAD=tools/mgba-build/mgba-shim.so python3 tools/vramtilewatch.py \
+#     "build/Hikaru no Go (English).gba" --route tools/routes/rankup2.txt --frames 101000 \
+#     --sig 0x4FFF04:0x800 --tiles 4
+
+# --- title -> bedroom -> go salon -> send-off dialogs -> 対局設定 ring -----------
+900 -
+20 a
+3600 -
+20 start
+300 -
+20 a
+300 -
+20 a
+900 -
+120 down
+60 -
+200 right
+60 -
+20 a
+150 -
+20 up
+150 -
+20 up
+150 -
+20 up
+150 -
+20 right
+150 -
+20 right
+150 -
+20 a
+800 -
+20 a
+600 -
+20 a
+600 -
+20 a
+600 -
+20 a
+600 -
+20 a
+100 -
+400 -
+# --- ring: GAME START -> BEGINNER -> KOMI node; KomiMap ladder to komi -7 ------
+20 down
+400 -
+20 left
+400 -
+20 a
+400 -
+20 a
+400 -
+20 a
+400 -
+20 left
+400 -
+20 a
+400 -
+20 a
+400 -
+20 left
+400 -
+20 a
+400 -
+20 a
+400 -
+20 down
+400 -
+20 a
+400 -
+20 a
+400 -
+20 right
+400 -
+20 a
+400 -
+20 a
+400 -
+20 right
+400 -
+20 a
+400 -
+20 a
+400 -
+20 up
+400 -
+20 a
+400 -
+20 a
+400 -
+20 up
+400 -
+20 a
+400 -
+20 a
+400 -
+20 left
+400 -
+20 a
+400 -
+20 a
+400 -
+20 left
+400 -
+20 a
+400 -
+# --- ring: KOMI -> BEGINNER -> GAME START, start game 1 ------------------------
+20 right
+400 -
+20 up
+400 -
+20 a
+1500 -
+# --- game 1: intro speech lines, in-match bar -> PASS, opponent passes ---------
+20 a
+600 -
+20 a
+600 -
+20 a
+600 -
+20 a
+600 -
+20 a
+600 -
+20 a
+600 -
+20 select
+900 -
+20 a
+2500 -
+# --- game 1: 終局 confirm, score panel, "Record this game?" -> Yes -------------
+20 a
+2500 -
+20 a
+1200 -
+20 a
+320 -
+# --- game 2: salon chain -> ring START -> intro lines -> PASS -> bank ----------
+20 a
+600 -
+20 a
+600 -
+20 a
+600 -
+20 a
+600 -
+20 a
+1500 -
+20 a
+620 -
+20 a
+620 -
+20 a
+620 -
+20 a
+620 -
+20 a
+620 -
+20 select
+900 -
+20 a
+2500 -
+20 a
+2500 -
+20 a
+1200 -
+20 a
+320 -
+# --- game 3 --------------------------------------------------------------------
+20 a
+600 -
+20 a
+600 -
+20 a
+600 -
+20 a
+600 -
+20 a
+1500 -
+20 a
+620 -
+20 a
+620 -
+20 a
+620 -
+20 a
+620 -
+20 a
+620 -
+20 select
+900 -
+20 a
+2500 -
+20 a
+2500 -
+20 a
+1200 -
+20 a
+320 -
+# --- game 4 --------------------------------------------------------------------
+20 a
+600 -
+20 a
+600 -
+20 a
+600 -
+20 a
+600 -
+20 a
+1500 -
+20 a
+620 -
+20 a
+620 -
+20 a
+620 -
+20 a
+620 -
+20 a
+620 -
+20 select
+900 -
+20 a
+2500 -
+20 a
+2500 -
+20 a
+1200 -
+20 a
+320 -
+# --- game 5 --------------------------------------------------------------------
+20 a
+600 -
+20 a
+600 -
+20 a
+600 -
+20 a
+600 -
+20 a
+1500 -
+20 a
+620 -
+20 a
+620 -
+20 a
+620 -
+20 a
+620 -
+20 a
+620 -
+20 select
+900 -
+20 a
+2500 -
+20 a
+2500 -
+20 a
+1200 -
+20 a
+1200 -

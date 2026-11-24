@@ -38,6 +38,8 @@ def main():
     ap.add_argument("--tiles", type=int, default=3, help="distinctive tiles to search")
     ap.add_argument("--shot", default="", help="comma list of extra frames to shoot")
     ap.add_argument("--shot-out", default="work/qa/mgba")
+    ap.add_argument("--sav", help="SRAM save file to load before the run "
+                    "(seed stats with tools/mgba_sav.py)")
     a = ap.parse_args()
 
     rom = open(a.rom, "rb").read()
@@ -54,6 +56,12 @@ def main():
 
     core = mgba.core.load_path(a.rom)
     core.reset()
+    if a.sav:
+        sram = core.memory.sram
+        data = open(a.sav, "rb").read()
+        for i, b in enumerate(data):
+            sram.u8[i] = b
+        print("loaded %s into SRAM (%d bytes)" % (a.sav, len(data)), flush=True)
     fb = mgba.image.Image(*core.desired_video_dimensions())
     core.set_video_buffer(fb)
     core.reset()
