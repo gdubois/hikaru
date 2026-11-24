@@ -1,0 +1,58 @@
+# match_color: cold route that commits 白番 (WHITE) on the 対局設定 ring, to prove the
+# 0x4E769C plate canvas paints. Prefix = tools/routes/match_start.txt lines 11-47 verbatim
+# (title -> name entry -> salon -> "Akari-chan?" Yes -> her send-off -> lands on the ring,
+# cursor starts on the top node B(118,24) = GAME START). Node map from that route's header:
+# B-right->C(156,44), C-right->D(172,80) = 手番選択 / COLOR, D-down->E(154,114) = HANDICAP.
+# So right,right walks the cursor onto the colour node; A opens its pad, DOWN steps
+# 黒番 -> 白番, A commits and the top-right plate cell (192,62) reloads from the sibling
+# canvas 0x4E769C (gfx.link.white). Shot frames come from the tail below.
+900 -
+20 a
+3600 -
+20 start
+300 -
+20 a
+300 -
+20 a
+900 -
+120 down
+60 -
+200 right
+60 -
+20 a
+150 -
+20 up
+150 -
+20 up
+150 -
+20 up
+150 -
+20 right
+150 -
+20 right
+150 -
+20 a
+800 -
+20 a
+600 -
+20 a
+600 -
+20 a
+600 -
+20 a
+600 -
+20 a
+100 -
+# ring reached, cursor on B; walk onto the colour node D
+400 -
+20 right
+400 -
+20 right
+400 -
+20 a
+600 -
+20 down
+600 -
+20 a
+1000 -
+600 -

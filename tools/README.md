@@ -20,6 +20,12 @@ Names are what they do - no pass numbers. Old RE writeups (`docs/re/*.md`,
 - `tilecells.py` - one window filled per boot: every 8x8 screen cell that tile feeds (sentinel drops cells whose colour is shared by several palette indices)
 - `mesen_qa.py` - Mesen renderer/probe (VRAM/palette reads that mGBA's mid-frame PPU state can't give)
 - `routes/*.txt` - key scripts that reach each screen; frame numbers in the comments
+- `ramgrab.py` - RAM (wram/iwram) dumps plus shots at several frames of one cold run
+- `routetl.py` - a route file as a frame timeline (`f<frame> <keys>`), with `--tail`
+
+## Reading screen state while authoring a route
+- `dotfind.py` - the yellow ring cursor on a setup screen: shot -> ball centres; anchor the cursor after every nav key, never assume it
+- `boardcells.py` - match shot -> board grid, cyan cursor cell and stone cells (a speech bubble over the board makes it report a partial grid - read the crop)
 
 ## Finding where art lives
 - `hunt.py` - bisect ROM windows by mutation to find what paints a screen box
@@ -32,6 +38,7 @@ Names are what they do - no pass numbers. Old RE writeups (`docs/re/*.md`,
 - `ppu_regs.py` - DISPCNT/BGCNT/scroll/mosaic snapshot at a route frame, GBATEK bit maps. End-of-frame values, and the `io.u16` and bus-address views can disagree by a bit, so a snapshot cannot attribute art - use `regscan.py`.
 - `regscan.py` - kill one display register for one frame, or clear one DISPCNT enable bit (`DISPCNT!BG0` rows): the box of pixels that moves says which layer owns that art (f9500: BG0 = archive plate, OBJ = its labels, BG1-3 nothing).
 - `objmap.py` - decode the OBJ layer of a dumped frame (boxes, VRAM windows, ROM offsets)
+- `vramtilewatch.py` - run a route and report the frames where a ROM block's tiles land in VRAM (default `--sig 0x4FFF04:0x800`, the rank-up banner); the way to find when a scene's art is even loaded
 - `blockmap.py` / `blockcopy.py` - VRAM chunk -> ROM block; copy blocks in a scratch ROM
 - `bmfind.py` - find an uncompressed bitmap of a screenshot box in ROM
 - `tilefind.py` - byte-search tile patterns in ROM/LZ blocks

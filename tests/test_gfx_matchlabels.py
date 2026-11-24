@@ -34,7 +34,7 @@ def nibbles(span_bytes, rec):
 def test_matchlabel_rows_match_the_painter():
     rows = [r.rstrip("\n").split("\t") for r in open(TSV, encoding="utf-8")
             if r.strip() and not r.startswith("#")]
-    assert len(rows) == len(RECORDS) + len(POSITIONS) == 21
+    assert len(rows) == len(RECORDS) + len(POSITIONS) == 22
     spans = []
     for k, (off, old, new) in enumerate(rows[:len(RECORDS)]):
         rec = RECORDS[k]
@@ -85,6 +85,14 @@ def test_label_moves_land_on_a_real_cell_and_stay_on_screen():
         assert new == struct.pack("<HH", *en).hex(), "%s: not the patched xy" % label
         w, h = origins[jp]
         assert en[0] + 8 * w <= 240 and en[1] + 8 * h <= 160, "%s: moved off-screen" % label
+
+
+def test_colour_plate_paints_both_siblings():
+    """the 手番 plate cell (192,62) DMAs one of two sibling canvases; both must paint."""
+    colour = [r for r in RECORDS if r[6] in (("BLACK",), ("WHITE",))]
+    assert [(r[0], r[1], r[4]) for r in colour] == [
+        ("黒番", 0x4E729C, (2, 2, 30, 62)), ("白番", 0x4E769C, (2, 2, 30, 62))]
+    assert all(r[3] == [(0, 192, 62, 4, 8)] for r in colour), "colour cell moved"
 
 
 def test_short_words_are_blown_up():

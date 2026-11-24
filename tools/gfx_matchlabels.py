@@ -104,6 +104,11 @@ RECORDS = (
      ("BOARD",)),
     ("黒番", 0x4E729C, 0x400, [(0, 192, 62, 4, 8)], (2, 2, 30, 62), (2, 34),
      ("BLACK",)),
+    # The 手番 (colour) submenu commits either 黒番 (above) or 白番: the same 64x32
+    # plate cell (192,62) then DMAs the sibling canvas 0x4E769C (the chain on
+    # tools/routes/match_values.txt at color_conf f25880 lists 0x4E769C..0x4E7A7C).
+    ("白番", 0x4E769C, 0x400, [(0, 192, 62, 4, 8)], (2, 2, 30, 62), (2, 34),
+     ("WHITE",)),
     ("五", 0x4EA474, 0x200, [(0, 24, 92, 4, 4)], (1, 3, 31, 28), (3,),
      ("5.5",)),
     ("目半", 0x4E9CF4, 0x100, [(0, 56, 108, 2, 4)], (0, 0, 15, 31), (0, 16),

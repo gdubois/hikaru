@@ -766,6 +766,38 @@ That rules out `9X9` / `13X13` / `19X19` - the 9x9 and 19x19 plates would end in
 `9` / `13` / `19` over `BOARD`. The English boxes hug the shared cell boundary - tens (15,0,29,31),
 units (0,0,14,31) - so the pair sits 3 px apart instead of one digit per half-cell.
 
+### Match-setup value plates: the 手番 colour cell (pass 40, 2026-11-24)
+
+The 手番選択 (COLOR) node at (172,80) - reached cold with `tools/routes/match_color.txt`
+(prefix of `match_start.txt`, then `right right` from the top node, `A` opens the pad,
+`DOWN` steps it, `A` commits) - drives one 64x32 OBJ cell, (192,62), OBJ tile base 0x140.
+It DMAs one of two sibling canvases that are byte-parallel records of the same size:
+
+| colour committed | canvas DMA | index row |
+|------------------|-----------|-----------|
+| 黒番 (default) | 0x4E729C+0x400 | gfx.link.black -> `BLACK` |
+| 白番 | 0x4E769C+0x400 | gfx.link.white -> `WHITE` |
+
+`tools/gfx_matchlabels.py --boxes` decodes both JP canvases to the same ink box (2,2,30,62),
+so `白番` is a straight mirror of the `黒番` record. Proof frames: f11800 (ring, plate reads
+`BLACK`), f12220/f12840 (colour pad open: 黒番 / 白番 / ニギリ), f15060 after `DOWN`+`A`
+(plate reads `WHITE`) - `work/gfx/p40/color/{tour,plate2}.png`.
+
+What the pad itself draws is **runtime text, not tile art**: the node title 手番選択 and the
+three entries appear as engine text over the lattice (same case as 盤面選択 above, see the
+`match_setup.txt` header), so nothing there is paintable in this stage.
+
+**Komi values other than 5.5 - measured, not painted.** Commit ladders on
+`tools/routes/match_commits.txt` (`work/gfx/p40/cmt*`, chained with `work/gfx/p40/chain.py`)
+reload the komi plate cells - 16x8 minus at (8,106), 32x8 digit at (24,92), 32x32 目半 at
+(56,108) - from other blocks of the 0x4E9A74-0x4EA674 family: blank + 0x4E9B14/0x4E9B34,
+0x4E9E14/0x4E9E34, 0x4EA014/0x4EA034/0x4EA054, 0x4EA494 (the painted 五 canvas), with
+0x4E9A74/0x4E9A94 lighting the minus cell for the negative values. `work/gfx/p40/canvas.py`
+decodes them as 32x16 kanji on a non-uniform stride. Which block belongs to which value is
+not pinned (the digit cell is 32x8 while its canvases are 32x16, and a wrong guess paints a
+wrong number into a shipped plate), so `gfx.match.komi` stays `open` with only 五 / 目半
+painted.
+
 ## Link-cable dialog message box (pass 32, 2026-11-24)
 
 `tools/routes/multiplayer.txt` f7970: the "no cable" system message - three lines of kana
