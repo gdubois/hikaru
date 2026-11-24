@@ -788,3 +788,30 @@
 - Next: `gfx.linkname.plate` (kana name plate - codec unresolved, see
   docs/re/multiplayer.md §Repaintability), the rank-up banner (unrouted, issue #1), and
   the unreached `gfx.match.sizes` / `gfx.match.komi` labels.
+
+## Pass 33 (2026-11-24): archive title contrast — wall, and the register reads are junk
+- `gfx.archive.records` (対局記録 -> RECORDS at 0x4FED74 + 0x4FEC74) is shipped but washed:
+  light ink on a light plate. Eleven probe ROMs (`work/gfx/p33/`) tried to darken it by
+  repainting those two runs; the answer is no (details and evidence in
+  `docs/re/graphics.md` §Archive title contrast: WALL):
+  - the runs *are* the displayed art (flat fill blanks the left two kanji; the tiles appear
+    verbatim in the f9500 OBJ VRAM at 0x10500/0x10400 and nowhere else);
+  - filling every tile with each of the 16 index values in turn paints the panel plate
+    colour in all 16 shots — no index gives dark ink, so a darker ink index is not a lever;
+  - index 0 is the JP white keyline (erasing it eats the outline, strokes survive), i.e.
+    transparent over a light backdrop, not black.
+- Dark ink needs the panel's OBJ palette-bank (and possibly blend) path — phase-sized RE,
+  not a repaint parameter. Shipped rows stay; the row's note in `docs/text-index.tsv`
+  records the wall.
+- **Register reads cannot be trusted**: `core.memory.io.u16` (used by `mgba_run.py --probe`,
+  `ppu_regs.py`, and fed to `bgmap.py`) is byte-offset indexed only for KEYINPUT — proved by
+  holding A (`io[0x130]` 0x3FF -> 0x3FE). DISPCNT reads 0x1140 at f9500 *and* title f1200 and
+  decodes to forced-blank with every layer off, the BGCNT columns come back 1C83/1D80/1E80/
+  1F80, and all eight scroll columns plus WIN0H/V, WININ, MOSAIC read 0x30B8. Three BG-map
+  decodes this pass were driven by that and failed; none of pass 33's conclusions rest on it.
+  `tools/ppu_regs.py` fixed: bogus `alt` column removed, BG2-16bpp bit and the DISPCNT bit
+  map corrected. Register truth needs Mesen's core state or a write hook.
+- `check.py`: 72 passed, 1 skipped (docs + tool fixes only; ROM byte-identical, so no
+  re-smoke needed).
+- Next: unchanged — `gfx.linkname.plate` kana plate (codec unresolved), the rank-up banner
+  (unrouted, issue #1), unreached `gfx.match.sizes` / `gfx.match.komi` labels.

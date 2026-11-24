@@ -26,11 +26,16 @@ SCREENS: dict[str, tuple[str, list[int]]] = {
     "modes": ("tools/routes/modes.txt", [9900]),  # also the desk: no route opens the CRT map
     "hub": ("tools/routes/hub_desk.txt", [8300, 10000]),  # desk scene, glove on phone
     "name_entry": ("tools/routes/name_entry.txt", [4000, 6300]),
+    "name_warn": ("tools/routes/name_warn.txt", [8400]),  # marquee message B
     "options": ("tools/routes/options.txt", [5300]),
+    "crt_record": ("tools/routes/crt_record.txt", [8000, 9500]),  # RECORDS panel
+    "record_games": ("tools/routes/record_games.txt", [10400]),   # GAMES page
+    "record_details": ("tools/routes/record_details_keys.txt", [10400]),
+    "match_setup": ("tools/routes/match_setup.txt", [11200]),
+    "multiplayer": ("tools/routes/multiplayer.txt", [7970]),
     "freeplay": ("tools/routes/freeplay.txt", [13400, 13850]),
     "match_tabs": ("tools/routes/match_tabs.txt",
                    [15400, 16700, 18000, 19300, 20600, 21900]),
-    "archive": ("tools/routes/archive.txt", [8300, 9500]),
 }
 
 Sheet = tuple[str, str, list[int]]  # name, route, shot frames

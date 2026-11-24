@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
 """ppu_regs.py - real PPU register snapshot at a route frame.
 
-tools/mgba_run.py --probe indexes core.memory.io.u16 by byte offset, but that array is
-indexed by 16-bit ELEMENT, so it prints DISPCNT and then the scroll/window registers
-(its "BGCNT" columns are BG0HOFF..BG3HOFF). This reads io[byte >> 1].
+`core.memory.io.u16` is indexed by BYTE offset (proved: io[0x130] = KEYINPUT goes
+0x3FF -> 0x3FE when A is held). tools/mgba_run.py's --probe and this tool's primary
+column use that indexing. The DISPCNT column reads 0x1140 at every frame tested, which
+decodes to forced-blank with no layers - inconsistent with the shots at the same frame,
+so cross-check DISPCNT/BGCNT against the rendered image before believing them.
 
     python3 tools/ppu_regs.py ROM --route tools/routes/room_hub.txt --frame 7000
 """
@@ -55,12 +57,14 @@ for off, name in sorted(NAMES.items()):
     v = u16(off)
     extra = ""
     if name.endswith("CNT") and off != 0:
-        c256 = (v >> (5 if off == 0x0C else 6)) & 1
+        c256 = (v >> (4 if off == 0x0C else 6)) & 1   # BG2 16bpp = bit4, BG3 = bit6
         extra = (" chars=0x%04X screen=0x%04X %s prio=%d"
-                 % ((v >> 2 & 3) * 0x2000, 0x10000 + (v >> 8 & 3) * 0x800,
+                 % ((v >> 2 & 3) * 0x2000, (v >> 8 & 0xF) * 0x800,
                     "8bpp" if c256 else "4bpp", v & 3))
-    print("%-8s %04X  alt%04X%s" % (name, v, io16[off >> 1], extra))
+    print("%-8s %04X%s" % (name, v, extra))
 d = u16(0)
-print("DISPCNT bits: mode=%d BG0=%d BG1=%d BG2=%d BG3=%d OBJ=%d OBJ2D=%d blank=%d"
-      % ((d >> 0) & 3, (d >> 7) & 1, (d >> 8) & 1, (d >> 9) & 1, (d >> 10) & 1,
-         (d >> 11) & 1, (d >> 5) & 1, (d >> 6) & 1))
+print("DISPCNT bits: mode=%d BG0=%d BG1=%d BG2=%d BG3=%d BG2_16bpp=%d OBJ1D=%d "
+      "BG3_16bpp=%d WIN0=%d WIN1=%d WINOBJ=%d OBJ=%d blank=%d"
+      % ((d >> 0) & 3, (d >> 0) & 1, (d >> 1) & 1, (d >> 2) & 1, (d >> 3) & 1,
+         (d >> 4) & 1, (d >> 5) & 1, (d >> 6) & 1, (d >> 8) & 1, (d >> 9) & 1,
+         (d >> 10) & 1, (d >> 11) & 1, (d >> 12) & 1))

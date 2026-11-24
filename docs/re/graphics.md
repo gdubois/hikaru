@@ -181,9 +181,11 @@ title, tab buttons and screen labels are ordinary OBJ tiles, patched and shippin
   copy of any block exists anywhere in the VRAM dump), no LZ77.
   ROM→VRAM: 0x4FEC74→0x10400, 0x4FED74→0x10500, 0x4FF6B4→0x10600, 0x4FF7B4→0x10700,
   0x4FF8CC→0x10C00, 0x4FF9E4→0x10D00.
-- Ink index → colour is the OBJ palette bank live on that screen. Archive screen: 7 and 6
-  ≈ white, 4 mid grey, 2 dark; the JP art dithers indices 1..7 for its bevel, so a single
-  index (7) is the right choice for redrawn text.
+Measured 2026-11-24 (pass 33), see §Archive title contrast: WALL below — there is NO
+index→colour table for these two blocks that makes a dark ink reachable: filling every
+tile of both blocks with each of the 16 index values in turn (two probes, 16/16 values)
+renders every cell at the panel plate colour. The old "7 and 6 ≈ white, 4 mid grey, 2
+dark" line came from reading the JP palette banks, not from the panel.
 - Shipped rows (`patches/gfx_labels.tsv`, all 32x16 = 256 B, in-place): 対局記録 → RECORDS
   (0x4FED74 + 0x4FEC74, title strip, scale 1 — scale 2 would be 82 px in a 64 px slot);
   個別データ → DETAILS (0x4FF7B4 + 0x4FF6B4); 棋譜 → GAMES (0x4FF8CC); 終了 → END (0x4FF9E4).
@@ -792,3 +794,41 @@ edit fails the check.
 Still open in this atlas (`gfx.linkmsg`): 0x3C2FA4+0x50 and 0x3C4254+0x5AC. The thin
 bracket at the box's right edge (x~190-206, y88-104) survives as JP decoration - it is
 drawn by tiles outside the swept run.
+
+
+## Archive title contrast: WALL (2026-11-24, pass 33)
+
+`gfx.archive.records` (対局記録 -> RECORDS, 0x4FED74 + 0x4FEC74) ships legible but washed:
+light ink on a light plate. Eleven probe ROMs tried to fix it by repainting those two runs.
+What is established, by probe:
+
+- The runs are the displayed art. Filling 0x4FED74 flat (index 5, `work/gfx/p33/mk.gba`)
+  blanks the left two kanji; the right two (from 0x4FEC74) survive. VRAM at f9500 holds the
+  runs verbatim, tile row-major, at 0x10500 / 0x10400, and those 32-byte tiles exist nowhere
+  else in VRAM.
+- No ink index is dark for these objects. Two probes (`work/gfx/p33/ink.gba`, `ink2.gba`)
+  set tile *t* of both runs to a single value, covering all 16 values; in both shots every
+  cell paints at the panel plate colour (shot lum 235-253, `work/gfx/p33/ink_cmp.png`):
+  no value, including 1, 2 and 12 (the tones the JP kanji strokes use by histogram),
+  produces dark ink when its tile is flat.
+- Index 0 is not black: it is the JP art's white keyline. Replacing 0 with 4 or 6
+  (`work/gfx/p33/hole_p4`, `hole_p6`) erodes the white outline around each stroke, the strokes
+  stay. So 0 = transparent over a light backdrop.
+- Dead readings: the runs are not 8bpp (8bpp render = colour noise). In the f9500 VRAM dump
+  the four screen maps at 0x0000, 0x0800, 0x1000, 0x1800 are entirely tile 0 (maps at
+  0x2000-0x7800 were not checked), so no BG layer in that range draws the panel.
+- Therefore the panel's OBJ colour path - palette bank selection, and possibly a blend -
+  decides what these indices become, and it is not understood. Cracking it is a
+  phase-sized RE job, not a repaint parameter; the shipped rows stay.
+
+**Register reads are not evidence** (`tools/mgba_run.py --probe`, `tools/ppu_regs.py`,
+`tools/bgmap.py`): `core.memory.io.u16` is byte-offset indexed only for KEYINPUT - proved
+by a direct test (`work/gfx/p33/idx_test.py`: io[0x130] goes 0x3FF -> 0x3FE with A held).
+Every other column looks like unrelated data: DISPCNT decodes to forced-blank with all
+layers off at f9500 *and* at title f1200 while both shots show a full panel; the four
+BGCNT columns return the sequence 1C83 / 1D80 / 1E80 / 1F80; all eight scroll columns plus
+WIN0H/V, WININ and MOSAIC return 0x30B8. Three BG-map decodes attempted in this pass were
+driven by those numbers and failed exactly that way - no layer conclusion may rest on
+them. Fixed in `ppu_regs.py`: the bogus `alt` column is gone and the BG2-16bpp / DISPCNT
+bit maps now match the hardware. Register truth needs the emulator's own core state
+(Mesen) or a write hook, not this array.
