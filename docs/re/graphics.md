@@ -796,7 +796,7 @@ bracket at the box's right edge (x~190-206, y88-104) survives as JP decoration -
 drawn by tiles outside the swept run.
 
 
-## Archive title contrast: WALL (2026-11-24, pass 33)
+## Archive title contrast: OPEN again (pass 33's wall withdrawn, 2026-11-24)
 
 `gfx.archive.records` (対局記録 -> RECORDS, 0x4FED74 + 0x4FEC74) ships legible but washed:
 light ink on a light plate. Eleven probe ROMs tried to fix it by repainting those two runs.
@@ -814,21 +814,44 @@ What is established, by probe:
 - Index 0 is not black: it is the JP art's white keyline. Replacing 0 with 4 or 6
   (`work/gfx/p33/hole_p4`, `hole_p6`) erodes the white outline around each stroke, the strokes
   stay. So 0 = transparent over a light backdrop.
-- Dead readings: the runs are not 8bpp (8bpp render = colour noise). In the f9500 VRAM dump
-  the four screen maps at 0x0000, 0x0800, 0x1000, 0x1800 are entirely tile 0 (maps at
-  0x2000-0x7800 were not checked), so no BG layer in that range draws the panel.
-- Therefore the panel's OBJ colour path - palette bank selection, and possibly a blend -
-  decides what these indices become, and it is not understood. Cracking it is a
-  phase-sized RE job, not a repaint parameter; the shipped rows stay.
+- The runs are not 8bpp (8bpp render = colour noise).
+- **Withdrawn during the next session:** "no BG layer draws the panel, the BG map area is
+  all tile 0" was an artifact. `core.memory.vram` is only 0x18000 bytes, so the documented
+  `--dump vram:0:98304` never contained the BG screen maps (they live at 0x18000-0x1FFFF).
+  With `bgmap.py`'s bit maps fixed, f9500 gives (bus-view DISPCNT 0x1540): BG0 BGCNT 1C03 ->
+  map 0x18000 with 53 distinct tile indices; BG1 1D80 -> 0x18800, 32; BG3 1F80 -> 0x19800, 59;
+  BG2 1E82 -> 0x19000 blank. All four read 4bpp, char base 0x0000, scroll (184,184). Three BG
+  maps carry live art while every layer-enable bit reads clear, so the snapshot is not the
+  state that drew the frame. `mgba_run.py --dump vramfull=` now returns the whole 0x20000.
+- Register snapshots cannot attribute layers here: DISPCNT reads 0x1140 through
+  `core.memory.io.u16[0]` but 0x1540 through `core.memory.u16[0x04000000]`, and neither has
+  a BG or OBJ enable bit set while both BG map data and OBJ tiles are live. Use
+  `tools/regscan.py` (kill one register, see which pixels move).
+- Unresolved, two live models (the "wall" verdict rested on the withdrawn BG claim):
+  (a) the label OBJ tiles are what is seen and their colour comes from a bank/blend path
+  the flat-index probes never reached; (b) the dark parts of the JP kanji are the BG plate
+  showing through transparent OBJ texels - so the JP art is a *light plate with the kanji
+  cut out of it*, and a repaint has to draw holes, not ink. Model (b) fits "filling tile
+  index t paints the plate colour" for all 16 t, and index 0 being neither black nor ink.
+- Next levers, in order: `tools/regscan.py` to say which layer paints the plate;
+  `tools/objmap.py` on a `--dump vramfull` + OAM dump to read the label objects' attribute
+  words (bank bit 12, 16bpp bit 10) - if the OAM DMA table lives in ROM, the palette bank is
+  a ROM byte and dark ink becomes a patchable thing; and Mesen (`tools/mesen_qa.py`) for
+  palette/mid-frame reads mGBA will not give.
 
-**Register reads are not evidence** (`tools/mgba_run.py --probe`, `tools/ppu_regs.py`,
-`tools/bgmap.py`): `core.memory.io.u16` is byte-offset indexed only for KEYINPUT - proved
-by a direct test (`work/gfx/p33/idx_test.py`: io[0x130] goes 0x3FF -> 0x3FE with A held).
-Every other column looks like unrelated data: DISPCNT decodes to forced-blank with all
-layers off at f9500 *and* at title f1200 while both shots show a full panel; the four
-BGCNT columns return the sequence 1C83 / 1D80 / 1E80 / 1F80; all eight scroll columns plus
-WIN0H/V, WININ and MOSAIC return 0x30B8. Three BG-map decodes attempted in this pass were
-driven by those numbers and failed exactly that way - no layer conclusion may rest on
-them. Fixed in `ppu_regs.py`: the bogus `alt` column is gone and the BG2-16bpp / DISPCNT
-bit maps now match the hardware. Register truth needs the emulator's own core state
-(Mesen) or a write hook, not this array.
+**Register access is live - the bad maths was mine, not the tool's**
+(`tools/mgba_run.py --probe`, `tools/ppu_regs.py`, `tools/bgmap.py`): `core.memory.io.u16`
+is indexed by BYTE offset and is the live register file. Calibrated by writing, not by
+documentation: writing 0x0000 to offset 0 blacks the frame, 0x0080 forces the display off
+(mGBA renders white), writing back what was read reproduces it, and `io[0x130]` (KEYINPUT)
+tracks held keys. DISPCNT bits: 0-3 BG0-3 enable, 4 BG2 16bpp, 5 OBJ 1D mapping, 6 BG3
+16bpp, 7 force display off, 8-10 WIN0/WIN1/OBJWIN, 11 OBJ enable. BGCNT (modes 0-4, which is
+what this game runs): 0-1 priority, 2-3 char base (0x0000/0x4000/0x8000/0xC000), 4 mosaic,
+5 256-colour, 8-9 map base (two bits, not four), 12 mosaic, 13 blank, 14-15 screen size.
+`tools/bgmap.py` had char base from bits 6-7, the 256-colour flag from bit 7, layer enable from
+DISPCNT bits 8-11, and BG2/BG3 16bpp from DISPCNT bits 10/11 - all fixed, plus the map base
+mask. `tools/ppu_regs.py` had a dead `alt` column and the colour-depth flag read from
+DISPCNT-style bits; fixed.
+`tools/regscan.py` (new) measures instead of decoding: write 0 to one display register at
+the frame and report the box of pixels that change, which is how a layer gets attributed
+to art without trusting any bit map.

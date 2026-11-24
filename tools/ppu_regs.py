@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """ppu_regs.py - real PPU register snapshot at a route frame.
 
-`core.memory.io.u16` is indexed by BYTE offset (proved: io[0x130] = KEYINPUT goes
-0x3FF -> 0x3FE when A is held). tools/mgba_run.py's --probe and this tool's primary
-column use that indexing. The DISPCNT column reads 0x1140 at every frame tested, which
-decodes to forced-blank with no layers - inconsistent with the shots at the same frame,
-so cross-check DISPCNT/BGCNT against the rendered image before believing them.
+`core.memory.io.u16` is a LIVE view indexed by BYTE offset: writing 0x0000 to offset 0
+blacks the frame, 0x0080 forces the display off (white), and writing back what was read
+reproduces the frame. So the labels below are byte offsets and the values are the ones
+mGBA holds at that frame. DISPCNT bits: 0-3 BG0-3 enable, 4 BG2 16bpp, 5 OBJ 1D mapping,
+6 BG3 16bpp, 7 force display off, 8-10 WIN0/WIN1/OBJWIN, 11 OBJ enable. To attribute
+pixels to a register instead of decoding it, use `tools/regscan.py`.
 
     python3 tools/ppu_regs.py ROM --route tools/routes/room_hub.txt --frame 7000
 """
@@ -57,10 +58,9 @@ for off, name in sorted(NAMES.items()):
     v = u16(off)
     extra = ""
     if name.endswith("CNT") and off != 0:
-        c256 = (v >> (4 if off == 0x0C else 6)) & 1   # BG2 16bpp = bit4, BG3 = bit6
-        extra = (" chars=0x%04X screen=0x%04X %s prio=%d"
-                 % ((v >> 2 & 3) * 0x2000, (v >> 8 & 0xF) * 0x800,
-                    "8bpp" if c256 else "4bpp", v & 3))
+        extra = (" chars=0x%04X screen=0x%04X %s prio=%d mosaic=%d blank=%d"
+                 % ((v >> 2 & 3) * 0x2000, (v >> 8 & 3) * 0x800,
+                    "16bpp" if v & 0x20 else "4bpp", v & 3, (v >> 12) & 1, (v >> 13) & 1))
     print("%-8s %04X%s" % (name, v, extra))
 d = u16(0)
 print("DISPCNT bits: mode=%d BG0=%d BG1=%d BG2=%d BG3=%d BG2_16bpp=%d OBJ1D=%d "

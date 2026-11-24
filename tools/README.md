@@ -12,7 +12,7 @@ Names are what they do - no pass numbers. Old RE writeups (`docs/re/*.md`,
 - `skill.py` - prints the translate-retro-game skill path (`$SKILL`)
 
 ## Emulator harness (mGBA python bindings; needs `LD_PRELOAD=$PWD/tools/mgba-build/mgba-shim.so`)
-- `mgba_run.py` - cold boot + key route + shots/dumps/probe; also the `Session` class other tools reuse
+- `mgba_run.py` - cold boot + key route + shots/dumps/probe; also the `Session` class other tools reuse. `--dump vramfull=` gives the whole 0x20000 VRAM image; `vram` is only 0x18000 and misses the BG screen maps.
 - `mgba_snap.py` - dump wram/iwram/vram/oam/palette + shot at many frames in one run
 - `mgba_state.py` - save/load a savestate; `mgba_warp.py` - shoot frames from a savestate (not a proof: confirm edits with a cold route)
 - `mgba_sweep.py` - zero ROM windows, one cold boot each, print what changed on screen (bbox)
@@ -28,8 +28,9 @@ Names are what they do - no pass numbers. Old RE writeups (`docs/re/*.md`,
 - `sweep2tsv.py` - mgba_sweep log -> atlasmap TSV
 - `vramfind.py` - do a screen's VRAM tile blocks exist verbatim in ROM?
 - `vramtiles.py` - every OBJ-VRAM tile -> every ROM offset matching it
-- `bgrom.py` / `bgcells.py` / `bgmap.py` - screen -> VRAM -> ROM through the real BG map + PPU regs
-- `ppu_regs.py` - real DISPCNT/BGCNT/scroll/mosaic snapshot at a route frame
+- `bgrom.py` / `bgcells.py` / `bgmap.py` - screen -> VRAM -> ROM through the real BG map + PPU regs (DISPCNT bit maps calibrated by writing, 2026-11-24)
+- `ppu_regs.py` - DISPCNT/BGCNT/scroll/mosaic snapshot at a route frame. End-of-frame values, and they disagree with the bus-address view by a bit; the two `io.u16`/`memory.u16` views plus per-scanline rewrites mean a snapshot cannot attribute art - use `regscan.py`.
+- `regscan.py` - write 0 to one display register at a frame; the box of pixels that moves says which register owns that art
 - `objmap.py` - decode the OBJ layer of a dumped frame (boxes, VRAM windows, ROM offsets)
 - `blockmap.py` / `blockcopy.py` - VRAM chunk -> ROM block; copy blocks in a scratch ROM
 - `bmfind.py` - find an uncompressed bitmap of a screenshot box in ROM

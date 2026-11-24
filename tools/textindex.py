@@ -5,7 +5,8 @@ first line after '#' is the header). This tool expands each row's ROM ranges aga
 shipped patch stages and asserts the catalogue agrees with them, so a stale row fails the
 check instead of rotting. Probes record findings with --found (the write is refused if it
 breaks the contract). Usage: tools/textindex.py [--check | --md | --dump ID | --todo |
---found ID [--status S] [--ranges R] [--stage S] [--box B] [--palette P] [--notes N] ...]"""
+--found ID [--<column> VALUE ...]]  - any TSV column works (--status, --ranges, --kind,
+--palette, --notes, ...)"""
 import os
 import re
 import sys

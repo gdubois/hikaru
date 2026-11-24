@@ -128,9 +128,8 @@ class Session:
             self.core.set_keys(raw=0)
 
     def memory(self, regions: Sequence[str]) -> dict[str, bytes]:
-        """Read whole memory regions (vram, palette, oam, wram, iwram) by name."""
-        return {name: bytes(bytearray(getattr(self.core.memory, name).u8[0:]))
-                for name in regions}
+        """Read whole memory regions by name (vram, palette, oam, wram, iwram, vramfull)."""
+        return {name: region_bytes(self.core, name) for name in regions}
 
     def save_state(self, path: str) -> None:
         """Write the current core state; Session(..., state=PATH) warps back into it.
@@ -153,6 +152,15 @@ class Session:
         return mask
 
 
+def region_bytes(core, name: str) -> bytes:
+    """Whole region buffer. `vramfull` is mGBA's 0x20000-byte VRAM image: the GBA's BG
+    screen maps live at 0x1C000+ in it and `core.memory.vram` (0x18000) misses them."""
+    if name == "vramfull":
+        return bytes(bytearray(ffi.buffer(core._native.video.vram, 0x20000)))
+    region = getattr(core.memory, name)
+    return bytes(bytearray(region.u8[0:]))
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("rom")
@@ -161,7 +169,8 @@ def main():
     ap.add_argument("--probe", help="comma list of frames at which to print PPU regs")
     ap.add_argument("--find", help="stop when ROM bytes OFF:LEN (default 64) appear in VRAM")
     ap.add_argument("--dump", action="append", default=[],
-                    help="REGION[:start:len]=out.bin (wram/iwram/vram/palette/oam/rom)")
+                    help="REGION[:start:len]=out.bin (wram/iwram/vram/vramfull/palette/"
+                    "oam/rom; vramfull = 0x20000 bytes with the BG maps at 0x18000+)")
     ap.add_argument("--shot", help="comma list of frames at which to write a PNG")
     ap.add_argument("--shot-out", default="work/qa/mgba")
     a = ap.parse_args()
@@ -228,10 +237,10 @@ def main():
     for spec in a.dump:
         where, out = spec.split("=")
         parts = where.split(":")
-        region = getattr(core.memory, parts[0])
+        buf = region_bytes(core, parts[0])
         start = int(parts[1], 0) if len(parts) > 1 else 0
-        size = int(parts[2], 0) if len(parts) > 2 else region.size - start
-        data = bytes(bytearray(region.u8[start:start + size]))
+        size = int(parts[2], 0) if len(parts) > 2 else len(buf) - start
+        data = buf[start:start + size]
         os.makedirs(os.path.dirname(out) or ".", exist_ok=True)
         open(out, "wb").write(data)
         print("dumped %s (%d bytes) -> %s" % (where, size, out))
