@@ -1,0 +1,84 @@
+# match_ring: cold walk of the 対局設定 ring, opening every setup pad so each node TITLE
+# (盤面選択 / 手番選択 / 手合割設定 / コミ設定 / 演出表示切替) is on screen. All of them are OBJ
+# tile canvases in 0x4EB400-0x4EC600 - see docs/re/graphics.md, "Match-setup ring pad titles".
+# Prefix = tools/routes/match_color.txt lines 11-45 verbatim (title -> name entry -> salon ->
+# "Akari-chan?" Yes -> send-off -> ring, cursor starts on B(118,24) = GAME START). Node map and
+# edges from match_start.txt: B(118,24) ->right-> C(156,44) ->right-> D(172,80) ->down->
+# E(154,114); B ->down-> F(118,132) ->left-> G(82,114) ->up-> A(64,80) ->up-> H(84,44) ->up-> B.
+# `A` on a node opens its pad, `B` closes it (no value committed). Anchor the cursor with
+# tools/dotfind.py on the shots; frames from tools/routetl.py tools/routes/match_ring.txt.
+# Snaps (tools/mgba_snap.py --at): 12160 C ring, 12880 BOARD pad, 14020 D ring, 14740 COLOR pad,
+# 15880 E ring, 16600 HANDICAP pad, 17960 G ring, 18680 KOMI pad, 20000 H ring, 20720 FX pad.
+900 -
+20 a
+3600 -
+20 start
+300 -
+20 a
+300 -
+20 a
+900 -
+120 down
+60 -
+200 right
+60 -
+20 a
+150 -
+20 up
+150 -
+20 up
+150 -
+20 up
+150 -
+20 right
+150 -
+20 right
+150 -
+20 a
+800 -
+20 a
+600 -
+20 a
+600 -
+20 a
+600 -
+20 a
+600 -
+20 a
+100 -
+# ring, cursor on B(118,24) = GAME START
+400 -
+20 right
+400 -
+20 a
+700 -
+20 b
+700 -
+20 right
+400 -
+20 a
+700 -
+20 b
+700 -
+20 down
+400 -
+20 a
+700 -
+20 b
+700 -
+20 left
+400 -
+20 left
+400 -
+20 a
+700 -
+20 b
+700 -
+20 up
+400 -
+20 up
+400 -
+20 a
+700 -
+20 b
+600 -

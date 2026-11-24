@@ -173,6 +173,12 @@ def main():
                     "oam/rom; vramfull = 0x20000 bytes with the BG maps at 0x18000+)")
     ap.add_argument("--shot", help="comma list of frames at which to write a PNG")
     ap.add_argument("--shot-out", default="work/qa/mgba")
+    ap.add_argument("--poke", action="append", default=[],
+                    help="FRAME:ADDR:VAL write a u32 into EWRAM/IWRAM at that frame")
+    ap.add_argument("--findram", action="append", default=[],
+                    help="FRAME:VAL print EWRAM/IWRAM addresses holding that u32")
+    ap.add_argument("--ramdump", action="append", default=[],
+                    help="FRAME:REGION=out.bin write a RAM region at that frame")
     a = ap.parse_args()
 
     core = mgba.core.load_path(a.rom)
@@ -200,6 +206,26 @@ def main():
         core.reset()  # the software renderer is bound to the core at reset
         os.makedirs(a.shot_out, exist_ok=True)
 
+    def ram_region(addr):
+        """(memory region, offset) for an EWRAM/IWRAM address, else None."""
+        for base, name, size in ((0x02000000, "wram", 0x40000), (0x03000000, "iwram", 0x8000)):
+            if base <= addr < base + size:
+                return getattr(core.memory, name), addr - base
+        return None
+
+    pokes, finds = {}, {}
+    for spec in a.poke:
+        fr, addr, val = (int(x, 0) for x in spec.split(":"))
+        pokes.setdefault(fr, []).append((addr, val & 0xFFFFFFFF))
+    for spec in a.findram:
+        fr, val = (int(x, 0) for x in spec.split(":"))
+        finds.setdefault(fr, []).append(val & 0xFFFFFFFF)
+    dumps = {}
+    for spec in a.ramdump:
+        fr, rest = spec.split(":", 1)
+        region, out = rest.split("=", 1)
+        dumps.setdefault(int(fr, 0), []).append((region, out))
+
 
     frame, hit = 0, None
 
@@ -208,6 +234,27 @@ def main():
         core.set_keys(raw=mask)
         core.run_frame()
         frame += 1
+        if frame in pokes:
+            for addr, val in pokes[frame]:
+                region = ram_region(addr)
+                if region:
+                    mem, off = region
+                    for b in range(4):
+                        mem.u8[off + b] = val >> (8 * b) & 0xFF
+        if frame in finds:
+            for val in finds[frame]:
+                for base, name in ((0x02000000, "wram"), (0x03000000, "iwram")):
+                    buf = region_bytes(core, name)
+                    at = [base + i for i in range(0, len(buf) - 3, 4)
+                          if int.from_bytes(buf[i:i + 4], "little") == val]
+                    print(f"f={frame} RAM {val:#x} in {name}: "
+                          + " ".join(f"{x:08X}" for x in at[:24])
+                          + (f" (+{len(at) - 24} more)" if len(at) > 24 else ""))
+        if frame in dumps:
+            for region, out in dumps[frame]:
+                os.makedirs(os.path.dirname(out) or ".", exist_ok=True)
+                open(out, "wb").write(region_bytes(core, region))
+                print("ramdump f=%d %s -> %s" % (frame, region, out))
         if frame in probes:
             ppu(core, frame)
         if frame in shots:

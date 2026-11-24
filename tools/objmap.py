@@ -23,6 +23,8 @@ ap.add_argument("rom")
 ap.add_argument("--out", help="write PREFIX_objs.png (layer, and a 2x copy)")
 ap.add_argument("--box", help="keep OBJs whose box intersects x:y:w:h")
 ap.add_argument("--rom-pool", default="0:0", help="ROM range to index (0:0 = whole)")
+ap.add_argument("--runs", action="store_true",
+                help="print per-OBJ contiguous ROM sources (tile k at src+k*block) instead of per-tile hits")
 a = ap.parse_args()
 
 vram = open(a.vram, "rb").read()
@@ -89,6 +91,15 @@ for i in range(128):
         src = hits(off, bpp)
         parts.append("%05X:%s" % (off, ",".join(hex(o) for o in src[:3])
                                   if src else ("- " if src is not None else ".")))
+    if a.runs:
+        size = 0x40 if bpp == 8 else 0x20
+        runs = [o for o in (hits(wins[0], bpp) or [])
+                if all(rom[o + size * k:o + size * k + size] == vram[w:w + size]
+                       for k, w in enumerate(wins))]
+        print("obj#%-3d box(%3d,%3d) %2dx%-2d tile%03X %dbpp pal%d prio%d %s"
+              % (i, x, y, w, h, tile, bpp, bank, prio,
+                 "run " + " ".join(hex(o) for o in runs[:4]) if runs else "no contiguous run"))
+        continue
     print("obj#%-3d box(%3d,%3d) %2dx%-2d tile%03X %dbpp pal%d prio%d %s"
           % (i, x, y, w, h, tile, bpp, bank, prio, " ".join(parts)))
     cols = w // 8

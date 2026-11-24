@@ -756,7 +756,8 @@ printed 32x8 size is the under-report noted above - each draws its full 32x32 bl
 | 19x19 | 0x4E7074 (十) | 0x4E6A74 (九) |
 
 Frames: the tail of `tools/routes/match_setup.txt` (RIGHT onto the size dot, A opens the submenu,
-DOWN steps it, A confirms - the submenu text is runtime, not tile art) at f11200 / f14080 / f15340,
+DOWN steps it, A confirms; the submenu's words are tile art after all - see the pass-40 section at
+the end of this file) at f11200 / f14080 / f15340,
 crops in `work/gfx/p37/en2/plate_*.png`.
 
 So 十九 owns no cell of its own: it shares its tens block with 十三 and its units block with 九.
@@ -783,9 +784,10 @@ so `白番` is a straight mirror of the `黒番` record. Proof frames: f11800 (r
 `BLACK`), f12220/f12840 (colour pad open: 黒番 / 白番 / ニギリ), f15060 after `DOWN`+`A`
 (plate reads `WHITE`) - `work/gfx/p40/color/{tour,plate2}.png`.
 
-What the pad itself draws is **runtime text, not tile art**: the node title 手番選択 and the
-three entries appear as engine text over the lattice (same case as 盤面選択 above, see the
-`match_setup.txt` header), so nothing there is paintable in this stage.
+**Retracted the same day:** the pad's contents are **tile art**, not runtime text. The node title
+手番選択 and the three entry words are 32x16 / 16x8 OBJ canvases DMA'd from the bank at
+0x4EB400-0x4ED000 - offsets, frames and proof in "Match-setup ring pad titles" at the end of this
+file. Nothing on this screen is engine-rendered text.
 
 **Komi values other than 5.5 - measured, not painted.** Commit ladders on
 `tools/routes/match_commits.txt` (`work/gfx/p40/cmt*`, chained with `work/gfx/p40/chain.py`)
@@ -945,3 +947,77 @@ pinned the site and the extent: the title is 62x16, not 128 px.
 - `tools/bgmap.py` now prints each band row (cells, flips, palette, ROM block), which is how
   the BG hypothesis was ruled out: BG0 is enabled at f13000 but its cells over the title are
   the wall, and BG2's map is empty.
+
+## Match-setup ring pad titles, pad entries and digit stones (pass 40, 2026-11-24): all tile art
+
+Passes 37 and 39 recorded the ring's node titles and the pad entry words as "runtime text, not
+tile art". Wrong: every word on the 対局設定 ring - node title, pad entry, digit stone - is an OBJ
+tile canvas, and `DISPCNT` = 0x1140 at these frames (bit 12 OBJ only; no BG plane, no window), so
+there is no engine-rendered text anywhere on this screen.
+
+Two things hid it. (1) The pool: the pass-39 `objmap.py` run used `--rom-pool 0x3C0000:0x520000`
+and matched **one 8x8 tile at a time**, so the hits scattered across the bank and read as noise.
+(2) The DMA unit is a whole cell, not a tile: `tools/objmap.py --runs` prints per-OBJ contiguous
+sources ("tile k at src+k*0x20"), and then every title and entry cell resolves to a single run.
+
+Frames: `tools/routes/match_titles.txt` opens each pad then closes it, leaving the pad's title
+fading in over the ring (`work/gfx/p41/jpt/`); the FX pad and the 初心者 page come from
+`tools/routes/match_setuppad.txt` (`work/gfx/p41/jpt2/`). JP ROM as reference:
+
+    python3 tools/mgba_run.py "rom/Hikaru no Go (Japan).gba" --route tools/routes/match_titles.txt \
+        --shot F --probe F --dump vramfull:0:131072=.. --dump oam:0:16384=.. --dump palette:0:1024=..
+    python3 tools/objmap.py work/gfx/p41/jpt/f012700_{vram,oam,palette}.bin \
+        "rom/Hikaru no Go (Japan).gba" --rom-pool 0:0 --runs --box 75:58:160:36
+
+**Titles**: OBJ pal bank 2, 4 bpp, and these canvases use the bank's **upper half** - nibbles 8-15
+(8/9 outline black, 12 mid grey, 14/15 white body; 0 transparent). The value-cell family this repo
+already paints uses nibbles 1-7, so a painter writing this bank has to shift its ink. One 32x16
+canvas = two kanji.
+
+| pad (JP frame) | title | cells left -> right | ROM canvas, 0x100 unless noted |
+|---|---|---|---|
+| 盤面選択 board (f012700) | 盤面選択 | (88,71), (120,71) | 0x4EB50C 盤面, 0x4EB40C 選択 |
+| 手番選択 colour (f014560) | 手番選択 | (88,71), (120,71) | 0x4EB72C 手番, 0x4EB62C 選択 |
+| 手合割設定 handicap (f016420) | 手合割設定 | (79,71), (111,71), (143,71) 16x8 | 0x4EB9D4 手合, 0x4EB8D4 割設, 0x4EB854 定 (half-height, see below) |
+| コミ設定 komi (f018720) | コミ設定 | (88,71), (120,71) | 0x4EBE9C コミ, 0x4EBD9C 設定 |
+| 自動設定選択 auto (f020980, wraps to a 2nd line) | 自動設定 / 選択 | (87,64), (119,64), (103,80) | 0x4EC4EC 自動, 0x4EC3EC 設定, 0x4EC2EC 選択 |
+| 演出表示切替 FX (jpt2/f020600, wraps) | 演出表示 / 切替 | (87,64), (119,64), (103,80) | 0x4EC1C4 演出, 0x4EC0C4 表示, 0x4EBFC4 切替 |
+| 対局設定 beginner page (jpt2/f022200) | 対局設定 | (88,71), (120,71) | 0x4F0964 対局, plus one of the two 設定 copies |
+
+The handicap pad's title is 手合割設定, not 置き碁選択 as the older route headers guessed.
+
+**Pad entries**: OBJ pal bank 1 (0 transparent, 7 = body, 1 = highlight) - the same bank the
+shipped value plates use, so the existing `gfx_matchlabels` ink convention carries over.
+
+| pad (JP frame) | entries: cell -> canvas |
+|---|---|
+| board (f012100) | 九 (112,53) 16x8 -> 0x4EC60C+0x40, 十三 (129,71) -> 0x4EC6F4, 十九 (147,89) -> 0x4EC8BC |
+| colour (f014100) | 黒番 (112,53) -> 0x4ECA84, 白番 (129,71) -> 0x4ECC4C, ニギリ (147,89) -> 0x4ECE9C, 無 (179,89) 16x8 -> 0x4ECE1C+0x40 |
+
+The prio3 cells that repeat four times per pad (0x4EC7F4 8x8, 0x4EC814 16x16, also at 0x4ECA3C /
+0x4EC9BC / 0x4ECB84 / 0x4ECBA4 / 0x4ECD4C / 0x4ECD6C) are the lattice grid's circles, not words.
+
+**Digit stones** (handicap f015950, komi f018100): each 16x8 half-stone is contiguous at
+0x7F12C8 / 0x7F1360 / 0x7F13F8 / 0x7F1490 / 0x7F1528 / 0x7F15C0 / 0x7F1658 / 0x7F16F0 / 0x7F1820 -
+records striding 0x98 through a table that runs 0x7EF000-0x7F1900, the family that also holds the
+already-painted GAME/START buttons at 0x7EF0A0. The numerals on the stones are Latin in JP, so
+there is nothing to repaint there; `pal3` 0x7EF000 is the shared blank-stone tile.
+
+Word -> canvas identity is not inferred from position: decoding each run with the frame's own
+palette (`tools/gfx_blocksheet.py ROM OFF LEN --pal FRAME_palette.bin --bank 2`, and `--bank 1`
+for the entries) reads out 盤面 / 選択 / 手番 / 割設 / 手合 / コミ / 設定 / 自動 / 演出 / 表示 /
+切替 / 対局 / 九 / 十三 / 十九 / 黒番 / 白番 verbatim - contact sheet `work/gfx/p41/canvas_words.png`,
+on-screen strips `work/gfx/p41/title_crops.png`.
+
+What the next (painting) slice has to know:
+- Each word has several **independent copies**: 選択 at 0x4EB40C / 0x4EB62C / 0x4EC2EC, 設定 at
+  0x4EBD9C / 0x4EC3EC, and the handicap title's trailing 定 as a 16x8 top half at 0x4EB854 /
+  0x4EBAFC / 0x4EC42C / 0x4F08A4. Repaint every copy or the pads disagree. No tile of any of
+  these canvases occurs anywhere else in 0x300000-0x800000 (exhaustive byte compare), so unlike
+  `gfx.match.deadtwins` a repaint here cannot bleed into another screen.
+- shortcut: the trailing 定 is a half-height canvas and the DMA source of its lower half was not
+  pinned (no OBJ in the f016420 OAM lists 0x4EB874/0x4EB894); pin it before painting that pad.
+- Titles are 2 kanji per 32x16 canvas, bank 2 upper nibbles; entries are 2 kanji per 32x16 canvas
+  (16x8 for the one-glyph 九 / 無), bank 1 lower nibbles. Suggested English: BOARD SETUP, COLOUR
+  SETUP, HANDICAP SETUP, KOMI SETUP, AUTO SETUP, FX; entries 9 / 13 / 19 and BLACK / WHITE /
+  NIGIRI / none.

@@ -11,3 +11,10 @@
 - Tile extraction from a flat pixel list must respect the image stride: `idx[o:o+64]`
   is only a tile when the image is 8 px wide. Slicing 64 flat px of a 64-wide render
   silently gave 2/54 matches for a block that is 49/49.
+- platform-gba: OBJ art is DMA'd **whole cells**, so a tool that matches one 8x8 tile at a time over
+  a limited ROM range reports "no ROM match" for art that is verbatim in the ROM. Match the cell
+  (tile k at src+k*0x20) and pool the whole ROM — that is what turned "runtime text, not tile art"
+  into named offsets for a setup-menu's titles (`tools/objmap.py --runs`).
+- platform-gba: 4 bpp OBJ pixels address the palette bank's **upper half** (nibble n -> entry 16+n).
+  Rendering a canvas that uses nibbles 8-15 as if it used 1-7 colours the art wrong; colour from the
+  same frame's palette dump, and state which nibble range the family uses.

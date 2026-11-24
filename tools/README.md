@@ -37,7 +37,11 @@ Names are what they do - no pass numbers. Old RE writeups (`docs/re/*.md`,
 - `bgrom.py` / `bgcells.py` / `bgmap.py` - screen -> VRAM -> ROM through the real BG map + PPU regs (GBATEK bit maps, cross-checked by `regscan.py` enable-bit toggles)
 - `ppu_regs.py` - DISPCNT/BGCNT/scroll/mosaic snapshot at a route frame, GBATEK bit maps. End-of-frame values, and the `io.u16` and bus-address views can disagree by a bit, so a snapshot cannot attribute art - use `regscan.py`.
 - `regscan.py` - kill one display register for one frame, or clear one DISPCNT enable bit (`DISPCNT!BG0` rows): the box of pixels that moves says which layer owns that art (f9500: BG0 = archive plate, OBJ = its labels, BG1-3 nothing).
-- `objmap.py` - decode the OBJ layer of a dumped frame (boxes, VRAM windows, ROM offsets)
+- `objmap.py` - decode the OBJ layer of a dumped frame (boxes, VRAM windows, ROM offsets).
+  `--runs` prints each OBJ's **contiguous** ROM source ("tile k at src+k*block") instead of
+  per-tile hits - the DMA unit is a whole cell, so per-tile matching scatters the answer and
+  whole-cell matching names it (see docs/re/graphics.md, ring pad titles). Use `--rom-pool 0:0`
+  (whole ROM): the label banks live outside the usual 0x3C0000-0x520000 pool.
 - `vramtilewatch.py` - run a route and report the frames where a ROM block's tiles land in VRAM (default `--sig 0x4FFF04:0x800`, the rank-up banner); the way to find when a scene's art is even loaded
 - `blockmap.py` / `blockcopy.py` - VRAM chunk -> ROM block; copy blocks in a scratch ROM
 - `bmfind.py` - find an uncompressed bitmap of a screenshot box in ROM
@@ -46,6 +50,9 @@ Names are what they do - no pass numbers. Old RE writeups (`docs/re/*.md`,
 - `hg03.py`, `hg03_sheet.py`, `hg03_dma.py`, `hg03_trace.py`, `hg04.py`, `hg04_sheet.py`, `blobs.py` - the `HG` container family: list, render, DMA-trace, palette banks
 - `gbagfx.py` - LZ scan, tile info, byte search, BG/tile rendering (gba/snes/chunky/1bpp)
 - `tiles_png.py` / `rgb555.py` - any byte range as a tile grid / 16bpp sheet
+- `gfx_blocksheet.py` - ROM byte range as readable label-canvas rows (a band every 0x100 so a word
+  never wraps); `--pal FRAME_palette.bin --bank N` colours 4 bpp banks with the frame's real
+  palette, which is how a canvas run gets read out as a word
 - `cellmap.py` - cell -> tile report for the room scene from a match/sweep table
 - `ramdiff.py` / `ramhunt.py` / `ramtiles.py` - RAM dumps: composed-string buffers, byte search, ROM blocks in RAM
 - `vram_trace.py` / `vram_watch.py` - who writes a VRAM window (single-step / logged)
