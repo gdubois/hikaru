@@ -277,3 +277,51 @@ as the pass-58 panel rule ("shared kana font `0x6D000`-`0x6F4FF`, never edit tho
 `text/script.tsv`, like `gfx.hud.namelabel` (shift_jis record `0x679f8`), so painting the
 glyph bank would corrupt the name everywhere it appears. Row now `out-of-scope`; the
 plate's Latin `Rank` letters are already `gfx.rank.letters` and the star is `0x50138C`.
+
+### Tail sweep (pass 60, 2026-11-25, agent `AtlasTail`)
+
+**The chain closes at `0x3C5A34`, and the tail is a message, not plumbing.**
+`tools/hg04.py ROM --lo 0x3C0000 --hi 0x3C5000` gives five well-formed type-04 records:
+`0x3C09A4` (payload `0x3C09B4-0x3C1E34`), `0x3C1E34` (`0x3C1E44-0x3C2FC4`), `0x3C2FC4`
+(`0x3C2FD4-0x3C4254`, the shipped dialog), `0x3C4254` (`0x3C4264-0x3C4724`, 19 blocks),
+`0x3C4724` (`0x3C4734-0x3C5A34`, 76 blocks). The last payload end is a real boundary: the
+next header `0x3C5A34` opens another record (`0x3C5A44-0x3C66C4`). The four headers
+`0x3C2FC4/0x3C4254/0x3C4724/0x3C5A34` sit in a 16-byte record table at `0x2CF250`
+(`field1` = header pointer; it continues `0x3C66C4`, `0x3C7794`, `0x3C88A4`), each entry
+paired with an HG-4848 24×8 BG map at `field0` (`0x33DB6C`, `0x33DCFC`, `0x33DE8C`, entries
+= `F0|tile`), stride a constant `0x190`.
+
+**Measurement** (`tools/tilecells.py` cold boots at f7970 of `tools/routes/multiplayer.txt`,
+one `0x20` window filled per boot, rows in `work/gfx/p60/cells_tail.tsv`): 179 windows from
+`0x3C43E4` to `0x3C5A44` on the `0x04 mod 0x20` grid, plus the gap window `0x3C2FA4` —
+**every one moves 0 px**. Positive controls re-run in this pass agree with the committed map:
+`0x3C4234` moves 58 px at cell (48,88), `0x3C4254` and `0x3C4274` move 0 px
+(`patches/gfx_link_cells.txt:148-150`). Coverage of the row's range is contiguous: the
+committed `0x3C43B4`/`0x3C43D4`/`0x3C43F4` (0 px, `patches/gfx_link_cells.txt:160-162`) join
+the new sweep at `0x3C43E4`, so every byte `0x3C43B4-0x3C5A34` sits in a measured 0-px
+window; record `0x3C4724`'s tiles start at `0x3C4734` (`0x14 mod 0x20`) and straddle two
+measured windows each, so a live tile would have moved pixels in both halves. `0x3C2FA4` is
+all-zero padding (the last tile of the options-label record `0x3C1E34`): 0 px, no VRAM hit.
+
+**Why the row stays `open`.** 0 px means "not DMA'd while the STARTING LINK PLAY dialog is
+up", not "dead". Rendering each record's chunky 4bpp tiles through its own HG-4848 map
+(`work/gfx/p60/map_2FC4.png` is the control — it renders the shipped dialog line; then
+`map_4724.png`, `ink_4724.png`, `ink_4254.png`) reads the tail records as the **sibling link
+dialogs**: `0x3C4724` says 通信に失敗しました over a second line, `0x3C4254` is a short
+label/answer line at map rows 2-5. Nor is this the `gfx.match.deadtwins` class: only 14 of
+the 95 payload tiles have any byte-identical twin in the band, 10 of them inside the shipped
+dialog payload — painting `0x3C3014` moves 64 px while its byte-identical copy `0x3C4774`
+moves 0 px — and the rest of the set exists nowhere else. No tile in `0x3C43E4-0x3C5A44`
+appears in any VRAM dump the repo holds (f7970/f12000/f30000 in `work/gfx/p19/mp`,
+`work/gfx/p31/v7970.bin`, plus 14 routed-screen dumps), so no single-player route reaches
+the message.
+
+**Registered `open` with a plan.** Paint the 151 payload tiles that map `0x33DE8C` places
+(`0x3C4754-0x3C5A14`) and the 37 that map `0x33DCFC` places (`0x3C4284-0x3C4704`), reusing
+the shipped `gfx_link_dialog` colour roles and the `tools/gfx_link.py` copy (BG palette
+bank 0, dump `work/gfx/p31/p7970.bin`; index 0 = frame, white ink, dark-blue outline). Boxes
+are map-derived — map col *c* → x = 32+8*c*, row *r* → y = 40+8*r*, checked against the live
+dialog's measured cells (176,96) and (48,88): failure message (40,40)-(216,104), short label
+(88,56)-(168,88). Still unmeasured: the on-screen box, because the failure dialog needs a
+link with no partner — settle it with
+`LD_PRELOAD=$PWD/tools/mgba-build/mgba-shim.so python3 -X utf8 tools/tilecells.py ROM --route <that screen's route> --shot <f> --from 0x3C4734 --to 0x3C5A34`.

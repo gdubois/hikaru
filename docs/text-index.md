@@ -85,7 +85,7 @@ gfx.banners.v03 | mode/location banners (23 labels) | BG tile art shipped by the
 
 ID | SCREEN | KIND | ENCODING | JP | EN | PALETTE | BOX | STAGE | RANGES | STATUS
 --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
-gfx.linkmsg.atlas | link-cable dialog atlas, tail records | HG-04 record headers + tail tiles past the dialog payload | 4bpp HG-04 records, chunky 4bpp tiles | - | - | - | (32,40)-(208,104) | - | 0x3C2FA4+0x20,0x3C43B4+0x44C | open
+gfx.linkmsg.atlas | link-cable dialog atlas, tail records | HG-04 label-atlas records: the sibling link dialogs (not plumbing, not duplicates) | 4bpp HG-04 records, chunky 4bpp tiles | 通信に失敗しました + a short label line | - | - | (32,40)-(208,104) | - | 0x3C2FA4+0x20,0x3C43B4+0x1680 | open
 
 ## dead (3)
 
@@ -95,14 +95,15 @@ gfx.match.deadtwins | match-setup menu | (dead) duplicate label runs | 4bpp stri
 gfx.linkmsg | link-cable dialog atlas, unwritten parts | (dead) atlas plumbing + dead tail of the dialog record | 4bpp HG-04 record tiles DMA'd to BG char VRAM 0x08000-0x09300 (BG layer, NOT OBJ) | three lines of kana system message | - | - | (32,40)-(208,104) | - | 0x3C2FC4+0x30,0x3C4254+0x160 | dead
 gfx.match.beghint3choice | beginner setup page, HINT value (the other choice) | OBJ tile art | 4bpp chunky, 32x16 canvas = 2 kanji | 三択 | - | OBJ pal bank 2 (grey/white ink family, body 15 / edge 8) | (27,99) 32x16 - the same cell 無 0x4F122C paints | - | 0x4F10AC+0x100 | dead
 
-## kept-jp (4)
+## kept-jp (5)
 
 ID | SCREEN | KIND | ENCODING | JP | EN | PALETTE | BOX | STAGE | RANGES | STATUS
 --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
 gfx.scene.signage | tatami room, club room | prop/background art | BG tiles | 掛け軸 scroll, 将棋部 banner, blackboard | KEPT Japanese | - | - | - | - | kept-jp
-gfx.title.brushkanji | title screen | logo + splash art | BG tiles | ヒカルの碁 GO! logo, yellow brush kanji 進藤 at (10,10)-(60,110) | KEPT Japanese | - | (10,10)-(60,110) | - | - | kept-jp
+gfx.title.brushkanji | title screen | logo + splash art | BG tiles | ヒカルの碁 GO! logo, yellow brush kanji 進藤 at (14,8)-(82,128) | KEPT Japanese | - | (14,8)-(82,128) | - | - | kept-jp
 gfx.splash.opponent | ranked-match intro | manga-style name splash | BG art + face illustration | brush kanji 塔矢 / アキラ (Touya Akira) | KEPT Japanese | - | (0,0)-(90,160) | - | - | kept-jp
 gfx.match.padstones | match-setup handicap / komi pads | OBJ tile art (pad stone grid) | 4bpp 16x16 canvas (0x80) inside 0x98-stride records, table 0x7EF000-0x7F1900 | digits 1-9 (Latin) on the stones + 無 | no change for the digit faces | OBJ pal bank 1 stone body; pal3 0x7EF000 = shared blank stone | 3x3 stone grid (94,53)-(145,97); komi and handicap pads share one grid | - | 0x7F1100+0x80,0x7F1198+0x80,0x7F12C8+0x80,0x7F1360+0x80,0x7F13F8+0x80,0x7F1490+0x80,0x7F1528+0x80,0x7F15C0+0x80,0x7F1658+0x80,0x7F16F0+0x80,0x7F1788+0x80 | kept-jp
+gfx.hub.mangacover | room hub / modes / archive desk | room prop art (manga cover) | HG 8bpp verbatim, container 0x5C5640+0x5D340 | red display-style lettering, 3-4 glyphs top-left of the cover plus a red mark at its right edge; not legible | KEPT Japanese | - | (77,100)-(120,140) | - | - | kept-jp
 
 ## out-of-scope (3)
 
@@ -112,10 +113,11 @@ gfx.linkname.plate | name plate on the link menu | engine text (OBJ glyph bank -
 gfx.hud.namelabel | in-match right panel top | engine name record under OBJ priority 3 | shift_jis name record | 藤崎あかり | Akari (text/script.tsv row 53, pointer 0x67888) | - | 5 OBJ cells x193-225 y71 | - | - | out-of-scope
 gfx.name.keypad | name-entry screen | kana keypad grid | BG/OBJ tiles | ひらがな/カタカナ grid (いうえおか…) | kept as the input method | - | (10,60)-(230,140) | - | - | out-of-scope
 
-## nothing (2)
+## nothing (3)
 
 ID | SCREEN | KIND | ENCODING | JP | EN | PALETTE | BOX | STAGE | RANGES | STATUS
 --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
 gfx.rank.letters | gallery Rank plate | OBJ tile art inside a shared plate tileset | 4bpp interleaved with illustration tiles | Rank (Latin already) | - | - | - | - | 0x06A400+0x800 | nothing
 gfx.hub.pseudotext | room hub monitor | decorative pseudo-text | 3-4 px pseudo-glyphs | - | nothing to paint | - | - | - | - | nothing
+gfx.hub.wallpicture | room hub / modes / archive wall | wall picture (brush scribble) | HG 8bpp verbatim, same container as gfx.hub.mangacover | purple/teal brush scribble in a frame | nothing to paint | - | (64,0)-(112,32) | - | - | nothing
 
