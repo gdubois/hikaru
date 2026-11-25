@@ -325,3 +325,84 @@ dialog's measured cells (176,96) and (48,88): failure message (40,40)-(216,104),
 (88,56)-(168,88). Still unmeasured: the on-screen box, because the failure dialog needs a
 link with no partner — settle it with
 `LD_PRELOAD=$PWD/tools/mgba-build/mgba-shim.so python3 -X utf8 tools/tilecells.py ROM --route <that screen's route> --shot <f> --from 0x3C4734 --to 0x3C5A34`.
+
+### Link-failure dialog (pass 61, 2026-11-25, agent `LinkFail`)
+
+**The selector is a message id, not a status word.** The 16-byte record table at `0x2CF250`
+is `{map ptr, HG-04 header ptr, text ptr}`: entry 0 = `0833DB6C`/`083C2FC4` (the shipped
+STARTING LINK PLAY box), entry 1 = `0833DCFC`/`083C4254`, entry 2 = `0833DE8C`/`083C4724`,
+entry 3 = `0833E01C`/`083C5A34`, and so on. Each entry is referenced exactly once in ROM -
+by a box script record in the list at `0x2CF580 + 32n`:
+`<text ptr> 0x40 <entry ptr> 0x42 18 00 28 00 03 00 01 F8 <id>`, i.e. text, record entry,
+screen position (`0x18,0x28` = 24,40), opcode `03 00 01 F8`, then the message id the caller
+passes (0,1,2,3,4...). The compositing routine DMA's whichever entry the *running script
+record* names - so pass 60's "never DMA'd" is exactly "only id 0's script record runs on a
+routed single-player screen", not dead art. Forcing a sibling needs no link partner: repoint
+that operand. `work/gfx/p61/poke.tsv` sets `0x2CF59C: 50f22c08 -> 70f22c08` (id 0's record
+pointer -> entry 2) and `poke2.tsv` `-> 60f22c08` (entry 1); at f7970 of
+`tools/routes/multiplayer.txt` each draws its own dialog over the STARTING LINK PLAY slot,
+and with entry 2 forced `44/44` non-blank record tiles sit in BG char VRAM
+(`work/gfx/p61/vramfull_en_7970.bin`) - the pass-60 fill windows were 0 px only because the
+wrong entry was live.
+
+**Measured boxes** (`tools/tilecells.py` on the poked scratch ROMs; tables and per-window
+cell maps in `work/gfx/p61/cells_fail.tsv`, `cells_fail_raw.tsv`, `cells_label_raw.tsv`):
+
+| record | payload | box | JP ink rows / x | windows | EN non-blank tiles after paint |
+|---|---|---|---|---|---|
+| `0x3C4724` 通信に失敗しました + ケーブルが正しく接続されているか / 確認してください | `0x3C4734-0x3C5A34` | (32,40)-(208,104) | 48-63 x60-178 / 64-79 x35-206 / 80-94 x48-194 | 152 | 44 |
+| `0x3C4254` 接続中です | `0x3C4264-0x3C4724` | (80,56)-(176,88) | 62-82 x84-154 | 38 | 19 |
+
+The failure box sits exactly under the shipped dialog box `(32,40)-(208,104)`; pass 60's
+map-derived `(40,40)-(216,104)` / `(88,56)-(168,88)` is 8 px right of the measurement, so use
+the measured numbers. The failure box has **no frame tiles** in the record - the box and the
+plate come from other layers, index 0 is the plate colour, and every non-blank tile in the
+band is glyph ink plus its white halo.
+
+**Colour roles are index-identical to the shipped dialog** (`work/gfx/p61/nibcols.py` reads
+nibble -> rendered colour off each shot): nibble 15 = white fill, 1 = the outline/halo core,
+0 = plate. The JP *error* dialog draws nibble 1 from a red palette (the shipped one is blue),
+so English inherits the failure palette exactly as Japanese does; the paint reads its roles
+from the frame where its own record is on screen, which is why the EN glyphs keep the shipped
+stage's nibble pair `(ink 15, outline 1)`. **Each pass needs its own base shot**: the failure
+paint reads `docs/re/graphics/link_box_shipped.png`, the label paint reads
+`docs/re/graphics/link_label_forced.png` (entry 1 forced, f7970 - now committed, was
+`work/gfx/p61/scratch2_gba_f007970.png`). Those label cells sit over different plate colours in
+the two frames, so with the shipped shot the ink/outline indices resolve the other way round and
+the painted bytes differ - the same nibble set is not the same role assignment.
+
+**Painted and proven on a scratch ROM.** `tools/gfx_atlas_text.py` twice over the post-text
+image `work/gfx/p61/text.gba` (base + `patches/hikago_v0.3_text.bps` + the two `text2.py`
+inserts; the text patch leaves the atlas band and every table pointer alone, so the stage's
+old bytes match the shipped pipeline point):
+
+```
+tools/gfx_atlas_text.py work/gfx/p61/text.gba --run 0x3C4734 \
+    --map patches/gfx_linkfail_cells.txt --base docs/re/graphics/link_box_shipped.png \
+    --line 48,83:"LINK FAILED." --line 64,51:"CHECK THAT THE CABLE IS" \
+    --line 80,61:"CONNECTED CORRECTLY." --out work/gfx/p61/painted1.gba
+tools/gfx_atlas_text.py work/gfx/p61/painted1.gba --run 0x3C4264 \
+    --map patches/gfx_linkwait_cells.txt --base docs/re/graphics/link_label_forced.png \
+    --line 68,86:"CONNECTING..." --out work/gfx/p61/painted2.gba
+tools/gfx_diff2tsv.py work/gfx/p61/painted2.gba work/gfx/p61/gfx_linkmsg.tsv --base work/gfx/p61/text.gba
+```
+
+The two cell maps are committed (`patches/gfx_linkfail_cells.txt`,
+`patches/gfx_linkwait_cells.txt`); this is exactly what `tests/test_gfx_linkmsg.py` re-runs.
+
+185 rows, 4419 bytes; each English line is centred on its JP ink centre. The three failure lines
+are narrower than the kana they replace (72/138/120 px against JP 119/172/147); the label line is
+78 px against 67 px of kana but stays inside the label plate box (`x86..164` of 80-176). Tiles the
+English leaves empty are written index 0, which kills the kana remnants.
+
+**Proof:** `work/gfx/p61/jp_gba_f007970.png` vs `en_gba_f007970.png`, `jp_label_`/`en_label_`,
+and the committed 4x JP|EN crops `docs/re/graphics/link_fail_pair.png`,
+`docs/re/graphics/link_label_pair.png`. On the **shipped** build (not a scratch ROM) the pokes
+`work/gfx/p61/poke.tsv` / `poke2.tsv` applied to `build/Hikaru no Go (English).gba` give
+`work/qa/mgba/verify_fail_gba_f007970.png` / `verify_label_gba_f007970.png`.
+
+**Shipped (coordinator, same day).** `patches/gfx_linkmsg.tsv` is in `GFX_STAGES`;
+`tests/test_gfx_linkmsg.py` reproduces the stage byte-exactly from the maps, the two base shots
+and the line recipes; row `gfx.linkmsg` is re-scoped to the live-but-inkless bytes
+(`0x3C2FC4+0x10,0x3C2FD4+0x20,0x3C4254+0x10`, `nothing`) and `gfx.linkmsg.atlas` widened to
+`0x3C2FA4+0x20,0x3C4264+0x4C0,0x3C4734+0x1300` (`painted`). Free space unchanged.

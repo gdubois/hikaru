@@ -3,7 +3,7 @@
 Every piece of text in the patch in one place. Source of truth: `docs/text-index.tsv`, cross-checked against the shipped patch stages by `tools/textindex.py` (run from `tools/check.py`'s pytest suite).
 `RANGES` are ROM offsets in the post-text image; `*` means the whole write-set of `STAGE`. Notes are in the TSV only (`tools/textindex.py --dump ID`).
 
-## painted (62)
+## painted (63)
 
 ID | SCREEN | KIND | ENCODING | JP | EN | PALETTE | BOX | STAGE | RANGES | STATUS
 --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
@@ -69,6 +69,7 @@ gfx.match.begundo | match-setup beginner page | OBJ tile art | 4bpp OBJ canvas, 
 gfx.match.begundoyes | match-setup beginner page | OBJ tile art (value cell) | 4bpp OBJ canvas, 0x20 tiles; contiguous in ROM with its neighbours | 有 (待った on) | YES | OBJ pal bank 2 | (210,142) 16x16 | patches/gfx_begpage.tsv | 0x4EFBFC+0x80,0x7F18C8+0x80 | painted
 gfx.freeplay.panel | free-play board, right column | canvas art (linear pool) | 8bpp pool, one byte per screen pixel, 0x200 per 8 screen rows; each 0x20 entry = one 4x8 strip, 4-px groups stepping x every other group (diagonal column-pair order, not a tile sheet) | アゲハマ / モクスウ, twice each | PRISONERS / MOVES | colour index 0x38-0x5f: 0x3f white label ink, 0x40-0x5f plate grey-lavender ramp (0x40 dark -> 0x5f light) | labels x185-215, 7 rows: y79-85 / 95-101 (top box), y124-130 / 140-146 (bottom); plate runs to x234 | patches/gfx_panel.tsv | * | painted
 gfx.rankdown.bubble | post-game result scene | rank-DOWN bubble (scene object record 0x321E14) | chunky 4bpp, row-major 8x8 tiles | ランクが下がりました baked into the art | YOUR RANK / WENT DOWN | seen in the pass-56 shot: body light cream, outline purple, ink = kana stroke index 1 near-black | 96x64 bubble: 64x64 left block at 0x500B24 + 32x64 right cap at 0x500724 (art field 0x500704 is the block's HG header, untouched) | patches/gfx_rankdown.tsv | 0x500704+0xC20 | painted
+gfx.linkmsg.atlas | link-cable dialog atlas, sibling records (failure + waiting label) | HG-04 label-atlas records: the sibling link dialogs (not plumbing, not duplicates) | 4bpp HG-04 records, chunky 4bpp tiles | 通信に失敗しました + CHECK THAT THE CABLE IS / CONNECTED CORRECTLY (failure record); 接続中です (label record) | LINK FAILED. / CHECK THAT THE CABLE IS / CONNECTED CORRECTLY.; CONNECTING... | BG bank 0 nibble roles read off the shipped screen: 15 white fill, 1 outline, 0 plate (blue on the shipped palette, red on the error palette) | (32,40)-(208,104); label record (80,56)-(176,88) | patches/gfx_linkmsg.tsv | 0x3C2FA4+0x20,0x3C4264+0x4C0,0x3C4734+0x1300 | painted
 
 ## shipped (6)
 
@@ -81,18 +82,11 @@ gfx.archive.records | archive panel | OBJ tile art | 4bpp run, 32x16 label | 対
 gfx.linkmsg.dialog | link-cable dialog message | chunky 4bpp tile atlas | chunky 4bpp, low nibble = left pixel, index 0 draws transparent | three lines of kana system message | STARTING LINK PLAY. / CHECK THAT THE CABLE IS / CONNECTED CORRECTLY. | per-cell OBJ palette: white ink, dark-blue outline, index 0 frame | (32,40)-(208,104) | patches/gfx_link_dialog.tsv | 0x3C2FF4+0x1260 | shipped
 gfx.banners.v03 | mode/location banners (23 labels) | BG tile art shipped by the upstream patch | 4bpp | - | English already in the v0.3 BPS | - | 0x7E8948-0x7EE988 | patches/hikago_v0.3_text.bps | file:docs/re/hikago/graphics/ | shipped
 
-## open (1)
-
-ID | SCREEN | KIND | ENCODING | JP | EN | PALETTE | BOX | STAGE | RANGES | STATUS
---- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
-gfx.linkmsg.atlas | link-cable dialog atlas, tail records | HG-04 label-atlas records: the sibling link dialogs (not plumbing, not duplicates) | 4bpp HG-04 records, chunky 4bpp tiles | 通信に失敗しました + a short label line | - | - | (32,40)-(208,104) | - | 0x3C2FA4+0x20,0x3C43B4+0x1680 | open
-
-## dead (3)
+## dead (2)
 
 ID | SCREEN | KIND | ENCODING | JP | EN | PALETTE | BOX | STAGE | RANGES | STATUS
 --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
 gfx.match.deadtwins | match-setup menu | (dead) duplicate label runs | 4bpp strip runs | - | - | - | - | - | 0x4E7E9C+0x168 | dead
-gfx.linkmsg | link-cable dialog atlas, unwritten parts | (dead) atlas plumbing + dead tail of the dialog record | 4bpp HG-04 record tiles DMA'd to BG char VRAM 0x08000-0x09300 (BG layer, NOT OBJ) | three lines of kana system message | - | - | (32,40)-(208,104) | - | 0x3C2FC4+0x30,0x3C4254+0x160 | dead
 gfx.match.beghint3choice | beginner setup page, HINT value (the other choice) | OBJ tile art | 4bpp chunky, 32x16 canvas = 2 kanji | 三択 | - | OBJ pal bank 2 (grey/white ink family, body 15 / edge 8) | (27,99) 32x16 - the same cell 無 0x4F122C paints | - | 0x4F10AC+0x100 | dead
 
 ## kept-jp (5)
@@ -113,10 +107,11 @@ gfx.linkname.plate | name plate on the link menu | engine text (OBJ glyph bank -
 gfx.hud.namelabel | in-match right panel top | engine name record under OBJ priority 3 | shift_jis name record | 藤崎あかり | Akari (text/script.tsv row 53, pointer 0x67888) | - | 5 OBJ cells x193-225 y71 | - | - | out-of-scope
 gfx.name.keypad | name-entry screen | kana keypad grid | BG/OBJ tiles | ひらがな/カタカナ grid (いうえおか…) | kept as the input method | - | (10,60)-(230,140) | - | - | out-of-scope
 
-## nothing (3)
+## nothing (4)
 
 ID | SCREEN | KIND | ENCODING | JP | EN | PALETTE | BOX | STAGE | RANGES | STATUS
 --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
+gfx.linkmsg | link-cable dialog atlas, unwritten parts | (dead) atlas plumbing + dead tail of the dialog record | 4bpp HG-04 record tiles DMA'd to BG char VRAM 0x08000-0x09300 (BG layer, NOT OBJ) | three lines of kana system message | - | - | (32,40)-(208,104) | - | 0x3C2FC4+0x10,0x3C2FD4+0x20,0x3C4254+0x10 | nothing
 gfx.rank.letters | gallery Rank plate | OBJ tile art inside a shared plate tileset | 4bpp interleaved with illustration tiles | Rank (Latin already) | - | - | - | - | 0x06A400+0x800 | nothing
 gfx.hub.pseudotext | room hub monitor | decorative pseudo-text | 3-4 px pseudo-glyphs | - | nothing to paint | - | - | - | - | nothing
 gfx.hub.wallpicture | room hub / modes / archive wall | wall picture (brush scribble) | HG 8bpp verbatim, same container as gfx.hub.mangacover | purple/teal brush scribble in a frame | nothing to paint | - | (64,0)-(112,32) | - | - | nothing

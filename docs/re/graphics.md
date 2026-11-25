@@ -1139,9 +1139,11 @@ painted.
 `tools/routes/multiplayer.txt` f7970: the "no cable" system message - three lines of kana
 inside the dialog plate at (32,40)-(208,104). Art is a run of **chunky 4bpp** tiles at
 **0x3C2FD4**; the run's first *tile* is at 0x3C2FF4 - the window at 0x3C2FD4 is the HG
-container header, filling it moves 27185 px (the whole frame), which is how it was
-recognised. The pass-31 menu-label container starts at 0x3C43B4, so the two runs are
-adjacent but unrelated.
+container header, filling it moves 27185 px (the whole frame), which is how it was recognised.
+**Corrected (pass 60):** `0x3C43B4` is not a separate container - it sits *inside* the payload of
+the next record (header `0x3C4254`, payload `0x3C4264`-`0x3C4724`). From `0x3C09A4` the whole band
+is a **chain of HG-04 dialog records**, each paired by a 16-byte table at `0x2CF250` with an
+`HG4848` 24x8 BG map - `docs/re/multiplayer.md` §Atlas RE.
 
 **Codec, measured not assumed** (`tools/atlas_codec.py`, pinned by
 `tests/test_atlas_codec.py`): one byte = two pixels of one row, **low nibble = the even
