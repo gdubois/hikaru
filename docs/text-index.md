@@ -3,7 +3,7 @@
 Every piece of text in the patch in one place. Source of truth: `docs/text-index.tsv`, cross-checked against the shipped patch stages by `tools/textindex.py` (run from `tools/check.py`'s pytest suite).
 `RANGES` are ROM offsets in the post-text image; `*` means the whole write-set of `STAGE`. Notes are in the TSV only (`tools/textindex.py --dump ID`).
 
-## painted (72)
+## painted (73)
 
 ID | SCREEN | KIND | ENCODING | JP | EN | PALETTE | BOX | STAGE | RANGES | STATUS
 --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
@@ -70,6 +70,7 @@ gfx.match.begundoyes | match-setup beginner page | OBJ tile art (value cell) | 4
 gfx.freeplay.panel | free-play board, right column | canvas art (linear pool) | 8bpp pool, one byte per screen pixel, 0x200 per 8 screen rows; each 0x20 entry = one 4x8 strip, 4-px groups stepping x every other group (diagonal column-pair order, not a tile sheet) | アゲハマ / モクスウ, twice each | PRISONERS / MOVES | colour index 0x38-0x5f: 0x3f white label ink, 0x40-0x5f plate grey-lavender ramp (0x40 dark -> 0x5f light) | labels x185-215, 7 rows: y79-85 / 95-101 (top box), y124-130 / 140-146 (bottom); plate runs to x234 | patches/gfx_panel.tsv | * | painted
 gfx.rankdown.bubble | post-game result scene | rank-DOWN bubble (scene object record 0x321E14) | chunky 4bpp, row-major 8x8 tiles | ランクが下がりました baked into the art | YOUR RANK / WENT DOWN | seen in the pass-56 shot: body light cream, outline purple, ink = kana stroke index 1 near-black | 96x64 bubble: 64x64 left block at 0x500B24 + 32x64 right cap at 0x500724 (art field 0x500704 is the block's HG header, untouched) | patches/gfx_rankdown.tsv | 0x500704+0xC20 | painted
 gfx.linkmsg.atlas | link-cable dialog atlas, sibling records (failure + waiting label) | HG-04 label-atlas records: the sibling link dialogs (not plumbing, not duplicates) | 4bpp HG-04 records, chunky 4bpp tiles | 通信に失敗しました + CHECK THAT THE CABLE IS / CONNECTED CORRECTLY (failure record); 接続中です (label record) | LINK FAILED. / CHECK THAT THE CABLE IS / CONNECTED CORRECTLY.; CONNECTING... | BG bank 0 nibble roles read off the shipped screen: 15 white fill, 1 outline, 0 plate (blue on the shipped palette, red on the error palette) | (32,40)-(208,104); label record (80,56)-(176,88) | patches/gfx_linkmsg.tsv | 0x3C2FA4+0x20,0x3C4264+0x4C0,0x3C4734+0x1300 | painted
+gfx.linkmsg.friend | link dialog, friend registration | HG-04 dialog record (BG plate atlas) | 4bpp HG-04 record tiles placed by an HG-01 24x8 BG map (tools/hgmap.py); map cell (col,row) -> (24+8c,40+8r) | 友達登録されていません / 登録しますか？ | NOT REGISTERED AS A / FRIEND. REGISTER? | HG-03 0x325280 | (40,48)-(200,96) measured at f7970 (2-line box, same as setup/saved2) | patches/gfx_linkfriend.tsv | 0x3C5A44+0xC80 | painted
 gfx.linkmsg.1p | link dialog, connected as 1P | HG-04 dialog record (BG plate atlas) | 4bpp HG-04 record tiles placed by an HG-01 24x8 BG map (tools/hgmap.py); map cell (col,row) -> (24+8c,40+8r) | 1Pとして接続しました / 通信終了までケーブルを / 抜かないでください | CONNECTED AS 1P. / DO NOT UNPLUG THE CABLE / UNTIL THE LINK ENDS. | HG-03 0x325280 | live cells x40-199, y40-103 | patches/gfx_linkconn.tsv | 0x3C66D4+0x10C0 | painted
 gfx.linkmsg.2p | link dialog, connected as 2P | HG-04 dialog record (BG plate atlas) | 4bpp HG-04 record tiles placed by an HG-01 24x8 BG map (tools/hgmap.py); map cell (col,row) -> (24+8c,40+8r) | 2Pとして接続しました / 通信終了までケーブルを / 抜かないでください | CONNECTED AS 2P. / DO NOT UNPLUG THE CABLE / UNTIL THE LINK ENDS. | HG-03 0x325280 | live cells x40-199, y40-103 | patches/gfx_linkconn.tsv | 0x3C77A4+0x1100 | painted
 gfx.linkmsg.ended | link dialog, link ended | HG-04 dialog record (BG plate atlas) | 4bpp HG-04 record tiles placed by an HG-01 24x8 BG map (tools/hgmap.py); map cell (col,row) -> (24+8c,40+8r) | 通信を終了しました | LINK ENDED. | HG-03 0x325280 | live cells x56-183, y56-87 (16 cols x 4 cell rows) | patches/gfx_linkconn.tsv | 0x3C88B4+0x7C0 | painted
@@ -91,13 +92,12 @@ gfx.archive.records | archive panel | OBJ tile art | 4bpp run, 32x16 label | 対
 gfx.linkmsg.dialog | link-cable dialog message | chunky 4bpp tile atlas | chunky 4bpp, low nibble = left pixel, index 0 draws transparent | three lines of kana system message | STARTING LINK PLAY. / CHECK THAT THE CABLE IS / CONNECTED CORRECTLY. | per-cell OBJ palette: white ink, dark-blue outline, index 0 frame | (32,40)-(208,104) | patches/gfx_link_dialog.tsv | 0x3C2FF4+0x1260 | shipped
 gfx.banners.v03 | mode/location banners (23 labels) | BG tile art shipped by the upstream patch | 4bpp | - | English already in the v0.3 BPS | - | 0x7E8948-0x7EE988 | patches/hikago_v0.3_text.bps | file:docs/re/hikago/graphics/ | shipped
 
-## dead (3)
+## dead (2)
 
 ID | SCREEN | KIND | ENCODING | JP | EN | PALETTE | BOX | STAGE | RANGES | STATUS
 --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
 gfx.match.deadtwins | match-setup menu | (dead) duplicate label runs | 4bpp strip runs | - | - | - | - | - | 0x4E7E9C+0x168 | dead
 gfx.match.beghint3choice | beginner setup page, HINT value (the other choice) | OBJ tile art | 4bpp chunky, 32x16 canvas = 2 kanji | 三択 | - | OBJ pal bank 2 (grey/white ink family, body 15 / edge 8) | (27,99) 32x16 - the same cell 無 0x4F122C paints | - | 0x4F10AC+0x100 | dead
-gfx.linkmsg.friend | link dialog, friend registration | HG-04 dialog record (BG plate atlas) | 4bpp HG-04 record tiles placed by an HG-01 24x8 BG map (tools/hgmap.py); map cell (col,row) -> (24+8c,40+8r) | 友達登録されていません / 登録しますか？ | - | HG-03 0x325280 | 2 lines, ink y=14-49 of the 64-px map area (unmeasured on screen) | - | 0x3C5A44+0xC80 | dead
 
 ## kept-jp (5)
 

@@ -17,7 +17,7 @@ from gfx_atlas_text import canvas, load_map, roles, tile_for  # noqa: E402
 ROM = "build/Hikaru no Go (English).gba"
 TSVS = ("patches/gfx_linkmsg.tsv", "patches/gfx_linksetup.tsv", "patches/gfx_linkstartable.tsv",
         "patches/gfx_linksaved1.tsv", "patches/gfx_linksaved2.tsv", "patches/gfx_linksaved3.tsv",
-        "patches/gfx_linkconn.tsv")
+        "patches/gfx_linkconn.tsv", "patches/gfx_linkfriend.tsv")
 
 BASE_FAIL = "docs/re/graphics/link_box_shipped.png"   # roles off the shipped STARTING LINK PLAY dialog
 BASE_LABEL = "docs/re/graphics/link_label_forced.png"  # roles off the label record's own frame
@@ -33,6 +33,7 @@ BASE_ENDED = "docs/re/graphics/link_ended_forced.png"
 # cannot resolve ink/outline from its own frame - the base is the same frame shot with entry 7's
 # palette pointer swapped to blue (work/gfx/p63a/poke7blue.tsv, docs/re/link-records-63a.md)
 BASE_ERROR = "docs/re/graphics/link_error_blue_forced.png"
+BASE_FRIEND = "docs/re/graphics/link_friend_forced.png"  # roles off the friend record's own frame
 # (the label record's cells sit over different plate colours in the two frames, so the ink and
 # outline indices resolve differently - the label pass needs its own base shot)
 
@@ -78,12 +79,15 @@ PASSES = (
      [(48, 40, "COMMUNICATION ERROR OCCURRED"),
       (64, 50, "CHECK THAT THE CABLE IS"),
       (80, 59, "CONNECTED CORRECTLY.")]),
+    (0x3C5A44, "patches/gfx_linkfriend_cells.txt", BASE_FRIEND,
+     [(56, 63, "NOT REGISTERED AS A"),
+      (70, 68, "FRIEND. REGISTER?")]),
 )
 PAYLOADS = ((0x3C4734, 0x3C4734 + 0x1300), (0x3C4264, 0x3C4264 + 0x4C0),
             (0x3CA3D4, 0x3CB094), (0x3CB0A4, 0x3CB864), (0x3CB874, 0x3CCB74),
             (0x3CCB84, 0x3CD8C4), (0x3CD8D4, 0x3CEC54),
             (0x3C66D4, 0x3C7794), (0x3C77A4, 0x3C88A4), (0x3C88B4, 0x3C9074),
-            (0x3C9084, 0x3CA3C4))
+            (0x3C9084, 0x3CA3C4), (0x3C5A44, 0x3C66C4))
 
 for need in (ROM,) + tuple(p for _, _, p, _ in PASSES):
     if not os.path.exists(need):
@@ -142,7 +146,7 @@ def test_the_copy_fits_measured_boxes():
              0x3CB874: (32, 208, 40, 104), 0x3CCB84: (40, 200, 48, 96),
              0x3CD8D4: (32, 208, 40, 104), 0x3C66D4: (40, 200, 40, 104),
              0x3C77A4: (40, 200, 40, 104), 0x3C88B4: (56, 184, 56, 88),
-             0x3C9084: (32, 208, 40, 104)}
+             0x3C9084: (32, 208, 40, 104), 0x3C5A44: (40, 200, 48, 96)}
     for run, _mapfile, _base, lines in PASSES:
         lo, hi, ylo, yhi = boxes[run]
         for top, x, text in lines:
@@ -154,7 +158,7 @@ def test_the_copy_fits_measured_boxes():
     # exception is the ready-to-start line, 1 px wider than its kana and still inside the box.
     jp_widest = {0x3C4734: 172, 0x3CA3D4: 146, 0x3CB0A4: 119, 0x3CB874: 160,
                  0x3CCB84: 148, 0x3CD8D4: 158, 0x3C66D4: 145, 0x3C77A4: 145,
-                 0x3C88B4: 119, 0x3C9084: 172}
+                 0x3C88B4: 119, 0x3C9084: 172, 0x3C5A44: 146}
     for run, _mapfile, _base, lines in PASSES:
         if run not in jp_widest:
             continue

@@ -62,3 +62,6 @@
   sheen band at screen rows 48-56 (grey, R~G~B), so a luminance test (`lum > 700`) pulls a JP line's
   x-extent about 17 px left and every centred line comes out off-centre. Measure kana with `B-R > 40`
   and painted English ink with `B > 200 and B-R > 15` - `tools/gfx_inklines.py` does both (pass 63b).
+- tooling: **quote catalogue notes single-quoted.** `tools/textindex.py --found ID --notes "..."` inside double quotes lets the
+  shell command-substitute backticks in the note text; the row is recorded (exit 0) with the substituted
+  words silently deleted, so the TSV loses the fact you were writing (pass 64 lost "dead" from a row note).

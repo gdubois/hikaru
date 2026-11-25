@@ -15,27 +15,29 @@
   `docs/re/upstream.md`. Never `git add -f` them; a working tree can be restored from
   `work/purge-files/`. Every gate that reads one skips when it is absent, so a bare clone still runs
   the whole check.
-- Verified playtest image `build/Hikaru no Go (English).gba` sha1 `4aa36ef79c1104a704cca16092e09680c5e12d9c`
-  (`tools/smoke.py --smoke` clean, and `build/.sha1` now records it), patch `dist/hikago_en_gfx_4aa36ef7.bps`
-  218296 B, self-verified (base crc32 `5A6C7537` -> result crc32 `1F26D5EE`). Free ROM space `0x7fc78b`
-  (unchanged since pass 56). Not published, per the standing rule. The purge moved no ROM byte: the build
-  was re-run after the rewrite and gave the same sha1.
+- Verified playtest image `build/Hikaru no Go (English).gba` sha1 `8d66e2152b16332b9580381c2c2d1b774aed32d6`
+  (crc32 `8EC93109`; `tools/smoke.py` clean, and `build/Hikaru no Go (English).gba.sha1` records it), patch
+  `dist/hikago_en_gfx_8d66e215.bps` 219722 B, self-verified (base crc32 `5A6C7537` -> result crc32
+  `2F418890`). Free ROM space `0x7fc78b` (unchanged since pass 56). Not published, per the standing rule.
 - Gate: `python3 -X utf8 tools/check.py` (tests + lints, ~30 s), run by `tools/hooks/pre-commit` - a fresh
   clone needs `git config core.hooksPath tools/hooks` once or the gate is dead. The emulator tests skip
   themselves off the gitignored `rom/`; the patch-shaped gates always run.
-- Text index (93 targets): 72 `painted`, 6 `shipped`, 5 `kept-jp`, 4 `nothing`, 3 `dead`, 3 `out-of-scope`,
-  **0 `open`**. Every record of the `0x2CF250` link-dialog table is lettered except `gfx.linkmsg.friend`
-  (`dead` by judgement, not proof - see its row notes).
-- Battery (`tools/qa_shots.py`, 19 screens): SAME `boot` `archive` `title` `modes` `hub`, the rest DIFF at
-  the counts recorded in the pass-63 entry - identical to the pass-61 run, which is right: the nine
-  pass-63 link records are never DMA'd on a single-player route. The header now names each image's sha1.
+- Text index (93 targets): 73 `painted`, 6 `shipped`, 5 `kept-jp`, 4 `nothing`, 2 `dead`, 3 `out-of-scope`,
+  **0 `open`**. Every record of the `0x2CF250` link-dialog table is lettered (pass 64 painted the last,
+  `gfx.linkmsg.friend`); the two `dead` rows are tile runs the engine never draws (`match.deadtwins`,
+  `match.beghint3choice`), not dialogs.
+- Battery (`tools/qa_shots.py`, 19 screens, re-run on `8d66e215`): SAME `boot` `archive` `title` `modes`
+  `hub`; DIFF `name_entry` 2436, `name_warn` 2173, `options` 2457, `crt_record`/`record_games`/
+  `record_details` 5392, `match_setup` 10230, `multiplayer` 10090, `freeplay` 2027, `match_tabs` 4013,
+  `komi_values` 9338, `hcap_values` 9350, `beginner_page` 9962, `freeplay_panel` 710. Pass 64's stage cannot
+  bleed: unstaging it from this build reproduces the previous verified build (`4aa36ef7`) byte-for-byte, and
+  the link records are never DMA'd on a single-player route. The header names each image's sha1.
 - Nothing is open, so the next slices are verification-shaped:
-  1. **No link dialog has ever been seen through a real link session.** All 11 shipped records were forced by
+  1. **No link dialog has ever been seen through a real link session.** All 12 shipped records were forced by
      repointing the box-script entry operand at `0x2CF59C`. A two-instance cable session would confirm the
-     records the game actually selects, and measure the last unconfirmed box shape (2-line, `y=14..49`).
-  2. `gfx.linkmsg.friend` (`0x3C5A34`) is `dead` by judgement - a link session with a friend registered, or
-     a watchpoint on the entry table, would settle it.
-  3. Release: `tools/bps.py` output is ready (`dist/hikago_en_gfx_4aa36ef7.bps`); publishing needs the user.
+     records the game actually selects; it needs a link harness this repo does not have (GBA link lives in
+     mGBA's Qt frontend, not the headless `libmgba` driven here - `docs/re/link-records-64.md`).
+  2. Release: `tools/bps.py` output is ready (`dist/hikago_en_gfx_8d66e215.bps`); publishing needs the user.
 - Standing rules: at most 2 subagents; a live subagent never builds and never runs `qa_shots.py`
   (scratch ROMs only, `--scratch work/gfx/pNN/scratch.gba`), the coordinator owns `build/` + battery +
   smoke + BPS; after every `commit()` check `git show --stat HEAD` against the expected path list, because
@@ -324,3 +326,4 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-63a-the-connection-status-and-link-error-dialogs-2026-11-25-agent-linkpair-landed-by-the-coordinator.md
 - docs/passes/retro-pass-2026-11-25-the-harness-not-the-art.md
 - docs/passes/purge-2026-11-25-upstream-files-and-screenshots-out-of-git.md
+- docs/passes/pass-64-2026-11-25-the-last-link-dialog-record-friend-registration-painted-and-landed.md

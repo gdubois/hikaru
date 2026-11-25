@@ -6,7 +6,9 @@ Hard limit of 2 subagents at a time
 ## Commands (run from repo root)
 - Build:    `python3 -X utf8 build.py`        -> `build/Hikaru no Go (English).gba` (checks `rom.sha1` first)
 - Check:    `python3 -X utf8 tools/check.py`  (tests + lints, ~40 s; `tools/hooks/pre-commit` runs it - a fresh clone needs `git config core.hooksPath tools/hooks` once)
-- Smoke:    `python3 -X utf8 tools/smoke.py --out work/qa/smoke --route tools/routes/boot.txt --smoke` (Mesen through `tools/mesen/mesen`; `tools/smoke.py` sets `DOTNET_ROOT` to the vendored `tools/dotnet`)
+- Smoke:    `python3 -X utf8 tools/smoke.py`  (no flags: it fills in `--out work/qa/smoke --route
+  tools/routes/boot.txt --smoke` itself and reads any flag as the ROM path; Mesen through
+  `tools/mesen/mesen`, `DOTNET_ROOT` set to the vendored `tools/dotnet`)
 - Reach a screen: `tools/mgba_run.py` with `--route tools/routes/<name>.txt`.
   `ls tools/routes/` for the set - a route file is the key sequence, read it before trusting its name.
   The ones that bite: `freeplay_side` (in-match side panel, no key needed), `match_start` (a live ranked

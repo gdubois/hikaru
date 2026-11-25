@@ -406,3 +406,13 @@ and the committed 4x JP|EN crops `docs/re/graphics/link_fail_pair.png`,
 and the line recipes; row `gfx.linkmsg` is re-scoped to the live-but-inkless bytes
 (`0x3C2FC4+0x10,0x3C2FD4+0x20,0x3C4254+0x10`, `nothing`) and `gfx.linkmsg.atlas` widened to
 `0x3C2FA4+0x20,0x3C4264+0x4C0,0x3C4734+0x1300` (`painted`). Free space unchanged.
+
+### Friend-registration prompt, the last record (pass 64, 2026-11-25)
+
+Entry 3 (`0x2CF280`, record `0x3C5A34`, map `0x33E01C`) is painted too, so all 13 table records
+carry English: `NOT REGISTERED AS A` / `FRIEND. REGISTER?` -> `patches/gfx_linkfriend.tsv`. Its
+measured box is `(40,48)-(200,96)`, the same 2-line box as `setup`/`saved2`, which settles the
+"1- and 2-line boxes unmeasured" risk in `docs/re/link-records.md`: credited glyph cells fill cell
+rows 48-88 between x40 and x199 and equal the HG-01 placements exactly (98 glyph tiles, tile 0 the
+plate on the other 90). Forced the same way - the entry operand at `0x2CF59C` set to `80f22c08`.
+Measurement, copy arithmetic and proof: `docs/re/link-records-64.md`.

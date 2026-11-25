@@ -54,7 +54,7 @@ def records(rom, table=TABLE):
 
 
 def map_entries(rom, map_off):
-    """[(col, row, tile)] in map order for an HG-01 24x8 BG map."""
+    """[(col, row, tile, attr)] in map order for an HG-01 24x8 BG map."""
     w, h = struct.unpack_from("<HH", rom, map_off + 4)
     out = []
     for j in range(w * h):
