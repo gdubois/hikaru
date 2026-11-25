@@ -8,12 +8,21 @@
   `emu.py --smoke` clean), patch `dist/hikago_english_incomplete.bps` 199249 B sha1
   `3db6656bbcc411a9f32b92270763fc5e70f4b460`, round-trip proven (base crc32 `5A6C7537` -> result
   crc32 `DBCA8C6D`). Free ROM space `0x7fc78b`.
-- Text index (79 targets): 60 `painted`, 6 `shipped`, 4 `kept-jp`, 2 `out-of-scope`, 2 `nothing`,
-  2 `dead`, 3 `open` - `gfx.linkmsg` and `gfx.linkname.plate` (the link-cable plate atlas, no sweep has
-  reached it, `docs/re/multiplayer.md` §Repaintability) and `gfx.freeplay.panel` (mapped by pass 57, no
-  stage yet). `tools/textindex.py --check` clean.
-- In flight: `BannerDown` (pass 56: letter the rank-DOWN bubble `0x500704`-`0x501324` English as
-  `patches/gfx_rankdown.tsv`, prove it on a scratch ROM with the `0x32212C -> 083221E4` pointer poke).
+- Text index (80 targets): 61 `painted`, 6 `shipped`, 4 `kept-jp`, 2 `out-of-scope`, 2 `nothing`, 2 `dead`,
+  3 `open` - `gfx.linkmsg`, `gfx.linkname.plate` (the link-cable plate atlas, no sweep has reached it,
+  `docs/re/multiplayer.md` §Repaintability) and `gfx.freeplay.panel` (pass 57 mapped it, PanelPaint's stage
+  wiring pending). `tools/textindex.py --check` is currently **red** for that same reason, not for anything
+  landed.
+- In flight: `PanelPaint` (pass 58: decode the pool packing, letter アゲハマ / モクスウ). Its
+  `patches/gfx_panel.tsv` (261 rows) already exists but is not yet in `build.py`'s stage list and its index
+  row is still `open` - that is what reddens `tools/check.py` (`test_gfxpatch` + two `test_textindex`).
+- **Pass 56 landed, awaiting integration.** `patches/gfx_rankdown.tsv` letters the rank-DOWN bubble: cap
+  `0x500724+0x400` (32x64) then left part `0x500B24+0x800` (64x64) - the record's art pointer `0x500704` is an
+  `HG` container header, not tile 0, exactly like the up-block's `0x4FFAE4`. 485 bytes in 34 of 96 tiles, zero
+  overlap with the up-block, no kana stroke left. `YOUR RANK` / `WENT DOWN` proven on screen
+  (`work/gfx/p56/bubble_pair.png`; poke `0x32212C -> 083221E4` in `work/gfx/p56/poke.tsv`, scratch only).
+  The same shot gives the bubble's palette for the first time: cream body, purple outline, near-black ink.
+  Build, battery, smoke and a fresh BPS are mine to run once the gate is green.
 - **Pass 57 mapped the free-play in-match side panel for real; the paint is still open.** Worker
   `SideRoute`, all cold boots. `tools/routes/freeplay_side.txt` reaches it with **no key at all** - the panel
   is a permanent part of the in-match board screen (the old "SELECT sub-window" premise was wrong); the route
@@ -33,10 +42,11 @@
     value cells** (`0x6E8DC` draws a literal `0`, `0x6EB9C` 4 cells, `0x6F2DC` 3 uses, `0x6F3FC` one name
     glyph) and a `0x20`-step zero sweep of the whole kana font region `0x6D000`-`0x71800` hits **only**
     engine-text cells. The duplicate copies `0x6ECBC`/`0x70BFC`/`0x717DC` move 0 px.
-  - What blocks the paint: the pool's **packing is not a tile sheet** - each `0x20` feeds exactly 32 px in one
-    8-px column and x advances ~4 px per entry. Decode it first (`tools/patchdiff.py --mask
-    --patch p=LO:0x20:0x11`). Geometry, per-window table and wording options (アゲハマ -> `PRIS`/`CAPT`,
-    モクスウ -> `MOVES`/`MOVE #`; `PRISONERS` rejected at 34x13 px) are in `docs/re/freeplay-panel.md`.
+  - The paint's blocker is the pool **packing, which is not a tile sheet** - each `0x20` feeds exactly 32 px in
+    one 8-px column and x advances ~4 px per entry; probe it with `tools/patchdiff.py --mask
+    --patch p=LO:0x20:0x11`. Geometry, per-window table and wording options (アゲハマ -> `PRIS`/`CAPT`,
+    モクスウ -> `MOVES`/`MOVE #`; `PRISONERS` rejected at 34x13 px against the kana box) are in
+    `docs/re/freeplay-panel.md`.
   - New promoted tool: `tools/patchdiff.py` - named ROM patches, cold boot, changed-pixel bbox + `--mask`
     shape, which is what distinguishes a plate bar from a 4-px glyph strip when both report "500 px changed".
 - Pass 53 closed the SRAM question, and reversed pass 50: the save is `ABBACKUP` + a `0x0104` checksum
@@ -49,11 +59,11 @@
   Levers: seed the stats block and read the oracle; walk the pointer table at
   `0x4C07B4`/`0x4C0804`/`0x4C0824`; `tools/pcbreak.py` or `CLIDebuggerRunCommand("bpw e0x…")` for the exact
   loader.
-- Queue: (a) **the side-panel paint (pass 58)** - decode the pool packing per `docs/re/freeplay-panel.md`,
-  then re-encode the two label boxes; (b) the link-plate atlas RE (the 2 `open` index rows,
-  `docs/re/multiplayer.md` §Repaintability); (c) pass 56 (in flight): the **rank-DOWN bubble** - the
-  `patches/gfx_rankup.tsv` pipeline should carry over onto art `0x500704`-`0x501324` (record `0x321E14`,
-  `ランクが下がりました`), still JP kana in the shipped build.
+- Queue: (a) the link-plate atlas RE (the 2 `open` index rows, `docs/re/multiplayer.md` §Repaintability);
+  (b) the rank-change gate: no shipped route writes `val = [0x02000023]`, so both rank bubbles are provable
+  only behind a scratch poke - the save-fed door is `mode=6` + `val = SRAM 0x0281` -> script `0x08321220`
+  (`tools/mgba_sav.py --sav`), untested; (c) integration once the panel stage is wired: build, battery, smoke,
+  fresh BPS.
 - **Pass 55 closed issue #1**: the rank-UP bubble does render (scratch pokes) and the shipped English
   lettering is correct on screen - legible, in-bounds, right pitch, no kana (`work/gfx/p55/panel/`). Ship the
   repaint as-is. Why it stayed invisible for 14 passes: this art reaches VRAM **verbatim**, so
@@ -1637,3 +1647,157 @@ cold_obj,sent_val1,sent_val2}.log`. Index: `gfx.freeplay.panel`, ranges `0x3AA78
 - Not decoded: the pool packing (each `0x20` = 32 px in one 8-px column, x advancing ~4 px per entry). Whether
   モクスウ is a toggle or a counter (its value reads `OFF`; watchpoint trail `0x07000236`/`0x03000450`) only
   matters if the value wording changes.
+
+## Pass 56 rank-down bubble (2026-11-25): lettered, on screen behind the poke
+
+Worker `BannerDown` (19 min), scratch ROM only - no `build.py`, no battery. Stage `patches/gfx_rankdown.tsv`
+(header + 2 rows) wired at `build.py:47`; tool `tools/gfx_rankdown.py`; test `tests/test_gfx_rankdown.py`;
+index row `gfx.rankdown.bubble` = painted `0x500704:0xC20`.
+
+- The record's art pointer `0x500704` is an **`HG` container header** (magic `48 47`, `0x20` bytes), not tile 0
+  - the same shape as the up-block, whose pointer `0x084FFAE4` is also its header (which is why
+  `patches/gfx_rankup.tsv` starts at `0x4FFB04`). The 96 canvas tiles follow in cap-then-left order: cap
+  `0x500724+0x400` (32x64), left part `0x500B24+0x800` (64x64). Header and the 62 non-kana tiles untouched.
+- Decode confirmed by reading the kana cleanly: chunky 4bpp, row-major 8x8, low nibble = left pixel. Canvas
+  96x64, ink bands at rows 12-23 and 26-38 - five rows lower than the up-bubble, tail hanging on the other side.
+  Body index 15, outline+tail gradient 5-14, kana ink 1-4.
+- Paint: `YOUR RANK` rows 14-20, `WENT DOWN` rows 29-35, x 21-69 centred on x=45, ink in the kana's own stroke
+  index (index-preserving). 485 bytes changed across 34 of 96 tiles; the EN canvas holds exactly 265 index 1-4
+  pixels, all drawn letters (per-tile assert, "exactly 34 tiles changed"). `gfx_stagescan.py diff` = 157 runs /
+  485 B inside the declared rows; `overlaps` 773 rows, 0 collisions.
+- On screen: `work/gfx/p56/en/scratch_gba_f031900.png` vs JP control `work/gfx/p56/jp/scratch_jp_gba_f031900.png`,
+  pair `work/gfx/p56/bubble_pair.png`; poke `0x32212C: 08322154 -> 083221E4` lives in `work/gfx/p56/poke.tsv`
+  and ships nowhere. First look at this palette: cream body, purple outline, near-black ink - index 1 is right.
+- Unintegrated: no build, battery, smoke or BPS covers these bytes yet, and no shipped route reaches the gate,
+  so the real-build look still depends on the mode-6/SRAM door (queue (b)).
+
+## Pass 58 free-play side panel (2026-11-25): the pool packing decoded, both boxes lettered
+
+Worker `PanelPaint` (~50 min), scratch ROM only. Tool `tools/gfx_panel.py` (packing +
+painter), stage `patches/gfx_panel.tsv` (265 rows), test `tests/test_gfx_panel.py` (7 tests —
+written by the coordinator: the test file `PanelPaint` reported never landed, and its
+`check.py` run was green only because the stage was not in the build yet), report
+`docs/re/freeplay-panel.md`. Index `gfx.freeplay.panel` = painted, ranges `*`.
+
+- The surface is an **8bpp linear canvas pool**, not tiles and not a font: `0x3AAE00+0x1600`,
+  one byte per screen pixel, colour indices `0x38`-`0x5f` (`0x3f` white label ink, `0x40`-`0x5f`
+  the plate's grey-lavender ramp dark→light, `0x38`-`0x3b` avatar/edge art). Packing:
+  `0x3AAE00 + 0x200*m + 0x20*k + 4*r + s` (band y = 72+8m; the k/r staircase is spelled out in
+  the tool's docstring), so each `0x20` entry paints one 4x8 strip whose 4-px groups step x by
+  +4 every second group. Proven twice: the mask of every `0x20` fill window in
+  `0x3AB000`-`0x3AC400` matches the map, and the decoded canvas reproduces the f14000 screenshot
+  pixel-for-pixel (280 of 5604 differ, every one under an OBJ name/value cell).
+- Paint: clear the kana ink to the per-column median of the surrounding plate ramp, redraw the
+  capitals in the kana's own index `0x3f`. `モクスウ -> MOVES` in the 5x7 house family pitch 6
+  (29 px); `アゲハマ -> PRISONERS` in `FONT4` 4x6 pitch 5 (44 px). **Ruling 28** (`decisions.md`):
+  the font shrinks before the word does — ruling 9 bans abbreviations, and 5x7 at 9 caps is 54 px
+  in a 50 px plate. `FONT4` is not a new typeface: it is the repo's own condensed set in
+  `tools/gfx_font.py`, already used by `tools/gfx_labels.py`.
+- 265 rows over `0x3AAEA2`-`0x3AC0F7`, both player boxes; the plate edge x234 is asserted both in
+  the painter and in the test. The value cells' OBJ art (y87-102 / y132-139) is clear of both rows.
+
+## Pass 59 link-atlas classification (2026-11-25): the last two open rows resolve
+
+Read-only worker `AtlasRE` — analysis only; every number it cites was already committed. Rows:
+`gfx.linkname.plate` -> `out-of-scope` `0x093304+0x80`; `gfx.linkmsg` -> `dead`
+`0x3C2FC4+0x30,0x3C4254+0x160`; new row `gfx.linkmsg.atlas` -> `open`
+`0x3C2FA4+0x20,0x3C43B4+0x44C`. Doc: `docs/re/multiplayer.md` §Atlas RE.
+
+- The `0x3C2000`-`0x3C4B00` band is a chain of HG type-04 records and the arithmetic closes: the
+  dialog record's header is `0x3C2FC4` (N=74, bpp=4) so its payload is `0x3C2FD4`-`0x3C4254`,
+  which is exactly where the shipped stage (`0x3C2FF4+0x1260`) ends. Its first payload tile
+  (`0x3C2FD4+0x20`) is the plate fill — 27185 px over all 480 cells — and carries no kana, which
+  is why it sits outside the stage. `0x3C4254`-`0x3C4414` is fourteen windows at 0 px each.
+- The catalog is a glyph set, not a canvas: 42 of the dialog's tiles are byte-identical to the
+  options-screen label glyphs and 28 to another label set, which is why a row-major render reads
+  as noise. The codec was solved all along (`tools/atlas_codec.py`, `tests/test_atlas_codec.py`).
+- Two row statements were wrong and are corrected in place: the dialog atlas is **BG char VRAM
+  `0x08000`-`0x09300`**, not "VRAM 0x80EC as OBJ indices 1031+" (OBJ 1D mapping cannot address
+  `0x80EC`, and the dialog text is absent from the OBJ render); and the plate row's "sweep
+  `0x93300-0x93420` changes 0 px" was the dialog's sentence mis-copied onto it — the committed
+  sweep moves 112/128/128 px exactly inside the name box.
+- The plate's kana is **engine text**: one 16x16 glyph (`0x093304+0x80` == OBJ VRAM
+  `0x12000`-`0x1207F` verbatim) drawn at two x positions, with OBJ slot `0x12080` having no ROM
+  source at all. The name is player data (no row in `text/script.tsv`, cf.
+  `gfx.hud.namelabel`), so painting the bank would corrupt names everywhere.
+
+## Passes 56+58 integrated (coordinator, 2026-11-25)
+
+- `build.py`'s stage list is now a `GFX_STAGES` tuple and `tools/audit.py` reads that tuple out of
+  `build.py` instead of keeping its own copy: the copy was already blind to both new stages, which
+  is why the byte audit reported 421 undeclared writes the moment the stages were built. One line
+  in `build.py` now covers build and audit.
+- Build: `build/Hikaru no Go (English).gba` sha1 `2922bc1380de…2bf7ac7c`, free area `0x7fc78b`.
+  `tools/audit.py`: 3616 text rows, 777 gfx runs, 7714 changed ranges, **findings 0**.
+  `tools/check.py`: 114 passed, 1 skipped.
+- Battery (`tools/qa_shots.py`, now 19 screens — `freeplay_panel` added, route
+  `tools/routes/freeplay_side.txt` f41000, because none of the 18 existing screens shows the
+  panel): SAME for boot, archive, title, modes, hub; DIFF name_entry 2436 px, name_warn 2173,
+  options 2457, crt_record 5392, record_games 5392, record_details 5392, match_setup 10230,
+  multiplayer 10090, freeplay 2027, match_tabs 4013, komi_values 9338, hcap_values 9350,
+  beginner_page 9962, freeplay_panel 710.
+- Shipped-build proof of the panel lettering: `work/gfx/p58/shipped_pair.png` — JP
+  `藤嶋あかり / アゲハマ` against EN `Akari / PRISONERS`.
+- Smoke: `emu.py --smoke` ok (final frame has content). BPS:
+  `dist/hikago_en_gfx_2922bc13.bps`, 201037 B, self-verified (base crc32 `5A6C7537`, result
+  `5042B8B4`). Not published, per the standing rule.
+
+## Pass 60 link-atlas tail (2026-11-25): the band closes at `0x3C5A34`, two more dialog records surface
+
+Worker `AtlasTail` (15 min), `tools/tilecells.py` cold boots at f7970 on route
+`multiplayer.txt`, nothing painted. Table `work/gfx/p60/cells_tail.tsv` (180 rows), composite
+renders `work/gfx/p60/map_*.png`. Doc: `docs/re/multiplayer.md` §Atlas RE, *Tail sweep*. Index:
+`gfx.linkmsg.atlas` stays `open`, ranges now `0x3C2FA4+0x20,0x3C43B4+0x1680`.
+
+- 181 windows of `0x20` filled one at a time (`0x3C43E4`-`0x3C5A44` on the record-tile grid plus
+  the inter-record gap `0x3C2FA4`): **every one moves 0 px**; controls re-run first agree with
+  `patches/gfx_link_cells.txt:148-150` (`0x3C4234` 58 px @ (48,88); `0x3C4254`/`0x3C4274` 0 px).
+  Contiguous with the committed `0x3C43B4/D4/F4` rows, so all of `0x3C43B4`-`0x3C5A34` sits inside
+  measured 0-px windows. The `0x20` granularity is right for these records: `0x3C4724`'s tiles sit
+  on a `0x14` grid and straddle two windows each, both 0 px.
+- The real boundary is the *next* header: `tools/hg04.py --lo 0x3C0000 --hi 0x3C5000` gives the
+  chain `0x3C09A4` → pay `0x3C09B4-0x3C1E34`, `0x3C1E34` → `0x3C1E44-0x3C2FC4`, `0x3C2FC4` →
+  `0x3C2FD4-0x3C4254` (the shipped dialog), `0x3C4254` → `0x3C4264-0x3C4724` (19 blocks),
+  `0x3C4724` → `0x3C4734-0x3C5A34` (76 blocks), next header `0x3C5A34`.
+- New structure: those four headers are entries of a **16-byte record table at `0x2CF250`**
+  (field 1 = header pointer; later entries `0x3C66C4`, `0x3C7794`, `0x3C88A4`), each paired with an
+  `HG4848` 24x8 BG map — `0x33DB6C`, `0x33DCFC`, `0x33DE8C` (entries `F0|tile`, stride `0x190`).
+- Compositing each record's chunky tiles through its own map (control `work/gfx/p60/map_2FC4.png`
+  renders the shipped dialog line cleanly) reads record `0x3C4724` as **通信に失敗しました** plus a
+  second line, and `0x3C4254` as a short label line. So the tail is not `gfx.match.deadtwins`
+  plumbing — it is the **link-failure dialog**, sole copy: only 14 of 95 payload tiles have any
+  byte-identical twin, and `0x3C3014` paints 64 px while its copy `0x3C4774` paints 0.
+- Verdict `open`, not `dead`: 0 px only proves "not DMA'd while the STARTING LINK PLAY dialog is
+  up", and the atlas is in none of the 17 VRAM dumps the repo holds. Plan in the row notes = the
+  151 tiles map `0x33DE8C` places (`0x3C4754-0x3C5A14`) plus the 37 map `0x33DCFC` places
+  (`0x3C4284-0x3C4704`), shipped `gfx_link_dialog` colour roles (BG bank 0, index-0 frame, white
+  ink, dark-blue outline), map-derived boxes (40,40)-(216,104) and (88,56)-(168,88) calibrated on
+  the measured live cells. Gap `0x3C2FA4` = all-zero padding, nothing there.
+
+## Shot audit (2026-11-25): the catalogue is complete against every screen we can route
+
+Read-only worker `ShotAudit` (13 min) reading all 19 EN battery shots for Japanese no row
+accounts for, and for paint-quality damage. Nothing was painted; index +3 rows/1 box fix
+(`bbeca2b7b6`).
+
+- **No unpainted drawn Japanese anywhere.** Every readable string in every EN shot maps to a row
+  with status painted/shipped, or to a deliberate keep. The only Japanese still on screen is the
+  *player's own* kana name (typed on the kept keypad, shown on seven screens) and the 3-4 px
+  monitor pseudo-glyphs.
+- Two accepted keeps existed only as prose (pass-18 status log, `docs/re/chrome.md` §Label 3a/3b),
+  so they got rows: `gfx.hub.mangacover` (kept-jp — red display-style lettering on the desk manga
+  cover, (77,100)-(120,140), 8bpp container `0x5C5640+0x5D340`, glyphs ≤5 px so nothing is
+  transcribable) and `gfx.hub.wallpicture` (nothing — the framed brush scribble has no
+  letterforms).
+- `gfx.title.brushkanji` box widened to (14,8)-(82,128): the brush ink reaches x82/y128 in
+  `title_en.png`, ~20 px past the old box. Still kept-jp under ruling 8.
+- Flags logged, none a regression: the name-entry marquee's EN tail (`… PRESS THE OK BUTTON`) runs
+  past the screen edge — the JP strip overflows identically, so it needs a scroll check, not a
+  paint; a lone engine `i` at ≈(224,28) on the in-match right panel where JP shows 「り」; the
+  16×32 `NONE` value cell reads as a barcode at 1× (legibility, not ink); options underlines strike
+  the bottoms of the capitals (byte-identical JP art, accepted pass 18).
+- Caveat on its numbers: `ShotAudit` had no shell, so its px-diff table came from
+  `work/qa/battery47.log` (pre-panel build) and two screens had no logged number. The authoritative
+  numbers are the 19-screen run above.
+- Catalogue after this: 83 rows — 62 painted, 6 shipped, 5 kept-jp, 3 out-of-scope, 3 dead, 3
+  nothing, **1 open** (`gfx.linkmsg.atlas`).
