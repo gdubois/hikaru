@@ -58,3 +58,7 @@
 - emulator-qa: mGBA watchpoint ranges are **24-bit**, so IWRAM `0x03007C2C` must be watched as
   `007C2C` - `7C2C` silently matches nothing (pass 54 lost a round of "no hits" to this before reading the
   masked GPRs the probe prints).
+- graphics: **a bright-pixel mask counts plate gloss as kana.** The link dialog plate carries a white
+  sheen band at screen rows 48-56 (grey, R~G~B), so a luminance test (`lum > 700`) pulls a JP line's
+  x-extent about 17 px left and every centred line comes out off-centre. Measure kana with `B-R > 40`
+  and painted English ink with `B > 200 and B-R > 15` - `tools/gfx_inklines.py` does both (pass 63b).

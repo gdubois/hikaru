@@ -81,6 +81,8 @@ Names are what they do - no pass numbers. Old RE writeups (`docs/re/*.md`,
 - `gfx_atlas_text.py` - typeset a scripted message box: tile map + cap font, colour roles read off the shipped shot, everything else index 0 (transparent)
 - `hgmap.py` - the link-dialog record table at 0x2CF250: list the 13 HG-01 map + HG-04 record pairs (`--list`) or render each dialog's text block (`--all [--crop]`)
 - `gfx_link.py` - pass 32 copy: the link-cable dialog (`patches/gfx_link_cells.txt` + `patches/gfx_link_dialog.tsv`)
+- `gfx_inklines.py` - drawn-text line metrics from a dialog shot (ink rows, x-extent, width, centre): blue mask for JP kana, `--en` for painted caps
+- `applypoke.py` - apply "<off> <oldhex> <newhex>" scratch pokes to a ROM copy, asserting the old bytes match (never ship a poked ROM)
 - `gfx_diff2tsv.py` - painted ROM -> gfx stage TSV (contiguous runs, old bytes from the ROM the stage applies to)
 - `gfx_labels.py` - redraw tile-drawn menu labels (label codec, atlas cells, preview)
 - `gfx_labelbands.py` - typeset one label over a tile-atlased region (atlas cells)

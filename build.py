@@ -30,7 +30,10 @@ GFX_STAGES = ("patches/gfx_labels.tsv", "patches/gfx_namebuttons.tsv",
               "patches/gfx_matchlabels.tsv", "patches/gfx_plate.tsv",
               "patches/gfx_link_dialog.tsv", "patches/gfx_rankup.tsv",
               "patches/gfx_rankdown.tsv", "patches/gfx_begpage.tsv",
-              "patches/gfx_panel.tsv", "patches/gfx_linkmsg.tsv")
+              "patches/gfx_panel.tsv", "patches/gfx_linkmsg.tsv",
+              "patches/gfx_linksetup.tsv", "patches/gfx_linkstartable.tsv",
+              "patches/gfx_linksaved1.tsv", "patches/gfx_linksaved2.tsv",
+              "patches/gfx_linksaved3.tsv", "patches/gfx_linkconn.tsv")
 
 rom = bytearray(open(OUT, "rb").read())
 text_only = bytes(rom)   # pre-gfx image, for the write-range gate

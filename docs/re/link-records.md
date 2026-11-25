@@ -1,8 +1,9 @@
 # The link-dialog record table (pass 62, 2026-11-25, agent `LinkRecords`)
 
 Static pass: read the whole table, render every record, transcribe it. Nothing here was
-painted or registered; the transcriptions and proposed copy are in
-`work/gfx/p62/rows.tsv` for the coordinator to register.
+painted or registered. **Superseded by pass 63**: all 12 reachable records are lettered and shipped
+(pass 61 and 63a/63b); the final copy for every row is in `docs/text-index.tsv`, the measurements in
+`docs/re/link-records-63a.md` and `docs/re/link-records-63b.md`. The transcriptions below still stand.
 
 ## The table
 

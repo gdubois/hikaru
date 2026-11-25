@@ -1,49 +1,41 @@
 # Status
 
-## Resume here (2026-11-25, after passes 61+62)
+## Resume here (2026-11-25, after pass 63)
 - HEAD: the commit that last rewrote this block - `git log -1 --format=%H` on `main`; treat this block as
   current only while `git status --porcelain` is empty and `origin/main` matches local `main`.
-- Verified playtest image `build/Hikaru no Go (English).gba` sha1 `29a720599e8fc7553a6d091e4983ddd31768b266`
-  (19-screen battery + `emu.py --smoke` clean), patch `dist/hikago_en_gfx_29a72059.bps` 203519 B,
-  self-verified (base crc32 `5A6C7537` -> result crc32 `04DE8BDD`). Free ROM space `0x7fc78b` (unchanged
-  since pass 56). Not published, per the standing rule.
+- Verified playtest image `build/Hikaru no Go (English).gba` sha1 `4aa36ef79c1104a704cca16092e09680c5e12d9c`
+  (`emu.py --smoke` clean; battery re-run in the next bullet), patch `dist/hikago_en_gfx_4aa36ef7.bps`
+  218296 B, self-verified (base crc32 `5A6C7537` -> result crc32 `1F26D5EE`). Free ROM space `0x7fc78b`
+  (unchanged since pass 56). Not published, per the standing rule.
+- `tools/check.py`: 120 passed, 1 skipped.
+- Text index (93 targets): 72 `painted`, 6 `shipped`, 5 `kept-jp`, 4 `nothing`, 3 `dead`, 3 `out-of-scope`,
+  **0 `open`**. Every record of the `0x2CF250` link-dialog table is lettered except `gfx.linkmsg.friend`
+  (`dead` by judgement, not proof - see its row notes).
 - Battery (`tools/qa_shots.py`, 19 screens): SAME `boot` `archive` `title` `modes` `hub`; DIFF
   `name_entry` 2436, `name_warn` 2173, `options` 2457, `crt_record` 5392, `record_games` 5392,
   `record_details` 5392, `match_setup` 10230, `multiplayer` 10090, `freeplay` 2027, `match_tabs` 4013,
   `komi_values` 9338, `hcap_values` 9350, `beginner_page` 9962, `freeplay_panel` 710 - identical to the
-  pass-56+58 run, which is right: the pass-61 records are never DMA'd on a single-player route.
-- `tools/check.py`: 120 passed, 1 skipped.
-- Text index (93 targets): 63 `painted`, 6 `shipped`, 5 `kept-jp`, 4 `nothing`, 3 `out-of-scope`,
-  3 `dead`, **9 `open`** - all of them the link dialog records of the pass-62 table
-  (`gfx.linkmsg.1p/2p/ended/error/setup/startable/saved1/saved2/saved3`).
-- **Next slice (pass 63+): paint those 9 records.** Everything they need is already in the repo:
-  the pairing/placement rule and the transcriptions with proposed English in `docs/re/link-records.md`
-  (`tools/hgmap.py --all --crop` renders each one), the working paint recipe in
-  `docs/re/multiplayer.md` §Link-failure dialog, and the test shape in `tests/test_gfx_linkmsg.py`.
-  Per record: repoint the box-script entry operand at `0x2CF59C` to `0x082CF250+16n` on a scratch ROM
-  (`work/gfx/p61/poke.tsv` is the pattern), measure its live cells with `tools/tilecells.py` at f7970 of
-  `tools/routes/multiplayer.txt`, commit that shot as its **own** roles base (pass 61 proved the ink and
-  outline indices resolve the other way round if you reuse another record's shot), paint with
-  `tools/gfx_atlas_text.py --run <hdr>+0x10`, emit with `tools/gfx_diff2tsv.py`. `0x3C9074` (link error)
-  uses the red palette `0x3252B0`; `0x3C66C4`/`0x3C7794` share 127 tiles, so letter them together.
-  `0x3C5A34` (friend registration) is registered `dead` by judgement, not proof - see its row notes.
-- In flight (pass 63, dispatched 2026-11-25): `LinkPair` letters `0x3C66C4` 1P, `0x3C7794` 2P, `0x3C88A4`
-  ended, `0x3C9074` error - files under `work/gfx/p63a/`, report `docs/re/link-records-63a.md`.
-  `LinkSaved` letters `0x3CA3C4` setup, `0x3CB094` startable and the three 中断データ records
-  `0x3CB864`/`0x3CCB74`/`0x3CD8C4` - files under `work/gfx/p63b/`, report `docs/re/link-records-63b.md`.
-  Neither builds, neither touches `patches/`, `docs/text-index.*` or the index; the coordinator lands their
-  stages after reproducing the paint.
+  pass-61 run, which is right: the nine pass-63 records are never DMA'd on a single-player route.
+- Nothing in the index is open, so the next slices are verification-shaped, not painting:
+  1. **No link dialog has ever been seen through a real link session.** All 11 shipped records were forced by
+     repointing the box-script entry operand at `0x2CF59C`. A two-instance cable session (or a scripted link)
+     would confirm the records the game actually selects, and would measure the last unconfirmed box shape
+     (a 2-line dialog, `y=14..49`).
+  2. `gfx.linkmsg.friend` (`0x3C5A34`) is `dead` by judgement - a link session with a friend registered, or
+     a watchpoint on the entry table, would settle it.
+  3. Release: `tools/bps.py` output is ready (`dist/hikago_en_gfx_4aa36ef7.bps`); publishing needs the user.
 - Standing rules: at most 2 subagents; a live subagent never builds and never runs `qa_shots.py`
   (scratch ROMs only, `--scratch work/gfx/pNN/scratch.gba`), the coordinator owns `build/` + battery +
   smoke + BPS; after every `commit()` check `git show --stat HEAD` against the expected path list, because
   generated/regenerated files (`docs/text-index.md`, `.tsv`, stage TSVs, anything a script `cp`s) land
   under "Unrecorded" and are easy to leave out.
 - Traps that already cost hours: `docs/skill-gotchas.md` (block tile ranges collide silently in
-  `tile_xy`; `--dump palette:0:1024`, not 1023; mGBA >= 0.11 quick saves are PNGs). Two more this
-  session: a *record's* 0-px tail sweep only proves that record is not selected by the running script -
-  sibling dialogs need the entry operand repointed (pass 61); and a `grep` for a bus-address pointer is
-  not proof a table row is unreachable (pass 62: no code literal names any of the 13 records, the engine
-  picks them by row index).
+  `tile_xy`; `--dump palette:0:1024`, not 1023; mGBA >= 0.11 quick saves are PNGs). Four more from pass 63:
+  a *record's* 0-px tail sweep only proves that record is not selected by the running script - sibling
+  dialogs need the entry operand repointed; a `grep` for a bus-address pointer is not proof a table row is
+  unreachable (the engine picks records by row index); a luminance ink mask counts the link plate's gloss as
+  kana (use `tools/gfx_inklines.py`); and a red-palette record cannot give `roles()` its ink/outline pair -
+  shoot a blue-palette looker frame instead.
 - Dispatch hazard, learned the hard way: `task` returned two job ids whose agents never registered - no
   transcript, no result, ~40 minutes lost. Confirm every dispatch with `read proc://` before relying on it.
 - Savestate hazard: a state's shot is the VRAM of the build it was saved on. `tools/ss_obj.py ROM STATE`
@@ -1811,3 +1803,49 @@ accounts for, and for paint-quality damage. Nothing was painted; index +3 rows/1
 - Open risks from that pass: no emulator was run, so every screen guess is from the copy plus the
   pass-59/60 measurements, and the on-screen boxes of the 1- and 2-line records are unmeasured. The
   `初めから` menu label named inside `0x3CB864`'s copy is not in this table.
+
+## Pass 63b the setup and interrupted-data link dialogs (2026-11-25, agent `LinkSaved`, landed by the coordinator)
+- Five records of the `0x2CF250` table lettered: `0x3CA3C4` SETTING UP THE / GAME. PLEASE WAIT.,
+  `0x3CB094` GAME READY TO START., and the three 中断データ dialogs `0x3CB864` (SAVED GAME DATA EXISTS. /
+  CHOOSING START OVER / ERASES THE SAVED DATA.), `0x3CCB74` (SAVED GAME DATA / EXISTS BUT THE OPPONENT /
+  IS DIFFERENT) and `0x3CD8C4` (IF YOU DELETE THE SAVED / GAME, IT WILL COUNT AS A / DRAW. ARE YOU SURE?).
+- Each live box measured at f7970 of `tools/routes/multiplayer.txt` on a scratch ROM with the box-script
+  entry operand at `0x2CF59C` repointed at its table entry, then mapped cold with `tools/tilecells.py`;
+  each record painted from **its own** roles frame (pass 61's trap, still true).
+- Copy decisions: the pass-62 proposal `YOU CAN START THE GAME.` is 137 px and that record's one-line band
+  is 128 px, so the line became `GAME READY TO START.` (119 px) - nothing abbreviated; the 中断データ record
+  `0x3CCB74` re-wraps to three lines because its two-line wrap needs 149 px in a band 144 px wide;
+  `0x3CD8C4` needed new comma and question-mark glyphs in `tools/gfx_font.py` (`78d78ae2be`). `初めから`
+  (START) is nowhere in `text/*.tsv`, so `START OVER` stands as new copy.
+- Landed: `patches/gfx_linksetup.tsv`, `gfx_linkstartable.tsv`, `gfx_linksaved{1,2,3}.tsv`; maps
+  `patches/gfx_link{setup,startable,saved1,saved2,saved3}_cells.txt`; roles bases and build proof pairs in
+  `docs/re/graphics/link_*_{forced,pair}.png`; report `docs/re/link-records-63b.md`; index rows
+  `gfx.linkmsg.{setup,startable,saved1,saved2,saved3}` -> `painted`.
+- Measurement trap that pass paid for: a luminance mask (`lum > 700`) counts the plate's white sheen band as
+  kana and pulls every line ~17 px left. Promoted `tools/gfx_inklines.py` (kana `B-R > 40`, painted ink
+  `B > 200 and B-R > 15`), recorded in `docs/skill-gotchas.md`.
+
+## Pass 63a the connection-status and link-error dialogs (2026-11-25, agent `LinkPair`, landed by the coordinator)
+- The other four reachable records: `0x3C66C4` CONNECTED AS 1P. / DO NOT UNPLUG THE CABLE / UNTIL THE LINK
+  ENDS., `0x3C7794` the same with AS 2P., `0x3C88A4` LINK ENDED., and `0x3C9074` COMMUNICATION ERROR
+  OCCURRED / CHECK THAT THE CABLE IS / CONNECTED CORRECTLY. (red palette `0x3252B0`).
+- **What a 1-line dialog's live box actually is:** the kana sit at screen y 62..81 as pass 62 guessed, but
+  the DMA'd slices cover **four** cell rows (y 56..87) x 16 columns (x 56..183) - a 1-line box is not one
+  row. No 2-line record has been measured live yet, so `y=14..49` is still unconfirmed.
+- `roles()` cannot resolve ink/outline from the red record's own frame (its halo nibble is `(248,48,48)`,
+  not blue) and paints nothing; the roles base is the same forced frame shot with entry 7's palette pointer
+  swapped to blue (`work/gfx/p63a/poke7blue.tsv`) - committed as `docs/re/graphics/link_error_blue_forced.png`.
+- Copy matched to shipped v0.3, not to the pass-62 proposal: `text/untranslated.tsv` 0x684b0/0x684c0 already
+  say "Communication error occurred". Line 1 of the error dialog is set at x=40 without its final period -
+  cell (32,48)'s JP tile carries only the palest halo ramp (8 px usable), so a leading `C` at x=32 would
+  lose its left stroke. The 1P/2P pair is lettered together (JP extents agree to the pixel) but needs two
+  tile maps: index-aligned only 109/134 slots match and 2p has one extra window at cell (136,80).
+- Landed as one stage `patches/gfx_linkconn.tsv` (405 rows, disjoint payloads) with maps
+  `patches/gfx_link{1p,2p,ended,error}_cells.txt`; proof pairs cut from **build** shots
+  (`work/gfx/en_b4..b7_gba_f007970.png`) against the worker's JP controls; report
+  `docs/re/link-records-63a.md`; index rows `gfx.linkmsg.{1p,2p,ended,error}` -> `painted`.
+- Coordinator checks before landing: re-applied the stage to the worker's `text.gba` and the paint chain
+  reproduced byte-identically; all 11 link records now re-paint from committed inputs inside
+  `tests/test_gfx_linkmsg.py`; the four new dialogs read clean on the shipped build (the pairs above).
+- Promoted `work/gfx/p63a/applypoke.py` to `tools/applypoke.py` (passes 61/63 all drive it; the build
+  proof shots above are poked build copies).
