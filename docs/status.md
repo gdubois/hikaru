@@ -8,34 +8,37 @@
   `emu.py --smoke` clean), patch `dist/hikago_english_incomplete.bps` 199249 B sha1
   `3db6656bbcc411a9f32b92270763fc5e70f4b460`, round-trip proven (base crc32 `5A6C7537` -> result
   crc32 `DBCA8C6D`). Free ROM space `0x7fc78b`.
-- Text index (78 targets): 60 `painted`, 6 `shipped`, 4 `kept-jp`, 2 `out-of-scope`, 2 `nothing`,
-  2 `dead`, 2 `open` - `gfx.linkmsg` and `gfx.linkname.plate`, both the link-cable plate atlas, which no
-  sweep has reached yet (`docs/re/multiplayer.md` §Repaintability). `tools/textindex.py --check` clean.
-- In flight: `SideRoute` (pass 52 prerequisite: a cold key route to the free-play side panel, then a
-  zero-window proof of the kana source). It already has `tools/routes/freeplay_side.txt` in progress.
-- **Pass 52 (free-play in-match side panel) is still not built, and its mapping is now DISPUTED.** Two
-  workers spent their budgets on it and neither painted anything. Facts on the table:
-  - What the panel is, measured cold-ish by `tools/ss_obj.py` on the user's state
-    `save_states/freeplay_side.raw.ss0` at f20: OBJs 8x8 4bpp **pal 3 prio 0** in rows
-    y71 (x193,201,209,217,225), y87 (209,217,225), y103 (201,209,217,225), y132 (209,217,225),
-    y148 (201,209,217,225). The **value** glyphs have contiguous ROM runs - `0x6eafc`/`0x70a3c`/`0x715fc`,
-    `0x6f03c`, `0x6eefc`, `0x6f11c`, `0x6d094`/`0x6effc`, `0x6f2dc`, `0x6e8dc`, `0x6ecbc`/`0x70bfc`/`0x717dc`,
-    `0x6eb9c`x2. The **kana label tiles have NO contiguous ROM run** (`2C6`, `2C7`, `2C9`, `2CA`, `2CC`,
-    `2D0`) - they are composited at runtime, which is why their bytes read as ink index 3 *mixed with plate
-    indices 8-15 in the same tile*: paint = set only cap pixels, never clear a cell.
-  - The mapping pass (worker `SidePanel`) claimed the kana come from a sheet at `0x63D5F0`-`0x63D8B0`
-    (22 tiles, pitch `0x20`, verbatim copy of OBJ tiles `0x2C0`-`0x2D5`). The builder pass (worker
-    `SidePaint`) claims instead VRAM blocks `0x5240`-`0x5BC0` sitting verbatim in ROM at
-    `rom = vram + 0x3A5BA4` / `+ 0x3A73B4` (extras `+0x3A9E24`/`+0x3AA034`), inventory in
-    `work/gfx/p52/sideinv.txt`, notes in `work/gfx/p52/notes.md`. **Both are byte-search matches, not
-    causality.** I tried to settle it with sentinel fills on a *state warp*: filling `0x3AADE4`-`0x3AB764`
-    and `0x63D5F0`-`0x63D8B0` with `0xff` changed **nothing** on the warped panel - states freeze VRAM, so a
-    warp cannot prove a ROM source. Settling it needs a cold route.
-- **The missing prerequisite is a cold route to the panel** (`tools/routes/freeplay_side.txt` does not
-    exist): neither worker wrote one, so nothing on this surface can be proven and any stage built on the
-    current notes may paint nothing. Order of work: route -> `tools/mgba_sweep.py` zero-window proof of the
-    real kana source -> then paint. Identity is settled at least: `0x63D5F0`-`0x63D8B0`, `0x6E8DC`, `0x6EB9C`,
-    `0x6ECBC`, `0x70BFC`, `0x717DC` are all byte-identical JP vs the verified build (unpainted).
+- Text index (79 targets): 60 `painted`, 6 `shipped`, 4 `kept-jp`, 2 `out-of-scope`, 2 `nothing`,
+  2 `dead`, 3 `open` - `gfx.linkmsg` and `gfx.linkname.plate` (the link-cable plate atlas, no sweep has
+  reached it, `docs/re/multiplayer.md` §Repaintability) and `gfx.freeplay.panel` (mapped by pass 57, no
+  stage yet). `tools/textindex.py --check` clean.
+- In flight: `BannerDown` (pass 56: letter the rank-DOWN bubble `0x500704`-`0x501324` English as
+  `patches/gfx_rankdown.tsv`, prove it on a scratch ROM with the `0x32212C -> 083221E4` pointer poke).
+- **Pass 57 mapped the free-play in-match side panel for real; the paint is still open.** Worker
+  `SideRoute`, all cold boots. `tools/routes/freeplay_side.txt` reaches it with **no key at all** - the panel
+  is a permanent part of the in-match board screen (the old "SELECT sub-window" premise was wrong); the route
+  is reproducible (0 px between cold boots), shot at f14000.
+  - JP vs the verified build at f14000 (`work/gfx/p52/p52/`, `work/gfx/p52/p52en/`, crop
+    `work/gfx/p52/p52_pair.png`): only `GAME` (shipped in v0.3) and the engine-drawn name row differ. The two
+    kana label rows **アゲハマ / モクスウ are byte-identical = still Japanese**. There is no アタマ row, and
+    the big `OFF` is the モクスウ *value* cell, not a label.
+  - **Claim A is dead**: the `0x63D5F0:0x3C0` "sheet" zeroed in 30 windows at step `0x20` moves **0 px** -
+    its tile numbers were OBJ VRAM *slot indices*, which is exactly how a byte grep gets fooled.
+  - **Claim B half right**: the live canvas pool is **ROM `0x3AA780`-`0x3AC3FF`**, `0x200` per 8 screen rows
+    (`0x3AB000` -> y80-88 … `0x3AC200` -> y152-160; 160 of 192 `0x20` windows move panel pixels). Its claimed
+    copies are wrong: `0x3A5BA4:0x200` feeds the **board** (14694 px), `0x3A73B4:0x200` and
+    `0x3AC5A0`-`0x3ACE80` move nothing.
+  - The kana are **baked canvas art**: zeroing `0x3AB000`/`0x3AB200` drops plate+ink over
+    (176,80)-(240,100); `0x3AB400`/`0x3AB600` over (176,96)-(240,116). The 8x8 pal-3 font feeds **only the
+    value cells** (`0x6E8DC` draws a literal `0`, `0x6EB9C` 4 cells, `0x6F2DC` 3 uses, `0x6F3FC` one name
+    glyph) and a `0x20`-step zero sweep of the whole kana font region `0x6D000`-`0x71800` hits **only**
+    engine-text cells. The duplicate copies `0x6ECBC`/`0x70BFC`/`0x717DC` move 0 px.
+  - What blocks the paint: the pool's **packing is not a tile sheet** - each `0x20` feeds exactly 32 px in one
+    8-px column and x advances ~4 px per entry. Decode it first (`tools/patchdiff.py --mask
+    --patch p=LO:0x20:0x11`). Geometry, per-window table and wording options (アゲハマ -> `PRIS`/`CAPT`,
+    モクスウ -> `MOVES`/`MOVE #`; `PRISONERS` rejected at 34x13 px) are in `docs/re/freeplay-panel.md`.
+  - New promoted tool: `tools/patchdiff.py` - named ROM patches, cold boot, changed-pixel bbox + `--mask`
+    shape, which is what distinguishes a plate bar from a 4-px glyph strip when both report "500 px changed".
 - Pass 53 closed the SRAM question, and reversed pass 50: the save is `ABBACKUP` + a `0x0104` checksum
   table (one byte per `0x80` block) + blocks; `0x00121` is a *table entry*, not rank points, so the
   "validator rejected my patch" story was a misread. `tools/mgba_sav.py` recomputes the table on every
@@ -46,11 +49,11 @@
   Levers: seed the stats block and read the oracle; walk the pointer table at
   `0x4C07B4`/`0x4C0804`/`0x4C0824`; `tools/pcbreak.py` or `CLIDebuggerRunCommand("bpw e0x…")` for the exact
   loader.
-- Queue: (a) pass 52 - route, then zero-window source proof, then the paint; (b) the link-plate atlas RE
-  (the 2 `open` index rows, `docs/re/multiplayer.md` §Repaintability); (c) **pass 56, new and in scope**: the
-  **rank-DOWN bubble** (object record `0x321E14`, art `0x500704`-`0x501324`, `ランクが下がりました`) is
-  still JP kana in the shipped build - same class of art as the rank-up bubble pass 44 painted, so the
-  `patches/gfx_rankup.tsv` pipeline should carry over.
+- Queue: (a) **the side-panel paint (pass 58)** - decode the pool packing per `docs/re/freeplay-panel.md`,
+  then re-encode the two label boxes; (b) the link-plate atlas RE (the 2 `open` index rows,
+  `docs/re/multiplayer.md` §Repaintability); (c) pass 56 (in flight): the **rank-DOWN bubble** - the
+  `patches/gfx_rankup.tsv` pipeline should carry over onto art `0x500704`-`0x501324` (record `0x321E14`,
+  `ランクが下がりました`), still JP kana in the shipped build.
 - **Pass 55 closed issue #1**: the rank-UP bubble does render (scratch pokes) and the shipped English
   lettering is correct on screen - legible, in-bounds, right pitch, no kana (`work/gfx/p55/panel/`). Ship the
   repaint as-is. Why it stayed invisible for 14 passes: this art reaches VRAM **verbatim**, so
@@ -1609,3 +1612,28 @@ address plus the instructions before it), `tools/vramtilewatch.py --poke-each FR
   next lever for a look without a code poke (seed `0x0281=2` with `tools/mgba_sav.py`, load with `--sav`).
 - Not checked: who writes `[0x02000023]`; the mode-6/`0x08321220` path; the codec question from pass 44
   (the blocks match VRAM raw yet read under a chunky decode - presence was measured, not codec).
+
+## Pass 57 side panel (2026-11-25): a cold route, and the kana's real source
+
+Worker `SideRoute` (30 min), all measurements on cold boots - no stage, nothing painted. New tools:
+`tools/routes/freeplay_side.txt`, `tools/patchdiff.py` (named ROM patches + cold boot + changed-pixel
+bbox/`--mask`). Report: `docs/re/freeplay-panel.md`. Logs: `work/gfx/p52/{layer_test,claimb,sweep_labelcells,
+cold_obj,sent_val1,sent_val2}.log`. Index: `gfx.freeplay.panel`, ranges `0x3AA780+0x1C80`, status `open`.
+
+- The panel needs **no key**: it is a permanent part of the in-match board screen (hub -> go salon -> 9x9 vs
+  藤崎あかり, then idle; f14000). Cold boots reproduce to 0 px, which is what makes the sweep results
+  trustworthy. JP-vs-EN at f14000 differs in 268 px frame-wide, 124 inside the panel - only `GAME` (shipped)
+  and the engine name row (`Akari`). Label rows byte-identical: **still Japanese**.
+- **Causal source (zero-window + `patchdiff` masks):** canvas pool **`0x3AA780`-`0x3AC3FF`**, `0x200` per 8
+  screen rows; label bands `0x3AB000`/`0x3AB200` -> 1008 px at (176,80)-(240,100) and
+  `0x3AB400`/`0x3AB600` -> 978 px at (176,96)-(240,116), each dropping plate *and* ink. Claim A
+  (`0x63D5F0:0x3C0`) moves 0 px - its tile numbers were OBJ slot indices. Claim B's pool base is right in
+  spirit, its copies wrong: `0x3A5BA4:0x200` -> 14694 px at (8,8)-(152,152) = the board, `0x3A73B4:0x200` -> 0,
+  `0x3AC5A0`-`0x3ACE80` -> 0.
+- The 8x8 4bpp pal-3 OBJ font feeds only values: `0x6E8DC+0x20` -> 32 px at (227,87)-(232,139) drawing a
+  literal `0`, `0x6EB9C+0x20` -> 56 px (4 cells), `0x6F2DC+0x20` -> 72 px (3 uses), `0x6F3FC+0x20` -> 19 px
+  (one name glyph); the duplicate copies `0x6ECBC`/`0x70BFC`/`0x717DC` -> 0 px. Zeroing the entire kana font
+  region `0x6D000`-`0x71800` touches only engine-text cells - the labels are not font-drawn.
+- Not decoded: the pool packing (each `0x20` = 32 px in one 8-px column, x advancing ~4 px per entry). Whether
+  モクスウ is a toggle or a counter (its value reads `OFF`; watchpoint trail `0x07000236`/`0x03000450`) only
+  matters if the value wording changes.

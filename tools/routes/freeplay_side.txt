@@ -1,0 +1,53 @@
+# freeplay: hub -> go salon -> 9x9 board vs 藤崎あかり. The right-hand side panel
+# (screen x176-240, y16-160: 対局 header band, opponent avatar, name row, the
+# アゲハマ / モクスウ label rows with their 8x8 value cells, the OFF row, then the
+# same block again for the second player) is a permanent part of the board screen:
+# it is up with no key press at all, so no SELECT bar / probe key is needed.
+# verify (cold, from repo root):
+#   export LD_PRELOAD=$PWD/tools/mgba-build/mgba-shim.so
+#   python3 -X utf8 tools/mgba_run.py "rom/Hikaru no Go (Japan).gba" \
+#       --route tools/routes/freeplay_side.txt --frames 14000 --shot 14000 --shot-out work/gfx/p52/p52
+# shot f14000 (reproducible: two boots differ by 0 px; JP and the verified build are
+# identical in the panel column - work/gfx/p52/p52_pair.png).
+900 -
+20 a
+3600 -
+20 start
+300 -
+20 a
+300 -
+20 a
+900 -
+120 down
+60 -
+200 right
+60 -
+20 a
+150 -
+20 up
+150 -
+20 up
+150 -
+20 up
+150 -
+20 right
+150 -
+20 right
+150 -
+20 a
+800 -
+20 a
+600 -
+20 a
+600 -
+20 a
+600 -
+20 a
+600 -
+20 a
+600 -
+20 a
+600 -
+20 a
+600 -
+6000 -
