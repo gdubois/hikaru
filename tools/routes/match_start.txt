@@ -4,7 +4,7 @@
 # top node = GAME START -> A starts the match (f16060). The opponent intro (portrait + speech
 # lines) EATS d-pad keys; A dismisses one line per press, the board is live only after the last
 # line (verified f20900: hand cursor holds a ghost stone on tengen (4,4); board intersections
-# x=15+16c, y=15+16r - measure with tools/boardcells.py). SELECT opens the in-match action bar
+# x=15+16c, y=15+16r - measure with tools/shared/tools/boardcells.py). SELECT opens the in-match action bar
 # (tab row パス/終/投/中/待/初); any d-pad key closes it, START confirms the highlighted tab.
 # NOT reached here: the end-of-game score -> rank-up banner (gfx.rankup.left/right).
 

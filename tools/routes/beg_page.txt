@@ -2,7 +2,7 @@
 # Journey prefix lines 8-48 of tools/routes/match_setuppad.txt copied verbatim: title ->
 # name entry -> salon -> ring with the cursor on B(118,24) = GAME START; `down` -> F(118,132)
 # = BEGINNER, `a` opens the page. A lands at f12220; the page is settled (fades done) by
-# ~f13000 (tools/routetl.py tools/routes/beg_page.txt).
+# ~f13000 (tools/shared/tools/routetl.py tools/routes/beg_page.txt).
 # Labels on this page are OBJ tile canvases - docs/re/graphics.md, "Beginner setup page labels
 # (pass 46)"; snapshots work/gfx/p46/jp/.
 900 -

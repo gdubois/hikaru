@@ -32,7 +32,7 @@ Every one of these canvases holds nothing but the word: index 0 is transparent
 1 the darkest entry ((33,33,33) grey on the menus, orange on the buttons) that
 edges it; a pixel bar of indices 1..7 driven through the live OBJ entry gives those
 colours on screen. So the whole Japanese ink box is cleared to 0 and the English is
-drawn with 5x7 capitals (tools/gfx_font.py) at the largest whole-number scale the cell
+drawn with 5x7 capitals (tools/shared/tools/gfx_font.py) at the largest whole-number scale the cell
 takes, centred in the cell (the JP ink box is only the fallback), body index 7 and a
 1 px outline at index 1 - the kanji colours, the same treatment as the OFF/ON art
 the ROM already draws in Latin.
@@ -69,7 +69,9 @@ import os
 import struct
 import sys
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+TOOLS = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, TOOLS)
+sys.path.insert(0, os.path.join(TOOLS, "shared", "tools"))
 from gfx_font import FONT3, GLYPHS  # noqa: E402
 
 TILE = 0x20

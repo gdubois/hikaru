@@ -2,7 +2,7 @@
 """hg04_png.py - render an HG\\x04 bpp=4 record's tiles as a labelled sheet.
 
 The bpp=4 records hold their tiles as raw 8x8 **chunky** 4bpp (low nibble = left pixel);
-planar reads them as noise. `tools/atlas_codec.py` decodes them - the layout is pinned
+planar reads them as noise. `tools/shared/tools/atlas_codec.py` decodes them - the layout is pinned
 against the emulator in tests/test_atlas_codec.py. Each tile is printed with its block
 index, so a cell from patches/gfx_link_cells.txt maps straight back to a ROM offset.
 
@@ -10,10 +10,13 @@ index, so a cell from patches/gfx_link_cells.txt maps straight back to a ROM off
       [--scale 3] [--pal work/gfx/p31/p7970.bin] [--palidx 256] --out work/gfx/x.png
 """
 import argparse
+import os
 import struct
+import sys
 
 from PIL import Image, ImageDraw
 
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "shared", "tools"))
 from atlas_codec import dec
 
 def decode(block):

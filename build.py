@@ -14,7 +14,7 @@ subprocess.run([sys.executable, "tools/check_rom.py"], check=True)
 os.makedirs(os.path.dirname(OUT), exist_ok=True)
 if os.path.exists(OUT):
     os.remove(OUT)
-subprocess.run([sys.executable, "tools/bps.py", "apply", BASE, TEXT_PATCH, OUT], check=True)
+subprocess.run([sys.executable, "tools/shared/tools/bps.py", "apply", BASE, TEXT_PATCH, OUT], check=True)
 
 subprocess.run([sys.executable, "tools/text2.py", "insert", OUT, "text/untranslated.tsv", OUT], check=True)
 subprocess.run([sys.executable, "tools/text2.py", "insert", OUT, "text/script.tsv", OUT], check=True)

@@ -19,8 +19,8 @@ Hard limit of 2 subagents at a time
   edit with a cold route run). A rank banner needs a rank *transition*, not just a win: `rankup*.txt` wins
   and still shows none - the result-card object table at `0x321E00` picks the bubble, and the value it
   reads is never written anywhere in a routed tour. `docs/re/graphics.md` §Rank-up banner, closed issue #1.
-- Release:  `python3 -X utf8 tools/bps.py make "rom/Hikaru no Go (Japan).gba" "build/Hikaru no Go (English).gba" dist/NAME.bps` (self-verifying; never publish without the user)
-- Probe: `python3 tools/mgba_run.py ROM --frames N --route tools/routes/X.txt --shot F --probe F --dump vram:0:98304=v.bin --dump palette:0:1024=p.bin` then `tools/vramfind.py v.bin ROM`, `tools/blobs.py p.bin ROM` (`emu.py` is for `--smoke` only)
+- Release:  `python3 -X utf8 tools/shared/tools/bps.py make "rom/Hikaru no Go (Japan).gba" "build/Hikaru no Go (English).gba" dist/NAME.bps` (self-verifying; never publish without the user)
+- Probe: `python3 tools/mgba_run.py ROM --frames N --route tools/routes/X.txt --shot F --probe F --dump vram:0:98304=v.bin --dump palette:0:1024=p.bin` then `tools/vramfind.py v.bin ROM`, `tools/shared/tools/blobs.py p.bin ROM` (`emu.py` is for `--smoke` only)
 - Sweep cost: `tools/mgba_sweep.py` ~2 s per window at `--step 0x2000` (whole ROM in ~40 min), 4-8 s at `--step 0x20` - read `docs/re/graphics.md` first: some ranges are unloaded at that frame and sweep to nothing. `tools/sentinel.py` maps many windows per boot when you need exact screen boxes.
 - Screen battery (drawn text): `python3 tools/qa_shots.py` shots every routed screen on the base JP ROM and the build, printing SAME/DIFF under a header naming each image's sha1 - it refuses to print rows for an image that changed mid-run or that `build.py` did not make. `jp_left.py` only sees text tables, so a SAME screen still needs its shot read for Japanese drawn art. `work/qa/battery.log` is a stale artifact (gitignored) - re-run the battery after any route or stage change and read the whole set of rows.
 
@@ -30,11 +30,15 @@ Hard limit of 2 subagents at a time
 - Untracked inputs, purged from history 2026-11-25 (upstream's files and screenshots of the game): `patches/hikago_v0.3_text.bps`, `patches/upstream/`, `docs/re/hikago/`, `docs/re/graphics/`, `docs/re/refs/`, `tools/plate_base.png`, `tools/fonts/`. Fetch/verify/sha1s: `docs/re/upstream.md`. Never commit or `git add -f` these; gates skip when they are absent.
 - Project scope: REDRAW GRAPHICS TEXT (titles, menus, banners, scene labels, credits) that v0.3 left in Japanese.
 - Glossary: `glossary.md`. Tool map: `tools/README.md` (names are what they do; `docs/re/*` and old `docs/status.md` sections cite the pre-rename pass-prefixed names - the pre-rename list at the bottom of `tools/README.md` maps them). RE notes: `docs/re/README.md`. Decisions: `docs/decisions.md`. Fonts/licences: `docs/fonts.md`. Tool traps already paid for: `docs/skill-gotchas.md`. Status: `docs/status.md`.
-- Tool layer (ruling 31): submodule `tools/shared` -> `github.com/gdubois/gba-re-tools` — the contract (ROM is
-  always an argument, game tables come from the caller, tests asserting a shipped address stay with the game)
-  and the seam live in that repo's README, with `tools/shared/tools/coupling.py` to re-measure it and the
-  inventories `tools/shared/seam-hikaru*.tsv`. It ships only that so far: this repo still runs its own `tools/`
-  copy until the extraction pass moves the callers (41 generic candidates, 84 of 163 files juggle `sys.path`).
+- Tool layer (ruling 31, extraction pass landed 2026-11-25): submodule `tools/shared` ->
+  `github.com/gdubois/gba-re-tools` — the contract (ROM is always an argument, game tables come from the
+  caller, tests asserting a shipped address stay with the game) and the seam live in that repo's README, with
+  `tools/shared/tools/coupling.py` to re-measure it and the inventories `tools/shared/seam-hikaru*.tsv`.
+  `tools/shared/tools/` holds the 25 game-agnostic tools (called `tools/shared/tools/<name>.py ROM ...`) and
+  their logic tests; repo tools reach them with `sys.path.insert(0, os.path.join(TOOLS, "shared", "tools"))`.
+  17 generic-classed tools stayed here on purpose (gate tools, `rankprobe.py`, and the tools that import a
+  repo-bound helper) - list and reasons in `tools/shared/README.md`. Measured: 104 tools, 17 generic,
+  86 of 136 files juggle `sys.path`.
 - Review standards: `docs/coding-standards.md` (read at review, not at implementation); the graphics-copy review pass: `docs/reviewer-brief.md`.
 - Every text target in one place: `docs/text-index.tsv` (view: `docs/text-index.md`). `tools/textindex.py --check` cross-checks it against the shipped `patches/gfx_*.tsv` stages (pytest-gated); `--todo` lists open targets with ranges/notes; record a probe finding with `--found ID --ranges ... --status ...` (a write that breaks the contract is rolled back).
 

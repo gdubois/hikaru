@@ -11,6 +11,7 @@ import pytest
 from PIL import Image
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "tools"))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "tools", "shared", "tools"))
 from atlas_codec import TILE, enc  # noqa: E402
 from gfx_atlas_text import canvas, load_map, roles, tile_for  # noqa: E402
 

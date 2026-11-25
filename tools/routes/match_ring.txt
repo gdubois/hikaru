@@ -6,7 +6,7 @@
 # edges from match_start.txt: B(118,24) ->right-> C(156,44) ->right-> D(172,80) ->down->
 # E(154,114); B ->down-> F(118,132) ->left-> G(82,114) ->up-> A(64,80) ->up-> H(84,44) ->up-> B.
 # `A` on a node opens its pad, `B` closes it (no value committed). Anchor the cursor with
-# tools/dotfind.py on the shots; frames from tools/routetl.py tools/routes/match_ring.txt.
+# tools/shared/tools/dotfind.py on the shots; frames from tools/shared/tools/routetl.py tools/routes/match_ring.txt.
 # Snaps (tools/mgba_snap.py --at): 12160 C ring, 12880 BOARD pad, 14020 D ring, 14740 COLOR pad,
 # 15880 E ring, 16600 HANDICAP pad, 17960 G ring, 18680 KOMI pad, 20000 H ring, 20720 FX pad.
 900 -

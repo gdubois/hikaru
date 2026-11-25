@@ -12,7 +12,7 @@ Homepage: <http://www.ricbit.com/mundobizarro/hikaru.php>
 
 | file | sha1 | what it is |
 |---|---|---|
-| `patches/hikago_v0.3_text.bps` | `b479f9ef05850ed517e3d7e7ef0698a2abc9cba0` | the applied text base: base JP dump + this = the v0.3 English ROM `6fa52f27afcdaa9b8427d20be0a0661ce8fec931`, proven by `tests/test_text_patch.py`. Not a file upstream ships - it is the diff of `rom/Hikaru no Go (Japan).gba` and `rom/Hikaru no Go (English v0.3).gba`; rebuild it with `python3 -X utf8 tools/bps.py make <jp> <en> patches/hikago_v0.3_text.bps` if it is lost. |
+| `patches/hikago_v0.3_text.bps` | `b479f9ef05850ed517e3d7e7ef0698a2abc9cba0` | the applied text base: base JP dump + this = the v0.3 English ROM `6fa52f27afcdaa9b8427d20be0a0661ce8fec931`, proven by `tests/test_text_patch.py`. Not a file upstream ships - it is the diff of `rom/Hikaru no Go (Japan).gba` and `rom/Hikaru no Go (English v0.3).gba`; rebuild it with `python3 -X utf8 tools/shared/tools/bps.py make <jp> <en> patches/hikago_v0.3_text.bps` if it is lost. |
 | `patches/upstream/hikago-2017-07-18.zip` | `184c01d7c6e52ad657b293269c478fc2f7955e39` | upstream's older release (`_hikago.ips`, 1817 records; 1549 byte-identical to the build). Same lineage, do not mix wordings. |
 
 ## Upstream patch source: `docs/re/hikago/`

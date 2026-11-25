@@ -3,6 +3,12 @@
 Names are what they do - no pass numbers. Old RE writeups (`docs/re/*.md`,
 `docs/status.md`) still cite the pre-rename names; the pre-rename list at the bottom maps them.
 
+**25 tools live in the shared package** (submodule `tools/shared`, extraction pass 2026-11-25) and are called
+as `tools/shared/tools/<name>.py` - `atlas_codec atlasgrid band blobs blockcopy boardcells box bps clean
+dotfind gfx_font gfx_inklines gfxpatch glyphhunt grid hg03 hg03_sheet mgba_env ramdiff romdiff routetl
+ss_png2raw sweep2tsv tilefind vramsum`, their logic tests with them in `tools/shared/tools/tests/`. The bullets
+below still name every tool by its short name; `tools/shared/README.md` lists what stayed and why.
+
 ## Build / release
 - `check_rom.py` - verify `rom.sha1` before anything else (called by `build.py`)
 - `build.py` (repo root) - apply the pinned text patch + every graphics stage

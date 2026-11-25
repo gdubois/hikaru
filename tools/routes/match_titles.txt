@@ -1,7 +1,7 @@
 # match_titles: walk every 対局設定 pad and leave each pad's TITLE on screen by pressing
 # A (open) then B (close): the pad's name fades in mid-ring a few frames after B. Journey
 # prefix + node walk copied from tools/routes/match_ring.txt; snaps are ~400-600 frames after
-# each B (tools/routetl.py tools/routes/match_titles.txt). Pad order: C board, D colour,
+# each B (tools/shared/tools/routetl.py tools/routes/match_titles.txt). Pad order: C board, D colour,
 # E handicap, G komi, then UP = 演出 (FX, a second page), then DOWN,DOWN = 初心者設定.
 900 -
 20 a

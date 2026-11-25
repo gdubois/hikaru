@@ -9,6 +9,7 @@ import pytest
 from PIL import Image
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "tools"))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "tools", "shared", "tools"))
 from atlas_codec import TILE  # noqa: E402
 from gfx_link import LINES, ROM_RUN, paint  # noqa: E402
 

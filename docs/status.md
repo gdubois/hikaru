@@ -37,24 +37,20 @@
      repointing the box-script entry operand at `0x2CF59C`. A two-instance cable session would confirm the
      records the game actually selects; it needs a link harness this repo does not have (GBA link lives in
      mGBA's Qt frontend, not the headless `libmgba` driven here - `docs/re/link-records-64.md`).
-  2. Release: `tools/bps.py` output is ready (`dist/hikago_en_gfx_8d66e215.bps`); publishing needs the user.
+  2. Release: `tools/shared/tools/bps.py` output is ready (`dist/hikago_en_gfx_8d66e215.bps`); publishing needs the user.
   3. **Game 2 (`AKEJ`, 16 MB) is its own repo at `../hikaru2`** (seeded 2026-11-25). Kinship:
      `docs/re/hikaru2.md` + `tools/romkin.py` - the dumps share **1 of ~2000 4 KiB blocks** (no offset,
      atlas run, route or stage transfers) while the *formats* do (`HG` containers, uncompressed SJIS,
      4-byte pointer tables), and 31 of 78 glossary terms reappear. There is **no upstream text patch**,
      so that project starts at Phase 1 (recon), not at graphics. Ruling 31 (2026-11-25) **supersedes 30's
      timing**: the shared package is extracted **now** - `tools/shared` is a submodule of
-     `github.com/gdubois/gba-re-tools`, which holds `tools/shared/tools/coupling.py` (87 of 128 tools here bake game-1 facts,
-     41 generic candidates, 84 of 163 files juggle `sys.path`) and both inventories (`seam-hikaru*.tsv`). Nothing
-     is imported from it yet: this repo still runs its own `tools/` copy until the extraction pass updates the
-     callers. Port-back from that pass: the palette region-dump off-by-one that shifted the pass-48 sheet's hues
-     is fixed in `tools/mgba_run.py` (`u8[0:region.size]`, proven 1024 bytes at f700 of `boot.txt`).
-  4. **The extraction pass** (the reason `tools/shared` exists): re-measure with
-     `tools/shared/tools/coupling.py`, move the 41 generic tools into the package and update every caller
-     (84 of 163 files juggle `sys.path`), pass the tables into the game-shaped ones (`hg03.py`, `hg04*`,
-     `rankprobe.py`), leave the repo-gate ones (`check.py`, `textindex.py`, `splitstatus.py`) here, move the
-     tests that assert no shipped address, and land the `region_bytes` fix in the shared copy so both games
-     read one version. Order of business before any new stage work here.
+     `github.com/gdubois/gba-re-tools`, now **in use**: `tools/shared/tools/` holds 25 game-agnostic tools
+     (`tools/shared/tools/<name>.py ROM ...`) plus their logic tests, `tools/shared/tools/coupling.py` re-measures
+     the seam (**104 tools here, 17 generic, 86 of 136 files juggle `sys.path`**) and `tools/shared/seam-*.tsv`
+     are the inventories. Entry: `docs/passes/shared-tool-extraction-landed-2026-11-25.md`. Port-back already
+     here: the palette region-dump off-by-one that shifted the pass-48 sheet's hues is fixed in
+     `tools/mgba_run.py` (`u8[0:region.size]`, proven 1024 bytes at f700 of `boot.txt`); `mgba_run.py` is
+     offset-class and stays repo-side, so both repos keep their own copy of that fix.
 - Standing rules: at most 2 subagents; a live subagent never builds and never runs `qa_shots.py`
   (scratch ROMs only, `--scratch work/gfx/pNN/scratch.gba`), the coordinator owns `build/` + battery +
   smoke + BPS; after every `commit()` check `git show --stat HEAD` against the expected path list, because
@@ -65,7 +61,7 @@
   a *record's* 0-px tail sweep only proves that record is not selected by the running script - sibling
   dialogs need the entry operand repointed; a `grep` for a bus-address pointer is not proof a table row is
   unreachable (the engine picks records by row index); a luminance ink mask counts the link plate's gloss as
-  kana (use `tools/gfx_inklines.py`); and a red-palette record cannot give `roles()` its ink/outline pair -
+  kana (use `tools/shared/tools/gfx_inklines.py`); and a red-palette record cannot give `roles()` its ink/outline pair -
   shoot a blue-palette looker frame instead.
 - History-sweep gotchas paid for during the purge: `git rev-list --all` also walks fetched
   remote-tracking refs, so verify a rewrite against `refs/heads/main` only; `filter-repo` silently
@@ -346,3 +342,4 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/purge-2026-11-25-upstream-files-and-screenshots-out-of-git.md
 - docs/passes/pass-64-2026-11-25-the-last-link-dialog-record-friend-registration-painted-and-landed.md
 - docs/passes/shared-tool-package-seeded-submodule-and-port-backs-2026-11-25.md
+- docs/passes/shared-tool-extraction-landed-2026-11-25.md

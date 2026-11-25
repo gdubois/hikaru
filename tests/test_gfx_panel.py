@@ -8,6 +8,7 @@ import sys
 import pytest
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "tools"))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "tools", "shared", "tools"))
 from gfx_font import FONT4, GLYPHS                                                       # noqa: E402
 from gfx_panel import (INK, LABELS, POOL, W, X0, Y0, canvas, cell, newbytes,             # noqa: E402
                        paint, rcell, runs)
