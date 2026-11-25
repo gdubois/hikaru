@@ -123,6 +123,14 @@ Probe tools take the ROM, route, frame and range as arguments. The lettering too
 this game's addresses on purpose (atlas runs, palette families, record ids), so a new game
 means new `tools/routes/` files and new lettering tables - not new probe tools.
 
+Measure both halves of that claim instead of trusting it: `tools/romkin.py A.gba B.gba`
+reports how kin two dumps are (header, text/pointer/`HG` shape, 4 KiB block intersection -
+game 2 vs game 1 shares **1 block of ~2000**, see `docs/re/hikaru2.md`), and
+`tools/shared/tools/coupling.py` classifies this tree by what actually bakes game-1 facts (**87 of 128**
+tools, **41** generic candidates, 84 files juggling `sys.path`; `--tsv` writes the inventory). That split is the
+seam of the shared tool package - rulings 29-31 in `docs/decisions.md`, contract and both inventories in the
+`tools/shared` submodule (`github.com/gdubois/gba-re-tools`).
+
 ## Text engine (already translated upstream; only for fixing text bugs)
 - `text2.py`, `tbl.py`, `sjis.py`, `scriptmap.py`, `textindex.py`
 

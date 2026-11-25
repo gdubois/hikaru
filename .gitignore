@@ -11,6 +11,7 @@ tools/*/
 !tools/debug/
 !tools/lua/
 !tools/hooks/
+!tools/shared/
 !tools/fonts/
 *.sfc
 *.smc

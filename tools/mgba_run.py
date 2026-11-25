@@ -159,7 +159,9 @@ def region_bytes(core, name: str) -> bytes:
     if name == "vramfull":
         return bytes(bytearray(ffi.buffer(core._native.video.vram, 0x20000)))
     region = getattr(core.memory, name)
-    return bytes(bytearray(region.u8[0:]))
+    # region.u8[0:] stops one byte short of region.size in this libmgba, so `--dump palette:0:1024`
+    # wrote 1023 bytes and every tool reading it as u16 pairs died on an odd buffer.
+    return bytes(bytearray(region.u8[0:region.size]))
 
 
 def main():

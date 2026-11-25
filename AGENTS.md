@@ -30,6 +30,11 @@ Hard limit of 2 subagents at a time
 - Untracked inputs, purged from history 2026-11-25 (upstream's files and screenshots of the game): `patches/hikago_v0.3_text.bps`, `patches/upstream/`, `docs/re/hikago/`, `docs/re/graphics/`, `docs/re/refs/`, `tools/plate_base.png`, `tools/fonts/`. Fetch/verify/sha1s: `docs/re/upstream.md`. Never commit or `git add -f` these; gates skip when they are absent.
 - Project scope: REDRAW GRAPHICS TEXT (titles, menus, banners, scene labels, credits) that v0.3 left in Japanese.
 - Glossary: `glossary.md`. Tool map: `tools/README.md` (names are what they do; `docs/re/*` and old `docs/status.md` sections cite the pre-rename pass-prefixed names - the pre-rename list at the bottom of `tools/README.md` maps them). RE notes: `docs/re/README.md`. Decisions: `docs/decisions.md`. Fonts/licences: `docs/fonts.md`. Tool traps already paid for: `docs/skill-gotchas.md`. Status: `docs/status.md`.
+- Tool layer (ruling 31): submodule `tools/shared` -> `github.com/gdubois/gba-re-tools` — the contract (ROM is
+  always an argument, game tables come from the caller, tests asserting a shipped address stay with the game)
+  and the seam live in that repo's README, with `tools/shared/tools/coupling.py` to re-measure it and the
+  inventories `tools/shared/seam-hikaru*.tsv`. It ships only that so far: this repo still runs its own `tools/`
+  copy until the extraction pass moves the callers (41 generic candidates, 84 of 163 files juggle `sys.path`).
 - Review standards: `docs/coding-standards.md` (read at review, not at implementation); the graphics-copy review pass: `docs/reviewer-brief.md`.
 - Every text target in one place: `docs/text-index.tsv` (view: `docs/text-index.md`). `tools/textindex.py --check` cross-checks it against the shipped `patches/gfx_*.tsv` stages (pytest-gated); `--todo` lists open targets with ranges/notes; record a probe finding with `--found ID --ranges ... --status ...` (a write that breaks the contract is rolled back).
 
