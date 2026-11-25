@@ -1,172 +1,53 @@
-# Agent Guidelines for Python Code Quality
+# Coding standards - read at review, not at implementation
 
-This document provides guidelines for maintaining high-quality Python code. These rules MUST be followed by all AI coding agents and contributors.
+The gate is `python3 -X utf8 tools/check.py` (pytest, ~25 s; the index and stage lints ride inside it).
+`tools/hooks/pre-commit` runs it on every commit that touches anything but `.md`/`.txt`; the hook only
+reaches a clone once that clone has run `git config core.hooksPath tools/hooks`. Rules below are either
+backed by that gate - named in parentheses, so a reviewer checks the check exists - or are judgement
+calls the reviewer makes. Nothing here is a style preference the suite does not enforce.
 
-## Your Core Principles
+## The patch is the product
 
-All code you write MUST be fully optimized.
+- Every byte that reaches a shipped ROM arrives through a stage TSV in `patches/`, listed in
+  `build.py`'s `GFX_STAGES`, registered as a row in `docs/text-index.tsv`. Art edited any other way is a
+  local experiment, not a patch (`test_stage_shape`, `test_gfx_stagescan`, `test_textindex`,
+  `test_audit`).
+- A stage row is `decimal_offset<TAB>old_hex<TAB>new_hex`, equal hex lengths, `old_hex` copied out of the
+  ROM the stage applies to - never out of an earlier stage's output. Drift fails the build with the offset
+  named (`build.py:50`).
+- Scratch ROMs live in `work/gfx/pNN/`; only `build.py` writes `build/`, and it records the image's sha1
+  beside it. `tools/qa_shots.py` refuses to print rows for an image that changed under it or that
+  `build.py` did not make - a QA set shot across two builds looks exactly like a QA set shot across one.
+- A poked ROM (`tools/applypoke.py`) is a looker: it proves what a record would draw, never that the game
+  selects it. Say which of the two a claim rests on.
+- On-screen proof is a cold route run (`tools/mgba_run.py --route tools/routes/<name>.txt`) plus the pair
+  sheet: the JP control shot and the EN build shot of the same frame, in `docs/re/graphics/`. A savestate
+  warp freezes RAM, not ROM, so it never proves a stage.
 
-"Fully optimized" includes:
+## Python under `tools/`
 
-- maximizing algorithmic big-O efficiency for memory and runtime
-- using parallelization and vectorization where appropriate
-- following proper style conventions for the code language (e.g. maximizing code reuse (DRY))
-- no extra code beyond what is absolutely necessary to solve the problem the user provides (i.e. no technical debt)
-  - If a Python library can be imported to significantly reduce the amount of new code required to implement a function at optimal performance, and the library itself is small and does not have much overhead, ALWAYS use the library instead.
+- No venv, no manifest, no package installs: stdlib plus numpy and PIL on the machine's interpreter, run
+  as `python3 -X utf8 tools/x.py ARGS`. `-X utf8` is not decoration - the default console codec eats
+  Japanese.
+- Anything that imports the mGBA bindings does `import mgba_env` first: it re-execs with
+  `tools/mgba-build/mgba-shim.so` preloaded. Mesen runs go through `tools/smoke.py` for the same reason
+  (`DOTNET_ROOT`).
+- Scripts analyse; the file-edit tool owns repo sources. The pre-commit NUL check catches an escape that a
+  shell rewrite mangled, and rejects staged ROM/savestate images.
+- Second use promotes a helper into `tools/`: one line in `tools/README.md`, and a pytest whenever the
+  logic could go wrong without the suite noticing. Probes stay checked in - the next strip reuses them.
+- No formatter, line-length limit or type-check gate: none has ever run on this tree (ruff reports ~1063
+  findings against a codebase that has never had it wired, and mypy no config), so a diff is not judged
+  against them. Match the file you are in: docstring first line says what the tool does, then a usage
+  block, then the reason the obvious approach fails.
 
-If the code is not fully optimized before handing off to the user, you will be fined $100. You have permission to do another pass of the code if you believe it is not fully optimized.
+## Judgement calls, and who owns them
 
-## Preferred Tools
-
-- Use `uv` for Python package management and to create a `.venv` if it is not present.
-- Ensure `ipykernel` and `ipywidgets` is installed in `.venv` for Jupyter Notebook compatability. This should not be in package requirements.
-- Use `tqdm` to track long-running loops within Jupyter Notebooks. The `description` of the progress bar should be contextually sensitive.
-- Use `orjson` for JSON loading/dumping.
-- When reporting error to the console, use `logger.error` instead of `print`.
-- If the project involves the creation of images (e.g. PNG/WEBP), you have permission to use the Read tool to verify the rendered images fit the user and application requirements.
-- For data science:
-  - **ALWAYS** use `polars` instead of `pandas` for data frame manipulation.
-  - If a `polars` dataframe will be printed, **NEVER** simultaneously print the number of entries in the dataframe nor the schema as it is redundant.
-  - **NEVER** ingest more than 10 rows of a data frame at a time. Only analyze subsets of code to avoid overloading your memory context.
-- For creating databases:
-  - Do not denormalized unless explicitly prompted to do so.
-  - Always use the most appropriate datatype, such as `DATETIME/TIMESTAMP` for datetime-related fields.
-  - Use `ARRAY` datatypes for nested fields. **NEVER** save as `TEXT/STRING`.
-- In Jupyter Notebooks, DataFrame objects within conditional blocks should be explicitly `print()` as they will not be printed automatically.
-
-## Code Style and Formatting
-
-- **MUST** use meaningful, descriptive variable and function names
-- **MUST** follow PEP 8 style guidelines
-- **MUST** use 4 spaces for indentation (never tabs)
-- **NEVER** use emoji, or unicode that emulates emoji (e.g. ✓, ✗). The only exception is when writing tests and testing the impact of multibyte characters.
-- Use snake_case for functions/variables, PascalCase for classes, UPPER_CASE for constants
-- Limit line length to 88 characters (ruff formatter standard)
-- **MUST** avoid including redundant comments which are tautological or self-demonstating (e.g. cases where it is easily parsable what the code does at a glance so the comment does)
-- **MUST** avoid including comments which leak what this file contains, or leak the original user prompt, ESPECIALLY if it's irrelevant to the output code.
-
-## Documentation
-
-- **MUST** include docstrings for all public functions, classes, and methods
-- **MUST** document function parameters, return values, and exceptions raised
-- Keep comments up-to-date with code changes
-- Include examples in docstrings for complex functions
-
-Example docstring:
-
-```python
-def calculate_total(items: list[dict], tax_rate: float = 0.0) -> float:
-    """Calculate the total cost of items including tax.
-
-    Args:
-        items: List of item dictionaries with 'price' keys
-        tax_rate: Tax rate as decimal (e.g., 0.08 for 8%)
-
-    Returns:
-        Total cost including tax
-
-    Raises:
-        ValueError: If items is empty or tax_rate is negative
-    """
-```
-
-## Type Hints
-
-- **MUST** use type hints for all function signatures (parameters and return values)
-- **NEVER** use `Any` type unless absolutely necessary
-- **MUST** run mypy and resolve all type errors
-- Use `Optional[T]` or `T | None` for nullable types
-
-## Error Handling
-
-- **NEVER** silently swallow exceptions without logging
-- **MUST** never use bare `except:` clauses
-- **MUST** catch specific exceptions rather than broad exception types
-- **MUST** use context managers (`with` statements) for resource cleanup
-- Provide meaningful error messages
-
-## Function Design
-
-- **MUST** keep functions focused on a single responsibility
-- **NEVER** use mutable objects (lists, dicts) as default argument values
-- Limit function parameters to 5 or fewer
-- Return early to reduce nesting
-
-## Class Design
-
-- **MUST** keep classes focused on a single responsibility
-- **MUST** keep `__init__` simple; avoid complex logic
-- Use dataclasses for simple data containers
-- Prefer composition over inheritance
-- Avoid creating additional class functions if they are not necessary
-- Use `@property` for computed attributes
-
-## Testing
-
-- **MUST** write unit tests for all new functions and classes
-- **MUST** mock external dependencies (APIs, databases, file systems)
-- **MUST** use pytest as the testing framework
-- **NEVER** run tests you generate without first saving them as their own discrete file
-- **NEVER** delete files created as a part of testing.
-- Ensure the folder used for test outputs is present in `.gitignore`
-- Follow the Arrange-Act-Assert pattern
-- Do not commit commented-out tests
-
-## Imports and Dependencies
-
-- **MUST** avoid wildcard imports (`from module import *`)
-- **MUST** document dependencies in `pyproject.toml`
-- Use `uv` for fast package management and dependency resolution
-- Organize imports: standard library, third-party, local imports
-- Use `isort` to automate import formatting
-
-## Python Best Practices
-
-- **NEVER** use mutable default arguments
-- **MUST** use context managers (`with` statement) for file/resource management
-- **MUST** use `is` for comparing with `None`, `True`, `False`
-- **MUST** use f-strings for string formatting
-- Use list comprehensions and generator expressions
-- Use `enumerate()` instead of manual counter variables
-
-## Benchmarking and Optimization
-
-- **NEVER** run benchmarks in parallel, as the benchmarks will compete for resources and the results will be invalid
-- **NEVER** game the benchmarks. Do not manipulate the benchmarks themselves to satisfy any required performance constraints
-- If benchmarking against another crate or library, ensure the benchmarks are apples-to-apples comparisons
-- Ensure benchmark tests are independent. If the tests are dependent due to a feature (e.g. caching), ensure the feature is disabled
-
-## Security
-
-- **NEVER** store secrets, API keys, or passwords in code. Only store them in `.env`
-  - Ensure `.env` is declared in `.gitignore`.
-  - **NEVER** print or log URLs to console if they contain an API key
-- **MUST** use environment variables for sensitive configuration
-- **NEVER** log sensitive information (passwords, tokens, PII)
-
-## Version Control
-
-- **MUST** write clear, descriptive commit messages
-- **NEVER** commit commented-out code; delete it
-- **NEVER** commit debug print statements or breakpoints
-- **NEVER** commit credentials or sensitive data
-
-## Tools
-
-- **MUST** use Ruff for code formatting and linting (replaces Black, isort, flake8)
-- **MUST** use mypy for static type checking
-- Use `uv` for package management (faster alternative to pip)
-- Use pytest for testing
-
-## Before Committing
-
-- [ ] All tests pass
-- [ ] Type checking passes (mypy)
-- [ ] Code formatter and linter pass (Ruff)
-- [ ] All functions have docstrings and type hints
-- [ ] No commented-out code or debug statements
-- [ ] No hardcoded credentials
-
----
-
-**Remember:** Prioritize clarity and maintainability over cleverness. This is your core directive.
+- One fact, one place: the index row owns a target's status, `docs/re/*` owns the measurement, the Resume
+  block in `docs/status.md` owns what is in flight. A doc that a later pass superseded gets a superseded
+  banner at its head - readers reach old RE notes by offset citation.
+- Copy follows `glossary.md` letter-for-letter and the rulings in `docs/decisions.md`; abbreviating to fit
+  a box is a flagged decision, not a translator's discretion. See `docs/reviewer-brief.md` for the
+  graphics-copy review pass.
+- A pass is done when its rows are registered, its stage re-paints from committed inputs inside the suite,
+  and its pair sheets read clean; "the shot looked right" is not a criterion.

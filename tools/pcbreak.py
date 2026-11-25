@@ -22,6 +22,7 @@ for _p in glob.glob(os.path.join(BUILD, "python", "lib.*")):
     sys.path.insert(0, _p)
 
 from capstone import Cs, CS_ARCH_ARM, CS_MODE_THUMB  # noqa: E402
+import mgba_env  # noqa: F401,E402  (re-execs with mgba-shim.so preloaded; must precede the bindings)
 from mgba import log as _log  # noqa: E402
 import mgba.core  # noqa: E402
 

@@ -10,6 +10,7 @@ contact-sheet tour), so both ROMs are always shot on the same real screen.
     python3 tools/qa_shots.py                    # every tour screen
     python3 tools/qa_shots.py options archive    # a few by screen name
 """
+import hashlib
 import os
 import subprocess
 import sys
@@ -27,6 +28,10 @@ EN = os.path.join(ROOT, "build", "Hikaru no Go (English).gba")
 OUT = os.path.join(ROOT, "work", "qa", "shots")
 
 
+def sha1(path):
+    return hashlib.sha1(open(path, "rb").read()).hexdigest()
+
+
 def shot(rom, route, f, out):
     env = dict(os.environ, LD_PRELOAD=os.path.join(TOOLS, "mgba-build", "mgba-shim.so"))
     subprocess.run([sys.executable, os.path.join(TOOLS, "mgba_run.py"), rom,
@@ -40,6 +45,8 @@ def shot(rom, route, f, out):
 
 def main():
     os.makedirs(OUT, exist_ok=True)
+    start = {rom: sha1(rom) for rom in (JP, EN)}
+    print("ROM sha1  jp %s\n          en %s" % (start[JP], start[EN]))
     for name, route, shots in tour(sys.argv[1:] or None):
         f = shots[-1]
         a, b = os.path.join(OUT, name + "_jp.png"), os.path.join(OUT, name + "_en.png")
@@ -48,6 +55,16 @@ def main():
         n = int((np.asarray(Image.open(a)) != np.asarray(Image.open(b))).any(axis=2).sum())
         print("%-11s f=%-6d %s  %s" % (name, f,
                                        "DIFF %6d px" % n if n else "SAME      ", b))
+    # A rebuild under a running battery mixes two images into one set of rows: the counts then
+    # look plausible and nobody notices. Fail loudly instead.
+    for rom, s in start.items():
+        if sha1(rom) != s:
+            sys.exit("%s changed mid-run (%s -> %s): these rows mix two images, re-run"
+                     % (rom, s[:12], sha1(rom)[:12]))
+    side = EN + ".sha1"
+    if os.path.exists(side) and open(side).read().strip() != start[EN]:
+        sys.exit("%s is not the image build.py recorded in %s (%s): rebuild before reading "
+                 "these rows" % (EN, side, open(side).read().strip()[:12]))
 
 
 if __name__ == "__main__":

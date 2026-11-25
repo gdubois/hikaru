@@ -1,5 +1,6 @@
 """The match-setup / link-menu label rows must stay in step with the painter."""
 import os
+import pytest
 import struct
 import sys
 
@@ -11,6 +12,12 @@ TSV = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
                    "patches", "gfx_matchlabels.tsv")
 JP_ROM = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
                       "rom", "Hikaru no Go (Japan).gba")
+
+
+def jp_rom_bytes():
+    if not os.path.exists(JP_ROM):
+        pytest.skip("rom/ not present (gitignored input; see README)")
+    return open(JP_ROM, "rb").read()
 
 
 def cells(rec):
@@ -37,7 +44,7 @@ def test_matchlabel_rows_match_the_painter():
     rows = [r.rstrip("\n").split("\t") for r in open(TSV, encoding="utf-8")
             if r.strip() and not r.startswith("#")]
     assert len(rows) == len(RECORDS) + len(POSITIONS) == 67
-    jp_rom = open(JP_ROM, "rb").read()
+    jp_rom = jp_rom_bytes()
     spans = []
     for k, (off, old, new) in enumerate(rows[:len(RECORDS)]):
         rec = RECORDS[k]
@@ -84,7 +91,7 @@ def test_onoff_value_rows_match_the_begpage_twins_in_the_cap_family():
     """ruling 26 re-letters the menu/ring AUTO-SETUP value canvases - big ON 0x4EAFEC and small
     OFF 0x4EAEBC / 0x4EB2EC, byte-identical to the beginner page's big ON / small OFF - in the
     7/1 menu family (their AUTO / SETUP neighbours), not the 15/8 pad-title ink."""
-    jp = open(JP_ROM, "rb").read()
+    jp = jp_rom_bytes()
     assert jp[0x4EAFEC:0x4EB0EC] == jp[0x4F26EC:0x4F27EC], "big ON twin drifted from the page"
     base = jp[0x4EF7A4:0x4EF8A4]
     for off in (0x4EAEBC, 0x4EB2EC):
@@ -127,7 +134,7 @@ def test_ring_rows_paint_the_live_copy_only():
     assert all(r[9] == (15, 8) for r in ring), "ring rows must draw bank-2 body/edge nibbles"
     assert [r[6][0] for r in ring] == ["BOARD", "", "COLOR", "", "KOMI", "", "EFFECTS", "", "",
                                        "AUTO", "SETUP", "", "GAME", "SETUP", "HANDICAP", "", ""]
-    jp = open(JP_ROM, "rb").read()
+    jp = jp_rom_bytes()
     assert jp[0x4EB854:0x4EB8D4] == jp[0x4EBAFC:0x4EBB7C], "the 定 copies are not twins"
     cells = {(x, y) for r in RECORDS for _, x, y, _, _ in r[3]}
     assert {(112, 53), (129, 71), (147, 89), (179, 89)} <= cells, "pad entry cells missing"
@@ -146,7 +153,7 @@ def test_ring_centre_cells_are_the_painted_canvas():
                     if r[1] in (0x4EC3EC, 0x4EC4EC, 0x4F0864, 0x4F0964))
     assert centre == [(0x4EC3EC, "SETUP"), (0x4EC4EC, "AUTO"),
                       (0x4F0864, "SETUP"), (0x4F0964, "GAME")]
-    jp = open(JP_ROM, "rb").read()
+    jp = jp_rom_bytes()
     assert jp[0x4EC3EC:0x4EC4EC] == jp[0x4F0864:0x4F0964], "the 設定 copies are not twins"
     assert jp.count(jp[0x4F0964:0x4F0A64]) == 1, "the 対局 canvas has an unpainted twin"
 

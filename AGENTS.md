@@ -5,25 +5,22 @@ Hard limit of 2 subagents at a time
 
 ## Commands (run from repo root)
 - Build:    `python3 -X utf8 build.py`        -> `build/Hikaru no Go (English).gba` (checks `rom.sha1` first)
-- Check:    `python3 -X utf8 tools/check.py`  (tests + lint; pre-commit hook runs this)
-- Smoke:    `DOTNET_ROOT=$PWD/tools/dotnet python3 .agents/skills/translate-retro-game/scripts/emu.py "build/Hikaru no Go (English).gba" --out work/qa/smoke --route tools/routes/boot.txt --smoke` (always set DOTNET_ROOT for mesen on Linux)
-- Reach a screen: `tools/mgba_run.py` with `--route tools/routes/<name>.txt` (routes:
-  `boot`, `boot2menu`, `title`, `main`, `modes`, `menu*`, `name_*`, `options`, `archive`, `hub*`,
-  `room_*`, `crt_record`, `record_*`, `freeplay*` (incl. `freeplay_side` = the in-match side panel, no key needed), `beg*`, `idle`, `match_*` (setup, tabs, dots, values,
-  color, commits, ring, titles, setuppad, start = a live ranked 9x9 game), `rankup`/`rankup2`/`rankup3`,
-  `win9_record` (the tuned win-by-resignation game, win at f30753), `rank_probe`, `multiplayer`).
+- Check:    `python3 -X utf8 tools/check.py`  (tests + lints, ~40 s; `tools/hooks/pre-commit` runs it - a fresh clone needs `git config core.hooksPath tools/hooks` once)
+- Smoke:    `python3 -X utf8 tools/smoke.py --out work/qa/smoke --route tools/routes/boot.txt --smoke` (Mesen through `tools/mesen/mesen`; `tools/smoke.py` sets `DOTNET_ROOT` to the vendored `tools/dotnet`)
+- Reach a screen: `tools/mgba_run.py` with `--route tools/routes/<name>.txt`.
+  `ls tools/routes/` for the set - a route file is the key sequence, read it before trusting its name.
+  The ones that bite: `freeplay_side` (in-match side panel, no key needed), `match_start` (a live ranked
+  9x9 game), `win9_record` (the tuned win-by-resignation game, win at f30753), `rank_probe`,
+  `multiplayer`.
   Mid-game scenes no key route reaches: save a state with `tools/mgba_state.py`, then
   `tools/mgba_warp.py ROM STATE --shot F` (looker only - a state freezes RAM, not ROM; confirm any
-  edit with a cold route run). The rank banner is not a graphics problem: the result-card object table at
-  `0x321E00` (16-byte records, art field = START pointer) holds the rank-UP bubble (`0x4FFAE4`-`0x500704`,
-  shipped English, proven on screen by poking record art pointer `0x32212C`) and the rank-DOWN bubble
-  (`0x500704`-`0x501324`). `bl 0xE440` writes `mode`/`val` at `0x02008780+8/+0xa`; `val` comes from
-  `[0x02000023]`, unwritten in 43050 routed frames - a won game with no promotion shows no banner. See
-  `docs/re/graphics.md` §Rank-up banner and closed issue #1.
+  edit with a cold route run). A rank banner needs a rank *transition*, not just a win: `rankup*.txt` wins
+  and still shows none - the result-card object table at `0x321E00` picks the bubble, and the value it
+  reads is never written anywhere in a routed tour. `docs/re/graphics.md` §Rank-up banner, closed issue #1.
 - Release:  `python3 -X utf8 tools/bps.py make "rom/Hikaru no Go (Japan).gba" "build/Hikaru no Go (English).gba" dist/NAME.bps` (self-verifying; never publish without the user)
-- Probe: `LD_PRELOAD=$PWD/tools/mgba-build/mgba-shim.so python3 tools/mgba_run.py ROM --frames N --route tools/routes/X.txt --shot F --probe F --dump vram:0:98304=v.bin --dump palette:0:1024=p.bin` then `tools/vramfind.py v.bin ROM`, `tools/blobs.py p.bin ROM` (`emu.py` is for `--smoke` only; every python mGBA tool needs that `LD_PRELOAD` - see `tools/README.md`)
+- Probe: `python3 tools/mgba_run.py ROM --frames N --route tools/routes/X.txt --shot F --probe F --dump vram:0:98304=v.bin --dump palette:0:1024=p.bin` then `tools/vramfind.py v.bin ROM`, `tools/blobs.py p.bin ROM` (`emu.py` is for `--smoke` only)
 - Sweep cost: `tools/mgba_sweep.py` ~2 s per window at `--step 0x2000` (whole ROM in ~40 min), 4-8 s at `--step 0x20` - read `docs/re/graphics.md` first: some ranges are unloaded at that frame and sweep to nothing. `tools/sentinel.py` maps many windows per boot when you need exact screen boxes.
-- Screen battery (drawn text): `python3 tools/qa_shots.py` shots every routed screen on the base JP ROM and the build, printing SAME/DIFF. `jp_left.py` only sees text tables, so a SAME screen still needs its shot read for Japanese drawn art. `work/qa/battery.log` is a stale artifact (gitignored) - re-run the battery after any route or stage change and read the whole set of rows.
+- Screen battery (drawn text): `python3 tools/qa_shots.py` shots every routed screen on the base JP ROM and the build, printing SAME/DIFF under a header naming each image's sha1 - it refuses to print rows for an image that changed mid-run or that `build.py` did not make. `jp_left.py` only sees text tables, so a SAME screen still needs its shot read for Japanese drawn art. `work/qa/battery.log` is a stale artifact (gitignored) - re-run the battery after any route or stage change and read the whole set of rows.
 
 ## Paths
 - Base ROM: `rom/Hikaru no Go (Japan).gba` (gitignored; SHA-1 `a96299f5…3e65af` in `rom.sha1`). Emulator: `tools/mesen/` (MesenQA .AppImage extracted to `squashfs-root/`, `Mesen.exe` symlink → `squashfs-root/AppRun`) + vendored runtime `tools/dotnet/` (dotnet 10.0.15). Set `DOTNET_ROOT=$PWD/tools/dotnet` for every mesen run.
@@ -31,6 +28,7 @@ Hard limit of 2 subagents at a time
 - Upstream source of truth: `docs/re/hikago/` — `hikago.xml` (every string + its pointer address), `graphics/*.bmp` (their redrawn scene labels), `menu.act`.
 - Project scope: REDRAW GRAPHICS TEXT (titles, menus, banners, scene labels, credits) that v0.3 left in Japanese.
 - Glossary: `glossary.md`. Tool map: `tools/README.md` (names are what they do; `docs/re/*` and old `docs/status.md` sections cite the pre-rename pass-prefixed names - the pre-rename list at the bottom of `tools/README.md` maps them). RE notes: `docs/re/README.md`. Decisions: `docs/decisions.md`. Fonts/licences: `docs/fonts.md`. Tool traps already paid for: `docs/skill-gotchas.md`. Status: `docs/status.md`.
+- Review standards: `docs/coding-standards.md` (read at review, not at implementation); the graphics-copy review pass: `docs/reviewer-brief.md`.
 - Every text target in one place: `docs/text-index.tsv` (view: `docs/text-index.md`). `tools/textindex.py --check` cross-checks it against the shipped `patches/gfx_*.tsv` stages (pytest-gated); `--todo` lists open targets with ranges/notes; record a probe finding with `--found ID --ranges ... --status ...` (a write that breaks the contract is rolled back).
 
 ## Rulings
@@ -49,7 +47,8 @@ Hard limit of 2 subagents at a time
   question - the next strip needs it again.
 
 ## Status
-`docs/status.md` starts with a `## Resume here` block - read that first: pushed HEAD, the verified build
-and patch shas, index counts, in-flight slices with their file sets, standing rules, next steps. The rest of
-the file is the append-only pass log. Rewrite the `Resume here` block at the end of every session (or every
-phase end), and never edit the log sections below it except to correct a fact.
+`docs/status.md` is the standing state only (Resume here / Done / In progress / Next / Open bugs, plus the
+Pass log list) - read it whole. The pass log is one file per entry in `docs/passes/`: find an entry with
+`grep -rn "pass 49" docs/passes/`. Rewrite the `Resume here` block at the end of every session (or phase
+end); add an entry as a new file plus its line in the list (`tools/splitstatus.py --check` is pytest-gated),
+and never edit an old entry except to correct a fact.

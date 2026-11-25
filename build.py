@@ -61,4 +61,7 @@ for off, (a, b) in enumerate(zip(text_only, rom)):
 open(OUT, "wb").write(rom)
 
 sha = hashlib.sha1(open(OUT, "rb").read()).hexdigest()
+# The image's identity, so QA runs can prove which build they shot and reject an image that
+# build.py never produced (a hand-poked or half-rebuilt one).
+open(OUT + ".sha1", "w").write(sha + "\n")
 print(f"{OUT}  sha1 {sha}")

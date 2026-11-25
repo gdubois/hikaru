@@ -8,8 +8,8 @@ whole route in ~2 s and lets Python read RAM/ROM directly.
         --probe 2000,4700,4900 --dump wram=work/ram.bin --dump vram=work/vram.bin
 
 --route lines are "<frames> <keys>", keys = "-" (none) or "a|b|start|right|...".
-Set LD_PRELOAD to tools/mgba-build/mgba-shim.so (stubs for the eReader symbols
-libmgba drops when it is built without PNG).
+`import mgba_env` above the bindings preloads tools/mgba-build/mgba-shim.so (stubs for the
+eReader symbols libmgba drops when it is built without PNG); the import re-execs the script once.
 """
 from __future__ import annotations
 import argparse
@@ -24,6 +24,7 @@ BUILD = os.path.join(TOOLS, "mgba-build")
 for _p in glob.glob(os.path.join(BUILD, "python", "lib.*")):
     sys.path.insert(0, _p)
 
+import mgba_env  # noqa: F401,E402  (re-execs with mgba-shim.so preloaded; must precede the bindings)
 from mgba import log as _log  # noqa: E402
 import mgba.image  # noqa: E402
 

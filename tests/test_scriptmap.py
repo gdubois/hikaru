@@ -2,11 +2,18 @@
 must equal the pointer value stored at each of its ptr locations, and the
 EN bytes at that offset must equal the `en` column. Regenerate with
 `python3 -X utf8 tools/scriptmap.py` if this fails."""
+import os
 import re
 import struct
 
+import pytest
+
 BUILD = "build/Hikaru no Go (English).gba"
 TSV = "text/script.tsv"
+
+
+if not os.path.exists(BUILD):
+    pytest.skip("built ROM not present (run build.py; needs gitignored rom/)", allow_module_level=True)
 
 
 def test_script_tsv_offsets_match_build():

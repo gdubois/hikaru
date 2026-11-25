@@ -8,10 +8,11 @@ Names are what they do - no pass numbers. Old RE writeups (`docs/re/*.md`,
 - `build.py` (repo root) - apply the pinned text patch + every graphics stage
 - `bps.py` - make/apply/verify BPS patches
 - `check.py` - run tests + lint (what `tools/hooks/pre-commit` runs)
+- `smoke.py` - boot a ROM in Mesen and smoke it, with `DOTNET_ROOT` set to the vendored `tools/dotnet`
 - `clean.py` - strip build junk from a ROM copy
 - `skill.py` - prints the translate-retro-game skill path (`$SKILL`)
 
-## Emulator harness (mGBA python bindings; needs `LD_PRELOAD=$PWD/tools/mgba-build/mgba-shim.so`)
+## Emulator harness (mGBA python bindings; the runners preload `tools/mgba-build/mgba-shim.so` themselves via `mgba_env.py`)
 - `mgba_run.py` - cold boot + key route + shots/dumps/probe; also the `Session` class other tools reuse. `--dump vramfull=` gives the whole 0x20000 VRAM image; `vram` is only 0x18000 and misses the BG screen maps.
   RAM probes: `--poke FRAME:ADDR:VAL` (u32 into EWRAM/IWRAM), `--findram FRAME:VAL`, `--ramdump FRAME:REGION=out.bin`; `--sav FILE` loads SRAM before and writes it after the run (unconditionally - never point it at a real save).
 - `mgba_snap.py` - dump wram/iwram/vram/oam/palette + shot at many frames in one run
@@ -126,7 +127,8 @@ means new `tools/routes/` files and new lettering tables - not new probe tools.
 - `text2.py`, `tbl.py`, `sjis.py`, `scriptmap.py`, `textindex.py`
 
 ## QA
-- `qa_tour.py`, `qa_shots.py` - route tours + shots; the skill's `emu.py --smoke` does the boot gate
+- `qa_tour.py`, `qa_shots.py` - route tours + shots; `smoke.py` does the boot gate
+- `splitstatus.py` - keep `docs/status.md` to the standing state: move the pass log into `docs/passes/` (one file per entry) and check the split is still complete
 - `romdiff.py` - what a patch changed, by region
 - `audit.py` - whole-build byte audit: every changed byte must be a declared write (record span, pointer slot, free area or gfx run), no text record overlaps another or the free area, no gfx run lands on a text record, all pointers and in-place records decode to their EN. Gated by `tests/test_audit.py`.
 

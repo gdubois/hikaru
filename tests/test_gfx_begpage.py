@@ -1,5 +1,6 @@
 """The beginner-page rows must stay in step with the painter."""
 import os
+import pytest
 import sys
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "tools"))
@@ -8,6 +9,12 @@ from gfx_begpage import FILL, OUTLINE, RECORDS, TILE, WHITE, block, tile_xy  # n
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TSV = os.path.join(ROOT, "patches", "gfx_begpage.tsv")
 JP_ROM = os.path.join(ROOT, "rom", "Hikaru no Go (Japan).gba")
+
+
+def jp_rom_bytes():
+    if not os.path.exists(JP_ROM):
+        pytest.skip("rom/ not present (gitignored input; see README)")
+    return open(JP_ROM, "rb").read()
 
 
 def nibbles(span_bytes, rec):
@@ -33,7 +40,7 @@ def rows():
 def test_begpage_rows_match_the_painter():
     table = rows()
     assert len(table) == len(RECORDS) == 18
-    jp_rom = open(JP_ROM, "rb").read()
+    jp_rom = jp_rom_bytes()
     spans = []
     for k, (off, old, new) in enumerate(table):
         rec = RECORDS[k]
@@ -85,7 +92,7 @@ def test_undoyes_twin_is_written_at_both_offsets():
 def test_onoff_copies_are_byte_identical_in_the_jp_rom():
     """ruling 26 re-letters every byte-identical ON/OFF copy; the JP ROM keeps them equal, so
     the paint must too (the big ON twins 0x4F26EC/0x4EAFEC, the five small OFFs)."""
-    jp = open(JP_ROM, "rb").read()
+    jp = jp_rom_bytes()
     assert jp[0x4F26EC:0x4F27EC] == jp[0x4EAFEC:0x4EB0EC], "the big ON twins drifted"
     base = jp[0x4EF7A4:0x4EF8A4]
     for off in (0x4EAEBC, 0x4EB2EC, 0x4F2BEC, 0x7F0F68):
