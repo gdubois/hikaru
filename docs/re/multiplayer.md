@@ -107,8 +107,9 @@ link-menu words). So each repaints in place at equal tile count, same as the
 options/archive labels. Nothing on these screens needs a length change.
 
 Two things do **not** repaint as tile art:
-1. the link menu's cyan dialog block and the name plate's kana — runtime text (atlas /
-   BG engine, the codec already flagged as unresolved in `docs/re/graphics.md`);
+1. the link menu's cyan dialog block and the name plate's kana — runtime text, not fixed
+   art. Both are resolved in §Atlas RE below: the dialog is a BG HG-04 glyph record (codec
+   solved), the plate kana is an OBJ glyph bank the engine composes with;
 2. the 8 px-wide 「Rank」 letters (Latin already) sit inside a shared plate tileset
    (0x06A400-0x06AC00) — painting them means editing interleaved illustration tiles.
 
@@ -222,3 +223,57 @@ column; `jp_objs2x_{match_setup,multiplayer}.png` are OBJ-only renders of the JP
 
 Wire-up: `"patches/gfx_matchlabels.tsv"` is already last in the stage tuple at build.py:42-45.
 Its ranges touch no other gfx stage's bytes (checked against all six existing tsvs).
+
+## Atlas RE (pass 59, 2026-11-25, agent `AtlasRE`, read-only)
+
+The two rows `§Repaintability` left open resolve. Nothing was measured in this pass: every
+number below is a committed measurement under `work/gfx/p19`, `work/gfx/p31` or `patches/`,
+and the commands that would extend it are written on the `gfx.linkmsg.atlas` index row
+(`tools/textindex.py --dump gfx.linkmsg.atlas`).
+
+**The `0x3C2000`-`0x3C4B00` band is a chain of HG type-04 records, and the arithmetic
+closes.** `tools/hg04.py` grammar: payload = header + 16, `len = N*64`. The dialog record's
+header is `0x3C2FC4`, N=74, bpp=4, so its payload is `0x3C2FD4`–`0x3C4254`; the shipped
+stage `patches/gfx_link_dialog.tsv` is `0x3C2FF4+0x1260` and ends at `0x3C4254` too. The
+open range therefore started exactly at the record's end, and its other half
+(`0x3C2FA4+0x50`) is: the `0x20` gap after the options-label payload
+(`gfx.options.labels` = `0x3C2064+0xF40`), then that header, then payload tile 0 — the
+plate fill, which moves 27185 px across all 480 cells (`patches/gfx_link_cells.txt` line 1)
+and carries no kana, so it sits deliberately outside the stage.
+Measured dead: `0x3C4254`–`0x3C4414`, fourteen windows at **0 px** each
+(`patches/gfx_link_cells.txt:149-162`) while the window immediately before, `0x3C4234`,
+moves 58 px at cell (48,88). Still unmeasured: `0x3C4414`–`0x3C4800` (31 windows) plus the
+gap — kept open as `gfx.linkmsg.atlas`. Four windows in that tail are byte-identical copies
+of tiles that are live at f7970 (BG `08220`←`0x3C4644` vs live `0x3C31F4`; `08040`←`0x3C4774`
+vs `0x3C3014`; `08060`←`0x3C4794` vs `0x3C3034`; `080C0`←`0x3C47F4` vs `0x3C3094`,
+`work/gfx/p31/vf2.txt:1015,1016,1019,1030`) — the `gfx.match.deadtwins` class. The band
+continues past `0x3C4800`, so the row's old `+0x5AC` was not a boundary either.
+
+**The dialog atlas is a BG layer, not OBJ.** Its tiles land in BG char VRAM
+`0x08000`–`0x09300` (`work/gfx/p31/vf2.txt` rows `08020`-`09260`) and the dialog text is
+absent from the OBJ render `work/gfx/p19/mp/mp7970_objs2x.png`. OBJ 1D mapping cannot even
+address `0x80EC`, so the index's old "copied verbatim to VRAM 0x80EC (OBJ indices 1031+)"
+was wrong on both counts.
+
+**"Atlas order, not canvas order" has a plain answer: the record is a glyph set.**
+`work/gfx/p31/atlasmap.log:165-209` classifies the dialog's own tiles against the
+options-screen labels: 42 identical to one label set, 28 to another, 0 to the third. One
+kana glyph set feeds both records, which is why a row-major render of the record reads as
+noise. The codec was never the blocker (`tools/atlas_codec.py`, `tests/test_atlas_codec.py`).
+
+**`gfx.linkname.plate` is engine text, and the row's premise was wrong.** OBJ VRAM
+`0x12000`–`0x1207F` equals ROM `0x093304+0x80` verbatim (`work/gfx/p31/vf2.txt:1982-1985`),
+and the causal zero sweep (`work/gfx/p19/mp/sw_I.txt`) moves 112 / 128 / 128 px for the
+windows `0x093300`, `0x093320`, `0x093340` — inside bbox (26,9)-(58,24), exactly the name
+box — while `0x093360`-`0x093400` move nothing. The index note "atlas sweep
+`0x93300-0x93420` changes 0 px" was the dialog's statement mis-copied onto this row;
+`§Repaintability` above and line 58 always said the sweep hits the box. What the sweep
+proves is composition: the run holds **one** 16×16 glyph (4 tiles, 4-byte prefix at
+`0x093300`, blank 4th quadrant at `0x093364`) drawn at two x positions, and pass-19's OBJ
+slot `0x12080` has **no** ROM source. The same glyph art sits at `0x44CB14`-`0x44CD14` for
+another screen (`vf2.txt:1974-1981`) — per-screen copies of the kana font, the same pattern
+as the pass-58 panel rule ("shared kana font `0x6D000`-`0x6F4FF`, never edit those tiles",
+`docs/re/freeplay-panel.md`). The name itself is player data with no row in
+`text/script.tsv`, like `gfx.hud.namelabel` (shift_jis record `0x679f8`), so painting the
+glyph bank would corrupt the name everywhere it appears. Row now `out-of-scope`; the
+plate's Latin `Rank` letters are already `gfx.rank.letters` and the star is `0x50138C`.

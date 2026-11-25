@@ -81,18 +81,18 @@ gfx.archive.records | archive panel | OBJ tile art | 4bpp run, 32x16 label | 対
 gfx.linkmsg.dialog | link-cable dialog message | chunky 4bpp tile atlas | chunky 4bpp, low nibble = left pixel, index 0 draws transparent | three lines of kana system message | STARTING LINK PLAY. / CHECK THAT THE CABLE IS / CONNECTED CORRECTLY. | per-cell OBJ palette: white ink, dark-blue outline, index 0 frame | (32,40)-(208,104) | patches/gfx_link_dialog.tsv | 0x3C2FF4+0x1260 | shipped
 gfx.banners.v03 | mode/location banners (23 labels) | BG tile art shipped by the upstream patch | 4bpp | - | English already in the v0.3 BPS | - | 0x7E8948-0x7EE988 | patches/hikago_v0.3_text.bps | file:docs/re/hikago/graphics/ | shipped
 
-## open (2)
+## open (1)
 
 ID | SCREEN | KIND | ENCODING | JP | EN | PALETTE | BOX | STAGE | RANGES | STATUS
 --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
-gfx.linkmsg | link-cable dialog atlas, unwritten parts | plate + glyph tile atlas | 4bpp tiles copied verbatim to VRAM 0x80EC (OBJ indices 1031+ via 1D-mapping wrap) | three lines of kana system message | - | - | (32,40)-(208,104) | - | 0x3C2FA4+0x50,0x3C4254+0x5AC | open
-gfx.linkname.plate | name plate on the link menu | runtime text | BG layer (codec unresolved) | kana name | - | - | (32,40)-(208,104) | - | - | open
+gfx.linkmsg.atlas | link-cable dialog atlas, tail records | HG-04 record headers + tail tiles past the dialog payload | 4bpp HG-04 records, chunky 4bpp tiles | - | - | - | (32,40)-(208,104) | - | 0x3C2FA4+0x20,0x3C43B4+0x44C | open
 
-## dead (2)
+## dead (3)
 
 ID | SCREEN | KIND | ENCODING | JP | EN | PALETTE | BOX | STAGE | RANGES | STATUS
 --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
 gfx.match.deadtwins | match-setup menu | (dead) duplicate label runs | 4bpp strip runs | - | - | - | - | - | 0x4E7E9C+0x168 | dead
+gfx.linkmsg | link-cable dialog atlas, unwritten parts | (dead) atlas plumbing + dead tail of the dialog record | 4bpp HG-04 record tiles DMA'd to BG char VRAM 0x08000-0x09300 (BG layer, NOT OBJ) | three lines of kana system message | - | - | (32,40)-(208,104) | - | 0x3C2FC4+0x30,0x3C4254+0x160 | dead
 gfx.match.beghint3choice | beginner setup page, HINT value (the other choice) | OBJ tile art | 4bpp chunky, 32x16 canvas = 2 kanji | 三択 | - | OBJ pal bank 2 (grey/white ink family, body 15 / edge 8) | (27,99) 32x16 - the same cell 無 0x4F122C paints | - | 0x4F10AC+0x100 | dead
 
 ## kept-jp (4)
@@ -104,10 +104,11 @@ gfx.title.brushkanji | title screen | logo + splash art | BG tiles | ヒカル�
 gfx.splash.opponent | ranked-match intro | manga-style name splash | BG art + face illustration | brush kanji 塔矢 / アキラ (Touya Akira) | KEPT Japanese | - | (0,0)-(90,160) | - | - | kept-jp
 gfx.match.padstones | match-setup handicap / komi pads | OBJ tile art (pad stone grid) | 4bpp 16x16 canvas (0x80) inside 0x98-stride records, table 0x7EF000-0x7F1900 | digits 1-9 (Latin) on the stones + 無 | no change for the digit faces | OBJ pal bank 1 stone body; pal3 0x7EF000 = shared blank stone | 3x3 stone grid (94,53)-(145,97); komi and handicap pads share one grid | - | 0x7F1100+0x80,0x7F1198+0x80,0x7F12C8+0x80,0x7F1360+0x80,0x7F13F8+0x80,0x7F1490+0x80,0x7F1528+0x80,0x7F15C0+0x80,0x7F1658+0x80,0x7F16F0+0x80,0x7F1788+0x80 | kept-jp
 
-## out-of-scope (2)
+## out-of-scope (3)
 
 ID | SCREEN | KIND | ENCODING | JP | EN | PALETTE | BOX | STAGE | RANGES | STATUS
 --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
+gfx.linkname.plate | name plate on the link menu | engine text (OBJ glyph bank - per-screen kana font copy) | 4bpp tiles, copied verbatim to OBJ VRAM 0x12000-0x1207F | player name (placeholder kana) | - | - | (26,8)-(58,24) | - | 0x093304+0x80 | out-of-scope
 gfx.hud.namelabel | in-match right panel top | engine name record under OBJ priority 3 | shift_jis name record | 藤崎あかり | Akari (text/script.tsv row 53, pointer 0x67888) | - | 5 OBJ cells x193-225 y71 | - | - | out-of-scope
 gfx.name.keypad | name-entry screen | kana keypad grid | BG/OBJ tiles | ひらがな/カタカナ grid (いうえおか…) | kept as the input method | - | (10,60)-(230,140) | - | - | out-of-scope
 
