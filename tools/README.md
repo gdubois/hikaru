@@ -18,7 +18,9 @@ Names are what they do - no pass numbers. Old RE writeups (`docs/re/*.md`,
 - `mgba_state.py` - save/load a savestate; `mgba_warp.py` - shoot frames from a savestate (not a proof: confirm edits with a cold route)
   - `ss_png2raw.py` - unwrap a GUI quick save from mGBA >= 0.11 (a PNG with the state zlib'd in a `gbAs` chunk) into the raw stream the bindings load; the states `mgba_state.py` writes are already raw
   - `ss_obj.py` - warp a savestate (GUI PNG states accepted) and print `objmap.py --runs` for that frame: the ROM run behind each OBJ on a screen no key route reaches; `--box` filters
-- `mgba_sav.py` - patch a raw SRAM save (`--set ADDR:VAL [-w 1|2|4] --out`) so a cold run starts from chosen stats; the known field map for this ROM is in its docstring. Gated by `tests/test_mgba_sav.py`
+  - `ss_disp.py` - DISPCNT / BG control+scroll / WIN registers from a warped state: which BG layer draws where, to decode map cells out of a `vramfull` dump
+- `mgba_sav.py` - patch a raw SRAM save (`--set ADDR:VAL [-w 1|2|4] --out`) so a cold run starts from chosen stats; it knows this ROM's layout (`ABBACKUP` header, the `0x0104` checksum table, the block map) and recomputes the table after every write, so a patched block survives the loader. Gated by `tests/test_mgba_sav.py`
+- `pcbreak.py` - run a route, then single-step until the CPU reaches `--pc`; dumps registers, recent caller PCs and a hexdump of every RAM-pointer register (mGBA's python API has no PC breakpoint)
 - `mgba_sweep.py` - zero ROM windows, one cold boot each, print what changed on screen (bbox)
 - `sentinel.py` - paint nibble sentinels into many ROM windows per boot; names the exact screen box each window paints
 - `tilecells.py` - one window filled per boot: every 8x8 screen cell that tile feeds (sentinel drops cells whose colour is shared by several palette indices)

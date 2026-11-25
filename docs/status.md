@@ -11,19 +11,31 @@
 - Text index (78 targets): 60 `painted`, 6 `shipped`, 4 `kept-jp`, 2 `out-of-scope`, 2 `nothing`,
   2 `dead`, 2 `open` - `gfx.linkmsg` and `gfx.linkname.plate`, both the link-cable plate atlas, which no
   sweep has reached yet (`docs/re/multiplayer.md` §Repaintability). `tools/textindex.py --check` clean.
-- In flight: `SidePanel` (pass 52) on the free-play **in-match side panel** (`アタマハ` / `モワス` / big
-  `OFF`, 8x8 OBJs OBJ pal 3, runs `0x6D094`-`0x717DC`, all 14 confirmed unpainted). Files it owns:
-  `tools/gfx_sidepanel.py` + `patches/gfx_sidepanel.tsv` (new), `build.py`, `tools/audit.py`,
-  `tests/test_gfx_sidepanel.py`, `docs/re/graphics.md`, `glossary.md`, `docs/text-index.tsv`,
-  `tools/routes/freeplay_side.txt` (new). It proves on `work/gfx/p52/scratch.gba` only.
-- Queue after it: (a) the link-plate atlas RE (the 2 `open` rows); (b) issue #1, the rank-up banner - the
-  wall is measured (SRAM `0x00121` = rank points, +77 a win, but the stats block is validated on load by
-  `0x00105` and the profile CRC `0x00284`, so patching comes back zero; the post-game card's 終了 is inert,
-  and any save-present boot lands in the hub at ~f4500, desyncing every route). Next move: reproduce the
-  checksum, or re-time the win body onto a save-present boot and chain `tools/routes/win9_record.txt`
-  runs through `mgba_run.py --sav` watching `vramtilewatch.py --sig 0x4FFF04:0x800`; (c) a battery screen
-  for the pass-52 side panel once it lands (the existing `freeplay` frames hide the kana behind the Sai
-  tutorial chibi).
+- In flight: none.
+- **Pass 52 is mapped, not built** (the worker ran out of budget before writing the stage). The free-play
+  in-match side panel's label kana draw *only* from the contiguous sheet `0x63D5F0`-`0x63D8B0` (22 tiles,
+  pitch `0x20`, a verbatim copy of OBJ tiles `0x2C0`-`0x2D5`, byte-exact against cold f14000 VRAM); the
+  duplicates at `0x6E8DC`/`0x6E8E0`, `0x6ECBC`, `0x70BFC`, `0x717DC` and `0x6EB9C`x4 feed the big `0`/`O`/`F`
+  value glyphs, which stay English (ruling 26). A sweep proved nothing else in `0x6D000`-`0x71800` touches
+  that label column. The builder pass owes: `tools/gfx_sidepanel.py` + `patches/gfx_sidepanel.tsv`, tests
+  (model `tests/test_gfx_begpage.py`), `build.py`/`tools/audit.py`/`tools/README.md`/`docs/re/graphics.md`
+  registration, glossary rows `CAPTURED` (`アゲハマ`) and `MOVES` (`モクスウ`), an index flip, and a cold
+  proof route. Two traps it must not fall into: composite the caps **over plate indices 8-15** with ink
+  index 3 - the kana sit on a plate, so begpage-style whole-cell clears punch holes in it; and check
+  `0x63D5F0`-`0x63D8B0` is byte-identical JP-vs-build first (the earlier identity claim covered only the
+  `0x6Exxx` region).
+- Pass 53 closed the SRAM question, and reversed pass 50: the save is `ABBACKUP` + a `0x0104` checksum
+  table (one byte per `0x80` block) + blocks; `0x00121` is a *table entry*, not rank points, so the
+  "validator rejected my patch" story was a misread. `tools/mgba_sav.py` recomputes the table on every
+  write (proven: 0 stale entries across pass 53's real dumps), so the stats block `0x280`-`0x2FF` is now
+  patchable. Measured: the rank oracle is on screen (個別データ profile, `Rank ★`, `Total 1W 0L 0D`), one
+  win = one star, and **the 0->1 star promotion does not load the banner** (0 hits for `0x4FFF04:0x800` in
+  43050 frames). Unmapped: the points -> star ladder and what event fetches the banner. Levers: seed the
+  stats block and read the oracle; walk the pointer table at `0x4C07B4`/`0x4C0804`/`0x4C0824`;
+  `tools/pcbreak.py` or `CLIDebuggerRunCommand("bpw e000121 2")` for the exact loader.
+- Queue, in order: (a) the pass-52 builder above; (b) the link-plate atlas RE (the 2 `open` index rows);
+  (c) the banner trigger, continuing pass 53. A battery screen for the side panel comes after (a) lands -
+  the current `freeplay` frames hide the kana behind the Sai tutorial chibi.
 - Two false alarms closed today, same root cause: **a savestate shot reads the VRAM of the build it was
   saved on**, not the ROM now in the emulator. `tools/ss_obj.py ROM STATE --frame N` re-DMA's tiles from
   the ROM you pass it, so re-warping an old state onto the current build is a fine looker; never confirm a
@@ -1488,3 +1500,25 @@
   index not yet flipped - a dispatch race, not a repo break. Tell later workers to re-check before treating
   a dirty `--check` as a blocker.
 - Commits: `0f43e1dcc6` passes 49-51, `55dfac1e80` pass 50 rank-up hunt, `917eb12c54` `mgba_sav` tests.
+
+## Pass 53 rank hunt (2026-11-25): the SRAM layout, and pass 50 reversed
+- Worker `RankSeed` (1h26m): banner **not** reached, both levers failed, but the first failure now has a
+  mechanism. The save is `ABBACKUP` + a checksum table `0x0104`-`0x01FF` (one byte per `0x80` block, entry
+  `k` = `sum(block k) & 0xFF`, blocks at `0x0200 + 0x80k`) + the blocks: `0x0200` settings, `0x0280` player
+  stats, `0x1080` record list, `0x1600` kifu, `0x6880`/`0x6900` profile, `0x6C00`/`0x6C80` last match.
+  **`0x00121` is table entry `k=29`, not rank points** - it tracks banked *records* (77 after one win, 78
+  after an unfinished second match), which is why hand-patching it "reverted". Pass 50's validator story
+  was patching a table byte.
+- `tools/mgba_sav.py` recomputes the table after every `--set`, so a patched block survives the loader -
+  checked against pass 53's real 32 KiB dumps: 0 stale entries, so the sum rule is right. Clamp to the
+  buffer length added (`tests/test_mgba_sav.py` now covers both).
+- New tools: `tools/pcbreak.py` (route, then single-step to a PC; registers, caller PCs, RAM-pointer
+  hexdumps), `tools/ss_disp.py` (DISPCNT / BG / WIN registers from a warped state), `tools/routes/idle.txt`,
+  `tools/routes/rankup3.txt` (save-present boot into a live match - its header records that the AI never
+  resigns there, so wins do not stack: win9's move block is tuned to a fresh-profile opponent).
+- On-screen measurements: 個別データ on the player's own profile is the **rank oracle** (`Rank ★`,
+  `Total 1W 0L 0D`, `work/gfx/p53/recp_sheet.png`); the score card prints both players' stars, so a fresh
+  profile has 0 and **one win = one star**. The 0->1 promotion never loads `0x4FFF04`: 0 signature hits in
+  43050 frames, and the detector chunky->planar-converts, so it would have seen the art. No absolute
+  immediate points into `0x084FE000`-`0x08501000`; neighbouring canvases are fetched through a pointer
+  table at `0x4C07B4` / `0x4C0804` / `0x4C0824`. Full write-up: `docs/re/graphics.md` §Rank-up banner.

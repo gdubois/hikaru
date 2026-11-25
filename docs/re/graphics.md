@@ -458,17 +458,39 @@ Retraction (pass 41): this section used to say "no kana, so they need no letteri
 rendering the block chunky with `--tw 8 --th 8` (`work/qa/rk_A_z4.png`, 4x) shows `った` and more
 kana inside the bubble. The sentence is tile art and is in scope.
 
-Where the unseen-scene wall actually is (pass 50, measured with `tools/mgba_run.py
---ramdump FRAME:sram=OUT` on `tools/routes/win9_record.txt`, a resignation win banked in a
-scratch copy of the build): SRAM **`0x00121`** (u16) is the rank-points field - 0 on a fresh
-save, `0x4D` (77) after one 9x9 resignation win, written at game end *without* touching the
-kifu card; `0x0012C` (`0x78`) and the kifu body at `0x01600` appear only when 棋譜保存 is
-pressed; `0x00105` is the stats-block checksum (0xD6 fresh -> 0x83), `0x00284` a profile
-checksum, `0x00288` an "a game has been played" flag. The card's 終了 is inert for A/B/START/
-d-pad (f35350-f41090 probes), so no second match is reachable by keys, but chaining wins is a
-`--sav` job. Still unmapped: the points -> star ladder (which decides when the banner fires),
-whether `0x00105` is validated on load, and a save-present key route - any `--sav` load shifts
-the title-screen timing, so `rankup.txt` desyncs (a run seeded to 300 points recorded nothing).
+The SRAM save layout (pass 53, read off the loader at ROM `0x264`; `tools/mgba_sav.py` now implements
+it): header magic `"ABBACKUP"` at `0x0000`, then a **checksum table** `0x0104`-`0x01FF` - one byte per
+`0x80`-byte data block, entry `k` = `sum(block k) & 0xFF` for the block at `0x0200 + 0x80*k`. Blocks this
+ROM uses: `0x0200` settings, `0x0280` player stats, `0x1080` game-record list, `0x1600` kifu body,
+`0x6880`/`0x6900` profile/name, `0x6C00`/`0x6C80` last match. Every `mgba_sav.py --set` is followed by a
+full recompute of that table, so a patched block survives the load-time check and hand-writing table
+bytes never works.
+
+Pass 50's reading was wrong in exactly the place that mattered, and pass 53 corrected it: **`0x00121` is
+not rank points** - it is table entry `k=29`, the checksum of the record-list block at `0x1080`. That is
+why it moved +1 per banked *record* (77 after one win, 78 after an unfinished second match) and why
+patching it "came back zero". Likewise `0x00105` is entry `k=1`, the stats block's checksum, which is why
+it equals `0x82 + n` for `n` = games-played at `0x0288`; `0x0284` = `0x32FB4828` in every dump, a constant
+in the stats block, not a checksum. So pass 50's "the validator rejected my patch" had no mechanism
+behind it - it was writing table entries. The real rank/points field is somewhere in `0x0280`-`0x02FF`
+and is still unmapped.
+
+What pass 53 did establish: the **rank oracle is on screen** - a save-present boot (`20 a / 4700 - / 20 a`,
+then `record_games.txt`'s hub nav) opens 個別データ on the player's own profile, `Rank ★` and
+`Total 1W 0L 0D` (`work/gfx/p53/recp_sheet.png`); the post-game score card prints both players' star ranks
+(`work/gfx/p53/w9/…f032000.png`), so a fresh profile starts at 0 stars and **one win = one star**. The
+**0->1 star promotion does not load the banner**: `vramtilewatch.py --sig 0x4FFF04:0x800` across
+`win9_record.txt` gives 0 hits in 43050 frames, and the detector converts chunky->planar byte-granular, so
+it would have seen the art. `tools/routes/rankup3.txt` does reach a live match from a save-present boot,
+but the AI never resigns there (both boards open with the same 9-stone handicap and diverge by f20000);
+frame-aligning the prefix to win9's own timing gives a byte-identical SRAM outcome - win9's move block is
+tuned to the fresh-profile AI. What is left: the points -> star ladder, and which event actually fetches
+`0x4FFF04`. Levers, in order of cost - the stats block is patchable now that the table recomputes;
+`tools/pcbreak.py` (new) single-steps to a PC and dumps callers/pointers; the mGBA Python core also exposes
+`GBAAttachDebugger` + `CLIDebuggerRunCommand`, so `bpw e000121 2` on the loader would name the validator
+exactly; and no absolute immediate in the JP ROM points into `0x084FE000`-`0x08501000`, so the banner
+canvas is fetched through a pointer table (`0x4C07B4` / `0x4C0804` / `0x4C0824` point at
+`0x084E7B20` / `0x084FAB80` / `0x084EF770`) - walking that table's consumers finds the promotion handler.
 
 The pass-8 plan (`tools/p8_rankup.py`, since renamed `tools/gfx_rankup.py`) was never staged: its
 renders `work/qa/rk_{left,right}_en.png` shipped nothing. A copy of its lettering *was* shipped, as

@@ -46,3 +46,17 @@ def test_out_writes_a_copy(tmp_path):
     mgba_sav.main([str(src), "--set", "0:7", "--out", str(dst)])
     assert src.read_bytes() == bytes(8)
     assert dst.read_bytes()[0] == 7
+
+
+def test_a_patched_block_gets_its_checksum_entry_fixed(tmp_path):
+    # The loader compares each block against table byte 0x104+k, so a seeded stat in a
+    # stale block is silently dropped on load - every --set has to re-derive the table.
+    src = tmp_path / "a.sav"
+    b = bytearray(bytes(0x300))
+    b[0x281] = 0x40                     # block 1 = 0x280, the stats block on this ROM
+    src.write_bytes(bytes(b))           # table left all-zero: entry 1 is stale
+    mgba_sav.main([str(src), "--set", "0x290:7", "-w", "1"])
+    b = src.read_bytes()
+    assert b[0x290] == 7
+    assert b[0x105] == (0x40 + 7) & 0xFF
+    assert b[0x104] == 0                # block 0 is empty; its entry stays 0
