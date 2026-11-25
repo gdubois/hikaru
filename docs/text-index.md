@@ -79,12 +79,13 @@ gfx.archive.records | archive panel | OBJ tile art | 4bpp run, 32x16 label | 対
 gfx.linkmsg.dialog | link-cable dialog message | chunky 4bpp tile atlas | chunky 4bpp, low nibble = left pixel, index 0 draws transparent | three lines of kana system message | STARTING LINK PLAY. / CHECK THAT THE CABLE IS / CONNECTED CORRECTLY. | per-cell OBJ palette: white ink, dark-blue outline, index 0 frame | (32,40)-(208,104) | patches/gfx_link_dialog.tsv | 0x3C2FF4+0x1260 | shipped
 gfx.banners.v03 | mode/location banners (23 labels) | BG tile art shipped by the upstream patch | 4bpp | - | English already in the v0.3 BPS | - | 0x7E8948-0x7EE988 | patches/hikago_v0.3_text.bps | file:docs/re/hikago/graphics/ | shipped
 
-## open (2)
+## open (3)
 
 ID | SCREEN | KIND | ENCODING | JP | EN | PALETTE | BOX | STAGE | RANGES | STATUS
 --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
 gfx.linkmsg | link-cable dialog atlas, unwritten parts | plate + glyph tile atlas | 4bpp tiles copied verbatim to VRAM 0x80EC (OBJ indices 1031+ via 1D-mapping wrap) | three lines of kana system message | - | - | (32,40)-(208,104) | - | 0x3C2FA4+0x50,0x3C4254+0x5AC | open
 gfx.linkname.plate | name plate on the link menu | runtime text | BG layer (codec unresolved) | kana name | - | - | (32,40)-(208,104) | - | - | open
+gfx.freeplay.panel | free-play board, right column | canvas art (linear pool) | 4bpp pool, 0x200 per 8 screen rows, half-cell/strip packing (not a tile sheet) | アゲハマ / モクスウ, twice each | CAPT / MOVES (candidates, not copy-decided) | plate indices 8-15, ink 3 (re-verify) | label boxes 34x13 px at x182-215, y80-88 / 96-110 / 125-133 / 141-155 | - | 0x3AA780+0x1C80 | open
 
 ## dead (2)
 
