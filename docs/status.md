@@ -49,6 +49,12 @@
      is imported from it yet: this repo still runs its own `tools/` copy until the extraction pass updates the
      callers. Port-back from that pass: the palette region-dump off-by-one that shifted the pass-48 sheet's hues
      is fixed in `tools/mgba_run.py` (`u8[0:region.size]`, proven 1024 bytes at f700 of `boot.txt`).
+  4. **The extraction pass** (the reason `tools/shared` exists): re-measure with
+     `tools/shared/tools/coupling.py`, move the 41 generic tools into the package and update every caller
+     (84 of 163 files juggle `sys.path`), pass the tables into the game-shaped ones (`hg03.py`, `hg04*`,
+     `rankprobe.py`), leave the repo-gate ones (`check.py`, `textindex.py`, `splitstatus.py`) here, move the
+     tests that assert no shipped address, and land the `region_bytes` fix in the shared copy so both games
+     read one version. Order of business before any new stage work here.
 - Standing rules: at most 2 subagents; a live subagent never builds and never runs `qa_shots.py`
   (scratch ROMs only, `--scratch work/gfx/pNN/scratch.gba`), the coordinator owns `build/` + battery +
   smoke + BPS; after every `commit()` check `git show --stat HEAD` against the expected path list, because
