@@ -16,8 +16,10 @@ ROM = "build/Hikaru no Go (English).gba"
 TSV = "patches/gfx_link_dialog.tsv"
 SHOT = "docs/re/graphics/link_box_shipped.png"
 
-if not os.path.exists(ROM):
-    pytest.skip("needs the built ROM", allow_module_level=True)
+for need in (ROM, SHOT):
+    if not os.path.exists(need):
+        pytest.skip("%s not present (built image; reference shots are untracked inputs, "
+                    "see docs/re/upstream.md)" % need, allow_module_level=True)
 
 
 def _rows():

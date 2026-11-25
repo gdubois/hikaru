@@ -1,14 +1,25 @@
 # Status
 
-## Resume here (2026-11-25, after the retro pass)
+## Resume here (2026-11-25, after the git history purge)
+- **History rewritten 2026-11-25** (`filter-repo`; entry:
+  `docs/passes/purge-2026-11-25-upstream-files-and-screenshots-out-of-git.md`): every SHA changed, so
+  local `main` and `origin/main` no longer share ancestry - pushing needs `--force` plus the user's
+  say-so, and only a GitHub support request drops cached views and dangling commits. Pre-rewrite
+  bundle: `work/pre-purge.bundle` (gitignored - move it somewhere durable if it matters).
 - HEAD: the commit that last rewrote this block - `git log -1 --format=%H` on `main`; treat this block as
-  current only while `git status --porcelain` is empty. Local `main` runs ahead of `origin/main`: nothing
-  gets pushed without the user.
+  current only while `git status --porcelain` is empty.
+- **Untracked inputs** (upstream's files and screenshots of the game, gitignored since the purge):
+  `patches/hikago_v0.3_text.bps`, `patches/upstream/`, `docs/re/hikago/`, `docs/re/graphics/`,
+  `docs/re/refs/`, `tools/plate_base.png`, `tools/fonts/`. sha1s and where to fetch them:
+  `docs/re/upstream.md`. Never `git add -f` them; a working tree can be restored from
+  `work/purge-files/`. Every gate that reads one skips when it is absent, so a bare clone still runs
+  the whole check.
 - Verified playtest image `build/Hikaru no Go (English).gba` sha1 `4aa36ef79c1104a704cca16092e09680c5e12d9c`
   (`tools/smoke.py --smoke` clean, and `build/.sha1` now records it), patch `dist/hikago_en_gfx_4aa36ef7.bps`
   218296 B, self-verified (base crc32 `5A6C7537` -> result crc32 `1F26D5EE`). Free ROM space `0x7fc78b`
-  (unchanged since pass 56). Not published, per the standing rule. No ROM byte changed in the retro pass.
-- Gate: `python3 -X utf8 tools/check.py` (tests + lints, ~40 s), run by `tools/hooks/pre-commit` - a fresh
+  (unchanged since pass 56). Not published, per the standing rule. The purge moved no ROM byte: the build
+  was re-run after the rewrite and gave the same sha1.
+- Gate: `python3 -X utf8 tools/check.py` (tests + lints, ~30 s), run by `tools/hooks/pre-commit` - a fresh
   clone needs `git config core.hooksPath tools/hooks` once or the gate is dead. The emulator tests skip
   themselves off the gitignored `rom/`; the patch-shaped gates always run.
 - Text index (93 targets): 72 `painted`, 6 `shipped`, 5 `kept-jp`, 4 `nothing`, 3 `dead`, 3 `out-of-scope`,
@@ -36,6 +47,10 @@
   unreachable (the engine picks records by row index); a luminance ink mask counts the link plate's gloss as
   kana (use `tools/gfx_inklines.py`); and a red-palette record cannot give `roles()` its ink/outline pair -
   shoot a blue-palette looker frame instead.
+- History-sweep gotchas paid for during the purge: `git rev-list --all` also walks fetched
+  remote-tracking refs, so verify a rewrite against `refs/heads/main` only; `filter-repo` silently
+  removes the `origin` remote; and `xargs -P` over `git ls-tree` interleaves output into garbage
+  paths - dump serially.
 - Dispatch hazard, learned the hard way: `task` returned two job ids whose agents never registered - no
   transcript, no result, ~40 minutes lost. Confirm every dispatch with `read proc://` before relying on it.
 - Savestate hazard: a state's shot is the VRAM of the build it was saved on. `tools/ss_obj.py ROM STATE`
@@ -44,7 +59,9 @@
 
 ## Done
 - Step 0 (repo setup): template, tools (skill.py, tbl/bps/romdiff), pre-commit hook (`core.hooksPath tools/hooks`), `rom.sha1` pinned (4 dumps), build.py + tests/test_text_patch.py identity test (base JP + `patches/hikago_v0.3_text.bps` == English v0.3 sha1), mesen (MesenQA AppImage + vendored dotnet 10.0.15), gba_bios, smoke boots the original ROM (KONAMI splash, frame 540).
-- Recon head start: existing patch is open source — vendored to `docs/re/hikago/` (hikago.xml = all strings + pointer addresses; graphics/*.bmp = redrawn labels; menu.act).
+- Recon head start: existing patch is open source — its release material lived in `docs/re/hikago/`
+  (hikago.xml = all strings + pointer addresses; graphics/*.bmp = redrawn labels; menu.act). Since the
+  2026-11-25 history purge that tree is an untracked local input (`docs/re/upstream.md`).
 - Phase 1 recon: SJIS (shift_jis) + 4-byte GBA pointers confirmed; pointer table `text/jp_ptrs2.txt`; free space 14 KB from 0x7FC748 to ROM end (the last used record is 0x7FC730+24); graphics-text survey in `docs/re/graphics.md`; leftover JP list in `docs/re/untranslated.md`.
 - Phase 3 identity build: `build.py` = base JP + v0.3 bps, sha1-gated by tests/test_text_patch.py.
 - Phase 4 second-set text: `tools/text2.py` (extract/insert/selftest, 5-col TSV `text/untranslated.tsv`, 103 rows incl. repoint-to-free-space when en overflows a record, pointers verified before repatch). All HUD/gallery/menu/tsumego strings translated; score templates keep full-width digit bytes in place (`Black ２４ pts`). Only remaining JP runs are 3 known false-positive mid-record junk runs (ペ機/ヂ喫/麹高メ, `+1` pointers). `build.py` now applies the text2 stage; smoke boot ok (final frame has content); round-trip + overflow tests in tests/test_text2.py.
@@ -305,3 +322,4 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-63b-the-setup-and-interrupted-data-link-dialogs-2026-11-25-agent-linksaved-landed-by-the-coordinator.md
 - docs/passes/pass-63a-the-connection-status-and-link-error-dialogs-2026-11-25-agent-linkpair-landed-by-the-coordinator.md
 - docs/passes/retro-pass-2026-11-25-the-harness-not-the-art.md
+- docs/passes/purge-2026-11-25-upstream-files-and-screenshots-out-of-git.md

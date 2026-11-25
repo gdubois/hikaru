@@ -24,8 +24,8 @@ Hard limit of 2 subagents at a time
 
 ## Paths
 - Base ROM: `rom/Hikaru no Go (Japan).gba` (gitignored; SHA-1 `a96299f5…3e65af` in `rom.sha1`). Emulator: `tools/mesen/` (MesenQA .AppImage extracted to `squashfs-root/`, `Mesen.exe` symlink → `squashfs-root/AppRun`) + vendored runtime `tools/dotnet/` (dotnet 10.0.15). Set `DOTNET_ROOT=$PWD/tools/dotnet` for every mesen run.
-- Text: already translated upstream (v0.3) and pinned as `patches/hikago_v0.3_text.bps` — build applies it. Don't re-extract text unless fixing a text bug.
-- Upstream source of truth: `docs/re/hikago/` — `hikago.xml` (every string + its pointer address), `graphics/*.bmp` (their redrawn scene labels), `menu.act`.
+- Text: already translated upstream (v0.3) and applied as `patches/hikago_v0.3_text.bps` — build applies it. Don't re-extract text unless fixing a text bug.
+- Untracked inputs, purged from history 2026-11-25 (upstream's files and screenshots of the game): `patches/hikago_v0.3_text.bps`, `patches/upstream/`, `docs/re/hikago/`, `docs/re/graphics/`, `docs/re/refs/`, `tools/plate_base.png`, `tools/fonts/`. Fetch/verify/sha1s: `docs/re/upstream.md`. Never commit or `git add -f` these; gates skip when they are absent.
 - Project scope: REDRAW GRAPHICS TEXT (titles, menus, banners, scene labels, credits) that v0.3 left in Japanese.
 - Glossary: `glossary.md`. Tool map: `tools/README.md` (names are what they do; `docs/re/*` and old `docs/status.md` sections cite the pre-rename pass-prefixed names - the pre-rename list at the bottom of `tools/README.md` maps them). RE notes: `docs/re/README.md`. Decisions: `docs/decisions.md`. Fonts/licences: `docs/fonts.md`. Tool traps already paid for: `docs/skill-gotchas.md`. Status: `docs/status.md`.
 - Review standards: `docs/coding-standards.md` (read at review, not at implementation); the graphics-copy review pass: `docs/reviewer-brief.md`.

@@ -1,6 +1,7 @@
 # Text (recon)
 
 Source of truth: `docs/re/hikago/` (upstream patch source, applied into `patches/hikago_v0.3_text.bps`).
+Both are **untracked local inputs** — purged from git history 2026-11-25, fetch/verify per `docs/re/upstream.md`.
 
 Upstream revisions: `patches/hikago_v0.3_text.bps` is the applied base (matches `rom/Hikaru no Go (English v0.3).gba`). `patches/upstream/hikago-2017-07-18.zip` holds an older `_hikago.ips` (1817 records; 1549 byte-identical to the build, the rest are strings relocated into free space in v0.3). Same translation lineage — do NOT mix wordings.
 

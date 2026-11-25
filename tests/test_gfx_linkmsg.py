@@ -85,8 +85,10 @@ PAYLOADS = ((0x3C4734, 0x3C4734 + 0x1300), (0x3C4264, 0x3C4264 + 0x4C0),
             (0x3C66D4, 0x3C7794), (0x3C77A4, 0x3C88A4), (0x3C88B4, 0x3C9074),
             (0x3C9084, 0x3CA3C4))
 
-if not os.path.exists(ROM):
-    pytest.skip("needs the built ROM", allow_module_level=True)
+for need in (ROM,) + tuple(p for _, _, p, _ in PASSES):
+    if not os.path.exists(need):
+        pytest.skip("%s not present (built image; reference shots are untracked inputs, "
+                    "see docs/re/upstream.md)" % need, allow_module_level=True)
 
 
 def _rows():

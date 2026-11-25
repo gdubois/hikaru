@@ -12,7 +12,6 @@ tools/*/
 !tools/lua/
 !tools/hooks/
 !tools/fonts/
-!tools/fonts/*.ttf
 *.sfc
 *.smc
 *.gba
@@ -34,5 +33,14 @@ save_states/
 *.ss0
 evidence/private/
 *.zip
-!patches/upstream/*.zip
+
+# untracked local inputs, purged from history 2026-11-25: upstream patch material and
+# screenshots of the game (see docs/re/upstream.md). Never commit these.
+docs/re/graphics/
+docs/re/refs/
+docs/re/hikago/
+patches/hikago_v0.3_text.bps
+patches/upstream/
+tools/plate_base.png
+tools/fonts/
 /tmp/
