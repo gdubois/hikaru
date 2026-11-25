@@ -198,8 +198,9 @@
   panel for the ink ramp, not a mid-frame palette dump.
 - Phase 6 chrome, per screen: cold route to the screen (`tools/routes/`), `atlasmap.py`
   over candidate ROM runs -> `atlasgrid.py` for the cell map -> `gfx_labelbands.py` to repaint
-  (or `gfx_labels.py` for OBJ/atlas-block cases). Remaining: the in-match top-right
-  対局 plate (x196-235, y4-31, still JP in the build - pass 15 never found its art).
+  (or `gfx_labels.py` for OBJ/atlas-block cases). No open rows left: the in-match top-right 対局
+  plate the pass-15 note left open is painted (`gfx.hud.tsumoji`) and reads `GAME` in the current
+  battery shot `work/qa/shots/freeplay_en.png` (crop `work/qa/p64/plate_en.png`).
 - Where the art is complete 8x8 BG tiles, skip the atlas pass: sweep with
   `mgba_sweep.py --step 0x20 --set 0xFF`, map cells from the diff bboxes and repaint with
   `gfx_labelpaint.py`, whose `FACES` table places any word at any pixel position the
