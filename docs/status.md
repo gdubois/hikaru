@@ -12,7 +12,7 @@
   2 `dead`, 2 `open` - `gfx.linkmsg` and `gfx.linkname.plate`, both the link-cable plate atlas, which no
   sweep has reached yet (`docs/re/multiplayer.md` §Repaintability). `tools/textindex.py --check` clean.
 - In flight: `SideRoute` (pass 52 prerequisite: a cold key route to the free-play side panel, then a
-  zero-window proof of the kana source). Nothing else queued behind it except the two items below.
+  zero-window proof of the kana source). It already has `tools/routes/freeplay_side.txt` in progress.
 - **Pass 52 (free-play in-match side panel) is still not built, and its mapping is now DISPUTED.** Two
   workers spent their budgets on it and neither painted anything. Facts on the table:
   - What the panel is, measured cold-ish by `tools/ss_obj.py` on the user's state
@@ -47,13 +47,15 @@
   `0x4C07B4`/`0x4C0804`/`0x4C0824`; `tools/pcbreak.py` or `CLIDebuggerRunCommand("bpw e0x…")` for the exact
   loader.
 - Queue: (a) pass 52 - route, then zero-window source proof, then the paint; (b) the link-plate atlas RE
-  (the 2 `open` index rows, `docs/re/multiplayer.md` §Repaintability); (c) the rank-up banner: pass 54
-  located it - the result-card scene's object table at `0x321E00`, record `0x321E14` names the banner art
-  (`0x08500704` = `0x4FFF04+0x800`), and the result script only spawns idx `0,1,3,4` - never idx 2, so no
-  save field gates it. Next lever: `movs r1,#4` -> `#2` at the `bl 0x283A8` site on a **scratch** ROM to
-  preview the shipped lettering (code poke never shipped), after pinning the RAM object table base.
-  A battery screen for the side panel comes after (a): the `freeplay` frames hide the kana behind the Sai
-  tutorial chibi.
+  (the 2 `open` index rows, `docs/re/multiplayer.md` §Repaintability); (c) **pass 56, new and in scope**: the
+  **rank-DOWN bubble** (object record `0x321E14`, art `0x500704`-`0x501324`, `ランクが下がりました`) is
+  still JP kana in the shipped build - same class of art as the rank-up bubble pass 44 painted, so the
+  `patches/gfx_rankup.tsv` pipeline should carry over.
+- **Pass 55 closed issue #1**: the rank-UP bubble does render (scratch pokes) and the shipped English
+  lettering is correct on screen - legible, in-bounds, right pitch, no kana (`work/gfx/p55/panel/`). Ship the
+  repaint as-is. Why it stayed invisible for 14 passes: this art reaches VRAM **verbatim**, so
+  `vramtilewatch.py --sig` was blind to it (`tools/vramromscan.py` is the positive control); and the gate is
+  `val = [0x02000023]` (1 = up, 2 = down) filled by `bl 0xE440`, which no shipped route ever writes.
 - Two false alarms closed today, same root cause: **a savestate shot reads the VRAM of the build it was
   saved on**, not the ROM now in the emulator. `tools/ss_obj.py ROM STATE` matches the state's OAM tile
   bytes against the ROM you pass it, so its *run list* is ROM-grounded - but its *shot* is frozen VRAM: I
@@ -1564,15 +1566,46 @@ Worker `RankGate`, measurement only, scratch ROM `work/gfx/p54/scratch.gba`, rou
   the byte loop `0x28DDA`-`0x28DE6` (caller `0x28EFD`). Result-scene script vars are halfwords at struct
   `+0x208` (`0x0200D1D0`…), written by `0x22CC8`; post-win var2=7, var4=1, var5=record`+0x01`, var9=9,
   var10=1.
-- **The banner is live art, not dead**: `0x321E00`+ is the result-card scene's object table (0x14-byte
-  records `(objDef, art-END, blob, …)` - end-pointer because the copy loop `0x2844C`-`0x2847C` decrements
-  r4). Record `0x321E14` = `(0x0844A894, 0x08500704, 0x08325B30, 0, 0)` with `0x08500704` =
-  `0x4FFF04+0x800` - the banner, sitting beside objects that do render (`0x08501324` kifu card,
-  `0x0850190C`). The scene spawns objects with `bl 0x283A8(0x60, idx)`; the result script issues idx
-  `0,1,3,4` (ROM `0xE5F2`-`0xE60C`) and **never idx 2**. So no save field gates the banner: it is a spawn
-  this flow does not issue.
+- Claimed (and corrected by pass 55, below): that `0x321E00`+ is the result-card scene's object table with
+  0x14-byte records `(objDef, art-END, blob, …)` and that record `0x321E14` names the banner art
+  (`0x08500704` = `0x4FFF04+0x800`), with objects spawned by `bl 0x283A8(0x60, idx)` and the result script
+  issuing idx `0,1,3,4` only. The art field is a **START** pointer, not an END; `0x321E14` is the
+  rank-**DOWN** bubble; and the spawn op is script opcode `20 <record-addr>` + `22 <y<<16|x>`, so the
+  `movs r1,#4` -> `#2` lever was a dead end. Worth keeping: the table exists, its records name art blocks,
+  and no save field in the win9 flow gates the rank-change art.
 - Negatives: 0 read-watchpoint hits on `0x084FFB04:0xC00:0x200` (f=30000-32400); pinning SRAM `0x0281`=1
   every frame (var5 confirmed 1 at f=31560) loads nothing; `0x0200B060` (`+4` = 2 vs the handler's `==3`,
   `+0xc` = 1 -> table `0x067874` = opponents, not a ladder) is untouched at match end.
 - Gotcha: watchpoint ranges are 24-bit, so IWRAM `0x03007C2C` must be watched as `007C2C`, not `7C2C`
   (recorded in `docs/skill-gotchas.md`).
+
+## Pass 55 rank hunt (2026-11-25): the banner renders, the map was backwards, and rank-DOWN is still JP
+
+Worker `BannerPoke` (27 min), scratch ROMs under `work/gfx/p55/` only - `build/` untouched (sha1 still
+`e7824c6c…`). New tools: `tools/vramromscan.py` (index every 32-byte tile in a VRAM dump, then walk the
+whole ROM: raw hits = DMA'd verbatim, converted hits = chunky->planar), `tools/blsites.py` (every `bl` to an
+address plus the instructions before it), `tools/vramtilewatch.py --poke-each FROM:ADDR:VAL[:W]`. Write-up:
+`docs/re/graphics.md` §Rank-up banner, "Pass 55: it does render - and here is the gate".
+
+- **Detector artifact, not absence**: this art reaches VRAM verbatim (949 raw whole-ROM tile matches at
+  f=31900 of `win9_record`, 0 converted), so `vramtilewatch.py --sig` - which searched a handful of
+  signature tiles for a chunky->planar convert - could never have seen it. That retracts the "0 hits in
+  43050 frames" reading from passes 41/53/54.
+- Object records at `0x321E00` (art field = **START** pointer): `0x321E00` -> `0x4FFAE4`-`0x500704` =
+  `ランクが上がりました` rank-**UP** bubble - the block `patches/gfx_rankup.tsv` repaints; `0x321E14` ->
+  `0x500704`-`0x501324` = `ランクが下がりました` rank-**DOWN** bubble, **still JP in the shipped build**;
+  `0x321E50`/`0x321E64` -> `0x501EF4`-`0x5029E4` = the post-game score card, the only one the win route
+  loads. Only pointers in the ROM: `0x084FFAE4`@`0x321E04`, `0x08500704`@`0x321E18`.
+- Scratch pokes (never shipped): `scratch2.gba` `0x32212C: 08322154 -> 083221E4` renders rank-DOWN;
+  `scratch3.gba`/`scratch3_jp.gba` `0x32212C: 08322154 -> 083221CC` renders rank-**UP in English: "YOUR RANK
+  / WENT UP"**, legible and in-bounds -> **the shipped repaint is correct, ship as-is**. Failed pokes:
+  `0x3221B8: 02 -> 00` (no effect, the bubble state `0x083221A0` is never entered), `0xE514: 29 5e -> 02 20`
+  (worse: `var3==2` hits the first FC switch and parks the script).
+- **The gate**: `bl 0xE440` (4 sites) writes `mode -> [0x02008780+8]`, `val -> [0x02008780+0xa]`; the
+  post-game caller `0xA466` sets mode 7/8/9 from the sign of `[0x0200002A]` and `val` from `[0x02000023]`
+  (1 = up, 2 = down, else 0). Win9 writes `mode=7, val=0` at f=31438 and `[0x02000023]` has **no writer in
+  43050 frames**. The other caller `0xA250`-`0xA260` passes `val = SRAM player-record byte +0x01` (SRAM
+  `0x0281`) with `mode=6` -> script `0x08321220`: that is the only **save-fed** door to this art, and the
+  next lever for a look without a code poke (seed `0x0281=2` with `tools/mgba_sav.py`, load with `--sav`).
+- Not checked: who writes `[0x02000023]`; the mode-6/`0x08321220` path; the codec question from pass 44
+  (the blocks match VRAM raw yet read under a chunky decode - presence was measured, not codec).

@@ -155,6 +155,11 @@ windows behind the label column), `panel_map.py` (label-cell tile indices + ROM 
 `panel_win.py` (BG layer sweeps). All take a raw state, so they are **lookers, not proof of a ROM
 source** - see the warp gotcha in `docs/skill-gotchas.md`.
 
+The pass-52 dispute was closed cold, not with those: `routes/freeplay_side.txt` (the panel is up
+without any key, shot f14000) plus `mgba_sweep.py` zero-window sweeps and `patchdiff.py` (named ROM
+patches of any length, cold-booted, prints the changed-pixel bbox and with `--mask` the shape that
+identifies which layer a window feeds). Result: `docs/re/freeplay-panel.md`.
+
 Memory probes (pass 53-54): `ramwp.py` is the mGBA watchpoint harness - `--from FRAME --range
 BASE:LEN:STEP --type read|write|rw`, plus `--poke FRAME:ADDR:VAL[:W]`, `--poke-each
 FROM:ADDR:VAL[:W]` and `--dump FRAME:ADDR:LEN`; every hit prints PC/LR, all GPRs (masked to 24
@@ -162,3 +167,11 @@ bits, so `007C2C` means IWRAM `0x03007C2C`) and the disassembled instruction. `r
 breakpoint variant (also `--ramdump FRAME:sram=out.bin`), `ramwatch.py` the per-frame value log.
 They mapped the SRAM player record at `0x0280` and proved the rank-up banner object is never
 spawned - `docs/re/graphics.md` §Rank-up banner.
+
+Pass 55 adds `vramromscan.py` - index every 32-byte tile of a VRAM dump, walk the whole ROM and
+report raw vs chunky->planar matches: the positive control that showed `vramtilewatch.py --sig`
+misses art the game stores ready for VRAM, so pass 41/54's 0-hits for the rank-up bubbles were the
+detector, not absence (they do render, just never in a reachable flow -
+`docs/re/graphics.md` §Rank-up banner, pass 55). `blsites.py` - every `bl` to an address with the
+instructions before it, for enumerating call sites. `vramtilewatch.py` now takes
+`--poke-each FROM:ADDR:VAL[:W]` (IWRAM/EWRAM, applied every frame from FROM on).

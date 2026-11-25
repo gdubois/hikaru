@@ -40,6 +40,9 @@ def main():
     ap.add_argument("--shot-out", default="work/qa/mgba")
     ap.add_argument("--sav", help="SRAM save file to load before the run "
                     "(seed stats with tools/mgba_sav.py)")
+    ap.add_argument("--poke-each", action="append", default=[], dest="poke_each",
+                    help="FROM:ADDR:VAL[:W] written every frame from FROM on "
+                    "(IWRAM/EWRAM only)")
     a = ap.parse_args()
 
     rom = open(a.rom, "rb").read()
@@ -75,6 +78,17 @@ def main():
         fb.to_pil().convert("RGB").save(p)
         print(f"shot f={frame} -> {p}", flush=True)
 
+    pokes = []
+    for s in a.poke_each:
+        pf, ad, v, *w = [int(x, 0) for x in s.split(":")]
+        pokes.append((pf, ad, v, w[0] if w else 4))
+
+    def poke(ad, v, w):
+        mem = core.memory
+        seg, off = ((mem.iwram, ad & 0xFFFF) if (ad >> 24) & 0xFF == 3
+                    else (mem.wram, ad & 0x1FFFF))
+        getattr(seg, "u%d" % (w * 8))[off // w] = v
+
     frame = 0
     hits = []
     for span, keys in plan_of(a.route):
@@ -88,6 +102,9 @@ def main():
             core.set_keys(raw=mask)
             core.run_frame()
             frame += 1
+            for pf, ad, v, w in pokes:
+                if frame >= pf:
+                    poke(ad, v, w)
             buf = vram[:]
             for rom_off, sig in sigs:
                 if sig in buf:

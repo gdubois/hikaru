@@ -632,6 +632,96 @@ condition, then force it with `mgba_run.py --poke FRAME:ADDR:VAL` (new flags thi
 `--poke`, `--findram`, `--ramdump`, `--sav` for SRAM persistence across cold runs — `--sav`
 writes SRAM back unconditionally at run end, never point it at a real save).
 
+
+### Pass 55: it does render - and here is the gate (scratch ROMs only, nothing shipped)
+
+Correcting pass 41/54 first: **the 0-hit results were a detector artifact.** These blocks reach
+VRAM *verbatim*, not chunky->planar-converted, so `vramtilewatch.py --sig` (which converts its
+signature) can never see them, while `tools/mgba_run.py --ramdump FRAME:vram=FILE` plus a per-tile
+ROM walk finds them at once:
+
+    python3 tools/vramromscan.py work/gfx/p55/base_f31900.bin work/gfx/p55/base.gba \
+        --range 0x4FFAE4:0x2F00 --hits 40
+
+base (unpatched) f=31900: 11 raw tiles from `0x501F64..0x5021E4` at OBJ VRAM `0x10200..`, 0 from
+`0x4FFAE4..0x501324`. Whole-ROM control at the same frame: 949 raw tiles, 0 converted.
+(`gfx_present.py`, which needs the whole canvas contiguous, reports `-` for every one of these
+canvases - the game loads only part of each block.)
+
+So the object table at `0x321E00` *is* live in the win9 flow (its score-card art loads from f=31500
+on); only the two bubbles are absent. Pass 54 read the record's art field as an END pointer; it is a
+**START** pointer, which is why the win record (`0x321E50`, pointer `0x08501EF4`) loads tiles *above*
+`0x501EF4`. Corrected map (records `0x14` apart):
+
+| record | art | what it is |
+|---|---|---|
+| `0x321E00` | `0x4FFAE4..0x500704` | `ランクが上がりました` rank-UP bubble - **the block `patches/gfx_rankup.tsv` repaints** (`0x4FFB04`, `0x4FFF04` sit inside it) |
+| `0x321E14` | `0x500704..0x501324` | `ランクが下がりました` rank-DOWN bubble - still JP kana in the shipped build |
+| `0x321E28` / `0x321E3C` | `0x501324..0x50190C` / `0x50190C..0x501EF4` | mode-8 (draw) variants |
+| `0x321E50` / `0x321E64` | `0x501EF4..0x5029E4` | the post-game score card - the only one the win9 route ever loads |
+
+Only two pointers into this art exist anywhere in the ROM: `0x084FFAE4` at `0x321E04`, `0x08500704`
+at `0x321E18`; nothing points at `0x084FFB04`/`0x084FFF04`.
+
+The spawn op is the script opcode `20 <record-addr>` (position follows as `22 <y<<16|x>`), *not*
+`bl 0x283A8` - pass 54's `movs r1,#4 -> movs r1,#2` lever is a dead end: all 14 `bl 0x283A8` sites
+(`tools/blsites.py ROM 0x283A8 --back 4`) pass `(0x20|0x40|0x60|0x80, ?, 0x20|0x40|0x80|0xE0)` and
+none of them touches this table.
+
+Gate chain, measured cold (win9 route, `tools/routes/win9_record.txt`):
+
+- The result dialog is opened by `bl 0xE440` (4 sites: `0xA260`, `0xA27A`, `0xA2CA`, `0xA466`), which
+  stores `mode -> [0x02008780+8]`, `val -> [0x02008780+0xa]`. The `0xA466` caller is the post-game
+  one: `mode = 7/8/9` by the sign of the score halfword `[0x0200002A]` (win/draw/lose,
+  `0xA43C-0xA44C`), and `val = 1` if `[0x02000023]==1`, `2` if `==2`, else `0`
+  (`0xA44E-0xA464`, `r6 = 0x02000000`). Watchpoint proof: f=31438 writes `mode=7, val=0,
+  handler=0x0800D449` (`work/gfx/p55/wp_dialog.log`).
+- `0xE4CC-0xE4FC` maps `mode in {7,8,9} -> script 0x08321E80`; `0xE508`/`0xE518` then set script
+  var2 = mode and var3 = `[struct+0xa]` (`0x22CB8` = setScriptVar).
+- Script states (head `0x321E80`): state `0x08322104` is a flat FC switch - `FC 3 1 -> 0x08322154`,
+  `FC 3 2 -> 0x08322148` (idle loop), `FC 2 7 -> 0x08322154` (spawn `0x08321E50` at (0x46,0x49)),
+  `FC 2 8 -> 0x0832216C`, `FC 2 9 -> 0x08322148`. State `0x083221A0` is the bubble switch:
+  `FC 3 1 -> 0x083221CC` (spawn `0x08321E00`, rank-UP, at (4,8)), `FC 3 2 -> 0x083221E4`
+  (spawn `0x08321E14`, rank-DOWN, at (4,0x20)).
+
+Scratch pokes (`work/gfx/p55/`, **scratch-only, never shipped**):
+
+- `scratch.gba` - script word `0x3221B8: 00000002 -> 00000000` (state-5 switch key matches
+  `var3==0`). No effect: state `0x083221A0` is never entered in this flow. Forcing `var3` in code
+  instead (`0xE514: 29 5e -> 02 20`, `ldrsh r1,[r5,#0xa] -> movs r1,#2`) does worse - `var3==2` is
+  caught by the *first* FC switch and parks the script in the `0x08322148` idle loop before the win
+  score card even spawns. Poking RAM (`0x0200878A`) from a frame boundary cannot work at all: the
+  `strh` that clears it and the `ldrsh` that reads it run in the same frame.
+- `scratch2.gba` - `0x32212C: 08322154 -> 083221E4` (win branch spawns the rank-DOWN record):
+  renders, 69 raw tiles from `0x500C24..0x500DE4` at OBJ VRAM `0x10B00..`; shot
+  `work/gfx/p55/rec2/scratch2_gba_f031900.png` shows `ランクが下がりました` - JP kana, still in the EN build.
+- `scratch3.gba` (EN) / `scratch3_jp.gba` (JP pair) - `0x32212C: 08322154 -> 083221CC` (win branch
+  spawns the rank-UP record). Same route, frame 31900:
+  `work/gfx/p55/panel/scratch3_gba_f031900.png` (EN), `.../scratch3_jp_gba_f031900.png` (JP), zoomed
+  pair `work/gfx/p55/panel/en_vs_jp.png` (EN top, JP bottom); VRAM presence 35 (EN) / 64 (JP)
+  distinctive raw tiles of the `0x4FFAE4..0x500704` block at OBJ `0x10B00..`.
+
+Verdict on the shipped lettering: **correct, ship as-is.** `YOUR RANK / WENT UP` sits in the same
+bubble, same place and pitch as `ランクが上がりました`, fully in-bounds, no kana left, outline/tail/body
+untouched, text colour matches. The distinctive-tile count drop (64 JP -> 35 EN) is pass 44 replacing
+dense kana with flatter latin tiles, not missing art.
+
+**Can a player ever see it? Not through any route in `tools/routes/`.** `val` comes from the byte
+`[0x02000023]` of the EWRAM session block at `0x02000000`, and across the whole 43050-frame win9 run
+that byte is never written (`work/gfx/p55/wp_flag.log`: 72 write hits over `0x02000020..2F`, none at
+`0x02000023`), so `val=0` and neither bubble spawns; the bubble *state* of the script is not entered
+in that flow at all. `val` is a rank-change status (0 none / 1 up / 2 down) written by the ranked-play
+flow, which no shipped route reaches - the win9 card proves the ladder did not move (`SCORE:-50`,
+stars unchanged). Keep `patches/gfx_rankup.tsv`: it is provably the bytes that reach VRAM when that
+branch runs, and the render is right. Flag the pair record `0x321E14` (rank-DOWN, `0x500704..0x501324`)
+as the same class of art, still JP kana and painted by nobody - it needs the same treatment if the
+ranked flow ever gets a route.
+
+Next lever, cheap and testable: the *other* dialog caller, `0xA250-0xA260`, does
+`bl 0x19234(0xff, sp+8)` and passes `val = [sp+8+0xa]` - i.e. **SRAM player-record byte `+0x01`**
+(SRAM `0x0281`) - with `mode=6` (script `0x08321220`). A scratch run with SRAM `0x0281 = 1`
+(`tools/mgba_sav.py` + `--sav`) plus a `record_*` route is the only save-fed door to this art.
+
 ## Name-entry label blocks: verbatim copy with a constant shift
 
 The `HG`-less label blocks around `0x3E3400` are copied into VRAM **byte-for-byte but
