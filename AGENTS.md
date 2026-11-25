@@ -9,14 +9,17 @@ Hard limit of 2 subagents at a time
 - Smoke:    `DOTNET_ROOT=$PWD/tools/dotnet python3 .agents/skills/translate-retro-game/scripts/emu.py "build/Hikaru no Go (English).gba" --out work/qa/smoke --route tools/routes/boot.txt --smoke` (always set DOTNET_ROOT for mesen on Linux)
 - Reach a screen: `tools/mgba_run.py` with `--route tools/routes/<name>.txt` (routes:
   `boot`, `boot2menu`, `title`, `main`, `modes`, `menu*`, `name_*`, `options`, `archive`, `hub*`,
-  `room_*`, `crt_record`, `record_*`, `freeplay*`, `beg_*`, `idle`, `match_*` (setup, tabs, dots, values,
+  `room_*`, `crt_record`, `record_*`, `freeplay*` (incl. `freeplay_side` = the in-match side panel, no key needed), `beg*`, `idle`, `match_*` (setup, tabs, dots, values,
   color, commits, ring, titles, setuppad, start = a live ranked 9x9 game), `rankup`/`rankup2`/`rankup3`,
   `win9_record` (the tuned win-by-resignation game, win at f30753), `rank_probe`, `multiplayer`).
   Mid-game scenes no key route reaches: save a state with `tools/mgba_state.py`, then
   `tools/mgba_warp.py ROM STATE --shot F` (looker only - a state freezes RAM, not ROM; confirm any
-  edit with a cold route run). The rank-up banner is NOT save-gated: pass 54 found the result-card scene's
-  object table at `0x321E00` (record `0x321E14` names the banner art) and the result script spawns only
-  idx `0,1,3,4`, never idx 2 - see issue #1 and `docs/re/graphics.md` §Rank-up banner.
+  edit with a cold route run). The rank banner is not a graphics problem: the result-card object table at
+  `0x321E00` (16-byte records, art field = START pointer) holds the rank-UP bubble (`0x4FFAE4`-`0x500704`,
+  shipped English, proven on screen by poking record art pointer `0x32212C`) and the rank-DOWN bubble
+  (`0x500704`-`0x501324`). `bl 0xE440` writes `mode`/`val` at `0x02008780+8/+0xa`; `val` comes from
+  `[0x02000023]`, unwritten in 43050 routed frames - a won game with no promotion shows no banner. See
+  `docs/re/graphics.md` §Rank-up banner and closed issue #1.
 - Release:  `python3 -X utf8 tools/bps.py make "rom/Hikaru no Go (Japan).gba" "build/Hikaru no Go (English).gba" dist/NAME.bps` (self-verifying; never publish without the user)
 - Probe: `LD_PRELOAD=$PWD/tools/mgba-build/mgba-shim.so python3 tools/mgba_run.py ROM --frames N --route tools/routes/X.txt --shot F --probe F --dump vram:0:98304=v.bin --dump palette:0:1024=p.bin` then `tools/vramfind.py v.bin ROM`, `tools/blobs.py p.bin ROM` (`emu.py` is for `--smoke` only; every python mGBA tool needs that `LD_PRELOAD` - see `tools/README.md`)
 - Sweep cost: `tools/mgba_sweep.py` ~2 s per window at `--step 0x2000` (whole ROM in ~40 min), 4-8 s at `--step 0x20` - read `docs/re/graphics.md` first: some ranges are unloaded at that frame and sweep to nothing. `tools/sentinel.py` maps many windows per boot when you need exact screen boxes.
