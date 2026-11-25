@@ -17,6 +17,11 @@ MD = os.path.join(ROOT, "docs", "text-index.md")
 STATUSES = {"painted", "shipped", "open", "dead", "kept-jp", "out-of-scope", "nothing"}
 RANGE = re.compile(r"^(0x[0-9A-Fa-f]+)\+(0x[0-9A-Fa-f]+)$")
 
+# untracked local inputs since the 2026-11-25 history purge (docs/re/upstream.md): the catalogue
+# may cite them, but a bare clone has no copy to check for.
+UNTRACKED = ("patches/hikago_v0.3_text.bps", "patches/upstream/", "docs/re/hikago/",
+             "docs/re/graphics/", "docs/re/refs/", "tools/plate_base.png", "tools/fonts/")
+
 
 def load(path=None):
     """Header + rows as dicts; blank and non-header '#' lines are skipped."""
@@ -80,7 +85,9 @@ def check(path=None):
         if row["status"] not in STATUSES:
             bad.append("%s: unknown status %r" % (row["id"], row["status"]))
         stage = row["stage"]
-        if stage and not os.path.exists(os.path.join(ROOT, stage.split(":", 1)[-1])):
+        ref = stage.split(":", 1)[-1]
+        if stage and not ref.startswith(UNTRACKED) \
+                and not os.path.exists(os.path.join(ROOT, ref)):
             bad.append("%s: stage/referenced path missing: %s" % (row["id"], stage))
             continue
         if not (stage.startswith("patches/") and stage.endswith(".tsv")):
