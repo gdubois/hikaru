@@ -46,6 +46,11 @@ SCREENS: dict[str, tuple[str, list[int]]] = {
     "hcap_values": ("tools/routes/match_hcapmap.txt", [22260, 23520]),
     # Pass 47's whole page was invisible to the battery too - no route reached it.
     "beginner_page": ("tools/routes/beg_page.txt", [13000, 13400]),
+    # Pass 58's in-match side panel: the `freeplay` row above is the mode's opening
+    # screen, not the side panel - the 240-step route is the only thing that puts the
+    # plate on screen. The rank-DOWN bubble (pass 56) has no entry because no shipped
+    # route reaches its spawn gate; it is proven on a scratch ROM only (issue #1).
+    "freeplay_panel": ("tools/routes/freeplay_side.txt", [41000]),
 }
 
 Sheet = tuple[str, str, list[int]]  # name, route, shot frames

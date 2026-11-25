@@ -145,3 +145,64 @@ The value cells' glyph codes come from a per-frame sprite pass: writing OBJ tile
 (LR `0x08007F6B`) - `tools/ramwp.py` output. Those matter only if a future copy decision wants to
 *replace the value wording* (e.g. print `OFF` as a word of its own); for the label rows nothing in
 the OBJ path has to change.
+
+## Pass 58: the in-match side panel lettered
+
+**Packing decoded, and it is not a codec.** The pool is raw 8bpp: one byte per screen pixel, colour
+index straight into the BG palette (the panel uses `0x38`-`0x5f`). A `0x20`-byte entry feeds one
+**4-px wide x 8-row strip**, and the entries are in **diagonal column-pair order** - the pair of
+screen columns a strip covers advances 1 every 2 entries, so x steps 4 px per *two* entries. That is
+why every 4bpp tile model failed: the data has no planes, no tile index, no compression.
+
+For the region `0x3AAE00` (`POOLS` in `tools/gfx_panel.py`), rendered at `(176, 72)`:
+
+```
+m = (offset - 0x3AAE00) // 0x200        band;  screen y = 72 + 8*m + r     (r = byte // 4)
+k = ((offset - 0x3AAE00) % 0x200) // 0x20   entry;  s = byte % 4
+k even:  G = k + (r % 2 == 0)                       V = 3 + (r + 1) // 2
+k odd:   G = k + (0 if r == 0 else 1 + (r % 2 == 0))   V = 7 if r == 0 else (r - 1) // 2
+         x = 176 + 4 * (G % 16) + s      (G >= 16 wraps: the band has 16 pairs, 64 px wide)
+```
+
+`gfx_panel.py --selftest` asserts the map is a bijection (5632 bytes -> 5632 distinct pixels,
+x176-239 y72-159, `rcell` inverts `cell`); it is cross-checked against pass 57's `--mask` probe matrix in
+`work/gfx/p52/patchdiff/`: the `0x3AB000`/`0x3AB200` staircase maps to x176-191 y80-87,
+`0x3AA800` maps to the `GAME` plate, and `0x3AA980` to the avatar head, exactly as the masks showed.
+One correction to §Pool above: it is 8bpp raw, not 4bpp, and the band is 16 column pairs (64 px), so
+the plate spans x176-239 with no wraparound gap.
+
+**Palette.** The plate is a vertical grey-lavender ramp: `0x5f` = light top edge, `0x4e`/`0x4d` =
+body, `0x40` = dark bottom edge; the kana ink is `0x3f` (white). Zeroing a label window drops ink
+*and* plate together, so the paint re-emits the whole box: ramp + `0x5d`/`0x5c` bevels + `0x3f` ink.
+
+**Copy.** `PRISONERS` (full word, not `CAPT`) and `MOVES`. **Ruling 26 needs an exception the user
+should confirm**: `PRISONERS` in 5x7 capitals at pitch 6 is 54 px and the usable plate (the name row
+is engine text and ends at x183) is 50 px, so it is drawn in the repo's other capital family,
+`gfx_font.FONT4` - 4x6 at pitch 5 = 44 px - while `MOVES` stays at the ruling's 5x7 pitch 6 (35 px).
+Both are legible at 3x zoom, and the JP ink is fully removed: 240 ink pixels sat in the four label
+rows and every one is cleared or overdrawn. The clear must reach the kana's right edge at x215, which
+is *past* the drawn word rectangle - an earlier cut returned only the rectangle as "touched" and left
+an 8 px ink stub beside both `MOVES`; the tool now asserts the applied ROM equals the intended paint
+pixel-for-pixel, which is what caught it.
+
+**Stage.** `tools/gfx_panel.py` (registered in `tools/README.md`) -> `patches/gfx_panel.tsv`: 264 rows,
+442 bytes, `0x3AAEA2`-`0x3AC0F7` - only the cells whose index actually changes are written, so plate
+pixels the kana never touched are byte-identical. Registered in `docs/text-index.tsv` as
+`gfx.freeplay.panel` = `painted`, ranges `*`.
+
+**Proof** (`tools/routes/freeplay_side.txt`, cold, shot f14000):
+
+- `work/gfx/p58/p58_pair.png` - JP `work/gfx/p58/jp/` vs the text+stage scratch `work/gfx/p58/scratch/`
+  (`sheet.py --crop 176,16,64,144 --zoom 3 --compare`): both rows lettered in both player boxes.
+- `patchdiff.py work/gfx/p58/pre_gfx.gba --route tools/routes/freeplay_side.txt --shot 14000
+  --patch stage=@patches/gfx_panel.tsv` -> `442 px  bbox (185,79)-(229,147)`: causal, inside the
+  panel box, one changed byte per changed pixel.
+- Collateral: same command on `menu1` (f1300), `options` (f6000), `modes` (f8940) -> `0 px`;
+  `match_start` (f20900) shows the same 442 px in the same box, because a ranked match draws this
+  very panel - the labels are lettered there too. `gfx_stagescan.py diff` over
+  `pre_gfx.gba`/`scratch.gba`: `264 changed runs (442 bytes); 0 fall outside a declared stage row`.
+- `tools/gfx_panel.py --dump` of the stage-applied ROM reads the words back at exactly
+  (185,79)/(185,95)/(185,124)/(185,140).
+
+`patchdiff.py` gained `--patch NAME=@STAGE.TSV` so any build stage can be A/B'd cold; note its
+default shot frame is the *longest* press line of the route, not the route total - pass `--shot`.

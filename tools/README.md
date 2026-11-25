@@ -91,6 +91,8 @@ Names are what they do - no pass numbers. Old RE writeups (`docs/re/*.md`,
 - `gfx_marquee.py` - the name-entry marquee band
 - `gfx_tabs.py` - SELECT-bar tab caps; `gfx_tabsheet.py` renders the JP source blocks
 - `gfx_rankup.py` - the rank-up banner (`patches/gfx_rankup.tsv`); `--dump PNG` reads a ROM's shipped banner bytes back as a grey ramp
+- `gfx_rankdown.py` - the rank-DOWN bubble twin of the banner above (`patches/gfx_rankdown.tsv`); same `--dump PNG` read-back
+- `gfx_panel.py` - the free-play in-match side panel's label rows (`patches/gfx_panel.tsv`); the pool is raw 8bpp (one byte per screen pixel), packed as one 4x8 strip per `0x20` entry in diagonal column-pair order, so there is no codec to reverse - `--dump ROM.png` renders every screen pixel the pool region feeds as a grey ramp (x0,y0 = the region's first byte), `--apply ROM` prints what is painted there now, `--scratch ROM` writes the English label rows into a copy; A/B it cold with `patchdiff.py --patch name=@patches/gfx_panel.tsv --shot FRAME` (patchdiff now takes a stage TSV, and its default shot frame is the longest press line, not the route total - pass `--shot`)
 - `gfx_locsheet.py` - the 23 mode/location banner labels straight out of a ROM
 - `gfx_strippng.py` - strip PNGs for the bubble/bar canvases
 - `gfx_unstage.py` - rebuild a stage's "unstaged" base ROM (undo one patch)

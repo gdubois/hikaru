@@ -9,6 +9,7 @@ look like "500 px changed" in a bbox count.
   LD_PRELOAD=$PWD/tools/mgba-build/mgba-shim.so python3 -X utf8 tools/patchdiff.py ROM \
       --route tools/routes/freeplay_side.txt --shot 14000 [--crop 176,60,64,100] [--mask] \
       [--out work/gfx/p52/diff] --patch NAME=LO:LEN[:VAL][,LO:LEN[:VAL]] ...
+      [--out work/gfx/p52/diff] --patch NAME=@patches/gfx_panel.tsv ...
 
 Each patch goes on a scratch copy under --out; the source ROM and build/ are never written.
 Exit 0 even when nothing changed - a null result is the answer half the time.
@@ -24,8 +25,14 @@ import numpy as np  # noqa: E402
 
 
 def parse_patch(spec):
-    """NAME=LO:LEN[:VAL][,LO:LEN[:VAL]] - one named test may fill several ranges."""
+    """NAME=LO:LEN[:VAL][,LO:LEN[:VAL]] - one named test may fill several ranges.
+    NAME=@STAGE.TSV - every hex row of a build stage, payload and all."""
     name, _, body = spec.partition("=")
+    if body.startswith("@"):
+        return name, [(int(f[0]), len(bytes.fromhex(f[2])), bytes.fromhex(f[2]))
+                      for ln in open(body[1:], encoding="utf-8")
+                      for f in [ln.rstrip("\n").split("\t")]
+                      if f[0].strip() and not f[0].startswith("#")]
     out = []
     for part in body.split(","):
         f = part.split(":")
@@ -54,7 +61,7 @@ def main():
     def shot(ranges):
         buf = bytearray(base_rom)
         for lo, ln, val in ranges:
-            buf[lo:lo + ln] = bytes([val]) * ln
+            buf[lo:lo + ln] = bytes([val]) * ln if isinstance(val, int) else val
         open(scratch, "wb").write(buf)
         return np.asarray(next(Session(scratch, plan).run([shot_at])).image)
 

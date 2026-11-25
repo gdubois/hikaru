@@ -722,6 +722,76 @@ Next lever, cheap and testable: the *other* dialog caller, `0xA250-0xA260`, does
 (SRAM `0x0281`) - with `mode=6` (script `0x08321220`). A scratch run with SRAM `0x0281 = 1`
 (`tools/mgba_sav.py` + `--sav`) plus a `record_*` route is the only save-fed door to this art.
 
+### Pass 56: the rank-DOWN bubble lettered - `patches/gfx_rankdown.tsv`, `YOUR RANK / WENT DOWN`
+
+`tools/gfx_rankdown.py` (mirror of `gfx_rankup.py`, ruling 27 copy) paints record `0x321E14`'s art.
+The record's art field addresses an `HG` container header (magic `48 47`) at `0x500704+0x20`, and the
+96 canvas tiles follow it. Same shape as the rank-UP block - its pointer `0x084FFAE4` is its own header,
+which is why `patches/gfx_rankup.tsv` starts at `0x4FFB04`:
+
+| span | what | paint |
+|---|---|---|
+| `0x500704+0x20` | `HG` container header, **byte-identical to the up-block's at `0x4FFAE4+0x20`** | untouched |
+| `0x500724+0x400` | 32x64 right cap | 96 of 1024 B changed |
+| `0x500B24+0x800` | 64x64 left part | 389 of 2048 B changed |
+
+Decode confirmed the same way as pass 44's table: chunky 4bpp, row-major 8x8, low nibble = left pixel
+- `tools/gfx_rankdown.py "rom/Hikaru no Go (Japan).gba" --dump work/gfx/p56/jp_dump.png` renders
+`ランクが下がりました` cleanly (grey ramp, index x 17, 5x). The two JP blocks share their header and
+21 of their 96 canvas tiles - blank/body/outline tiles of one shared bubble shape - which is a second
+codec check.
+
+Index map identical to the up-bubble's: body 15, outline+tail gradient 5-14, kana stroke 1-4 with an
+8-14 antialias halo, 0 transparent. Exactly one non-transparent, non-body component reaches the canvas
+edge (outline+tail); the other **12** components (617 px) are the kana strokes and fragments, all inside
+canvas **rows 12-38**, columns 9-81, centred on x=45 - i.e. the JP text sits five rows lower than the
+up-bubble's 7-32 (the tail hangs on the other side of the bubble). The two line bands are rows 12-23 and
+26-38.
+
+Fit: both lines are 9 characters, 53 px at pitch 6, centred on x=45 -> x 21-69; `YOUR RANK` lands at
+rows 14-20 and `WENT DOWN` at rows 29-35, inside the body. Nothing else in the block moves: 34 of the
+96 canvas tiles change and the EN canvas holds exactly 265 index 1-4 pixels, every one of them a drawn
+letter - no kana stroke index survives, and the header, outline, tail, body and transparency keep their
+JP bytes (`tests/test_gfx_rankdown.py`, including a per-tile assert over the whole header + 96-tile block).
+
+On screen - scratch ROMs only, the poke never ships (`work/gfx/p56/poke.tsv`, applied with
+`tools/gfxpatch.py`; a scratch carries text + this one stage, so other stages' JP art in the shot says
+nothing about the build):
+
+    python3 -X utf8 tools/bps.py apply "rom/Hikaru no Go (Japan).gba" \\
+        patches/hikago_v0.3_text.bps work/gfx/p56/pre_gfx.gba
+    python3 -X utf8 tools/text2.py insert work/gfx/p56/pre_gfx.gba text/untranslated.tsv work/gfx/p56/pre_gfx.gba
+    python3 -X utf8 tools/text2.py insert work/gfx/p56/pre_gfx.gba text/script.tsv work/gfx/p56/pre_gfx.gba
+    python3 -X utf8 tools/gfx_rankdown.py work/gfx/p56/pre_gfx.gba \\
+        --tsv patches/gfx_rankdown.tsv --png work/gfx/p56/en_preview.png
+    python3 -X utf8 tools/gfxpatch.py patch work/gfx/p56/pre_gfx.gba patches/gfx_rankdown.tsv work/gfx/p56/stage.gba
+    python3 -X utf8 tools/gfxpatch.py patch work/gfx/p56/stage.gba work/gfx/p56/poke.tsv work/gfx/p56/scratch.gba
+    python3 -X utf8 tools/gfxpatch.py patch "rom/Hikaru no Go (Japan).gba" work/gfx/p56/poke.tsv work/gfx/p56/scratch_jp.gba
+    LD_PRELOAD=$PWD/tools/mgba-build/mgba-shim.so python3 -X utf8 tools/mgba_run.py \\
+        work/gfx/p56/scratch.gba --route tools/routes/win9_record.txt --frames 32400 \\
+        --shot 31900,32400 --shot-out work/gfx/p56/en            # and ..._jp.gba -> work/gfx/p56/jp
+    python3 .agents/skills/translate-retro-game/scripts/sheet.py work/gfx/p56/en/scratch_gba_f031900.png \\
+        --compare work/gfx/p56/jp/scratch_jp_gba_f031900.png --crop 0,25,130,100 --zoom 3 \\
+        --out work/gfx/p56/bubble_pair.png
+
+Shots: `work/gfx/p56/en/scratch_gba_f031900.png` (EN, poke `0x32212C: 08322154 -> 083221E4`, i.e. the win
+branch spawning the rank-DOWN record `(4,0x20)`), `work/gfx/p56/en/scratch_gba_f032400.png`, the JP pair
+`work/gfx/p56/jp/scratch_jp_gba_f031900.png` (same poke on the untexted JP ROM), zoomed compare pair
+`work/gfx/p56/bubble_pair.png`: same bubble, same position, `YOUR RANK / WENT DOWN` where
+`ランクが下がりました` was, tail and outline unchanged. Grey-ramp read-backs: `work/gfx/p56/jp_dump.png`
+(JP block), `work/gfx/p56/en_preview.png` (the paint, before staging) and `work/gfx/p56/en_dump.png`
+(`--dump` of the staged ROM - the stage bytes read back, so the built rows are the ones proven here).
+
+This shot finally **shows the bubble's palette**, which passes 44/55 could only assume: body light cream,
+outline purple, ink near-black - so index-1 ink is the right colour choice on screen, not just in the
+index map.
+
+Containment: `python3 -X utf8 tools/gfx_stagescan.py diff work/qa/pre_gfx.gba work/gfx/p56/stage.gba` ->
+**157 changed runs (485 bytes), 0 outside a declared stage row** (485 = 389 + 96, exactly the two rows);
+`overlaps` -> 513 stage rows, 0 collisions, so nothing crosses into the rank-up block
+(`0x4FFAE4`-`0x500704`). The next family record (`0x321E28`, mode-8 draw art `0x501324..0x50190C`, and
+`0x321E3C` `0x50190C..0x501EF4`) is still unpainted JP - same table, same codec, unregistered.
+
 ## Name-entry label blocks: verbatim copy with a constant shift
 
 The `HG`-less label blocks around `0x3E3400` are copied into VRAM **byte-for-byte but

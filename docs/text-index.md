@@ -3,7 +3,7 @@
 Every piece of text in the patch in one place. Source of truth: `docs/text-index.tsv`, cross-checked against the shipped patch stages by `tools/textindex.py` (run from `tools/check.py`'s pytest suite).
 `RANGES` are ROM offsets in the post-text image; `*` means the whole write-set of `STAGE`. Notes are in the TSV only (`tools/textindex.py --dump ID`).
 
-## painted (60)
+## painted (62)
 
 ID | SCREEN | KIND | ENCODING | JP | EN | PALETTE | BOX | STAGE | RANGES | STATUS
 --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
@@ -67,6 +67,8 @@ gfx.match.begnormal | match-setup beginner page | OBJ tile art | 4bpp OBJ canvas
 gfx.match.begterr | match-setup beginner page | OBJ tile art | 4bpp OBJ canvas, 0x20 tiles; contiguous in ROM with its neighbours | 地合表示 (label: 地合 + 表示) | TERRITORY | OBJ pal bank 2 | (160,24) 32x16 + (192,24) 32x16 | patches/gfx_begpage.tsv | 0x4ED07C+0x200 | painted
 gfx.match.begundo | match-setup beginner page | OBJ tile art | 4bpp OBJ canvas, 0x20 tiles; contiguous in ROM with its neighbours | 待った (label: 待 + った) | UNDO | OBJ pal bank 2 | (142,126) 32x32 + (174,142) 32x16 | patches/gfx_begpage.tsv | 0x4EFC7C+0x300 | painted
 gfx.match.begundoyes | match-setup beginner page | OBJ tile art (value cell) | 4bpp OBJ canvas, 0x20 tiles; contiguous in ROM with its neighbours | 有 (待った on) | YES | OBJ pal bank 2 | (210,142) 16x16 | patches/gfx_begpage.tsv | 0x4EFBFC+0x80,0x7F18C8+0x80 | painted
+gfx.freeplay.panel | free-play board, right column | canvas art (linear pool) | 8bpp pool, one byte per screen pixel, 0x200 per 8 screen rows; each 0x20 entry = one 4x8 strip, 4-px groups stepping x every other group (diagonal column-pair order, not a tile sheet) | アゲハマ / モクスウ, twice each | PRISONERS / MOVES | colour index 0x38-0x5f: 0x3f white label ink, 0x40-0x5f plate grey-lavender ramp (0x40 dark -> 0x5f light) | labels x185-215, 7 rows: y79-85 / 95-101 (top box), y124-130 / 140-146 (bottom); plate runs to x234 | patches/gfx_panel.tsv | * | painted
+gfx.rankdown.bubble | post-game result scene | rank-DOWN bubble (scene object record 0x321E14) | chunky 4bpp, row-major 8x8 tiles | ランクが下がりました baked into the art | YOUR RANK / WENT DOWN | seen in the pass-56 shot: body light cream, outline purple, ink = kana stroke index 1 near-black | 96x64 bubble: 64x64 left block at 0x500B24 + 32x64 right cap at 0x500724 (art field 0x500704 is the block's HG header, untouched) | patches/gfx_rankdown.tsv | 0x500704+0xC20 | painted
 
 ## shipped (6)
 
@@ -79,13 +81,12 @@ gfx.archive.records | archive panel | OBJ tile art | 4bpp run, 32x16 label | 対
 gfx.linkmsg.dialog | link-cable dialog message | chunky 4bpp tile atlas | chunky 4bpp, low nibble = left pixel, index 0 draws transparent | three lines of kana system message | STARTING LINK PLAY. / CHECK THAT THE CABLE IS / CONNECTED CORRECTLY. | per-cell OBJ palette: white ink, dark-blue outline, index 0 frame | (32,40)-(208,104) | patches/gfx_link_dialog.tsv | 0x3C2FF4+0x1260 | shipped
 gfx.banners.v03 | mode/location banners (23 labels) | BG tile art shipped by the upstream patch | 4bpp | - | English already in the v0.3 BPS | - | 0x7E8948-0x7EE988 | patches/hikago_v0.3_text.bps | file:docs/re/hikago/graphics/ | shipped
 
-## open (3)
+## open (2)
 
 ID | SCREEN | KIND | ENCODING | JP | EN | PALETTE | BOX | STAGE | RANGES | STATUS
 --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
 gfx.linkmsg | link-cable dialog atlas, unwritten parts | plate + glyph tile atlas | 4bpp tiles copied verbatim to VRAM 0x80EC (OBJ indices 1031+ via 1D-mapping wrap) | three lines of kana system message | - | - | (32,40)-(208,104) | - | 0x3C2FA4+0x50,0x3C4254+0x5AC | open
 gfx.linkname.plate | name plate on the link menu | runtime text | BG layer (codec unresolved) | kana name | - | - | (32,40)-(208,104) | - | - | open
-gfx.freeplay.panel | free-play board, right column | canvas art (linear pool) | 4bpp pool, 0x200 per 8 screen rows, half-cell/strip packing (not a tile sheet) | アゲハマ / モクスウ, twice each | CAPT / MOVES (candidates, not copy-decided) | plate indices 8-15, ink 3 (re-verify) | label boxes 34x13 px at x182-215, y80-88 / 96-110 / 125-133 / 141-155 | - | 0x3AA780+0x1C80 | open
 
 ## dead (2)
 

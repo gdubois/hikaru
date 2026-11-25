@@ -22,6 +22,16 @@ subprocess.run([sys.executable, "tools/text2.py", "insert", OUT, "text/script.ts
 # Drawn-label stages: tile-byte swaps in the post-text ROM.
 # Regenerate with tools/gfx_labels.py and tools/gfx_labelpaint.py (docs/re/graphics.md);
 # offsets are post-patch, so the drift assert below catches base-ROM changes.
+# The one stage list: tools/audit.py reads this tuple out of this file, so a new pass
+# adds one line here and nowhere else.
+GFX_STAGES = ("patches/gfx_labels.tsv", "patches/gfx_namebuttons.tsv",
+              "patches/gfx_tabs.tsv", "patches/gfx_barwords.tsv",
+              "patches/gfx_bubbles.tsv", "patches/gfx_marquee.tsv",
+              "patches/gfx_matchlabels.tsv", "patches/gfx_plate.tsv",
+              "patches/gfx_link_dialog.tsv", "patches/gfx_rankup.tsv",
+              "patches/gfx_rankdown.tsv", "patches/gfx_begpage.tsv",
+              "patches/gfx_panel.tsv")
+
 rom = bytearray(open(OUT, "rb").read())
 text_only = bytes(rom)   # pre-gfx image, for the write-range gate
 allowed = bytearray(len(rom))
@@ -39,12 +49,7 @@ def apply_tsv(path):
         allowed[off:off + len(new)] = b"\1" * len(new)
 
 
-for stage in ("patches/gfx_labels.tsv", "patches/gfx_namebuttons.tsv",
-              "patches/gfx_tabs.tsv", "patches/gfx_barwords.tsv",
-              "patches/gfx_bubbles.tsv", "patches/gfx_marquee.tsv",
-              "patches/gfx_matchlabels.tsv", "patches/gfx_plate.tsv",
-              "patches/gfx_link_dialog.tsv", "patches/gfx_rankup.tsv",
-              "patches/gfx_begpage.tsv"):
+for stage in GFX_STAGES:
     apply_tsv(stage)
 # Every byte the gfx stages changed must sit inside a declared run: this catches a
 # row whose offset is wrong but whose old bytes happen to match somewhere else.
