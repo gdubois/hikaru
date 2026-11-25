@@ -82,12 +82,27 @@ gfx.archive.records | archive panel | OBJ tile art | 4bpp run, 32x16 label | 対
 gfx.linkmsg.dialog | link-cable dialog message | chunky 4bpp tile atlas | chunky 4bpp, low nibble = left pixel, index 0 draws transparent | three lines of kana system message | STARTING LINK PLAY. / CHECK THAT THE CABLE IS / CONNECTED CORRECTLY. | per-cell OBJ palette: white ink, dark-blue outline, index 0 frame | (32,40)-(208,104) | patches/gfx_link_dialog.tsv | 0x3C2FF4+0x1260 | shipped
 gfx.banners.v03 | mode/location banners (23 labels) | BG tile art shipped by the upstream patch | 4bpp | - | English already in the v0.3 BPS | - | 0x7E8948-0x7EE988 | patches/hikago_v0.3_text.bps | file:docs/re/hikago/graphics/ | shipped
 
-## dead (2)
+## open (9)
+
+ID | SCREEN | KIND | ENCODING | JP | EN | PALETTE | BOX | STAGE | RANGES | STATUS
+--- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
+gfx.linkmsg.1p | link dialog, connected as 1P | HG-04 dialog record (BG plate atlas) | 4bpp HG-04 record tiles placed by an HG-01 24x8 BG map (tools/hgmap.py); map cell (col,row) -> (24+8c,40+8r) | 1Pとして接続しました / 通信終了までケーブルを / 抜かないでください | CONNECTED AS 1P. / DO NOT UNPLUG THE CABLE / UNTIL THE LINK ENDS. | HG-03 0x325280 | 3 lines, ink y=7-57 (measured sibling box (32,40)-(208,104)) | - | 0x3C66D4+0x10C0 | open
+gfx.linkmsg.2p | link dialog, connected as 2P | HG-04 dialog record (BG plate atlas) | 4bpp HG-04 record tiles placed by an HG-01 24x8 BG map (tools/hgmap.py); map cell (col,row) -> (24+8c,40+8r) | 2Pとして接続しました / 通信終了までケーブルを / 抜かないでください | CONNECTED AS 2P. / DO NOT UNPLUG THE CABLE / UNTIL THE LINK ENDS. | HG-03 0x325280 | 3 lines, ink y=7-57 (measured sibling box (32,40)-(208,104)) | - | 0x3C77A4+0x1100 | open
+gfx.linkmsg.ended | link dialog, link ended | HG-04 dialog record (BG plate atlas) | 4bpp HG-04 record tiles placed by an HG-01 24x8 BG map (tools/hgmap.py); map cell (col,row) -> (24+8c,40+8r) | 通信を終了しました | LINK ENDED. | HG-03 0x325280 | 1 line, ink y=22-42 of the 64-px map area (unmeasured) | - | 0x3C88B4+0x7C0 | open
+gfx.linkmsg.error | link dialog, link error in a match | HG-04 dialog record (BG plate atlas) | 4bpp HG-04 record tiles placed by an HG-01 24x8 BG map (tools/hgmap.py); map cell (col,row) -> (24+8c,40+8r) | 通信エラーが発生しました / ケーブルが正しく接続されて / いるか確認してください | A LINK ERROR OCCURRED. / CHECK THAT THE CABLE IS / CONNECTED CORRECTLY. | HG-03 0x3252B0 (red error palette) | 3 lines, ink y=7-57 (measured sibling box (32,40)-(208,104)) | - | 0x3C9084+0x1340 | open
+gfx.linkmsg.setup | link dialog, game setup in progress | HG-04 dialog record (BG plate atlas) | 4bpp HG-04 record tiles placed by an HG-01 24x8 BG map (tools/hgmap.py); map cell (col,row) -> (24+8c,40+8r) | 対局準備中です / しばらくお待ちください | SETTING UP THE GAME. / PLEASE WAIT. | HG-03 0x325280 | 2 lines, ink y=14-49 (unmeasured) | - | 0x3CA3D4+0xCC0 | open
+gfx.linkmsg.startable | link dialog, both sides ready | HG-04 dialog record (BG plate atlas) | 4bpp HG-04 record tiles placed by an HG-01 24x8 BG map (tools/hgmap.py); map cell (col,row) -> (24+8c,40+8r) | 対局を開始できます | YOU CAN START THE GAME. | HG-03 0x325280 | 1 line, ink y=22-42 (unmeasured) | - | 0x3CB0A4+0x7C0 | open
+gfx.linkmsg.saved1 | link dialog, saved link game exists | HG-04 dialog record (BG plate atlas) | 4bpp HG-04 record tiles placed by an HG-01 24x8 BG map (tools/hgmap.py); map cell (col,row) -> (24+8c,40+8r) | 中断データがあります / 初めからを選択すると / 中断データは消去されます | SAVED GAME DATA EXISTS. / CHOOSING START OVER ERASES / THE SAVED DATA. | HG-03 0x325280 | 3 lines, ink y=7-57 (measured sibling box) | - | 0x3CB874+0x1300 | open
+gfx.linkmsg.saved2 | link dialog, saved game but other partner | HG-04 dialog record (BG plate atlas) | 4bpp HG-04 record tiles placed by an HG-01 24x8 BG map (tools/hgmap.py); map cell (col,row) -> (24+8c,40+8r) | 中断データがありますが / 相手が異なります | SAVED GAME DATA EXISTS / BUT THE OPPONENT IS DIFFERENT | HG-03 0x325280 | 2 lines, ink y=14-49 (unmeasured) | - | 0x3CCB84+0xD40 | open
+gfx.linkmsg.saved3 | link dialog, confirm deleting a saved link game | HG-04 dialog record (BG plate atlas) | 4bpp HG-04 record tiles placed by an HG-01 24x8 BG map (tools/hgmap.py); map cell (col,row) -> (24+8c,40+8r) | 中断データを消去します / 前回の対局は引き分けと / なりますがよろしいですか？ | IF YOU DELETE THE SAVED / GAME, IT WILL COUNT AS A / DRAW. ARE YOU SURE? | HG-03 0x325280 | 3 lines, ink y=7-57 (measured sibling box) | - | 0x3CD8D4+0x1380 | open
+
+## dead (3)
 
 ID | SCREEN | KIND | ENCODING | JP | EN | PALETTE | BOX | STAGE | RANGES | STATUS
 --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
 gfx.match.deadtwins | match-setup menu | (dead) duplicate label runs | 4bpp strip runs | - | - | - | - | - | 0x4E7E9C+0x168 | dead
 gfx.match.beghint3choice | beginner setup page, HINT value (the other choice) | OBJ tile art | 4bpp chunky, 32x16 canvas = 2 kanji | 三択 | - | OBJ pal bank 2 (grey/white ink family, body 15 / edge 8) | (27,99) 32x16 - the same cell 無 0x4F122C paints | - | 0x4F10AC+0x100 | dead
+gfx.linkmsg.friend | link dialog, friend registration | HG-04 dialog record (BG plate atlas) | 4bpp HG-04 record tiles placed by an HG-01 24x8 BG map (tools/hgmap.py); map cell (col,row) -> (24+8c,40+8r) | 友達登録されていません / 登録しますか？ | - | HG-03 0x325280 | 2 lines, ink y=14-49 of the 64-px map area (unmeasured on screen) | - | 0x3C5A44+0xC80 | dead
 
 ## kept-jp (5)
 

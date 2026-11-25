@@ -1,87 +1,54 @@
 # Status
 
-## Resume here (2026-11-25, after passes 49-53; pass 52 open)
+## Resume here (2026-11-25, after passes 61+62)
 - HEAD: the commit that last rewrote this block - `git log -1 --format=%H` on `main`; treat this block as
   current only while `git status --porcelain` is empty and `origin/main` matches local `main`.
-- Verified playtest image `build/Hikaru no Go (English).gba`
-  sha1 `e7824c6cf9465f5719777cb44fea5193be32349c` (built from HEAD `917eb12c54`; 18-screen battery +
-  `emu.py --smoke` clean), patch `dist/hikago_english_incomplete.bps` 199249 B sha1
-  `3db6656bbcc411a9f32b92270763fc5e70f4b460`, round-trip proven (base crc32 `5A6C7537` -> result
-  crc32 `DBCA8C6D`). Free ROM space `0x7fc78b`.
-- Text index (80 targets): 61 `painted`, 6 `shipped`, 4 `kept-jp`, 2 `out-of-scope`, 2 `nothing`, 2 `dead`,
-  3 `open` - `gfx.linkmsg`, `gfx.linkname.plate` (the link-cable plate atlas, no sweep has reached it,
-  `docs/re/multiplayer.md` §Repaintability) and `gfx.freeplay.panel` (pass 57 mapped it, PanelPaint's stage
-  wiring pending). `tools/textindex.py --check` is currently **red** for that same reason, not for anything
-  landed.
-- In flight: `PanelPaint` (pass 58: decode the pool packing, letter アゲハマ / モクスウ). Its
-  `patches/gfx_panel.tsv` (261 rows) already exists but is not yet in `build.py`'s stage list and its index
-  row is still `open` - that is what reddens `tools/check.py` (`test_gfxpatch` + two `test_textindex`).
-- **Pass 56 landed, awaiting integration.** `patches/gfx_rankdown.tsv` letters the rank-DOWN bubble: cap
-  `0x500724+0x400` (32x64) then left part `0x500B24+0x800` (64x64) - the record's art pointer `0x500704` is an
-  `HG` container header, not tile 0, exactly like the up-block's `0x4FFAE4`. 485 bytes in 34 of 96 tiles, zero
-  overlap with the up-block, no kana stroke left. `YOUR RANK` / `WENT DOWN` proven on screen
-  (`work/gfx/p56/bubble_pair.png`; poke `0x32212C -> 083221E4` in `work/gfx/p56/poke.tsv`, scratch only).
-  The same shot gives the bubble's palette for the first time: cream body, purple outline, near-black ink.
-  Build, battery, smoke and a fresh BPS are mine to run once the gate is green.
-- **Pass 57 mapped the free-play in-match side panel for real; the paint is still open.** Worker
-  `SideRoute`, all cold boots. `tools/routes/freeplay_side.txt` reaches it with **no key at all** - the panel
-  is a permanent part of the in-match board screen (the old "SELECT sub-window" premise was wrong); the route
-  is reproducible (0 px between cold boots), shot at f14000.
-  - JP vs the verified build at f14000 (`work/gfx/p52/p52/`, `work/gfx/p52/p52en/`, crop
-    `work/gfx/p52/p52_pair.png`): only `GAME` (shipped in v0.3) and the engine-drawn name row differ. The two
-    kana label rows **アゲハマ / モクスウ are byte-identical = still Japanese**. There is no アタマ row, and
-    the big `OFF` is the モクスウ *value* cell, not a label.
-  - **Claim A is dead**: the `0x63D5F0:0x3C0` "sheet" zeroed in 30 windows at step `0x20` moves **0 px** -
-    its tile numbers were OBJ VRAM *slot indices*, which is exactly how a byte grep gets fooled.
-  - **Claim B half right**: the live canvas pool is **ROM `0x3AA780`-`0x3AC3FF`**, `0x200` per 8 screen rows
-    (`0x3AB000` -> y80-88 … `0x3AC200` -> y152-160; 160 of 192 `0x20` windows move panel pixels). Its claimed
-    copies are wrong: `0x3A5BA4:0x200` feeds the **board** (14694 px), `0x3A73B4:0x200` and
-    `0x3AC5A0`-`0x3ACE80` move nothing.
-  - The kana are **baked canvas art**: zeroing `0x3AB000`/`0x3AB200` drops plate+ink over
-    (176,80)-(240,100); `0x3AB400`/`0x3AB600` over (176,96)-(240,116). The 8x8 pal-3 font feeds **only the
-    value cells** (`0x6E8DC` draws a literal `0`, `0x6EB9C` 4 cells, `0x6F2DC` 3 uses, `0x6F3FC` one name
-    glyph) and a `0x20`-step zero sweep of the whole kana font region `0x6D000`-`0x71800` hits **only**
-    engine-text cells. The duplicate copies `0x6ECBC`/`0x70BFC`/`0x717DC` move 0 px.
-  - The paint's blocker is the pool **packing, which is not a tile sheet** - each `0x20` feeds exactly 32 px in
-    one 8-px column and x advances ~4 px per entry; probe it with `tools/patchdiff.py --mask
-    --patch p=LO:0x20:0x11`. Geometry, per-window table and wording options (アゲハマ -> `PRIS`/`CAPT`,
-    モクスウ -> `MOVES`/`MOVE #`; `PRISONERS` rejected at 34x13 px against the kana box) are in
-    `docs/re/freeplay-panel.md`.
-  - New promoted tool: `tools/patchdiff.py` - named ROM patches, cold boot, changed-pixel bbox + `--mask`
-    shape, which is what distinguishes a plate bar from a 4-px glyph strip when both report "500 px changed".
-- Pass 53 closed the SRAM question, and reversed pass 50: the save is `ABBACKUP` + a `0x0104` checksum
-  table (one byte per `0x80` block) + blocks; `0x00121` is a *table entry*, not rank points, so the
-  "validator rejected my patch" story was a misread. `tools/mgba_sav.py` recomputes the table on every
-  write (proven: 0 stale entries across pass 53's real 32 KiB dumps), so the stats block `0x280`-`0x2FF` is
-  now patchable. Measured: the rank oracle is on screen (個別データ profile, `Rank ★`, `Total 1W 0L 0D`),
-  one win = one star, and **the 0->1 star promotion does not load the banner** (0 hits for
-  `0x4FFF04:0x800` in 43050 frames). Unmapped: the points -> star ladder and what event fetches the banner.
-  Levers: seed the stats block and read the oracle; walk the pointer table at
-  `0x4C07B4`/`0x4C0804`/`0x4C0824`; `tools/pcbreak.py` or `CLIDebuggerRunCommand("bpw e0x…")` for the exact
-  loader.
-- Queue: (a) the link-plate atlas RE (the 2 `open` index rows, `docs/re/multiplayer.md` §Repaintability);
-  (b) the rank-change gate: no shipped route writes `val = [0x02000023]`, so both rank bubbles are provable
-  only behind a scratch poke - the save-fed door is `mode=6` + `val = SRAM 0x0281` -> script `0x08321220`
-  (`tools/mgba_sav.py --sav`), untested; (c) integration once the panel stage is wired: build, battery, smoke,
-  fresh BPS.
-- **Pass 55 closed issue #1**: the rank-UP bubble does render (scratch pokes) and the shipped English
-  lettering is correct on screen - legible, in-bounds, right pitch, no kana (`work/gfx/p55/panel/`). Ship the
-  repaint as-is. Why it stayed invisible for 14 passes: this art reaches VRAM **verbatim**, so
-  `vramtilewatch.py --sig` was blind to it (`tools/vramromscan.py` is the positive control); and the gate is
-  `val = [0x02000023]` (1 = up, 2 = down) filled by `bl 0xE440`, which no shipped route ever writes.
-- Two false alarms closed today, same root cause: **a savestate shot reads the VRAM of the build it was
-  saved on**, not the ROM now in the emulator. `tools/ss_obj.py ROM STATE` matches the state's OAM tile
-  bytes against the ROM you pass it, so its *run list* is ROM-grounded - but its *shot* is frozen VRAM: I
-  filled `0x3AADE4`-`0x3AB764` and `0x63D5F0`-`0x63D8B0` with `0xff` and warped a state, and 0 pixels moved
-  (`work/qa/p52sent/`). Never confirm a paint, or name a ROM source, from a state made elsewhere.
+- Verified playtest image `build/Hikaru no Go (English).gba` sha1 `29a720599e8fc7553a6d091e4983ddd31768b266`
+  (19-screen battery + `emu.py --smoke` clean), patch `dist/hikago_en_gfx_29a72059.bps` 203519 B,
+  self-verified (base crc32 `5A6C7537` -> result crc32 `04DE8BDD`). Free ROM space `0x7fc78b` (unchanged
+  since pass 56). Not published, per the standing rule.
+- Battery (`tools/qa_shots.py`, 19 screens): SAME `boot` `archive` `title` `modes` `hub`; DIFF
+  `name_entry` 2436, `name_warn` 2173, `options` 2457, `crt_record` 5392, `record_games` 5392,
+  `record_details` 5392, `match_setup` 10230, `multiplayer` 10090, `freeplay` 2027, `match_tabs` 4013,
+  `komi_values` 9338, `hcap_values` 9350, `beginner_page` 9962, `freeplay_panel` 710 - identical to the
+  pass-56+58 run, which is right: the pass-61 records are never DMA'd on a single-player route.
+- `tools/check.py`: 120 passed, 1 skipped.
+- Text index (93 targets): 63 `painted`, 6 `shipped`, 5 `kept-jp`, 4 `nothing`, 3 `out-of-scope`,
+  3 `dead`, **9 `open`** - all of them the link dialog records of the pass-62 table
+  (`gfx.linkmsg.1p/2p/ended/error/setup/startable/saved1/saved2/saved3`).
+- **Next slice (pass 63+): paint those 9 records.** Everything they need is already in the repo:
+  the pairing/placement rule and the transcriptions with proposed English in `docs/re/link-records.md`
+  (`tools/hgmap.py --all --crop` renders each one), the working paint recipe in
+  `docs/re/multiplayer.md` §Link-failure dialog, and the test shape in `tests/test_gfx_linkmsg.py`.
+  Per record: repoint the box-script entry operand at `0x2CF59C` to `0x082CF250+16n` on a scratch ROM
+  (`work/gfx/p61/poke.tsv` is the pattern), measure its live cells with `tools/tilecells.py` at f7970 of
+  `tools/routes/multiplayer.txt`, commit that shot as its **own** roles base (pass 61 proved the ink and
+  outline indices resolve the other way round if you reuse another record's shot), paint with
+  `tools/gfx_atlas_text.py --run <hdr>+0x10`, emit with `tools/gfx_diff2tsv.py`. `0x3C9074` (link error)
+  uses the red palette `0x3252B0`; `0x3C66C4`/`0x3C7794` share 127 tiles, so letter them together.
+  `0x3C5A34` (friend registration) is registered `dead` by judgement, not proof - see its row notes.
+- In flight (pass 63, dispatched 2026-11-25): `LinkPair` letters `0x3C66C4` 1P, `0x3C7794` 2P, `0x3C88A4`
+  ended, `0x3C9074` error - files under `work/gfx/p63a/`, report `docs/re/link-records-63a.md`.
+  `LinkSaved` letters `0x3CA3C4` setup, `0x3CB094` startable and the three 中断データ records
+  `0x3CB864`/`0x3CCB74`/`0x3CD8C4` - files under `work/gfx/p63b/`, report `docs/re/link-records-63b.md`.
+  Neither builds, neither touches `patches/`, `docs/text-index.*` or the index; the coordinator lands their
+  stages after reproducing the paint.
+- Standing rules: at most 2 subagents; a live subagent never builds and never runs `qa_shots.py`
+  (scratch ROMs only, `--scratch work/gfx/pNN/scratch.gba`), the coordinator owns `build/` + battery +
+  smoke + BPS; after every `commit()` check `git show --stat HEAD` against the expected path list, because
+  generated/regenerated files (`docs/text-index.md`, `.tsv`, stage TSVs, anything a script `cp`s) land
+  under "Unrecorded" and are easy to leave out.
+- Traps that already cost hours: `docs/skill-gotchas.md` (block tile ranges collide silently in
+  `tile_xy`; `--dump palette:0:1024`, not 1023; mGBA >= 0.11 quick saves are PNGs). Two more this
+  session: a *record's* 0-px tail sweep only proves that record is not selected by the running script -
+  sibling dialogs need the entry operand repointed (pass 61); and a `grep` for a bus-address pointer is
+  not proof a table row is unreachable (pass 62: no code literal names any of the 13 records, the engine
+  picks them by row index).
 - Dispatch hazard, learned the hard way: `task` returned two job ids whose agents never registered - no
   transcript, no result, ~40 minutes lost. Confirm every dispatch with `read proc://` before relying on it.
-- Standing rules: at most 2 subagents; a live subagent never builds and never runs `qa_shots.py`
-  (scratch ROMs only), the coordinator owns `build/` + battery + smoke + BPS; after every `commit()`
-  check `git show --stat HEAD` against the expected path list, because generated/regenerated files
-  (stage TSVs, `docs/text-index.md`) land under "Unrecorded" and are easy to leave out.
-- Traps that already cost hours: `docs/skill-gotchas.md` (block tile ranges collide silently in
-  `tile_xy`; `--dump palette:0:1024`, not 1023; mGBA >= 0.11 quick saves are PNGs).
+- Savestate hazard: a state's shot is the VRAM of the build it was saved on. `tools/ss_obj.py ROM STATE`
+  matches the state's OAM tile bytes against the ROM you pass it, so its *run list* is ROM-grounded but
+  its *shot* is frozen; confirm every paint with a cold route run.
 
 ## Done
 - Step 0 (repo setup): template, tools (skill.py, tbl/bps/romdiff), pre-commit hook (`core.hooksPath tools/hooks`), `rom.sha1` pinned (4 dumps), build.py + tests/test_text_patch.py identity test (base JP + `patches/hikago_v0.3_text.bps` == English v0.3 sha1), mesen (MesenQA AppImage + vendored dotnet 10.0.15), gba_bios, smoke boots the original ROM (KONAMI splash, frame 540).
@@ -1801,3 +1768,46 @@ accounts for, and for paint-quality damage. Nothing was painted; index +3 rows/1
   numbers are the 19-screen run above.
 - Catalogue after this: 83 rows — 62 painted, 6 shipped, 5 kept-jp, 3 out-of-scope, 3 dead, 3
   nothing, **1 open** (`gfx.linkmsg.atlas`).
+
+## Pass 61 integrated (coordinator, 2026-11-25)
+- Worker `LinkFail` proved the trigger, measured the boxes and painted both sibling records on a scratch
+  ROM; the coordinator landed it: `patches/gfx_linkmsg.tsv` (185 rows, 4419 B) in `GFX_STAGES`, the cell
+  maps committed as `patches/gfx_linkfail_cells.txt` / `patches/gfx_linkwait_cells.txt`, and
+  `tests/test_gfx_linkmsg.py` re-running the painter to demand this build byte-exactly (commit `ecd33fb2e4`).
+- The integration bug worth remembering: **the label record cannot reuse the shipped dialog as its colour
+  roles base.** Its cells sit over different plate colours in that frame, so `roles()` assigns ink and
+  outline to the other indices and every painted byte differs, even though both frames use nibble 15 for
+  fill and 1 for the halo. Committed fix: `docs/re/graphics/link_label_forced.png` (entry 1 forced at
+  f7970) is the label pass's `--base`.
+- Proof on the **shipped** build rather than a scratch ROM: `work/gfx/p61/poke.tsv` / `poke2.tsv` applied to
+  `build/Hikaru no Go (English).gba` give `work/qa/mgba/verify_fail_gba_f007970.png` (red
+  `LINK FAILED. / CHECK THAT THE CABLE IS / CONNECTED CORRECTLY.`) and `verify_label_gba_f007970.png`
+  (blue `CONNECTING...`); JP control `work/gfx/p61/jp_*_gba_f007970.png`, crops
+  `docs/re/graphics/link_fail_pair.png`, `docs/re/graphics/link_label_pair.png`.
+- Index: `gfx.linkmsg` re-scoped to the live-but-inkless bytes (`nothing`), `gfx.linkmsg.atlas` `painted`
+  with ranges `0x3C2FA4+0x20,0x3C4264+0x4C0,0x3C4734+0x1300`.
+- Battery 19 screens byte-for-byte the same numbers as the pass-56+58 run, smoke ok,
+  `dist/hikago_en_gfx_29a72059.bps` 203519 B self-verified (base crc32 `5A6C7537` -> result `04DE8BDD`).
+
+## Pass 62 the link-dialog record table (2026-11-25, agent `LinkRecords`, static only)
+- The table at `0x2CF250` is 13 x 16-byte entries `{map ptr, HG-04 record ptr, HG-03 palette ptr, 0}`; the
+  13 record payloads are exactly the pass-59 chain `0x3C2FC4`-`0x3CEC54` (`hdr[n+1] == hdr[n]+16+blocks*64`,
+  pinned by a test). The entry at `0x2CF320` has the same shape but HG-02/HG-05/HG-03 containers - the
+  OBJ plate-label dialog family of passes 23/59 - and is not walked.
+- Placement rule: map entry `0xF000|tile`, tile `t` -> the 32-byte chunky 4bpp tile at `payload+32*t`; map
+  cell `(col,row)` -> screen `(24+8c, 40+8r)`. For the shipped record that reproduces all 147 measured live
+  cells of `patches/gfx_link_cells.txt` and nothing else.
+- A payload is one pre-rasterised sentence stored row-major (24 slices wide), **not** a kerned glyph set: EN
+  must be re-rendered whole, and two records sharing a sentence have only 10 byte-identical tiles. Ink block
+  inside the 64-px map area: `y=7-57` for 3 lines, `14-49` for 2, `22-42` for 1 - so the 1- and 2-line
+  dialogs use shorter boxes than the measured 3-line `(32,40)-(208,104)`.
+- All 13 compose to legible kana; transcriptions and proposed English in `docs/re/link-records.md` (also
+  `work/gfx/p62/rows.tsv`, 13 renders `work/gfx/p62/record_*.png` and crops `work/gfx/p62/lines/`). The two
+  error records take the red palette `0x3252B0`, the other 11 take `0x325280`.
+- New promoted tool `tools/hgmap.py` (`--list` / `--all` / `--crop` / `--scale` / `--lo` / `--hi`) with
+  `tests/test_hgmap.py` (table extent + pairing + chain, placements == measured cells, codec round-trip).
+- Registered: 9 rows `open`, `gfx.linkmsg.friend` (`0x3C5A34`) `dead` by judgement - `友達`/`登録` appear
+  nowhere else in the index or any route and this title links by cable only, which is not proof.
+- Open risks from that pass: no emulator was run, so every screen guess is from the copy plus the
+  pass-59/60 measurements, and the on-screen boxes of the 1- and 2-line records are unmeasured. The
+  `初めから` menu label named inside `0x3CB864`'s copy is not in this table.

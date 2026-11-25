@@ -79,6 +79,7 @@ Names are what they do - no pass numbers. Old RE writeups (`docs/re/*.md`,
 - `gfx_font.py` - the 5x7 (and 3x6) capital bitmaps every lettering tool uses
 - `atlas_codec.py` - the chunky 4bpp codec for message-box atlases (low nibble = left pixel), pinned against the emulator by tests/test_atlas_codec.py
 - `gfx_atlas_text.py` - typeset a scripted message box: tile map + cap font, colour roles read off the shipped shot, everything else index 0 (transparent)
+- `hgmap.py` - the link-dialog record table at 0x2CF250: list the 13 HG-01 map + HG-04 record pairs (`--list`) or render each dialog's text block (`--all [--crop]`)
 - `gfx_link.py` - pass 32 copy: the link-cable dialog (`patches/gfx_link_cells.txt` + `patches/gfx_link_dialog.tsv`)
 - `gfx_diff2tsv.py` - painted ROM -> gfx stage TSV (contiguous runs, old bytes from the ROM the stage applies to)
 - `gfx_labels.py` - redraw tile-drawn menu labels (label codec, atlas cells, preview)
