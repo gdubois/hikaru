@@ -49,3 +49,12 @@
   (`0x4EB854+0x80` then `0x4EB8D4+0x200`), so a single changed run (`0x4EB8C8+0x12`) legitimately
   straddles their seam and a per-row containment test reports a false positive
   (`tools/gfx_stagescan.py diff`).
+- emulator-qa: **a savestate warp cannot prove where ROM art comes from.** Loading a state restores
+  VRAM/OAM/SRAM as they were - the DMA already ran. `0xff`-filling the two candidate source windows for the
+  free-play side panel and warping the panel's state moved **0 pixels** (`work/qa/p52sent/`), while
+  `ss_obj.py` happily listed ROM runs for the same tiles: it matches the state's tile bytes against the ROM
+  you pass, which is a byte match, not causality. Prove a ROM source with a cold boot plus
+  `mgba_sweep.py` zero-window bbox diffs; use states only as lookers for what is on screen.
+- emulator-qa: mGBA watchpoint ranges are **24-bit**, so IWRAM `0x03007C2C` must be watched as
+  `007C2C` - `7C2C` silently matches nothing (pass 54 lost a round of "no hits" to this before reading the
+  masked GPRs the probe prints).

@@ -145,3 +145,20 @@ Pre-rename names (used in older docs): `p6_gfx`->`gbagfx`, `p6_labels`->`gfx_lab
 Routes: `p16_crt`->`crt_record`, `p16_det`->`record_details_click`, `p25_arc_btn`->`record_details_keys`,
 `p16_games`->`record_games`, `p16_games2`->`record_games_click`, `p16_hub`->`room_hub`,
 `p16_walk`->`room_walk`, `p25_keys`->`room_keys`; `p25_st_arc`, `main2`, `main3`, `menu2` deleted.
+
+Free-play side-panel probes (pass 52 - mapping only, nothing painted; the facts and the dispute are in the
+pass-52 note in `docs/status.md`, more scratch notes in `work/gfx/p52/notes.md`):
+`vrambox.py` (per-32-byte VRAM window: does zeroing it move a panel pixel, and which ROM offsets hold
+those exact bytes), `panel_win.py` (coarse window sweep, changed-pixel bbox), `panel_cells.py` (tile/map
+windows behind the label column), `panel_map.py` (label-cell tile indices + ROM run grep),
+`panel_img.py` (ASCII render of the baked canvas from a ROM pool), `panel_bg.py` / `panel_layers.py` /
+`panel_win.py` (BG layer sweeps). All take a raw state, so they are **lookers, not proof of a ROM
+source** - see the warp gotcha in `docs/skill-gotchas.md`.
+
+Memory probes (pass 53-54): `ramwp.py` is the mGBA watchpoint harness - `--from FRAME --range
+BASE:LEN:STEP --type read|write|rw`, plus `--poke FRAME:ADDR:VAL[:W]`, `--poke-each
+FROM:ADDR:VAL[:W]` and `--dump FRAME:ADDR:LEN`; every hit prints PC/LR, all GPRs (masked to 24
+bits, so `007C2C` means IWRAM `0x03007C2C`) and the disassembled instruction. `rambp.py` is the
+breakpoint variant (also `--ramdump FRAME:sram=out.bin`), `ramwatch.py` the per-frame value log.
+They mapped the SRAM player record at `0x0280` and proved the rank-up banner object is never
+spawned - `docs/re/graphics.md` §Rank-up banner.

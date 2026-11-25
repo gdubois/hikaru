@@ -538,6 +538,68 @@ Read-back - the scene is unreachable, so the built bytes are the verification:
 renders both shipped blocks as a grey ramp (index x 17) at 5x: `YOUR RANK / WENT UP` over an intact
 bubble, no kana (`work/gfx/p44/jp_strip.png` is the same render before painting).
 
+### Pass 54: the field map, and where the banner actually lives (measurement only)
+
+Save record directory (`tools/ramwp.py --dump 31000:0x0E000000:0x220`): under `ABBACKUP`, SRAM
+`0x000C`+ holds 4-byte entries `[in-use, table, first-block, block-count]` - `01 00 04 01`
+(settings, block 4 = `0x0200`), `01 01 05 27` (records, block 5 = `0x0280`, 0x27 blocks),
+`01 02 2C B6` (kifu, block `0x2C` = `0x1600`, 0xB6 blocks). ROM `0x04F8 (table, index, size,
+dest)` resolves the record as `0x0E000000 + (entry.block << 7) + index` and reads it through the
+validating reader at `0x05F090` - which is why patching a block in place survives the loader.
+
+The player record is table 1 / index 0 = **SRAM `0x0280`, 0x2c bytes**, fetched by
+`bl 0x19234(0xff, buf)` (ROM 0x19234-0x19264):
+
+| record | meaning | proof |
+|---|---|---|
+| `+0x0c` u16 | wins | 0 -> 1 at f=30753 on `win9_record.txt`, `--range 0x0E000280:0x40:0x4` |
+| `+0x0e` u16 | losses | copied to `buf+6` |
+| `+0x10` u16 | draws | copied to `buf+8` |
+| `+0x01` u8 | result-scene script var5 (RAM `0x0200D1DA`) | copied to `buf+0xa`, stored by `0x22CC8` |
+| `+0x04..07` | fixed stamp `28 48 FB 32` | dump |
+| `+0x08`, `+0x20..27` | `01`; `82 A0 00 40 81 40 81 40` | dump |
+
+There is **no points field anywhere**: pass 50's "rank points at `0x0121`" is a byte of the
+`0x0104`-`0x01FF` block-sum table, and the star rank is a function of W/L alone (pass 53's oracle:
+0 W = 0 stars, 1 W = 1 star). W/L/D itself is decided by `bl 0x19C64` - margin against a 3-entry
+threshold table, entry picked by the handicap (`9 -> 0`, `13 -> 1`, else `2`) - and applied by
+`0x19C04`, which bumps wins/losses/draws in *both* players' structs (IWRAM `0x03007C34`,
+`0x03007C44`); SRAM is rewritten by the byte loop `0x28DDA-0x28DE6` (caller `0x28EFD`).
+
+Result-card scene script variables live in the "record block" struct at RAM `0x0200CFC8`, one
+halfword each at `+0x208` (so `0x0200D1D0` ... ~250 vars): written by `0x22CC8`, read by
+`0x2249C`/`0x22CE2`. After the win: var2 = `7` (result code - win by resignation), var4 = 1,
+var5 = record `+0x01`, var9 = 9, var10 = 1.
+
+Negative results, all on `work/gfx/p54/scratch.gba` with
+`LD_PRELOAD=$PWD/tools/mgba-build/mgba-shim.so python3 -X utf8 tools/ramwp.py ... --range
+0x084FFB04:0xC00:0x200 --type read`: **zero hits** over frames 30000-32400 of
+`tools/routes/win9_record.txt` (win at f=30753), and still zero with SRAM `0x0281` forced to 1
+every frame (`--poke-each 30000:0x0E000281:1:1`, confirmed picked up: var5 read back as 1 at
+f=31560). The scene-mode struct at `0x0200B060` (`+4 = 2` in free play while the result handler
+tests `== 3`; `+0xc = 1` is the index handed to the 20-byte table at ROM `0x067874`, which is the
+*opponent* table - name pointer plus small ints - not a player ladder) is not written at match end.
+
+**The banner is not dead art, and it is in the win scene.** ROM `0x321E00`+ is that scene's object
+table: `0x14`-byte records `(objDef, art-END, blob, ...)`, because the copy loop `0x2844C-0x2847C`
+copies `r7` dwords with `r4` *decrementing* - the table stores the end of the block. The record at
+`0x321E14` is `(0x0844A894, 0x08500704, 0x08325B30, 0, 0)` and `0x08500704 = 0x4FFF04 + 0x800` -
+the banner object. Its neighbours are objects that do render: `0x08501324` (kifu card, `0x321E2C`),
+`0x0850190C` (`0x321E40`). The scene spawns objects with `bl 0x283A8(0x60, idx)`; the result
+script calls it for idx `0, 1, 3, 4` (ROM `0xE5F2`-`0xE60C`) and **never for idx 2** - and the
+banner sits third in the table. So the trigger is not a save field at all: it is a spawn the
+result-card script does not issue in this flow. Caveat for the next pass: `idx 2 == banner` is an
+inference, not measured - the RAM copy of this table was *not* at `0x0200CFC8` at f=31000 (that
+address held a palette array), so pin the base first (`--dump` the struct whose records carry
+`0x08500704` at `+0x1c`) before trusting an index.
+
+Next lever (not run, out of budget): in `work/gfx/p54/scratch.gba` change `movs r1,#4` to
+`movs r1,#2` at the `bl 0x283A8` site (Thumb `movs r1,#n` = `0x2001 | n<<3`) and rerun
+`tools/vramtilewatch.py work/gfx/p54/scratch.gba --route tools/routes/win9_record.txt --sig
+0x4FFF04:0x800 --tiles 4 --shot`. Gotcha for that work: the debugger prints GPRs masked to 24
+bits, so `r5 = 007C2C` means IWRAM `0x03007C2C` - a watchpoint at `0x00007C2C` matches nothing
+(EWRAM is `core.memory.wram`, `0x02000000`; IWRAM `0x03000000`).
+
 ### Never observed on screen: the trigger is a rank-up *event*, not a screen (pass 41)
 
 Watching the proven win route (`tools/routes/rankup.txt`: 9 handicap stones + a row-1 wall ->

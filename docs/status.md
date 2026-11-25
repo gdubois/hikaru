@@ -1,6 +1,6 @@
 # Status
 
-## Resume here (2026-11-24, after passes 49-51)
+## Resume here (2026-11-25, after passes 49-53; pass 52 open)
 - HEAD: the commit that last rewrote this block - `git log -1 --format=%H` on `main`; treat this block as
   current only while `git status --porcelain` is empty and `origin/main` matches local `main`.
 - Verified playtest image `build/Hikaru no Go (English).gba`
@@ -11,36 +11,54 @@
 - Text index (78 targets): 60 `painted`, 6 `shipped`, 4 `kept-jp`, 2 `out-of-scope`, 2 `nothing`,
   2 `dead`, 2 `open` - `gfx.linkmsg` and `gfx.linkname.plate`, both the link-cable plate atlas, which no
   sweep has reached yet (`docs/re/multiplayer.md` §Repaintability). `tools/textindex.py --check` clean.
-- In flight: none.
-- **Pass 52 is mapped, not built** (the worker ran out of budget before writing the stage). The free-play
-  in-match side panel's label kana draw *only* from the contiguous sheet `0x63D5F0`-`0x63D8B0` (22 tiles,
-  pitch `0x20`, a verbatim copy of OBJ tiles `0x2C0`-`0x2D5`, byte-exact against cold f14000 VRAM); the
-  duplicates at `0x6E8DC`/`0x6E8E0`, `0x6ECBC`, `0x70BFC`, `0x717DC` and `0x6EB9C`x4 feed the big `0`/`O`/`F`
-  value glyphs, which stay English (ruling 26). A sweep proved nothing else in `0x6D000`-`0x71800` touches
-  that label column. The builder pass owes: `tools/gfx_sidepanel.py` + `patches/gfx_sidepanel.tsv`, tests
-  (model `tests/test_gfx_begpage.py`), `build.py`/`tools/audit.py`/`tools/README.md`/`docs/re/graphics.md`
-  registration, glossary rows `CAPTURED` (`アゲハマ`) and `MOVES` (`モクスウ`), an index flip, and a cold
-  proof route. Two traps it must not fall into: composite the caps **over plate indices 8-15** with ink
-  index 3 - the kana sit on a plate, so begpage-style whole-cell clears punch holes in it; and check
-  `0x63D5F0`-`0x63D8B0` is byte-identical JP-vs-build first (the earlier identity claim covered only the
-  `0x6Exxx` region).
+- In flight: `SideRoute` (pass 52 prerequisite: a cold key route to the free-play side panel, then a
+  zero-window proof of the kana source). Nothing else queued behind it except the two items below.
+- **Pass 52 (free-play in-match side panel) is still not built, and its mapping is now DISPUTED.** Two
+  workers spent their budgets on it and neither painted anything. Facts on the table:
+  - What the panel is, measured cold-ish by `tools/ss_obj.py` on the user's state
+    `save_states/freeplay_side.raw.ss0` at f20: OBJs 8x8 4bpp **pal 3 prio 0** in rows
+    y71 (x193,201,209,217,225), y87 (209,217,225), y103 (201,209,217,225), y132 (209,217,225),
+    y148 (201,209,217,225). The **value** glyphs have contiguous ROM runs - `0x6eafc`/`0x70a3c`/`0x715fc`,
+    `0x6f03c`, `0x6eefc`, `0x6f11c`, `0x6d094`/`0x6effc`, `0x6f2dc`, `0x6e8dc`, `0x6ecbc`/`0x70bfc`/`0x717dc`,
+    `0x6eb9c`x2. The **kana label tiles have NO contiguous ROM run** (`2C6`, `2C7`, `2C9`, `2CA`, `2CC`,
+    `2D0`) - they are composited at runtime, which is why their bytes read as ink index 3 *mixed with plate
+    indices 8-15 in the same tile*: paint = set only cap pixels, never clear a cell.
+  - The mapping pass (worker `SidePanel`) claimed the kana come from a sheet at `0x63D5F0`-`0x63D8B0`
+    (22 tiles, pitch `0x20`, verbatim copy of OBJ tiles `0x2C0`-`0x2D5`). The builder pass (worker
+    `SidePaint`) claims instead VRAM blocks `0x5240`-`0x5BC0` sitting verbatim in ROM at
+    `rom = vram + 0x3A5BA4` / `+ 0x3A73B4` (extras `+0x3A9E24`/`+0x3AA034`), inventory in
+    `work/gfx/p52/sideinv.txt`, notes in `work/gfx/p52/notes.md`. **Both are byte-search matches, not
+    causality.** I tried to settle it with sentinel fills on a *state warp*: filling `0x3AADE4`-`0x3AB764`
+    and `0x63D5F0`-`0x63D8B0` with `0xff` changed **nothing** on the warped panel - states freeze VRAM, so a
+    warp cannot prove a ROM source. Settling it needs a cold route.
+- **The missing prerequisite is a cold route to the panel** (`tools/routes/freeplay_side.txt` does not
+    exist): neither worker wrote one, so nothing on this surface can be proven and any stage built on the
+    current notes may paint nothing. Order of work: route -> `tools/mgba_sweep.py` zero-window proof of the
+    real kana source -> then paint. Identity is settled at least: `0x63D5F0`-`0x63D8B0`, `0x6E8DC`, `0x6EB9C`,
+    `0x6ECBC`, `0x70BFC`, `0x717DC` are all byte-identical JP vs the verified build (unpainted).
 - Pass 53 closed the SRAM question, and reversed pass 50: the save is `ABBACKUP` + a `0x0104` checksum
   table (one byte per `0x80` block) + blocks; `0x00121` is a *table entry*, not rank points, so the
   "validator rejected my patch" story was a misread. `tools/mgba_sav.py` recomputes the table on every
-  write (proven: 0 stale entries across pass 53's real dumps), so the stats block `0x280`-`0x2FF` is now
-  patchable. Measured: the rank oracle is on screen (個別データ profile, `Rank ★`, `Total 1W 0L 0D`), one
-  win = one star, and **the 0->1 star promotion does not load the banner** (0 hits for `0x4FFF04:0x800` in
-  43050 frames). Unmapped: the points -> star ladder and what event fetches the banner. Levers: seed the
-  stats block and read the oracle; walk the pointer table at `0x4C07B4`/`0x4C0804`/`0x4C0824`;
-  `tools/pcbreak.py` or `CLIDebuggerRunCommand("bpw e000121 2")` for the exact loader.
-- Queue, in order: (a) the pass-52 builder above; (b) the link-plate atlas RE (the 2 `open` index rows);
-  (c) the banner trigger, continuing pass 53. A battery screen for the side panel comes after (a) lands -
-  the current `freeplay` frames hide the kana behind the Sai tutorial chibi.
+  write (proven: 0 stale entries across pass 53's real 32 KiB dumps), so the stats block `0x280`-`0x2FF` is
+  now patchable. Measured: the rank oracle is on screen (個別データ profile, `Rank ★`, `Total 1W 0L 0D`),
+  one win = one star, and **the 0->1 star promotion does not load the banner** (0 hits for
+  `0x4FFF04:0x800` in 43050 frames). Unmapped: the points -> star ladder and what event fetches the banner.
+  Levers: seed the stats block and read the oracle; walk the pointer table at
+  `0x4C07B4`/`0x4C0804`/`0x4C0824`; `tools/pcbreak.py` or `CLIDebuggerRunCommand("bpw e0x…")` for the exact
+  loader.
+- Queue: (a) pass 52 - route, then zero-window source proof, then the paint; (b) the link-plate atlas RE
+  (the 2 `open` index rows, `docs/re/multiplayer.md` §Repaintability); (c) the rank-up banner: pass 54
+  located it - the result-card scene's object table at `0x321E00`, record `0x321E14` names the banner art
+  (`0x08500704` = `0x4FFF04+0x800`), and the result script only spawns idx `0,1,3,4` - never idx 2, so no
+  save field gates it. Next lever: `movs r1,#4` -> `#2` at the `bl 0x283A8` site on a **scratch** ROM to
+  preview the shipped lettering (code poke never shipped), after pinning the RAM object table base.
+  A battery screen for the side panel comes after (a): the `freeplay` frames hide the kana behind the Sai
+  tutorial chibi.
 - Two false alarms closed today, same root cause: **a savestate shot reads the VRAM of the build it was
-  saved on**, not the ROM now in the emulator. `tools/ss_obj.py ROM STATE --frame N` re-DMA's tiles from
-  the ROM you pass it, so re-warping an old state onto the current build is a fine looker; never confirm a
-  paint from a state made elsewhere. Both the pass-49 `対局設定` claim and the free-play `FX` canvas claim
-  were this.
+  saved on**, not the ROM now in the emulator. `tools/ss_obj.py ROM STATE` matches the state's OAM tile
+  bytes against the ROM you pass it, so its *run list* is ROM-grounded - but its *shot* is frozen VRAM: I
+  filled `0x3AADE4`-`0x3AB764` and `0x63D5F0`-`0x63D8B0` with `0xff` and warped a state, and 0 pixels moved
+  (`work/qa/p52sent/`). Never confirm a paint, or name a ROM source, from a state made elsewhere.
 - Dispatch hazard, learned the hard way: `task` returned two job ids whose agents never registered - no
   transcript, no result, ~40 minutes lost. Confirm every dispatch with `read proc://` before relying on it.
 - Standing rules: at most 2 subagents; a live subagent never builds and never runs `qa_shots.py`
@@ -1522,3 +1540,39 @@
   43050 frames, and the detector chunky->planar-converts, so it would have seen the art. No absolute
   immediate points into `0x084FE000`-`0x08501000`; neighbouring canvases are fetched through a pointer
   table at `0x4C07B4` / `0x4C0804` / `0x4C0824`. Full write-up: `docs/re/graphics.md` §Rank-up banner.
+
+## Pass 54 rank hunt (2026-11-25): the SRAM field map, and the banner's spawn site
+
+Worker `RankGate`, measurement only, scratch ROM `work/gfx/p54/scratch.gba`, route
+`tools/routes/win9_record.txt` (win by resignation at f=30753). New probes: `tools/ramwp.py`
+(watchpoints, `--poke`/`--poke-each`/`--dump`, prints PC/LR/GPRs + disassembly), `tools/rambp.py`
+(breakpoints, `--ramdump`), `tools/ramwatch.py` (per-frame value log), `tools/rankprobe.py`,
+`tools/routes/rank_probe.txt`. Full write-up: `docs/re/graphics.md` §Rank-up banner, subsection
+"Pass 54: the field map, and where the banner actually lives".
+
+- Save directory under `ABBACKUP`: SRAM `0x000C`+ = 4-byte entries `[in-use, table, first-block,
+  block-count]`; table 0 = block 4 (`0x0200`, settings), table 1 = block 5 (`0x0280`, 0x27 blocks,
+  records), table 2 = block `0x2C` (`0x1600`). ROM `0x04F8(table,index,size,dest)` resolves
+  `0x0E000000 + (block<<7) + index` through the validating reader `0x05F090`.
+- **Player record = SRAM `0x0280`, 0x2c bytes**, fetched by `bl 0x19234(0xff, buf)`: `+0x0c` u16 wins
+  (proved 0->1 at the win), `+0x0e` losses, `+0x10` draws, `+0x01` u8 -> result-script var5 (RAM
+  `0x0200D1DA`), `+0x04..07` stamp `28 48 FB 32`. **There is no points field** - stars are a function of
+  W/L only, so pass 50's "rank points at `0x0121`" is a checksum-table byte and no promo `.sav` can seed a
+  rank.
+- W/L/D decided by `bl 0x19C64` (margin vs a 3-entry threshold table, entry by handicap `9->0`, `13->1`,
+  else 2), applied by `0x19C04` to both player structs (IWRAM `0x03007C34`/`0x03007C44`); SRAM rewritten by
+  the byte loop `0x28DDA`-`0x28DE6` (caller `0x28EFD`). Result-scene script vars are halfwords at struct
+  `+0x208` (`0x0200D1D0`…), written by `0x22CC8`; post-win var2=7, var4=1, var5=record`+0x01`, var9=9,
+  var10=1.
+- **The banner is live art, not dead**: `0x321E00`+ is the result-card scene's object table (0x14-byte
+  records `(objDef, art-END, blob, …)` - end-pointer because the copy loop `0x2844C`-`0x2847C` decrements
+  r4). Record `0x321E14` = `(0x0844A894, 0x08500704, 0x08325B30, 0, 0)` with `0x08500704` =
+  `0x4FFF04+0x800` - the banner, sitting beside objects that do render (`0x08501324` kifu card,
+  `0x0850190C`). The scene spawns objects with `bl 0x283A8(0x60, idx)`; the result script issues idx
+  `0,1,3,4` (ROM `0xE5F2`-`0xE60C`) and **never idx 2**. So no save field gates the banner: it is a spawn
+  this flow does not issue.
+- Negatives: 0 read-watchpoint hits on `0x084FFB04:0xC00:0x200` (f=30000-32400); pinning SRAM `0x0281`=1
+  every frame (var5 confirmed 1 at f=31560) loads nothing; `0x0200B060` (`+4` = 2 vs the handler's `==3`,
+  `+0xc` = 1 -> table `0x067874` = opponents, not a ladder) is untouched at match end.
+- Gotcha: watchpoint ranges are 24-bit, so IWRAM `0x03007C2C` must be watched as `007C2C`, not `7C2C`
+  (recorded in `docs/skill-gotchas.md`).
