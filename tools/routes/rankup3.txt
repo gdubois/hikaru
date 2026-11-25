@@ -1,0 +1,154 @@
+# rankup3.txt - start a 9x9 match in a session that ALREADY has a save (pass 53).
+# A save-present boot still shows the title screen (start / option), but A on start lands
+# straight in the room hub - no name entry, no menu - so win9_record.txt's title/name-entry
+# prefix collapses to "logos, A on start". The salon travel + win body are win9's, verbatim
+# from its first `20 up` onward.
+# NOT PROVEN to bank a second win. From a one-win save this route reaches a live match, but
+# the AI never resigns: no score card through f43500, and the RECORDS panel still reads
+# Total 1W 0L 0D afterwards. The unfinished match only adds a record (0x68F8 1->2) and move
+# count (0x68F6 14->21). The A on start was moved to win9_record.txt's own frame (f5220, so
+# the hub opens at f~6520 and every downstream key is in phase with the flow that does win)
+# and that changed nothing - win9's move block is tuned to the fresh-profile AI.
+#   LD_PRELOAD=$PWD/tools/mgba-build/mgba-shim.so python3 tools/mgba_run.py ROM \
+#     --route tools/routes/rankup3.txt --frames 44000 --sav work/gfx/p53/chain.sav
+20 a
+5220 -
+20 a
+150 -
+20 up
+150 -
+20 up
+150 -
+20 up
+150 -
+20 right
+150 -
+20 right
+150 -
+20 a
+800 -
+20 a
+600 -
+20 a
+600 -
+20 a
+600 -
+20 a
+600 -
+20 a
+400 -
+20 down
+250 -
+20 right
+250 -
+20 a
+400 -
+20 left
+300 -
+20 a
+600 -
+20 up
+250 -
+20 up
+250 -
+20 up
+250 -
+20 a
+800 -
+20 a
+400 -
+20 a
+400 -
+20 a
+400 -
+20 a
+400 -
+20 a
+400 -
+20 up
+220 -
+20 up
+220 -
+20 up
+220 -
+20 left
+220 -
+20 left
+220 -
+20 left
+220 -
+20 left
+220 -
+20 a
+900 -
+20 right
+220 -
+20 a
+900 -
+20 right
+220 -
+20 a
+900 -
+20 right
+220 -
+20 a
+900 -
+20 right
+220 -
+20 a
+900 -
+20 right
+220 -
+20 a
+900 -
+20 right
+220 -
+20 a
+900 -
+20 right
+220 -
+20 a
+900 -
+20 right
+220 -
+20 down
+300 -
+20 a
+400 -
+20 left
+250 -
+20 a
+400 -
+20 left
+250 -
+20 a
+400 -
+20 left
+250 -
+20 a
+400 -
+20 left
+250 -
+20 a
+400 -
+20 left
+250 -
+20 a
+400 -
+20 left
+250 -
+20 a
+400 -
+20 left
+250 -
+20 a
+400 -
+20 left
+250 -
+20 a
+400 -
+20 down
+300 -
+1500 -  # shot s00
+20 a
+8000 -
