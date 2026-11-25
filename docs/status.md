@@ -38,6 +38,13 @@
      records the game actually selects; it needs a link harness this repo does not have (GBA link lives in
      mGBA's Qt frontend, not the headless `libmgba` driven here - `docs/re/link-records-64.md`).
   2. Release: `tools/bps.py` output is ready (`dist/hikago_en_gfx_8d66e215.bps`); publishing needs the user.
+  3. **Game 2 (`AKEJ`, 16 MB) does not belong in this repo** - kinship measured 2026-11-25
+     (`tools/romkin.py`, `docs/re/hikaru2.md`, ruling 29 in `docs/decisions.md`): the two dumps share **1 of
+     ~2000 4 KiB blocks** (rebuilt product: no offset, atlas run, route or stage row transfers) while the
+     *formats* do (`HG` container families, uncompressed SJIS, 4-byte pointer tables), and 31 of 78 glossary
+     terms reappear. Seed a separate `hikaru2` repo by copying `tools/` + process docs + `glossary.md`;
+     its game-2 ROM, stages, routes, index rows and BPS stay out of here. There is **no upstream text patch**
+     for game 2, so that project starts at phase 1 (recon), not at graphics.
 - Standing rules: at most 2 subagents; a live subagent never builds and never runs `qa_shots.py`
   (scratch ROMs only, `--scratch work/gfx/pNN/scratch.gba`), the coordinator owns `build/` + battery +
   smoke + BPS; after every `commit()` check `git show --stat HEAD` against the expected path list, because
