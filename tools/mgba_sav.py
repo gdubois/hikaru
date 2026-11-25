@@ -24,6 +24,19 @@ import sys
 
 BLOCKS = 0xFC          # table entries 0x104..0x1FF; blocks 0xFC..0xFF would land in block 0
 
+
+def recompute_checksums(buf):
+    """Rewrite the save's checksum table: buf[0x104+k] = sum(block k) & 0xFF."""
+    fixed = 0
+    # shortcut: a dump shorter than the table just covers fewer blocks (tests use tiny buffers)
+    for k in range(min(BLOCKS, (len(buf) - 0x200) // 0x80 + 1)):
+        want = sum(buf[0x200 + 0x80 * k: 0x280 + 0x80 * k]) & 0xFF
+        if buf[0x104 + k] != want:
+            buf[0x104 + k] = want
+            fixed += 1
+    return fixed
+
+
 def main(argv):
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("base", help="save file to read (raw SRAM)")
