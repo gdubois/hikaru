@@ -49,12 +49,12 @@
      4-byte pointer tables), and 31 of 78 glossary terms reappear. There is **no upstream text patch**,
      so that project starts at Phase 1 (recon), not at graphics. Ruling 31 (2026-11-25) **supersedes 30's
      timing**: the shared package is extracted **now** - `tools/shared` is a submodule of
-     `github.com/gdubois/gba-re-tools`, now **in use**: `tools/shared/tools/` holds 25 game-agnostic tools
      `github.com/gdubois/gba-re-tools`, now **in use**: `tools/shared/tools/` holds 26 game-agnostic tools
      (`tools/shared/tools/<name>.py ROM ...`) plus their logic tests, `tools/shared/tools/coupling.py` re-measures
      the seam (**104 tools here, 17 generic, 86 of 136 files juggle `sys.path`**) and the inventory + stay verdicts
      live in this repo: `docs/re/seam.tsv` + `docs/re/tool-seam.md`. Entries:
      `docs/passes/shared-tool-extraction-landed-2026-11-25.md`, `docs/passes/pass-65-2026-11-26-the-boot-seam-adopted-and-the-seam-inventory-comes-home.md`.
+     Port-back already here: the palette region-dump off-by-one that shifted the pass-48 sheet's hues is fixed in
      `tools/mgba_run.py` (`u8[0:region.size]`, proven 1024 bytes at f700 of `boot.txt`); `mgba_run.py` is
      offset-class and stays repo-side, so both repos keep their own copy of that fix.
 - Standing rules: at most 2 subagents; a live subagent never builds and never runs `qa_shots.py`

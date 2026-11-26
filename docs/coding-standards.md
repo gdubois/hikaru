@@ -35,7 +35,6 @@ calls the reviewer makes. Nothing here is a style preference the suite does not 
   re-execs with `tools/mgba-build/mgba-shim.so` preloaded. `parse_pokes`/`poke` from the same module
   are the one `--poke` grammar and RAM writer (`docs/re/tool-seam.md`). Mesen runs go through
   `tools/smoke.py` for the same reason (`DOTNET_ROOT`).
-  (`DOTNET_ROOT`).
 - Scripts analyse; the file-edit tool owns repo sources. The pre-commit NUL check catches an escape that a
   shell rewrite mangled, and rejects staged ROM/savestate images.
 - Second use promotes a helper into `tools/`: one line in `tools/README.md`, and a pytest whenever the
