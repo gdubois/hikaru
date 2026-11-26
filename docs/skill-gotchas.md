@@ -67,3 +67,10 @@
 - tooling: **quote catalogue notes single-quoted.** `tools/textindex.py --found ID --notes "..."` inside double quotes lets the
   shell command-substitute backticks in the note text; the row is recorded (exit 0) with the substituted
   words silently deleted, so the TSV loses the fact you were writing (pass 64 lost "dead" from a row note).
+- tooling: **a `--poke` that masks its offset writes the wrong byte.** `vramtilewatch.py` used its own
+  poke with `ad & 0x1FFFF` / `ad & 0xFFFF`, so an EWRAM write at or above `0x02020000` (e.g. a warp word
+  at `0x0202A9A8`) wrapped into low RAM: no error, no complaint, wrong address. Fixed 2026-11-26 by taking
+  the shared package's `poke`/`parse_pokes` (`tools/shared/tools/mgba_env.py`) - and note `ramwp.py`
+  deliberately keeps its own poke, because its SEG list reaches SRAM/VRAM, which the seam does not:
+  `docs/re/graphics.md`'s banner negative result was taken with `--poke-each 30000:0x0E000281:1:1`, an SRAM
+  write (pass 65).

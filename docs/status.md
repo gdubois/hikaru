@@ -22,6 +22,11 @@
 - Gate: `python3 -X utf8 tools/check.py` (tests + lints, ~30 s), run by `tools/hooks/pre-commit` - a fresh
   clone needs `git config core.hooksPath tools/hooks` once or the gate is dead. The emulator tests skip
   themselves off the gitignored `rom/`; the patch-shaped gates always run.
+- Tool layer: `tools/shared` is pinned at `f52e7a0` (gba-re-tools). The 11 mGBA runners boot through that
+  package's `ensure_env()` and take its `--poke` grammar; the seam inventory and the stay verdicts are this
+  repo's `docs/re/seam.tsv` + `docs/re/tool-seam.md` (moved out of the package, re-measured byte-identically:
+  104 tools / 17 generic / 87 game-bound, 32 tests / 13 asserting shipped addresses, 86 of 136 files juggling
+  `sys.path`). Entry: `docs/passes/pass-65-2026-11-26-the-boot-seam-adopted-and-the-seam-inventory-comes-home.md`.
 - Text index (93 targets): 73 `painted`, 6 `shipped`, 5 `kept-jp`, 4 `nothing`, 2 `dead`, 3 `out-of-scope`,
   **0 `open`**. Every record of the `0x2CF250` link-dialog table is lettered (pass 64 painted the last,
   `gfx.linkmsg.friend`); the two `dead` rows are tile runs the engine never draws (`match.deadtwins`,
@@ -45,10 +50,11 @@
      so that project starts at Phase 1 (recon), not at graphics. Ruling 31 (2026-11-25) **supersedes 30's
      timing**: the shared package is extracted **now** - `tools/shared` is a submodule of
      `github.com/gdubois/gba-re-tools`, now **in use**: `tools/shared/tools/` holds 25 game-agnostic tools
+     `github.com/gdubois/gba-re-tools`, now **in use**: `tools/shared/tools/` holds 26 game-agnostic tools
      (`tools/shared/tools/<name>.py ROM ...`) plus their logic tests, `tools/shared/tools/coupling.py` re-measures
-     the seam (**104 tools here, 17 generic, 86 of 136 files juggle `sys.path`**) and `tools/shared/seam-*.tsv`
-     are the inventories. Entry: `docs/passes/shared-tool-extraction-landed-2026-11-25.md`. Port-back already
-     here: the palette region-dump off-by-one that shifted the pass-48 sheet's hues is fixed in
+     the seam (**104 tools here, 17 generic, 86 of 136 files juggle `sys.path`**) and the inventory + stay verdicts
+     live in this repo: `docs/re/seam.tsv` + `docs/re/tool-seam.md`. Entries:
+     `docs/passes/shared-tool-extraction-landed-2026-11-25.md`, `docs/passes/pass-65-2026-11-26-the-boot-seam-adopted-and-the-seam-inventory-comes-home.md`.
      `tools/mgba_run.py` (`u8[0:region.size]`, proven 1024 bytes at f700 of `boot.txt`); `mgba_run.py` is
      offset-class and stays repo-side, so both repos keep their own copy of that fix.
 - Standing rules: at most 2 subagents; a live subagent never builds and never runs `qa_shots.py`
@@ -343,3 +349,4 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-64-2026-11-25-the-last-link-dialog-record-friend-registration-painted-and-landed.md
 - docs/passes/shared-tool-package-seeded-submodule-and-port-backs-2026-11-25.md
 - docs/passes/shared-tool-extraction-landed-2026-11-25.md
+- docs/passes/pass-65-2026-11-26-the-boot-seam-adopted-and-the-seam-inventory-comes-home.md

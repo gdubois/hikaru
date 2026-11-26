@@ -30,14 +30,18 @@ Hard limit of 2 subagents at a time
 - Untracked inputs, purged from history 2026-11-25 (upstream's files and screenshots of the game): `patches/hikago_v0.3_text.bps`, `patches/upstream/`, `docs/re/hikago/`, `docs/re/graphics/`, `docs/re/refs/`, `tools/plate_base.png`, `tools/fonts/`. Fetch/verify/sha1s: `docs/re/upstream.md`. Never commit or `git add -f` these; gates skip when they are absent.
 - Project scope: REDRAW GRAPHICS TEXT (titles, menus, banners, scene labels, credits) that v0.3 left in Japanese.
 - Glossary: `glossary.md`. Tool map: `tools/README.md` (names are what they do; `docs/re/*` and old `docs/status.md` sections cite the pre-rename pass-prefixed names - the pre-rename list at the bottom of `tools/README.md` maps them). RE notes: `docs/re/README.md`. Decisions: `docs/decisions.md`. Fonts/licences: `docs/fonts.md`. Tool traps already paid for: `docs/skill-gotchas.md`. Status: `docs/status.md`.
-- Tool layer (ruling 31, extraction pass landed 2026-11-25): submodule `tools/shared` ->
-  `github.com/gdubois/gba-re-tools` — the contract (ROM is always an argument, game tables come from the
-  caller, tests asserting a shipped address stay with the game) and the seam live in that repo's README, with
-  `tools/shared/tools/coupling.py` to re-measure it and the inventories `tools/shared/seam-hikaru*.tsv`.
-  `tools/shared/tools/` holds the 25 game-agnostic tools (called `tools/shared/tools/<name>.py ROM ...`) and
-  their logic tests; repo tools reach them with `sys.path.insert(0, os.path.join(TOOLS, "shared", "tools"))`.
+- Tool layer (ruling 31, extraction pass landed 2026-11-25; the seam came home 2026-11-26): submodule
+  `tools/shared` -> `github.com/gdubois/gba-re-tools` — the contract (ROM is always an argument, game tables
+  come from the caller, tests asserting a shipped address stay with the game) lives in that repo's README;
+  **this repo's seam inventory and its per-tool stay verdicts are `docs/re/seam.tsv` +
+  `docs/re/tool-seam.md`**, re-measured from this repo's root with
+  `python3 -X utf8 tools/shared/tools/coupling.py --tsv > docs/re/seam.tsv`.
+  `tools/shared/tools/` holds the 26 game-agnostic tools (called `tools/shared/tools/<name>.py ROM ...`) and
+  their logic tests; repo tools reach them with `sys.path.insert(0, os.path.join(TOOLS, "shared", "tools"))`,
+  and every mGBA runner calls that package's `ensure_env()` (the boot seam) above the bindings, taking the
+  `--poke` grammar from the same module.
   17 generic-classed tools stayed here on purpose (gate tools, `rankprobe.py`, and the tools that import a
-  repo-bound helper) - list and reasons in `tools/shared/README.md`. Measured: 104 tools, 17 generic,
+  repo-bound helper) - list and reasons in `docs/re/tool-seam.md`. Measured: 104 tools, 17 generic,
   86 of 136 files juggle `sys.path`.
 - Review standards: `docs/coding-standards.md` (read at review, not at implementation); the graphics-copy review pass: `docs/reviewer-brief.md`.
 - Every text target in one place: `docs/text-index.tsv` (view: `docs/text-index.md`). `tools/textindex.py --check` cross-checks it against the shipped `patches/gfx_*.tsv` stages (pytest-gated); `--todo` lists open targets with ranges/notes; record a probe finding with `--found ID --ranges ... --status ...` (a write that breaks the contract is rolled back).

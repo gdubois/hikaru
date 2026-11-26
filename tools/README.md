@@ -18,7 +18,7 @@ below still name every tool by its short name; `tools/shared/README.md` lists wh
 - `clean.py` - strip build junk from a ROM copy
 - `skill.py` - prints the translate-retro-game skill path (`$SKILL`)
 
-## Emulator harness (mGBA python bindings; the runners preload `tools/mgba-build/mgba-shim.so` themselves via `mgba_env.py`)
+## Emulator harness (mGBA python bindings; the runners boot through the shared package's `ensure_env()` in `tools/shared/tools/mgba_env.py`, which preloads `tools/mgba-build/mgba-shim.so`)
 - `mgba_run.py` - cold boot + key route + shots/dumps/probe; also the `Session` class other tools reuse. `--dump vramfull=` gives the whole 0x20000 VRAM image; `vram` is only 0x18000 and misses the BG screen maps.
   RAM probes: `--poke FRAME:ADDR:VAL` (u32 into EWRAM/IWRAM), `--findram FRAME:VAL`, `--ramdump FRAME:REGION=out.bin`; `--sav FILE` loads SRAM before and writes it after the run (unconditionally - never point it at a real save).
 - `mgba_snap.py` - dump wram/iwram/vram/oam/palette + shot at many frames in one run

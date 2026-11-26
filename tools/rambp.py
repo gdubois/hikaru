@@ -13,17 +13,14 @@ Steps are ~1.5k/frame, so keep --step-from close to the change frame (find it wi
 tools/ramwatch.py first).
 """
 import argparse
-import glob
 import os
 import sys
 
 TOOLS = os.path.dirname(os.path.abspath(__file__))
-for _p in glob.glob(os.path.join(TOOLS, "mgba-build", "python", "lib.*")):
-    sys.path.insert(0, _p)
-
 sys.path.insert(0, os.path.join(TOOLS, "shared", "tools"))
+from mgba_env import ensure_env  # noqa: E402  (the shared boot seam)
+ensure_env()  # sys.path + the LD_PRELOAD re-exec; must precede the bindings
 from capstone import Cs, CS_ARCH_ARM, CS_MODE_THUMB  # noqa: E402
-import mgba_env  # noqa: F401,E402  (re-execs with mgba-shim.so preloaded; must precede the bindings)
 from mgba import log as _log  # noqa: E402
 import mgba.core  # noqa: E402
 

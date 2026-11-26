@@ -16,17 +16,14 @@ usually the instruction just before the reported PC (the ARM PC is prefetched).
 """
 import argparse
 import collections
-import glob
 import os
 import sys
 
 TOOLS = os.path.dirname(os.path.abspath(__file__))
-for _p in glob.glob(os.path.join(TOOLS, "mgba-build", "python", "lib.*")):
-    sys.path.insert(0, _p)
-
 sys.path.insert(0, os.path.join(TOOLS, "shared", "tools"))
+from mgba_env import ensure_env, parse_pokes  # noqa: E402  (the shared boot seam + poke grammar)
+ensure_env()  # sys.path + the LD_PRELOAD re-exec; must precede the bindings
 from capstone import Cs, CS_ARCH_ARM, CS_MODE_THUMB  # noqa: E402
-import mgba_env  # noqa: F401,E402  (re-execs with mgba-shim.so preloaded; must precede the bindings)
 from mgba import log as _log  # noqa: E402
 import mgba.core  # noqa: E402
 from mgba._pylib import ffi, lib  # noqa: E402
@@ -80,6 +77,8 @@ def main():
                 return s, addr - base
         raise SystemExit(f"no mGBA segment for {addr:08X}")
 
+    # shortcut: this poke reaches SRAM/VRAM too (docs/re/graphics.md's --poke-each
+    # 30000:0x0E000281:1:1), so it is NOT mgba_env.poke, which is EWRAM/IWRAM only
     def poke(addr, val, width):
         seg, off = seg_of(addr)
         getattr(seg, "u%d" % (width * 8))[off // width] = val
@@ -90,12 +89,8 @@ def main():
             print("  %08X %s" % (addr + base, " ".join(
                 "%02X" % seg.u8[off + base + i] for i in range(min(16, n - base)))), flush=True)
 
-    def parse_poke(s):
-        p = [int(x, 0) for x in s.split(":")]
-        return p if len(p) == 4 else p + [4]
-
-    pokes = [parse_poke(s) for s in a.poke]
-    poke_each = [parse_poke(s) for s in a.poke_each]
+    pokes = parse_pokes(a.poke)
+    poke_each = parse_pokes(a.poke_each)
     dumps = [tuple(int(x, 0) for x in s.split(":")) for s in a.dump]
 
     hits = [0]

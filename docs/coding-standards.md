@@ -29,9 +29,12 @@ calls the reviewer makes. Nothing here is a style preference the suite does not 
 - No venv, no manifest, no package installs: stdlib plus numpy and PIL on the machine's interpreter, run
   as `python3 -X utf8 tools/x.py ARGS`. `-X utf8` is not decoration - the default console codec eats
   Japanese.
-- Anything that imports the mGBA bindings does `import mgba_env` first (it lives in the shared package:
-  `sys.path.insert(0, os.path.join(TOOLS, "shared", "tools"))` before it): it re-execs with
-  `tools/mgba-build/mgba-shim.so` preloaded. Mesen runs go through `tools/smoke.py` for the same reason
+- Anything that imports the mGBA bindings calls the shared package's boot seam first:
+  `sys.path.insert(0, os.path.join(TOOLS, "shared", "tools"))`, then
+  `from mgba_env import ensure_env` + `ensure_env()` - it puts the vendored build on `sys.path` and
+  re-execs with `tools/mgba-build/mgba-shim.so` preloaded. `parse_pokes`/`poke` from the same module
+  are the one `--poke` grammar and RAM writer (`docs/re/tool-seam.md`). Mesen runs go through
+  `tools/smoke.py` for the same reason (`DOTNET_ROOT`).
   (`DOTNET_ROOT`).
 - Scripts analyse; the file-edit tool owns repo sources. The pre-commit NUL check catches an escape that a
   shell rewrite mangled, and rejects staged ROM/savestate images.
