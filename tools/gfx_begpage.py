@@ -87,14 +87,16 @@ RECORDS = (
     ("設定 (green)", 0x4F0344, 0x100, [(0, 98, 142, 4, 2)], ("SETUP",)),
     # ruling 26: the JP drew ON / OFF as Latin art in its own hand; re-lettered in this cap
     # family (body 7 / edge 1) so they match the COUNT / WARNING capitals. Every byte-identical
-    # copy is written. Scale: big ON 32x16 and the small OFFs auto-pick scale 2 (fill the cell
-    # like the JP footprint did); the 64x32 big OFF is pinned to scale 2 (ruling 26) via a
-    # 14 px-tall box, centred in the value cell.
-    ("ON", 0x4F26EC, 0x100, [(0, 32, 20, 4, 2)], ("ON",)),
-    ("OFF", 0x4F1F8C, 0x400, [(0, 0, 58, 8, 4)], ("OFF",), 5, (0, 9, 63, 22)),
-    ("OFF", 0x4EF7A4, 0x100, [(0, 176, 100, 4, 2)], ("OFF",)),
-    ("OFF (copy)", 0x4F2BEC, 0x100, [(0, 0, 0, 4, 2)], ("OFF",)),
-    ("OFF (copy)", 0x7F0F68, 0x100, [(0, 0, 0, 4, 2)], ("OFF",)),
+    # copy is written. Ruling 35: the canvases are capped to scale 1 (rec[7]) - the big ON at
+    # 0x4F26EC is byte-identical to the gfx_matchlabels ring ON (0x4EAFEC) and the small OFFs
+    # to its AUTO-value OFFs, so the caps must match there (objfind --dupes); every value
+    # letters at its sibling capitals' size, the 64x32 big OFF included (the 14 px box keeps
+    # it centred in the value cell).
+    ("ON", 0x4F26EC, 0x100, [(0, 32, 20, 4, 2)], ("ON",), 5, (0, 0, 31, 15), 1),
+    ("OFF", 0x4F1F8C, 0x400, [(0, 0, 58, 8, 4)], ("OFF",), 5, (0, 9, 63, 22), 1),
+    ("OFF", 0x4EF7A4, 0x100, [(0, 176, 100, 4, 2)], ("OFF",), 5, (0, 0, 31, 15), 1),
+    ("OFF (copy)", 0x4F2BEC, 0x100, [(0, 0, 0, 4, 2)], ("OFF",), 5, (0, 0, 31, 15), 1),
+    ("OFF (copy)", 0x7F0F68, 0x100, [(0, 0, 0, 4, 2)], ("OFF",), 5, (0, 0, 31, 15), 1),
 )
 
 
@@ -139,7 +141,10 @@ def block(rom, rec):
     # biggest whole-number scale whose lines fit the cell, 1 px spacing preferred
     gap = height = 0
     sy = 1
+    maxs = rec[7] if len(rec) > 7 else 3
     for scale in (3, 2, 1):
+        if scale > maxs:
+            continue
         gap = next((g for g in (1, 0)
                     if all(len(t) * (gw * scale + g) - g <= box_w for t in lines)), None)
         if gap is None:

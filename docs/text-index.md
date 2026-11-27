@@ -3,7 +3,7 @@
 Every piece of text in the patch in one place. Source of truth: `docs/text-index.tsv`, cross-checked against the shipped patch stages by `tools/textindex.py` (run from `tools/check.py`'s pytest suite).
 `RANGES` are ROM offsets in the post-text image; `*` means the whole write-set of `STAGE`. Notes are in the TSV only (`tools/textindex.py --dump ID`).
 
-## painted (73)
+## painted (74)
 
 ID | SCREEN | KIND | ENCODING | JP | EN | PALETTE | BOX | STAGE | RANGES | STATUS
 --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
@@ -63,6 +63,7 @@ gfx.match.beghint | match-setup beginner page | OBJ tile art | 4bpp OBJ canvas, 
 gfx.match.beghintnone | match-setup beginner page | OBJ tile art (value cell) | 4bpp OBJ canvas, 0x20 tiles; contiguous in ROM with its neighbours | 無 (ヒント off) | NONE | OBJ pal bank 2 | (27,99) 32x16 | patches/gfx_begpage.tsv | 0x4F122C+0x100 | painted
 gfx.match.begwarn | match-setup beginner page | OBJ tile art | 4bpp OBJ canvas, 0x20 tiles; contiguous in ROM with its neighbours | 警告 (vertical label) | WARNING | OBJ pal bank 2 | (208,72) 32x64 | patches/gfx_begpage.tsv | 0x4EF3A4+0x400 | painted
 gfx.match.begwarnoff | match-setup beginner page + match-setup ring pads | OBJ tile art (value cell) | 4bpp OBJ canvas, 0x20 tiles; contiguous in ROM with its neighbours | OFF (small) | - | OBJ pal bank 2 | (176,100) 32x16 on the beginner page; (70,4) and (121,55) 32x16 on the ring/pad screens | patches/gfx_begpage.tsv | 0x4EF7A4+0x100,0x4EAEBC+0x100,0x4EB2EC+0x100,0x4F2BEC+0x100,0x7F0F68+0x100 | painted
+gfx.match.fxon | match-setup menu | OBJ tile art (value cell) | 4bpp OBJ canvas, 0x20 tiles | ON | - | OBJ pal bank 2 | (32,42) 32x16 beside the FX canvas | patches/gfx_matchlabels.tsv | 0x4EA9BC+0x100,0x7F0DC8+0x100 | painted
 gfx.match.begnormal | match-setup beginner page | OBJ tile art | 4bpp OBJ canvas, 0x20 tiles; contiguous in ROM with its neighbours | ノーマル (label) | NORMAL | OBJ pal bank 2 | (160,2) 16x32 + (176,2) 64x32 | patches/gfx_begpage.tsv | 0x4EDBD4+0x500 | painted
 gfx.match.begterr | match-setup beginner page | OBJ tile art | 4bpp OBJ canvas, 0x20 tiles; contiguous in ROM with its neighbours | 地合表示 (label: 地合 + 表示) | TERRITORY | OBJ pal bank 2 | (160,24) 32x16 + (192,24) 32x16 | patches/gfx_begpage.tsv | 0x4ED07C+0x200 | painted
 gfx.match.begundo | match-setup beginner page | OBJ tile art | 4bpp OBJ canvas, 0x20 tiles; contiguous in ROM with its neighbours | 待った (label: 待 + った) | UNDO | OBJ pal bank 2 | (142,126) 32x32 + (174,142) 32x16 | patches/gfx_begpage.tsv | 0x4EFC7C+0x300 | painted

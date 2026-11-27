@@ -15,10 +15,10 @@
   `docs/re/upstream.md`. Never `git add -f` them; a working tree can be restored from
   `work/purge-files/`. Every gate that reads one skips when it is absent, so a bare clone still runs
   the whole check.
-- Verified playtest image `build/Hikaru no Go (English).gba` sha1 `8d66e2152b16332b9580381c2c2d1b774aed32d6`
-  (crc32 `8EC93109`; `tools/smoke.py` clean, and `build/Hikaru no Go (English).gba.sha1` records it), patch
-  `dist/hikago_en_gfx_8d66e215.bps` 219722 B, self-verified (base crc32 `5A6C7537` -> result crc32
-  `2F418890`). Free ROM space `0x7fc78b` (unchanged since pass 56). Not published, per the standing rule.
+- Latest build `build/Hikaru no Go (English).gba` sha1 `68182f5f3cb93ddcdb5a16bf77f890ef751863c2`
+  (pass 67 staging; `tools/smoke.py` clean; last user-verified image was `8d66e215…`). Patch
+  `dist/hikago_en_gfx_68182f5f.bps` 219678 B, self-verified (base crc32 `5A6C7537` -> result crc32
+  `3195DB37`). Free ROM space `0x7fc78b` (unchanged since pass 56). Not published, per the standing rule.
 - Gate: `python3 -X utf8 tools/check.py` (tests + lints, ~30 s), run by `tools/hooks/pre-commit` - a fresh
   clone needs `git config core.hooksPath tools/hooks` once or the gate is dead. The emulator tests skip
   themselves off the gitignored `rom/`; the patch-shaped gates always run.
@@ -27,22 +27,22 @@
   repo's `docs/re/seam.tsv` + `docs/re/tool-seam.md` (moved out of the package, re-measured byte-identically:
   104 tools / 17 generic / 87 game-bound, 32 tests / 13 asserting shipped addresses, 86 of 136 files juggling
   `sys.path`). Entry: `docs/passes/pass-65-2026-11-26-the-boot-seam-adopted-and-the-seam-inventory-comes-home.md`.
-- Text index (93 targets): 73 `painted`, 6 `shipped`, 5 `kept-jp`, 4 `nothing`, 2 `dead`, 3 `out-of-scope`,
+- Text index (94 targets): 74 `painted`, 6 `shipped`, 5 `kept-jp`, 4 `nothing`, 2 `dead`, 3 `out-of-scope`,
   **0 `open`**. Every record of the `0x2CF250` link-dialog table is lettered (pass 64 painted the last,
   `gfx.linkmsg.friend`); the two `dead` rows are tile runs the engine never draws (`match.deadtwins`,
   `match.beghint3choice`), not dialogs.
-- Battery (`tools/qa_shots.py`, 19 screens, re-run on `8d66e215`): SAME `boot` `archive` `title` `modes`
+- Battery (`tools/qa_shots.py`, 19 screens, re-run on `68182f5f`): SAME `boot` `archive` `title` `modes`
   `hub`; DIFF `name_entry` 2436, `name_warn` 2173, `options` 2457, `crt_record`/`record_games`/
-  `record_details` 5392, `match_setup` 10230, `multiplayer` 10090, `freeplay` 2027, `match_tabs` 4013,
-  `komi_values` 9338, `hcap_values` 9350, `beginner_page` 9962, `freeplay_panel` 710. Pass 64's stage cannot
-  bleed: unstaging it from this build reproduces the previous verified build (`4aa36ef7`) byte-for-byte, and
-  the link records are never DMA'd on a single-player route. The header names each image's sha1.
+  `record_details` 5392, `match_setup` 10435, `multiplayer` 10090, `freeplay` 2027, `match_tabs` 4013,
+  `komi_values` 9543, `hcap_values` 9555, `beginner_page` 9682, `freeplay_panel` 710. Only the
+  match-setup family rows moved vs the `8d66e215` run (pass 67's ON/OFF relabelling). The header names
+  each image's sha1.
 - Nothing is open, so the next slices are verification-shaped:
   1. **No link dialog has ever been seen through a real link session.** All 12 shipped records were forced by
      repointing the box-script entry operand at `0x2CF59C`. A two-instance cable session would confirm the
      records the game actually selects; it needs a link harness this repo does not have (GBA link lives in
      mGBA's Qt frontend, not the headless `libmgba` driven here - `docs/re/link-records-64.md`).
-  2. Release: `tools/shared/tools/bps.py` output is ready (`dist/hikago_en_gfx_8d66e215.bps`); publishing needs the user.
+  2. Release: `tools/shared/tools/bps.py` output is ready (`dist/hikago_en_gfx_68182f5f.bps`); publishing needs the user.
   3. **Game 2 (`AKEJ`, 16 MB) is its own repo at `../hikaru2`** (seeded 2026-11-25). Kinship:
      `docs/re/hikaru2.md` + `tools/romkin.py` - the dumps share **1 of ~2000 4 KiB blocks** (no offset,
      atlas run, route or stage transfers) while the *formats* do (`HG` containers, uncompressed SJIS,
@@ -357,3 +357,4 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/shared-tool-extraction-landed-2026-11-25.md
 - docs/passes/pass-65-2026-11-26-the-boot-seam-adopted-and-the-seam-inventory-comes-home.md
 - docs/passes/pass-66-2026-11-27-the-final-14-rule-copy-set-binds-the-shipped-v0-3-strings.md
+- docs/passes/pass-67-2026-11-27-the-on-off-value-canvases-letter-at-their-siblings-size.md

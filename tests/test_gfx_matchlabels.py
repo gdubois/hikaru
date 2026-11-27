@@ -43,7 +43,7 @@ def nibbles(span_bytes, rec):
 def test_matchlabel_rows_match_the_painter():
     rows = [r.rstrip("\n").split("\t") for r in open(TSV, encoding="utf-8")
             if r.strip() and not r.startswith("#")]
-    assert len(rows) == len(RECORDS) + len(POSITIONS) == 67
+    assert len(rows) == len(RECORDS) + len(POSITIONS) == 69
     jp_rom = jp_rom_bytes()
     spans = []
     for k, (off, old, new) in enumerate(rows[:len(RECORDS)]):
@@ -127,7 +127,7 @@ def test_ring_rows_paint_the_live_copy_only():
     """One canvas per ring pad cell, at the copy the fill probes proved live, in bank-2 ink;
     the sibling cells of a JP word that wraps two/three cells are blanked, and so are both
     byte-identical 定 copies of the handicap pad's title."""
-    ring = [r for r in RECORDS if len(r) > 9]
+    ring = [r for r in RECORDS if len(r) > 9 and r[9] == (15, 8)]
     assert [r[1] for r in ring] == [0x4EB50C, 0x4EB40C, 0x4EB72C, 0x4EB62C, 0x4EBE9C, 0x4EBD9C,
                                     0x4EC1C4, 0x4EC0C4, 0x4EBFC4, 0x4EC4EC, 0x4EC3EC, 0x4EC2EC,
                                     0x4F0964, 0x4F0864, 0x4EB8D4, 0x4EB854, 0x4EBAFC]

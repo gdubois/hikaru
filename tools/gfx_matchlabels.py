@@ -268,9 +268,23 @@ RECORDS = (
     # byte-identical to the beginner page's big ON / small OFF (tools/objfind.py --dupes) and
     # painted in the same 7/1 family - objmap shows these cells render the 7/1 menu ramp, like
     # their AUTO / SETUP neighbours, NOT the 15/8 pad-title ink.
-    ("ON", 0x4EAFEC, 0x100, [(0, 70, 4, 4, 2)], (0, 0, 31, 15), (0,), ("ON",), 5, (0, 0, 31, 15)),
-    ("OFF", 0x4EAEBC, 0x100, [(0, 70, 4, 4, 2)], (0, 0, 31, 15), (0,), ("OFF",), 5, (0, 0, 31, 15)),
-    ("OFF", 0x4EB2EC, 0x100, [(0, 70, 4, 4, 2)], (0, 0, 31, 15), (0,), ("OFF",), 5, (0, 0, 31, 15)),
+    # ruling 35: max scale 1 - these values sit beside the AUTO / SETUP capitals at the
+    # capitals' size, so they letter at scale 1 (ruling 26 drew them at the cell max).
+    # Twin identity: 0x4eafec's JP twin 0x4f26ec is a gfx_begpage row - the same cap must
+    # be set there or the twins diverge (tools/objfind.py --dupes).
+    ("ON", 0x4EAFEC, 0x100, [(0, 70, 4, 4, 2)], (0, 0, 31, 15), (0,), ("ON",), 5, (0, 0, 31, 15),
+     (WHITE, OUTLINE), 1),
+    ("OFF", 0x4EAEBC, 0x100, [(0, 70, 4, 4, 2)], (0, 0, 31, 15), (0,), ("OFF",), 5, (0, 0, 31, 15),
+     (WHITE, OUTLINE), 1),
+    ("OFF", 0x4EB2EC, 0x100, [(0, 70, 4, 4, 2)], (0, 0, 31, 15), (0,), ("OFF",), 5, (0, 0, 31, 15),
+     (WHITE, OUTLINE), 1),
+    # ruling 35: a THIRD ON canvas - the 演出/FX value, JP's own serif Latin (its own art,
+    # not a twin of the round ON above; objmap pins it to the OBJ at (32,42) beside FX;
+    # byte-identical copy in the padstone table at 0x7F0DC8). No cap: at scale 2 it fills
+    # the FX row's band (the FX canvas itself letters at scale 3).
+    ("ON", 0x4EA9BC, 0x100, [(0, 32, 42, 4, 2)], (0, 0, 31, 15), (0,), ("ON",), 5, (0, 0, 31, 15)),
+    ("ON (copy)", 0x7F0DC8, 0x100, [(0, 0, 0, 4, 2)], (0, 0, 31, 15), (0,), ("ON",), 5,
+     (0, 0, 31, 15)),
 )
 
 
@@ -317,7 +331,9 @@ def block(rom, rec):
     fill the cell in the kanji colours (body 7, dark edge 1)."""
     jp, pay, span, blocks, (x0, y0, x1, y1), tops, lines = rec[:7]
     # optional: rec[7] = font (5x7 capitals, or the 3px set for 16 px cells),
-    # rec[8] = box the English sits in when that is not the whole canvas.
+    # rec[8] = box the English sits in when that is not the whole canvas,
+    # rec[10] = max scale (ruling 35: ON/OFF letter at its sibling label's size,
+    # not the biggest the cell takes).
     glyphs, gw = (FONT3, 3) if len(rec) > 7 and rec[7] == 3 else (GLYPHS, 5)
     gh = len(next(iter(glyphs.values())))
     cv, xy, ox, oy = canvas(rom, rec)
@@ -329,7 +345,10 @@ def block(rom, rec):
     # biggest whole-number scale whose lines fit the cell, 1 px spacing preferred
     gap = height = 0
     sy = 1
+    maxs = rec[10] if len(rec) > 10 else 3
     for scale in (3, 2, 1):
+        if scale > maxs:
+            continue
         gap = next((g for g in (1, 0)
                     if all(len(t) * (gw * scale + g) - g <= box_w for t in lines)), None)
         if gap is None:
