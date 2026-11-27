@@ -82,3 +82,15 @@
   end) - use `--ramdump FRAME:REGION=out` or `ramwp.py --dump FRAME:ADDR:LEN`. And `ramwp --range A:L`
   defaults to one watchpoint per 0x200: a word watchpoint at `A` can miss a byte store at `A+1`, so a
   narrow "no hits" proves nothing (pass 70).
+- (platform-gba) Some screen furniture is engine-drawn, not ROM tile data: after zeroing sweeps
+  across every plausible ROM range come back clean, stop sweeping - the outlines/plates are composed
+  at draw time and no tile edit will remove them (pass 71, name-entry panel outlines).
+- (platform-gba) HG-composed objects anchor their art from the *body record*, not the blob header:
+  repointing a body's art operand at another blob draws it at the wrong position, and the blob's own
+  position bytes do nothing (pass 71 cand6/7). Art swaps need the body record, not the blob.
+- (platform-gba) A label glyph can be double-drawn (same tile feeding two screen rows 4px apart);
+  tile-space lettering then ghosts twice. Detect via sweep bboxes spanning 2 cells; if so, lettering
+  in place is impossible - only an art swap works (pass 71, 決定 confirm key).
+- (release) When your patch is built ON TOP of an upstream fan patch, publish a second BPS whose base
+  is (JP + upstream patch), not the JP ROM: the addendum carries only your bytes and never
+  redistributes upstream's text (game-1 pass 71: 69 KB addendum vs 220 KB full patch).
