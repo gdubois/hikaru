@@ -157,7 +157,7 @@
 0x271e4b	41	佐為「一人で不安なら、私がついていきましょう。	Sai "Don't worry, I will↓accompany you.	0x27204c
 0x272160	37	佐為「さあ、これで囲碁の基本について確認できましたね。	Sai "And that was the basics↓of go.	0x2722a4
 0x272197	39	後は実践あるのみです。↓がんばりましょう！	Next you need practice. Do↓your best!	0x2722c8
-0x27241f	26	私、藤崎あかり。よろしくね。	I'm Fujisaki Akari. Hiya.	0x2725c4
+0x27241f	26	私、藤崎あかり。よろしくね。	I'm Akari Fujisaki. Hiya.	0x2725c4
 0x27243c	27	そう、あなたも碁を始めたんだ。	So you are also new to go?	0x2725e8
 0x27245b	51	私も最近始めたばかりなんだけど、まだまだヘタなの。	I also started recently, but↓I'm still bad at it.	0x27260c
 0x27248e	53	そうだ！↓初心者同士対局してみようよ！	I know! Let's play a↓beginners' game!	0x272648
@@ -3075,7 +3075,7 @@
 0x315d73	33	筒井「胸を借りるつもりでやらせてもらうよ！	Tsutsui "Let's give it our↓all!	0x316aac
 0x315dd5	37	筒井「今のはよかったよ。この調子でがんばろう！	Tsutsui "That was good. Keep↓going!	0x316b14
 0x315e04	41	筒井「楽しかった。またお願いできるかな。	Tsutsui "It was fun. Let's↓play again.	0x316b30
-0x315e2d	51	筒井「今のは・・・やっぱりあれがまずかったのかな・・・	Tsitsui "Let's see... I knew↓that move was bad...	0x316b40
+0x315e2d	51	筒井「今のは・・・やっぱりあれがまずかったのかな・・・	Tsutsui "Let's see... I knew↓that move was bad...	0x316b40
 0x315e64	24	それともあれかな・・・↓う〜ん・・・	or what about... hmm...	0x316b64
 0x315e89	23	筒井「いや〜、まいったなぁ。	Tsutsui "Well, I lost.	0x316bbc
 0x315ea6	46	筒井「すごいよ！キミなら打倒海王も夢じゃないよ！	Tsutsui "Great! With you we↓can defeat Kaio!	0x316bcc
@@ -3332,7 +3332,7 @@
 0x31f222	18	名人「取らせていただくよ。	Meijin "Captured.	0x320008
 0x31f23d	31	名人「・・・君のその一打、光るものがある・・・	Meijin "...your move↓glows...	0x320038
 0x31f26c	27	名人「見よ、この一打・・・	Meijin "Witness this move.	0x32006c
-0x31f287	43	これが私の碁だ。↓名人、塔矢行洋の・・・！	This is me, Meijin Touya↓Kouyou's go...!	0x3200e8
+0x31f287	43	これが私の碁だ。↓名人、塔矢行洋の・・・！	This is me, Meijin Kouyou↓Touya's go...!	0x3200e8
 0x31f2b2	42	名人「・・・感じる、この空気、この威圧感・・・！	Meijin "Feel this air, this↓pressure...!	0x32015c
 0x31f337	33	名人「この石で君の力が見える・・・	Meijin "This'll show my↓skills.	0x32018c
 0x31f35a	62	名人「・・・すべての石は意思であり意志なのだ。意味のない石などひとつもない・・・	Meijin "...there is will and↓meaning in every single↓stone.	0x32019c

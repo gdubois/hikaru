@@ -3,13 +3,13 @@
 Every piece of text in the patch in one place. Source of truth: `docs/text-index.tsv`, cross-checked against the shipped patch stages by `tools/textindex.py` (run from `tools/check.py`'s pytest suite).
 `RANGES` are ROM offsets in the post-text image; `*` means the whole write-set of `STAGE`. Notes are in the TSV only (`tools/textindex.py --dump ID`).
 
-## painted (74)
+## painted (75)
 
 ID | SCREEN | KIND | ENCODING | JP | EN | PALETTE | BOX | STAGE | RANGES | STATUS
 --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
 gfx.archive.buttons | archive panel | BG tile art | 4bpp runs, 32x16 labels | 個別データ / 棋譜 / 終了 | DETAILS / GAMES / END | OBJ pal bank 0: 7 = teal (49,139,139), 6 = red (255,49,65) | archive button row | patches/gfx_labels.tsv | 0x4FF6B4+0x200,0x4FF8CC+0x100,0x4FF9E4+0x100 | painted
 gfx.options.labels | options screen | BG tile art | 4bpp, 119 BG cells | 名前変更 / バックアップ初期化 / 終了 | RENAME / ERASE DATA / END | 1,2,3 outline; 4,5 AA; 6,7 body | 0x3C2044-0x3C2F84 | patches/gfx_labels.tsv | 0x3C2064+0xF40 | painted
-gfx.namebuttons | name-entry screen | OBJ labels | 4bpp 8x8 tiles | 平仮名 / 片仮名 / 英数字 / 決定 | HIRA KANA / KATA KANA / A-Z 0-9 / OK | body 7, bg 0 | (114,144)-(235,156) | patches/gfx_namebuttons.tsv | * | painted
+gfx.namebuttons | name-entry screen | OBJ labels | 4bpp 8x8 tiles | 平仮名 / 片仮名 / 英数字 / 決定 | A-Z 0-9 / OK (kana buttons blank per ruling 36) | body 7, bg 0 | (114,144)-(235,156) | patches/gfx_namebuttons.tsv | * | painted
 gfx.tabs | in-match SELECT bar | OBJ labels | 4bpp chunky (low nibble = left pixel), 4 tiles per 16x16 label | パス / 終局 / 投了 / 中断 / 待った / 初手 | PASS / END GAME / GIVE UP / PAUSE / UNDO / SET UP | ink 7 | (64,61) 16x16 cells | patches/gfx_tabs.tsv | 0x4F597D+0x83,0x4F5A00+0x80,0x4F5A80+0x80,0x4F5B00+0x80,0x4F5B80+0x80,0x4F5C00+0x80 | painted
 gfx.barwords | in-match SELECT bar | OBJ strips | 4bpp 0x380 B baked strips | パス / 終局 / 投了 / 中断 / 待った / 初手 | PASS / END / RESIGN / PAUSE / UNDO / FIRST | ink 7 | (64,61) 112x16 canvas | patches/gfx_barwords.tsv | 0x4F5D4C+0x1500 | painted
 gfx.bubble.pass | in-match bubble | HG\x05 record payload | 4bpp sentence strip | 1回 パスします | I WILL PASS THIS TURN. | body 15, stroke 1 | ink box (10,8,74,34) | patches/gfx_bubbles.tsv | 0x4F7284+0x900 | painted
@@ -46,6 +46,7 @@ gfx.obj.board | match-setup menu | OBJ placement record | u16 x,y pair inside a 
 gfx.match.sizes | match-setup board sizes | OBJ labels | 4bpp strip runs | 三 / 十 | 3 / 1 | body 7, edge 1 | 十 (143,2) 4x4, 三 (175,2) 4x4 | patches/gfx_matchlabels.tsv | 0x4E6E74+0x200,0x4E7074+0x200 | painted
 gfx.match.komi | match-setup komi values | OBJ tile art (ring komi-node value cell) | 4bpp planar; 32x32 canvas = 16 x 8x8 tiles at 0x20 stride; record = canvas-0x30 header | 三 / 四 / 六 / 七 目半 + コミ 無 | 3.5 / 4.5 / 6.5 / 7.5 + KOMI NONE | OBJ pal bank 2: 0 transparent, 15 body, 13 outline, 12 halo | digit (24,92) 32x32; 目半 (56,108) 16x32; no-komi pair (24,91) 16x32 + (40,107) 32x32 | patches/gfx_matchlabels.tsv | 0x4E9AF4+0x200,0x4E9DF4+0x200,0x4E9FF4+0x200,0x4EA274+0x200,0x4EA694+0x200,0x4EA894+0x100 | painted
 gfx.hud.tsumoji | in-match top-right plate | BG art, 8bpp | plain 64-byte blocks, one byte per pixel; byte->pixel map committed as tools/plate_map.tsv | 対局 | GAME | ink byte 54 (the value the Japanese ink used) | label area (196,3)-(218,9) | patches/gfx_plate.tsv | 0x3A9CC0+0x140,0x3A9EC0+0x140 | painted
+gfx.name.keypad | name-entry screen | kana keypad grid | BG/OBJ tiles | ひらがな/カタカナ grid (いうえおか…) | never shown (ruling 36) | - | (10,60)-(230,140) | patches/nameentry_az.tsv | 0x145190+0x8,0x2CEAD0+0x4,0x2CEAE8+0x4 | painted
 gfx.match.padtitles | match-setup ring pads | OBJ tile art | 4bpp chunky, 32x16 canvas = 2 kanji (some cells 16x8 half-height) | 盤面選択 / 手番選択 / 手合割設定 / コミ設定 / 自動設定選択 / 演出表示切替 / 対局設定 | BOARD / COLOR / KOMI / AUTO SETUP / EFFECTS / GAME + SETUP per 32x16 cell | OBJ pal bank 2 upper half: 8-9 outline, 12 mid grey, 14-15 body, 0 transparent | ring centre strip (79,64)-(225,96) | patches/gfx_matchlabels.tsv | 0x4EB40C+0x100,0x4EB50C+0x100,0x4EB62C+0x100,0x4EB72C+0x100,0x4EBD9C+0x100,0x4EBE9C+0x100,0x4EBFC4+0x100,0x4EC0C4+0x100,0x4EC1C4+0x100,0x4EC2EC+0x100,0x4EC3EC+0x100,0x4EC4EC+0x100,0x4F0864+0x100,0x4F0964+0x100 | painted
 gfx.match.padentries | match-setup ring pads | OBJ tile art | 4bpp chunky, 32x16 canvas = 2 kanji; 九 / 無 cells are 16x16 | 九 / 十三 / 十九 (board pad) + 黒番 / 白番 / ニギリ / 無 (colour pad) | 9 / 13 / 19 + BLACK / WHITE / NIGIRI / NONE | OBJ pal bank 1: 0 transparent, 7 body, 1 highlight (same bank as the shipped value plates) | pad lattice cells (112,53) (129,71) (147,89) (179,89) | patches/gfx_matchlabels.tsv | 0x4EC60C+0x80,0x4EC6F4+0x100,0x4EC8BC+0x100,0x4ECA84+0x100,0x4ECC4C+0x100,0x4ECE1C+0x80,0x4ECE9C+0x100 | painted
 gfx.match.hcaptitle | match-setup handicap pad | OBJ tile art | 4bpp chunky, 32x16 canvas = 2 kanji (two 16x8 half cells) | 手合割設定 + the two 定 copies | HANDICAP / SETUP (the 16x16 定 cells blanked) | OBJ pal bank 2 upper half: 8-9 outline, 12 mid grey, 14-15 body, 0 transparent | ring centre strip (79,64)-(225,96), handicap pad | patches/gfx_matchlabels.tsv | 0x4EB854+0x80,0x4EB8D4+0x200,0x4EBAFC+0x80 | painted
@@ -110,13 +111,12 @@ gfx.splash.opponent | ranked-match intro | manga-style name splash | BG art + fa
 gfx.match.padstones | match-setup handicap / komi pads | OBJ tile art (pad stone grid) | 4bpp 16x16 canvas (0x80) inside 0x98-stride records, table 0x7EF000-0x7F1900 | digits 1-9 (Latin) on the stones + 無 | no change for the digit faces | OBJ pal bank 1 stone body; pal3 0x7EF000 = shared blank stone | 3x3 stone grid (94,53)-(145,97); komi and handicap pads share one grid | - | 0x7F1100+0x80,0x7F1198+0x80,0x7F12C8+0x80,0x7F1360+0x80,0x7F13F8+0x80,0x7F1490+0x80,0x7F1528+0x80,0x7F15C0+0x80,0x7F1658+0x80,0x7F16F0+0x80,0x7F1788+0x80 | kept-jp
 gfx.hub.mangacover | room hub / modes / archive desk | room prop art (manga cover) | HG 8bpp verbatim, container 0x5C5640+0x5D340 | red display-style lettering, 3-4 glyphs top-left of the cover plus a red mark at its right edge; not legible | KEPT Japanese | - | (77,100)-(120,140) | - | - | kept-jp
 
-## out-of-scope (3)
+## out-of-scope (2)
 
 ID | SCREEN | KIND | ENCODING | JP | EN | PALETTE | BOX | STAGE | RANGES | STATUS
 --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
 gfx.linkname.plate | name plate on the link menu | engine text (OBJ glyph bank - per-screen kana font copy) | 4bpp tiles, copied verbatim to OBJ VRAM 0x12000-0x1207F | player name (placeholder kana) | - | - | (26,8)-(58,24) | - | 0x093304+0x80 | out-of-scope
 gfx.hud.namelabel | in-match right panel top | engine name record under OBJ priority 3 | shift_jis name record | 藤崎あかり | Akari (text/script.tsv row 53, pointer 0x67888) | - | 5 OBJ cells x193-225 y71 | - | - | out-of-scope
-gfx.name.keypad | name-entry screen | kana keypad grid | BG/OBJ tiles | ひらがな/カタカナ grid (いうえおか…) | kept as the input method | - | (10,60)-(230,140) | - | - | out-of-scope
 
 ## nothing (4)
 

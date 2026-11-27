@@ -1,82 +1,113 @@
-# Name entry (`gfx.name.keypad`, ruling-36 boot-mode hunt)
+# Name entry (`gfx.name.keypad`, ruling-36 boot) - shipped by pass 70
 
-Findings from pass 68 (2026-11-27), probing the JP base ROM with `tools/nameentry_probe.py`
-and `tools/mgba_run.py` pokes/dumps. Screens: route `tools/routes/name_entry.txt` family;
-scene appears at f4570-4571 of `work/qa/p68/r_typed2.txt` (same boot keys as `boot.txt`-style
-routes: 4 A/start presses then idle).
+Mechanism found and the boot patch landed data-only on `work/qa/p69/p2.gba`. Screens: route
+`work/qa/p69/r_type2.txt` (same boot keys as `tools/routes/name_entry.txt`), name-entry scene init
+at f4568, first typed char f4850. JP base for every comparison in this file: `work/qa/p69/p1.gba`
+(byte-identical to `rom/Hikaru no Go (Japan).gba`).
 
-## State model (EWRAM, all confirmed by dumps)
+## Mechanism (disassembly + `tools/shared/tools/ramwp.py` watchpoints, pass 69)
 
-- Scene block base `0x0200CFC8`, cleared every entry: caller `0x08021F90`,
-  `bl 0x0800744C` at `0x08021F9C` memsets `0x2D4` bytes of 0 (dest `0x0200CFC8`, the loop
-  body is `0x07454-0x0745C`), then a second `memset(D29C, 0, 0xC)`, then a -1 store loop over
-  `0x0200CF0E..0x0200D006`. Pokes before the clear are lost; pokes after f4571 persist.
-- Mode fields: u16 `0x0200D1D6` = panel id (1 = hiragana at boot, 0 after the 英数字 key),
-  u16 `0x0200D1D8` = mode (`0` kana, `2` alphanumeric; katakana = 1 by the record layout).
-  Together they are the only RAM pair that changes on a mode-button press.
-- Art-object slots: chain head record ptr at `0x020051DC` (always `0x082CE970`), panel
-  record ptr at `0x02005234` (`0x082CE980` kana / `0x082CE9A0` alnum). Both live in RAM only
-  as these slots; no other RAM word holds either record address.
-- Name string: NOT SJIS at boot - typed kana appear as SJIS pairs at `0x0200B155` and
-  `0x0200DFF9` after presses; an empty name leaves no kana bytes anywhere.
-- Script PC (the interpreter's stream pointer) lives at `0x0200CF78`.
+- The keypad is a global state object in EWRAM at `0x0200B144` — not the scene block: u32 `+0`
+  state machine, u32 `+4` script handle, u16 `+8` frame counter, bytes `+0xC` mode (0 hiragana,
+  1 katakana, 2 alnum), `+0xD` cursor col (0..13), `+0xE` cursor row (0..5), `+0xF` name slot
+  (0..3). The typed name is the four BE-SJIS pairs at `+0x10` = `0x0200B154`.
+- The inserted character comes from one function: `0x081AD4C` = `char = BE16(table[mode] + 2*code)`
+  with `code = row*15 + col`, called at `0x081AC14` with `mode = obj+0xC` (read at `0x081AC08`);
+  the char is written by `0x081AD68` into `obj+0x10 + 2*slot`, then pushed to the script
+  (`bl 0x21648`) — the copy seen at `0x060DD4` into `0x0200DFF8` is that string.
+- `table` = three row pointers at `0x08145190`: `0x080682C4` hiragana, `0x080681F0` katakana,
+  `0x0806811C` alnum (row0 = `A B C D E F G | a b c d e f`, so SJIS `0x8260` renders `A`). All three
+  grids use the same 14x6 cell codes. The table's only reference in ROM is the literal pool of
+  `0x081AD4C` (`0x01AD64`), and each row is referenced only by its slot — the keypad is the sole
+  consumer, so editing it is surgical.
+- Mode is chosen by the object's own cursor-cell map at `0x081ABE4` (cursor code `0x52` → 0,
+  `0x54` → 1, everything else → 2; the four buttons sit at row 5, cols 7/9/11/13) and by the
+  cycle at `0x081AAB0`. It is stored only at `0x081AC04`/`0x081AAB2`.
+- Scene-block **field array** base = scene block + 0x208 = `0x0200D1D0`; field n is a u16 at
+  `0x0200D1D0 + 2n`. Every frame the object pushes mirrors into it (`0x081AD02-0x081AD1E` →
+  `bl 0x08022CB8`): field0 = obj+0, field1 = cursor code, field2 = slot (obj+0xF), field3 = 1 while
+  the cursor is inside the main grid (computed at `0x081AD22`), field4 = mode (obj+0xC).
+- Script ops (handler table `0x08022074`, handler = table[op_byte - 0x11], pass-68's indexing model
+  confirmed, its per-op reading was not):
+  - `40000000 <ptr>` — set the panel art slot (`0x02005234`) to `<ptr>`.
+  - `F7cc<nn>` — switch: count = low u16, selector = field[byte2]; PC = table[field] when
+    field < count (field < 0 ends the stream). `F7040003` switches on field[4] = **mode**;
+    `F7030002` on field[3] = cursor region (grid cursor art `0x082CEA18` vs button cursor
+    `0x082CEA2C`).
+  - `F8ii<sub>` — **wait** on field[low u16] vs the following word, five compare forms in byte2
+    (`0` fail-if-equal, `1` pass-if-equal, then >, <, bit-test). Body0's `F8010004 00000000` is
+    "wait until mode == 0", not a mode store — nothing in the script ever writes the mode.
+  - `FC..` — conditional jump: compare field[byte0] against the following word (same five forms,
+    sub-op in byte2), pass → PC = the word at PC+8. It is not a key-arm/wait.
+- Boot stream `0x082CEAB0` = `[40000000 082CE970, F0000000]`, then `F7040003` at `0x082CEABC`
+  with bodies `0x082CEACC` (mode 0, art `0x082CE980`), `0x082CEAE4` (mode 1, `0x082CE990`),
+  `0x082CEAFC` (mode 2, `0x082CE9A0`); each body = art operand, the mode wait, `F5000000` back to
+  the switch. Art records are single-pair: kana grid `083403C4/083E3324`, katakana
+  `08340884/083E6274`, A-Z `08340D44/083E9044`, all on ramp `0x08325940`.
 
-## Script records (`0x082CEA60` = scene config, r7 at init)
+## The patch (data-only, 5 changed bytes)
 
-- `0x082CEAB0`: boot stream `[40000000 082CE970, F0000000, F7040003 | AC0,AC4,AC8]`;
-  `F7040003` branches to the three mode bodies:
-  - body0 `0x082CEACC` `[40000000 082CE980, F8010004 00000000, F5000000 -> 082CEABC]`
-  - body1 `0x082CEAE4` `[40000000 082CE990, F8010004 00000001, F5000000 -> 082CEABC]`
-  - body2 `0x082CEAFC` `[40000000 082CE9A0, F8010004 00000002, F5000000 -> 082CEABC]`
-  `40000000` = set art-object slot `0x02005234` to the operand; `F8010004 v` = store the
-  mode pair from `v`; `F5000000` = continue the stream at the operand.
-- Panel art records (all single-pair): `0x082CE970` (room plate `0x0833FF04/0x083DA054`),
-  `0x082CE980` (kana grid `0x083403C4/0x083E3324`), `0x082CE990` (katakana grid
-  `0x08340884/0x083E6274`), `0x082CE9A0` (A-Z grid `0x08340D44/0x083E9044`), all sharing
-  the HG-03 ramp `0x08325940` (`0x325940`: `00034748 001000D0 ...`, 16 colours).
-- Keypad button handlers: `F7030002` at `0x082CEB1C`/`0x082CEB20` branch per pressed key
-  (`0x082CEB58`/`0x082CEB2C` bodies; `FC010003 n` arms/wait for key n).
+`work/qa/p69/p36.tsv` → `python3 tools/applypoke.py "rom/Hikaru no Go (Japan).gba" work/qa/p69/p36.tsv work/qa/p69/p2.gba`
 
-## What works (proven on scratch ROMs, `work/qa/p68/pNN.gba`)
+| rom off | old | new | effect |
+| --- | --- | --- | --- |
+| `0x145190` | `c4820608` | `1c810608` | keypad row table slot 0 (mode 0) → alnum row `0x0806811C` |
+| `0x145194` | `f0810608` | `1c810608` | slot 1 (mode 1) → alnum row (slot 2 already was) |
+| `0x2CEAD0` | `80e92c08` | `a0e92c08` | body0 art operand → A-Z grid record `0x082CE9A0` |
+| `0x2CEAE8` | `90e92c08` | `a0e92c08` | body1 art operand → A-Z grid record |
 
-- Boot shows the A-Z grid art: point `0x2CE980/984` at `0x08340D44/0x083E9044` (p5, p24).
-  Art-only edits of `0x2CE990/994` (kana1 -> alnum) are also safe on their own.
-- The A-Z key press path (JP): mode pair -> (1,2), art slot -> `0x082CE9A0`, typing inserts
-  latin (seen on the ta/pa screenshots); the kana typing inserts SJIS kana.
-- `p21` edit (`0x2CEB24/28` -> body2): kana button presses no longer flip the panel -
-  RAM stayed kana `(1,0)` on the press route (handler rewired, no crash).
+Boot then runs body0: mode is 0 (obj+0.C is zeroed at `0x01A8F4`), the wait passes, the art is the
+A-Z grid and every cell reads the alnum row — typing is latin. All three modes now type latin and
+all three draw the A-Z grid, so the kana grids and kana characters are unreachable: after the patch
+`0x080682C4`, `0x080681F0`, `0x082CE980`, `0x082CE990` have **zero** references in the ROM (counted
+by literal scan). No free space, no code hook, no `bl`.
 
-## What fails (do not retry blind)
+## Proof (cold runs, `tools/mgba_run.py --shot`/`--ramdump`)
 
-- `F8010004`'s value word in body0 (`0x2CEAD8`): any nonzero value freezes the interpreter -
-  the per-frame script walk hangs at `0x0744C` fill loops and `run_frame()` never returns
-  (black screen, single-step shows `0x29818-0x29824` spinning with the fill loop). p8/p11/p19
-  all died this way; p11 proved it is not an art/mode mismatch (consistent alnum art +
-  store 2 still dies).
-- Poking the mode pair (`0x0200D1D6/D1D8`) at any time - before or after the init memset,
-  with or without keeping it pinned - does NOT change typing: the composer glyph table is
-  set by the key-press path (the `FC010003`-armed handler), not read live from the mode
-  fields. Poking D1D8=2 during typing on the JP base still inserted kana (pokeB run).
-- Swapping the `F704` table slots (`0x2CEAC0/AC4/AC8`) boots the body but leaves the mode
-  pair kana (scratch2): typing stayed kana; pressing ANY mode button on the swapped table
-  hard-crashes to black (frame counter advances, scene never renders).
-- Cave hook (free space `0x087FC790`, `bl` at the init `0x21FA6` -> memset + `strh #2` at
-  `0x0200D1D8`): boot hung even gated on `r7 == 0x082CEA60`; an ungated store into the
-  scene block during an earlier scene's init corrupts that scene.
+- Boot art: `work/qa/p69/p2/p2_gba_f004600.png` — A-Z grid, empty name box.
+- Boot typing: `work/qa/p69/p2/p2_gba_f005300.png` shows `AA` in the composer;
+  `0x0200B154` holds `82 60 82 60 82 60 81 40` (`p2_name5300.bin`) where JP holds
+  `82 a0 82 a0 82 a0 81 40` = あああ (`p1_name5300.bin`, shot `p1/p1_gba_f005300.png`).
+- Kana button, real press: route `work/qa/p69/r_kana2.txt` with
+  `--poke 6000:0x0200B150:0x00050900` (cursor parked on row5 col9 = code `0x54`), then an A press —
+  the object sets mode 1 itself at `0x081AC04`. JP (`p1kana2/`): kana grid art, name bytes
+  `83 7a 82 a0` (カ + あ). Patched (`p2kana2/`): A-Z grid art, name bytes `82 82 82 60` (b, A);
+  shots f6900 and f7480 of both runs, whole-WRAM dumps `*kana2_w.bin`.
+- The latin name is accepted downstream: pressing 決定 on the patched ROM completes the scene into
+  the shop dialog (`p2btn/p2_gba_f008465.png`).
 
-## Consequence for ruling 36
+## What remains for ruling 36
 
-Ruling 36 (boot on the A-Z grid, kana unreachable) needs the composer-default patch: the
-glyph table the `FC010003` key handler installs is the real target, and its selection is
-still unidentified (no SJIS kana/latin keypad table found in ROM; the art atlases are not
-the source - kana inserts against alnum art). Next pass: trace the `FC` handler
-(`FC010003 n` op code, handler in the `0x22xxx` interpreter table `0x08022074`-indexed by
-`[handler+3] byte - 0x11`) from a key-press frame and log which pointer it writes.
-Until then the keypad keeps JP behaviour: kana boots, the (already English-labelled,
-`patches/gfx_namebuttons.tsv`) A-Z button switches to latin typing.
+Only the art half of "the 平仮名/片仮名 buttons are not drawn" (`docs/decisions.md` row 36): the
+buttons are still painted (phase-6 `patches/gfx_namebuttons.tsv`, `docs/re/graphics.md`
+§Name-entry mode buttons). The engine now treats both as no-ops, so hiding them needs no engine work.
+
+## Corrections to pass 68 (do not re-derive)
+
+- `F8010004 <v>` with v != 0 is not an interpreter hang: it is an unsatisfiable *wait* (mode is 0
+  at boot), so the scene stream never finishes setting up → black screen. p8/p11/p19 died that way.
+- Poking `0x0200D1D8`/`0x0200D1D6` can never work: they are mirrors, rewritten from `0x0200B150`
+  every frame. The composer glyph source is the `0x08145190` row table, selected by the *object*
+  byte `0x0200B150`, not by any scene-block field.
+- `0x0200D1D6` is not a panel id; it is "cursor inside the grid". `0x0200D1D4` is the name slot.
+  There is no "mode pair".
+- The `F704` slot swap crashing (scratch2) came from the same misreading: the switch indexes its
+  table by the field value, so reordering the bodies does not change selection.
+- The "no SJIS keypad table in ROM" result was a byte-order miss: the keypad rows are big-endian
+  SJIS pairs, in `0x0806811C-0x0806839C`.
+- "The keypad is the sole consumer" holds for the ROW ADDRESSES but not for the ROW TABLE: the
+  player-name display resolves its glyphs through the same `0x08145190` table, so with slots 0/1
+  pointed at the alnum row an old save with a kana name renders the grid-aligned latin letters of
+  those code positions (`ああ` @`0x0200B154` -> `ＡＡ`, proven on `crt_record.txt` f9500,
+  `work/qa/p70/`): the record screens' and link plate's battery diffs (+246 px) are that, not
+  chrome fallout. Accept it (ruling 36 rips kana out; RENAME fixes a save) or split the tables in
+  engine code - do not re-open it as a gfx bug.
 
 ## Probes
 
-`tools/nameentry_probe.py` keeps the two reusable probes (scene-block store tracer and
-interpreter-chain logger). One-shot scripts live in `work/qa/p68/` for the session only;
-the conclusions above are the record.
+`tools/shared/tools/ramwp.py` did everything: `--range 0x0200B150:4:4 --type change` traces the
+keypad object, `--dump FRAME:ADDR:LEN` reads it at any frame, `--poke FRAME:ADDR:VAL` parks the
+cursor. `tools/nameentry_probe.py` (scene-block store tracer, interpreter chain logger) was not
+needed once the object was named; `tools/disasm.py --xref` found the single table reference.
+Note `mgba_run.py --dump` has no frame selector (it dumps at the end of the run) — use `--ramdump
+FRAME:REGION` or `ramwp.py --dump`.

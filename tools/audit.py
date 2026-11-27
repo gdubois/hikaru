@@ -30,7 +30,7 @@ import text2  # noqa: E402
 BASE = os.path.join(ROOT, "..", "rom", "Hikaru no Go (Japan).gba")
 BUILT = os.path.join(ROOT, "..", "build", "Hikaru no Go (English).gba")
 TEXT_PATCH = os.path.join(ROOT, "..", "patches", "hikago_v0.3_text.bps")
-TEXT_TSVS = ("text/untranslated.tsv", "text/script.tsv")
+TEXT_TSVS = ("text/untranslated.tsv", "text/script.tsv", "text/compliance.tsv")
 
 
 def ranges_of(a, b):
@@ -56,7 +56,7 @@ def text_rows():
                 continue
             rows.append((tsv, int(off_s, 16), int(max_s), en,
                          [int(x, 16) for x in ptrs_s.split()],
-                         len(en.encode("shift_jis")) + 1 <= int(max_s)))
+                         len(en.encode("cp932")) + 1 <= int(max_s)))
     return rows
 
 
@@ -131,7 +131,7 @@ def main(verbose=False):
     for tsv, off, max_len, en, ptrs, ip in rows:
         if ip:
             continue
-        data = en.encode("shift_jis") + b"\0"
+        data = en.encode("cp932") + b"\0"
         placed.append((tsv, off, en, cur, data, ptrs))
         cur += len(data)
     if cur > len(built):
@@ -148,14 +148,14 @@ def main(verbose=False):
             if not free_start <= tgt < len(built):
                 problems.append("pointer %06X -> %s outside the free area" % (p, hex(tgt)))
                 continue
-            got = built[tgt:built.index(b"\0", tgt)].decode("shift_jis", "replace")
+            got = built[tgt:built.index(b"\0", tgt)].decode("cp932", "replace")
             if got != en:
                 problems.append("pointer %06X -> 0x%X reads %r, expected %r" % (p, tgt, got, en))
     for tsv, off, max_len, en, _ptrs, ip in rows:
         if not ip:
             continue
         ink = built[off:off + max_len].split(b"\0")[0]
-        if ink.decode("shift_jis", "replace") != en:
+        if ink.decode("cp932", "replace") != en:
             problems.append("in-place record %s %06X reads %r, expected %r"
                             % (tsv, off, ink, en))
 

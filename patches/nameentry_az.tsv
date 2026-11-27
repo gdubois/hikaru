@@ -1,0 +1,7 @@
+# ruling-36 name-entry engine patch (pass 70): keypad char row table 0x08145190 (mode->SJIS row)
+# slots 0/1 -> the alnum row 0x0806811C, and the kana mode bodies' art operands -> the A-Z
+# grid record. Data-only: name entry boots A-Z, kana is unreachable. docs/re/name-entry.md.
+1331600	c4820608	1c810608
+1331604	f0810608	1c810608
+2943696	80e92c08	a0e92c08
+2943720	90e92c08	a0e92c08

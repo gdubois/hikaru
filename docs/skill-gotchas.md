@@ -74,3 +74,11 @@
   deliberately keeps its own poke, because its SEG list reaches SRAM/VRAM, which the seam does not:
   `docs/re/graphics.md`'s banner negative result was taken with `--poke-each 30000:0x0E000281:1:1`, an SRAM
   write (pass 65).
+- script-engine: **a RAM field the script reads can be a per-frame mirror of an engine object**, and an
+  op that looks like a setter can be a **wait** - the name-entry `F8010004 v` is "wait until mirrored field
+  == v" (pass 68 read it as a mode store and called the unsatisfiable wait an interpreter hang). Name the
+  writer with `ramwp.py --type change` and disassemble the handler before naming an op (pass 70).
+- emulator-qa: `mgba_run.py --dump REGION:start:len=out` has **no frame selector** (every dump fires at run
+  end) - use `--ramdump FRAME:REGION=out` or `ramwp.py --dump FRAME:ADDR:LEN`. And `ramwp --range A:L`
+  defaults to one watchpoint per 0x200: a word watchpoint at `A` can miss a byte store at `A+1`, so a
+  narrow "no hits" proves nothing (pass 70).

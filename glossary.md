@@ -24,7 +24,7 @@ Binding for every translator and reviewer. Agents propose additions in reports; 
 | 塔矢 | Touya | - | Touya Akira; his father 塔矢行洋 is the Meijin | "Toya" |
 | 名人 | Meijin | - | title used as a name for Touya Kogyo | |
 | 加賀 | Kaga | - | Kaga of the shogi club | |
-| 筒井 | Tsutsui | - | go-club president; 筒井公宏 = Tsutsui Kimihiro | "Tsitsui" - one speaker tag in docs/re/hikago/hikago.xml has that typo, the ROM never does |
+| 筒井 | Tsutsui | - | go-club president; 筒井公宏 = Tsutsui Kimihiro | "Tsitsui" - v0.3 really does ship that typo in one speaker tag (ROM 0x315e2d, fixed in `text/script.tsv` row 3078, pass 69) |
 | 三谷 | Mitani | - | 三谷祐輝 = Mitani Yuuki | |
 | 金子 | Kaneko | - | volleyball club | |
 | 岸本 | Kishimoto | - | Touya's secretary; also the opponent name on record screens | |

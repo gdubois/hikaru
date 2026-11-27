@@ -1,6 +1,6 @@
 # Status
 
-## Resume here (2026-11-27, after pass 68)
+## Resume here (2026-11-27, after pass 70)
 - **History rewritten and pushed 2026-11-25** (`filter-repo`, then `git push --force-with-lease`, user
   approved; entry: `docs/passes/purge-2026-11-25-upstream-files-and-screenshots-out-of-git.md`): every
   SHA changed. Any other clone of this repo needs `git fetch && git reset --hard origin/main` (or a fresh
@@ -15,10 +15,11 @@
   `docs/re/upstream.md`. Never `git add -f` them; a working tree can be restored from
   `work/purge-files/`. Every gate that reads one skips when it is absent, so a bare clone still runs
   the whole check.
-- Latest build `build/Hikaru no Go (English).gba` sha1 `68182f5f3cb93ddcdb5a16bf77f890ef751863c2`
-  (pass 67 staging; `tools/smoke.py` clean; last user-verified image was `8d66e215…`). Patch
-  `dist/hikago_en_gfx_68182f5f.bps` 219678 B, self-verified (base crc32 `5A6C7537` -> result crc32
-  `3195DB37`). Free ROM space `0x7fc78b` (unchanged since pass 56). Not published, per the standing rule.
+- Latest build `build/Hikaru no Go (English).gba` sha1 `6adfc44b338442264d1e41128f9947ffd2ff3c03`
+  (pass 70 staging; `tools/smoke.py` clean; last user-verified image was `8d66e215…`). The published-shaped
+  patch `dist/hikago_en_gfx_68182f5f.bps` (219678 B, self-verified, base crc32 `5A6C7537` -> result crc32
+  `3195DB37`) predates passes 69-70 - regenerate it with `bps.py make` before any release. Free ROM space
+  `0x7fc78b` (unchanged since pass 56; the compliance rows all fit in place). Not published, per the standing rule.
 - Gate: `python3 -X utf8 tools/check.py` (tests + lints, ~30 s), run by `tools/hooks/pre-commit` - a fresh
   clone needs `git config core.hooksPath tools/hooks` once or the gate is dead. The emulator tests skip
   themselves off the gitignored `rom/`; the patch-shaped gates always run.
@@ -27,22 +28,24 @@
   repo's `docs/re/seam.tsv` + `docs/re/tool-seam.md` (moved out of the package, re-measured byte-identically:
   104 tools / 17 generic / 87 game-bound, 32 tests / 13 asserting shipped addresses, 86 of 136 files juggling
   `sys.path`). Entry: `docs/passes/pass-65-2026-11-26-the-boot-seam-adopted-and-the-seam-inventory-comes-home.md`.
-- Text index (94 targets): 74 `painted`, 6 `shipped`, 5 `kept-jp`, 4 `nothing`, 2 `dead`, 3 `out-of-scope`,
+- Text index (94 targets): 75 `painted`, 6 `shipped`, 5 `kept-jp`, 4 `nothing`, 2 `dead`, 2 `out-of-scope`,
   **0 `open`**. Every record of the `0x2CF250` link-dialog table is lettered (pass 64 painted the last,
   `gfx.linkmsg.friend`); the two `dead` rows are tile runs the engine never draws (`match.deadtwins`,
-  `match.beghint3choice`), not dialogs.
-- Battery (`tools/qa_shots.py`, 19 screens, re-run on `68182f5f`): SAME `boot` `archive` `title` `modes`
-  `hub`; DIFF `name_entry` 2436, `name_warn` 2173, `options` 2457, `crt_record`/`record_games`/
-  `record_details` 5392, `match_setup` 10435, `multiplayer` 10090, `freeplay` 2027, `match_tabs` 4013,
-  `komi_values` 9543, `hcap_values` 9555, `beginner_page` 9682, `freeplay_panel` 710. Only the
-  match-setup family rows moved vs the `8d66e215` run (pass 67's ON/OFF relabelling). The header names
-  each image's sha1.
+  `match.beghint3choice`), not dialogs. Pass 70 moved `gfx.name.keypad` to `painted` (engine patch stage).
+- Battery (`tools/qa_shots.py`, 19 screens, re-run on `6adfc44b` after pass 70): SAME `boot` `archive`
+  `title` `modes` `hub`; DIFF `name_entry` 10516, `name_warn` 10010 (both move by design: A-Z grid at boot,
+  kana keys blank), `options` 2457, `crt_record`/`record_games`/`record_details` 5638 (+246: the save's kana
+  name `ああ` now renders grid-aligned latin `ＡＡ` and the shared button chrome follows, see ruling-36 note
+  below), `match_setup` 10435, `multiplayer` 10336 (link name-plate name, same cause), `freeplay` 2027,
+  `match_tabs` 4013, `komi_values` 9543, `hcap_values` 9555, `beginner_page` 9682, `freeplay_panel` 754
+  (name again). Every other row byte-equal to the `68182f5f` run. The header names each image's sha1.
 - Nothing is open, so the next slices are verification-shaped:
   1. **No link dialog has ever been seen through a real link session.** All 12 shipped records were forced by
      repointing the box-script entry operand at `0x2CF59C`. A two-instance cable session would confirm the
      records the game actually selects; it needs a link harness this repo does not have (GBA link lives in
      mGBA's Qt frontend, not the headless `libmgba` driven here - `docs/re/link-records-64.md`).
-  2. Release: `tools/shared/tools/bps.py` output is ready (`dist/hikago_en_gfx_68182f5f.bps`); publishing needs the user.
+  2. Release: `dist/hikago_en_gfx_68182f5f.bps` predates passes 69-70 - regenerate with `tools/shared/tools/bps.py
+     make` on the latest build first; publishing needs the user.
   3. **Game 2 (`AKEJ`, 16 MB) is its own repo at `../hikaru2`** (seeded 2026-11-25). Kinship:
      `docs/re/hikaru2.md` + `tools/romkin.py` - the dumps share **1 of ~2000 4 KiB blocks** (no offset,
      atlas run, route or stage transfers) while the *formats* do (`HG` containers, uncompressed SJIS,
@@ -78,13 +81,14 @@
 - Savestate hazard: a state's shot is the VRAM of the build it was saved on. `tools/ss_obj.py ROM STATE`
   matches the state's OAM tile bytes against the ROM you pass it, so its *run list* is ROM-grounded but
   its *shot* is frozen; confirm every paint with a cold route run.
-- Ruling 36 (name entry boots on the A-Z grid, kana unreachable) is OPEN for this game:
-  pass 68 mapped the mode machine (`docs/re/name-entry.md`) and proved no data-only boot
-  patch exists - the store word at `0x2CEAD8` must stay 0 (any other value hangs the script
-  interpreter), the mode pair `0x0200D1D6/D1D8` is not what picks the typed-glyph table, and
-  pokes of it never move the composer. The keypad ships JP-shaped (A-Z button switches,
-  already English-labelled). The remaining lever is the `FC010003` key-press handler's
-  glyph-table write - trace it with `tools/nameentry_probe.py` from a press frame.
+- Ruling 36 is SHIPPED (pass 70): `patches/nameentry_az.tsv` (data-only, 4 words) boots the name-entry
+  keypad on the A-Z grid with latin typing and makes kana unreachable both typing-side and art-side;
+  the 平仮名/片仮名 faces are blanked in `patches/gfx_namebuttons.tsv`. The pass-68 model was corrected
+  (`0x2CEAD8` never hangs - `F8010004` is a wait, the mode fields are per-frame mirrors): see
+  `docs/re/name-entry.md` and `docs/passes/pass-70-...`. Side effect to know: the player-name display
+  shares the keypad row table, so an OLD save whose name was entered in kana renders the grid-aligned
+  latin letters of those code positions (`ああ` -> `ＡＡ`); new names are latin-only and render correctly,
+  and RENAME fixes an old save. No fix planned (engine work to split the tables; the ruling rips kana out).
 
 ## Done
 - Step 0 (repo setup): template, tools (skill.py, tbl/bps/romdiff), pre-commit hook (`core.hooksPath tools/hooks`), `rom.sha1` pinned (4 dumps), build.py + tests/test_text_patch.py identity test (base JP + `patches/hikago_v0.3_text.bps` == English v0.3 sha1), mesen (MesenQA AppImage + vendored dotnet 10.0.15), gba_bios, smoke boots the original ROM (KONAMI splash, frame 540).
@@ -185,6 +189,13 @@
   `tools/gfx_unstage.py` output as usual. Restoring JP's two runs pinned the site to bbox
   (90,8)-(151,24). Title crop JP vs EN: min 41 / 356 dark px against 41 / 292. Notes:
   `docs/re/graphics.md` §Archive title: the rows were planar; probe art in `work/gfx/p35/`.
+- Pass 69 (bulk compliance pass closed, 2026-11-27): shipped v0.3 copy to Western name order. 9 JP-order
+  strings in the v0.3 corpus; 5 were already overridden (two of those rows re-shipped JP order - rows 160/3335
+  fixed), 4 new in-place fixes through the third text stage `text/compliance.tsv` (`0x2706c0`, `0x2738f0`,
+  `0x275020`, `0x275f86`). The `Tsitsui` speaker tag ships in the ROM at `0x315e2d` (glossary said xml-only -
+  wrong; corrected). Case audit: 0 ALL-CAPS v0.3 sentences, class consistency holds. `tools/text2.py` +
+  `tools/audit.py` moved to cp932 (the `0x8740/41` control pairs break strict shift_jis). Standing gate:
+  `tools/compliance.py` + `tests/test_compliance.py`, 0 violations.
 
 ## In progress
 - Scene lettering (tatami-room hanging scroll, club-room 将棋部 banner and blackboard,
@@ -219,16 +230,9 @@
   readable means a code patch (OBJ priority/position), out of text scope and a JP-visible change.
 
 ## Next
-- **Ruling 36 engine slice** (name entry boots on A-Z, kana unreachable): trace the
-  `FC010003` key-press handler's glyph-table write from a press frame
-  (`tools/nameentry_probe.py chain work/qa/p68/r_type_al2.txt ROM --to-frame 7150`), then
-  patch its default. Leads and dead ends: `docs/re/name-entry.md` (pass 68).
-- **Bulk compliance pass for the final copy rules** (decisions.md 32/33/34, `tools/shared/TRANSLATION-RULES.md`):
-  shipped v0.3 strings are in scope - Western name order in text stages and redrawn art
-  (`Shindou Hikaru` -> `Hikaru Shindou`), dialogue case audit (mixed case; ALL-CAPS lines stay
-  caps only where the source shouted/emphasised), class consistency per rendering surface
-  (drawn FULL CAPS, engine menu rows Title Case). Audit: grep shipped stages + `text/` against
-  the glossary's Western-order rows. Not dispatched yet.
+- Ruling 36 engine slice: DONE in pass 70 (shipped, see the ruling-36 note above and the pass-70 entry).
+- Bulk compliance pass (decisions.md 32/33/34): DONE in pass 69 - the 9 v0.3 JP-order strings are fixed,
+  `tools/compliance.py` keeps the gate (name order + Avoid spellings over the v0.3 corpus and our stages).
 - Archive title (`gfx.archive.records`) is fixed and shipped (pass 35) - if a future pass
   repaints it, regenerate chunky from `tools/gfx_unstage.py` output and probe the *settled*
   panel for the ink ramp, not a mid-frame palette dump.
@@ -370,3 +374,5 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-66-2026-11-27-the-final-14-rule-copy-set-binds-the-shipped-v0-3-strings.md
 - docs/passes/pass-67-2026-11-27-the-on-off-value-canvases-letter-at-their-siblings-size.md
 - docs/passes/pass-68-2026-11-27-name-entry-the-mode-machine-is-mapped-no-data-only-boot-on-a-z-exists.md
+- docs/passes/pass-69-2026-11-27-bulk-compliance-western-name-order-for-shipped-v0-3-strings.md
+- docs/passes/pass-70-2026-11-27-ruling-36-shipped-the-name-entry-keypad-boots-on-a-z-data-only.md

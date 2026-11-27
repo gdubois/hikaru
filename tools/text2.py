@@ -6,12 +6,13 @@
 
 extract: reads a jp_left.py --gba-ptrs listing (rows `OFF  NB  TEXT  <- PTRS`),
 keeps only rows with pointers, decodes each full record (up to the next NUL)
-as Shift-JIS, measures max_len = bytes until the next non-zero byte (records
+as cp932 (plain shift_jis raises on the 0x8740/41 control pairs v0.3 uses),
+measures max_len = bytes until the next non-zero byte (records
 abut inside their block), writes TSV:
   offset<TAB>max_len<TAB>jp<TAB>en<TAB>ptrs   (ptrs = space-separated hex
   locations of the 4-byte GBA pointers; en empty = leave row alone)
 
-insert: writes `en` as Shift-JIS + NUL at each offset, NUL-pads to max_len.
+insert: writes `en` as cp932 + NUL at each offset, NUL-pads to max_len.
 If en doesn't fit in place, it goes to the free area at the end of the ROM (chained past
 whatever the previous insert stage put there) and every
 pointer in the row is repointed (values verified to reference the old string).
@@ -53,7 +54,7 @@ def extract(built, ptrs_file, tsv):
         while end < len(rom) and rom[end] != 0:
             end += 1
         try:
-            jp = rom[off:end].decode("shift_jis")
+            jp = rom[off:end].decode("cp932")
         except UnicodeDecodeError:
             continue  # garbage/false-positive run
         if len(jp) < 2:
@@ -71,6 +72,8 @@ def extract(built, ptrs_file, tsv):
 def read_tsv(tsv):
     rows = []
     for line in open(tsv, encoding="utf-8"):
+        if line.startswith("#"):
+            continue
         if not line.strip():
             continue
         parts = line.rstrip("\n").split("\t")
@@ -86,7 +89,7 @@ def insert(built, tsv, out):
         off, max_len = int(off_s, 16), int(max_s)
         if not en.strip():
             continue
-        data = en.encode("shift_jis")
+        data = en.encode("cp932")
         if len(data) + 1 <= max_len:
             rom[off:off + max_len] = data + b"\0" * (max_len - len(data))
             continue

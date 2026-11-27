@@ -19,12 +19,12 @@ from gfx_font import FONT6
 
 TILE = re.compile(r"^(0x[0-9A-Fa-f]+) \+0x20\s+\d+ px\s+bbox \((\d+), ?(\d+), ?(\d+), ?(\d+)\)")
 BG, INK = 0, 0xE
-# Button faces from the sweep map: (x, y, w, h, lines). HIRA/KANA rather than HIRA/GANA:
-# the second line should read as a word, not as the tail of one - the JP is a single
-# 4-kana word, and the face has room for two 6 px text rows (y144-149, y150-155).
-FACES = [(112, 144, 32, 12, ("HIRA", "KANA")),
-         (144, 144, 32, 12, ("KATA", "KANA")),
-         (176, 144, 32, 12, ("A-Z", "0-9")),
+# Button faces from the sweep map: (x, y, w, h, lines). The kana buttons are blanked:
+# ruling 36 (decisions.md #36) rips kana entry out - the engine patch
+# (patches/nameentry_az.tsv, pass 70) makes them no-ops and boots the A-Z grid, and
+# the ruling says the buttons are not drawn. HIRA/KANA kept the second line reading as
+# a word when kana existed; the kana faces are simply absent now.
+FACES = [(176, 144, 32, 12, ("A-Z", "0-9")),
          (208, 144, 32, 12, ("OK",))]
 
 

@@ -18,6 +18,7 @@ subprocess.run([sys.executable, "tools/shared/tools/bps.py", "apply", BASE, TEXT
 
 subprocess.run([sys.executable, "tools/text2.py", "insert", OUT, "text/untranslated.tsv", OUT], check=True)
 subprocess.run([sys.executable, "tools/text2.py", "insert", OUT, "text/script.tsv", OUT], check=True)
+subprocess.run([sys.executable, "tools/text2.py", "insert", OUT, "text/compliance.tsv", OUT], check=True)
 
 # Drawn-label stages: tile-byte swaps in the post-text ROM.
 # Regenerate with tools/gfx_labels.py and tools/gfx_labelpaint.py (docs/re/graphics.md);
@@ -34,7 +35,7 @@ GFX_STAGES = ("patches/gfx_labels.tsv", "patches/gfx_namebuttons.tsv",
               "patches/gfx_linksetup.tsv", "patches/gfx_linkstartable.tsv",
               "patches/gfx_linksaved1.tsv", "patches/gfx_linksaved2.tsv",
               "patches/gfx_linksaved3.tsv", "patches/gfx_linkconn.tsv",
-              "patches/gfx_linkfriend.tsv")
+              "patches/gfx_linkfriend.tsv", "patches/nameentry_az.tsv")
 
 rom = bytearray(open(OUT, "rb").read())
 text_only = bytes(rom)   # pre-gfx image, for the write-range gate
