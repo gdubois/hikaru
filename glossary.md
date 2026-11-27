@@ -3,12 +3,12 @@
 Binding for every translator and reviewer. Agents propose additions in reports; only the controller edits this file.
 
 ## Rulings (asked of the user once; options and reasons in docs/decisions.md)
-- Honorifics: **kept** (-san, -sensei, -kun). Name order: **Japanese** (family first), per v0.3.
+- Honorifics: **kept** (-san, -sensei, -kun). Name order: **Western** (given first) for all new copy, per `tools/shared/TRANSLATION-RULES.md` 2 (decisions.md #32); v0.3's shipped strings stay Japanese order until a bulk pass touches them.
 - Romanisation source: **the v0.3 text patch** (decisions.md #2).
 - Credits: **stay Japanese** where they are decorative kanji (decisions.md #8).
 - Register / flavour: follow v0.3 wording; it is the source of every term below that v0.3 already translated.
-- Abbreviations: full names and terms everywhere; redraw the art wider instead of shortening (the one exception is noted in the table).
-
+- Abbreviations: the length ladder of `tools/shared/TRANSLATION-RULES.md` 1 - full name, then first name only, then first-name letters + final period (decisions.md #32 supersedes ruling 9's blanket ban for new copy; shipped per-string font rulings 12/15/17/20 stand).
+- Full copy rules: `tools/shared/TRANSLATION-RULES.md` (binding; this file is the game's dictionary, rules 3).
 ## Style rules
 - Punctuation map: 「」 -> "...", 『』 -> '...', ・・・ -> ..., ！？ -> !?, <more>.
 - <voice notes per character, or point to docs/style-reference.md>
