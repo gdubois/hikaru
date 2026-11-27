@@ -175,7 +175,7 @@
 0x272d5f	16	アキラ「そうですか・・・	Akira "I see...	0x2731c8
 0x272dbd	25	まだ初心者みたいだけど。	Still beginner, though.	0x273248
 0x272dd6	21	アキラ「キミが進藤と？	Akira "With Shindou?	0x2732a4
-0x272ded	65	ボクは塔矢アキラ。↓進藤とは同じ棋士の高みを目指すライバル同士。	I'm Touya Akira. Rival to↓Shindou, we both seek↓mastery of go.	0x2732c8
+0x272ded	65	ボクは塔矢アキラ。↓進藤とは同じ棋士の高みを目指すライバル同士。	I'm Akira Touya. Rival to↓Shindou, we both seek↓mastery of go.	0x2732c8
 0x272e2e	50	その進藤がキミのような初心者を相手にするなんて・・・	And to think he plays with↓beginners like you...	0x2732ec
 0x272ea2	67	アキラ「碁を甘く見てはいけない。碁の道は果てしなく、そしてけわしい。	Akira "Go is no child play.↓The road ahead is endless↓and steep.	0x2733cc
 0x272ee7	47	もしキミがその道を極めんとするならば、また会うこともあるでしょう。	If you also seek mastery, we↓will meet again.	0x2733f0
@@ -218,7 +218,7 @@
 0x27587c	33	ヒカル「オレからもお願いするよ。頼む！	Hikaru "I ask the same.↓Please!	0x275d00
 0x275e72	37	あかり「これで出場者はそろったのね。	Akari "Now we have enough↓players.	0x27634c
 0x275e97	35	筒井「後は試合のオーダーなんだけど・・・	Tsutsui "Next, about the↓order...	0x2763b4
-0x275ec0	46	進藤くんが塔矢アキラとはやりたくないらしいんだ。	Shindou, you don't want to↓take Touya Akira?	0x2763d8
+0x275ec0	46	進藤くんが塔矢アキラとはやりたくないらしいんだ。	Shindou, you don't want to↓take Akira Touya?	0x2763d8
 0x275ef1	21	ヒカル「オレ、まだあいつとは打ちたくないんだ。	Hikaru "No, not yet.	0x276450
 0x275f20	40	オレがもっともっと実力をつけて、あいつと同じ場所に立てるようになるまで	When I get stronger, as↓strong as him,	0x276474
 0x275f67	31	あいつのこと待たせてやるんだ。	that's when I'll take on↓him.	0x276498
@@ -1810,13 +1810,13 @@
 0x2ccf75	10	平八さんね？	Heihachi?	0x2cd3f0
 0x2ccf82	8	金子さんね？	Kaneko?	0x2cd400
 0x2ccf8f	7	塔矢名人ね？	Touya?	0x2cd410
-0x2cd078	11	進藤ヒカル	Shindou H	0x2cd69c
-0x2cd083	11	藤崎あかり	Fujisaki A	0x2cd6c4
-0x2cd097	9	三谷祐輝	Mitani Y	0x2cd714
-0x2cd0a0	7	加賀鉄男	Kaga T	0x2cd73c
-0x2cd0a9	8	塔矢アキラ	Touya A	0x2cd764
-0x2cd0c4	9	金子正子	Kaneko M	0x2cd7dc
-0x2cd0cd	9	塔矢行洋	Touya K	0x2cd804
+0x2cd078	11	進藤ヒカル	Hikaru	0x2cd69c
+0x2cd083	11	藤崎あかり	Akari	0x2cd6c4
+0x2cd097	9	三谷祐輝	Yuuki	0x2cd714
+0x2cd0a0	7	加賀鉄男	Tetsuo	0x2cd73c
+0x2cd0a9	8	塔矢アキラ	Akira	0x2cd764
+0x2cd0c4	9	金子正子	Masako	0x2cd7dc
+0x2cd0cd	9	塔矢行洋	Koyo	0x2cd804
 0x2cd0d6	3	勝	W	0x2cd838
 0x2cd0d9	3	敗	L	0x2cd890
 0x2cd0dc	3	分	D	0x2cd8e8
@@ -3372,9 +3372,9 @@
 0x7fb079	54	加賀「終わりだな？冬のプールが待ってるぜ。	Kaga "It's over. I'll be↓waiting at the winter pool.	0x27c288
 0x7fb0af	56	金子「十三路盤、コミは５目半。もちろん、私が黒番よ。	Kaneko "13x13, komi 5.5↓moku. Of course I play↓black.	0x27f254
 0x7fb122	37	今度の大会はうちも油断できないな。	Gotta work hard for the next↓match.	0x27fe44
-0x7fb147	10	筒井公宏	Tsutsui K	0x2cd6ec
-0x7fb151	12	岸本薫	Kishimoto K	0x2cd78c
-0x7fb15d	10	進藤平八	Shindou H	0x2cd7b4
+0x7fb147	10	筒井公宏	Kimihiro	0x2cd6ec
+0x7fb151	12	岸本薫	Kaoru	0x2cd78c
+0x7fb15d	10	進藤平八	Heihachi	0x2cd7b4
 0x7fb167	21	相手の選択中です	Opponent is choosing	0x1451f8
 0x7fb17c	24	岸本「オレがにぎるよ。	Kishimoto "I'll nigiri.	0x2cc978
 0x7fb194	24	名人「私がにぎろう。	Meijin "I shall nigiri.	0x2cc9a8
@@ -3421,7 +3421,7 @@
 0x7fb717	45	平八「これだから子供というやつは侮れん！	Heihachi "That's why you↓can't ignore kids!	0x31d28c
 0x7fb744	60	平八「子供と打つのも良いものだ。またやろう。	Heihachi "Playing with kids↓is not bad. Let's play↓again.	0x31d3fc
 0x7fb780	63	平八「そう落ち込むな。↓うまくなったら、またおいで。	Heihachi "Don't feel so bad.↓Come again when you get↓better.	0x31d590
-0x7fb7bf	77	平八「ワシが第三回町内囲碁大会優勝、進藤平八じゃ！	Heihachi "I'm the winner of↓3rd Neighborhood Tournament,↓Shindou Heihachi!	0x31d6a4
+0x7fb7bf	77	平八「ワシが第三回町内囲碁大会優勝、進藤平八じゃ！	Heihachi "I'm the winner of↓3rd Neighborhood Tournament,↓Heihachi Shindou!	0x31d6a4
 0x7fb80c	47	平八「何事も最初が肝心じゃな。	Heihachi "The first step is↓always important.	0x31d784
 0x7fb83b	36	平八「ワシャ一歩も引かんぞ！	Heihachi "I won't slack off↓a bit!	0x31d794
 0x7fb85f	15	平八「むー。	Heihachi "Hmm.	0x31d7c4

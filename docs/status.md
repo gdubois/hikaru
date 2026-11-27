@@ -1,6 +1,6 @@
 # Status
 
-## Resume here (2026-11-25, after the git history purge)
+## Resume here (2026-11-27, after pass 68)
 - **History rewritten and pushed 2026-11-25** (`filter-repo`, then `git push --force-with-lease`, user
   approved; entry: `docs/passes/purge-2026-11-25-upstream-files-and-screenshots-out-of-git.md`): every
   SHA changed. Any other clone of this repo needs `git fetch && git reset --hard origin/main` (or a fresh
@@ -78,6 +78,13 @@
 - Savestate hazard: a state's shot is the VRAM of the build it was saved on. `tools/ss_obj.py ROM STATE`
   matches the state's OAM tile bytes against the ROM you pass it, so its *run list* is ROM-grounded but
   its *shot* is frozen; confirm every paint with a cold route run.
+- Ruling 36 (name entry boots on the A-Z grid, kana unreachable) is OPEN for this game:
+  pass 68 mapped the mode machine (`docs/re/name-entry.md`) and proved no data-only boot
+  patch exists - the store word at `0x2CEAD8` must stay 0 (any other value hangs the script
+  interpreter), the mode pair `0x0200D1D6/D1D8` is not what picks the typed-glyph table, and
+  pokes of it never move the composer. The keypad ships JP-shaped (A-Z button switches,
+  already English-labelled). The remaining lever is the `FC010003` key-press handler's
+  glyph-table write - trace it with `tools/nameentry_probe.py` from a press frame.
 
 ## Done
 - Step 0 (repo setup): template, tools (skill.py, tbl/bps/romdiff), pre-commit hook (`core.hooksPath tools/hooks`), `rom.sha1` pinned (4 dumps), build.py + tests/test_text_patch.py identity test (base JP + `patches/hikago_v0.3_text.bps` == English v0.3 sha1), mesen (MesenQA AppImage + vendored dotnet 10.0.15), gba_bios, smoke boots the original ROM (KONAMI splash, frame 540).
@@ -212,6 +219,10 @@
   readable means a code patch (OBJ priority/position), out of text scope and a JP-visible change.
 
 ## Next
+- **Ruling 36 engine slice** (name entry boots on A-Z, kana unreachable): trace the
+  `FC010003` key-press handler's glyph-table write from a press frame
+  (`tools/nameentry_probe.py chain work/qa/p68/r_type_al2.txt ROM --to-frame 7150`), then
+  patch its default. Leads and dead ends: `docs/re/name-entry.md` (pass 68).
 - **Bulk compliance pass for the final copy rules** (decisions.md 32/33/34, `tools/shared/TRANSLATION-RULES.md`):
   shipped v0.3 strings are in scope - Western name order in text stages and redrawn art
   (`Shindou Hikaru` -> `Hikaru Shindou`), dialogue case audit (mixed case; ALL-CAPS lines stay
@@ -358,3 +369,4 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-65-2026-11-26-the-boot-seam-adopted-and-the-seam-inventory-comes-home.md
 - docs/passes/pass-66-2026-11-27-the-final-14-rule-copy-set-binds-the-shipped-v0-3-strings.md
 - docs/passes/pass-67-2026-11-27-the-on-off-value-canvases-letter-at-their-siblings-size.md
+- docs/passes/pass-68-2026-11-27-name-entry-the-mode-machine-is-mapped-no-data-only-boot-on-a-z-exists.md
