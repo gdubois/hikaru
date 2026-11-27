@@ -78,9 +78,16 @@ by literal scan). No free space, no code hook, no `bl`.
 
 ## What remains for ruling 36
 
-Only the art half of "the 平仮名/片仮名 buttons are not drawn" (`docs/decisions.md` row 36): the
-buttons are still painted (phase-6 `patches/gfx_namebuttons.tsv`, `docs/re/graphics.md`
-§Name-entry mode buttons). The engine now treats both as no-ops, so hiding them needs no engine work.
+The art half landed in pass 71: `patches/gfx_platedrop.tsv` blanks the three
+dead-cell label/plate tiles and the divider chrome on the LIVE A-Z row art (raw
+tiles 0x3E9040-0x3E9500 + 0x3E2BF4-0x3E2E54, mapped by the f4600 zeroing sweep,
+`work/qa/p71/azart_sweep.txt`). The panel outlines survive every sweep tried
+(0x2CE900-0x2D1000, 0x3E0000-0x3EA000, 0x354000-0x354600, 0x68000-0x69400) -
+engine-drawn furniture. The confirm cell's 決定 glyph is kept: its tiles are
+double-drawn (glyph at y144-151 AND y148-155), so tile lettering ghosts
+(`work/qa/p71/ok_cell.png`); an English label there is an engine-side art swap.
+Repointing the body art operand 0x083E9044→0x083E3324 (pass-70-lettered setA)
+draws at the wrong anchor (cand6/7) - the body record carries the position.
 
 ## Corrections to pass 68 (do not re-derive)
 

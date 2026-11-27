@@ -21,11 +21,12 @@ subprocess.run([sys.executable, "tools/text2.py", "insert", OUT, "text/script.ts
 subprocess.run([sys.executable, "tools/text2.py", "insert", OUT, "text/compliance.tsv", OUT], check=True)
 
 # Drawn-label stages: tile-byte swaps in the post-text ROM.
-# Regenerate with tools/gfx_labels.py and tools/gfx_labelpaint.py (docs/re/graphics.md);
+# Regenerate with tools/gfx_labels.py, tools/gfx_labelpaint.py and tools/gfx_platedrop.py
+# (docs/re/graphics.md);
 # offsets are post-patch, so the drift assert below catches base-ROM changes.
 # The one stage list: tools/audit.py reads this tuple out of this file, so a new pass
 # adds one line here and nowhere else.
-GFX_STAGES = ("patches/gfx_labels.tsv", "patches/gfx_namebuttons.tsv",
+GFX_STAGES = ("patches/gfx_labels.tsv", "patches/gfx_platedrop.tsv",
               "patches/gfx_tabs.tsv", "patches/gfx_barwords.tsv",
               "patches/gfx_bubbles.tsv", "patches/gfx_marquee.tsv",
               "patches/gfx_matchlabels.tsv", "patches/gfx_plate.tsv",

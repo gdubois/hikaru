@@ -55,7 +55,7 @@ no LZ77 (see docs/re/compose.md (a)). Still open: Sai's in-match bubbles (「1�
 Title screen needs NO work (start/option already English; logo kept JP per decisions.md #8).
 Brush-kanji name splashes and background signage/props: KEPT Japanese (decisions.md #8).
 Integration: done — the `build.py` gfx stage applies `patches/gfx_labels.tsv`,
-`patches/gfx_namebuttons.tsv`, `patches/gfx_tabs.tsv` and `patches/gfx_barwords.tsv`
+`patches/gfx_platedrop.tsv`, `patches/gfx_tabs.tsv` and `patches/gfx_barwords.tsv`
 (equal-length in-place swaps; asserts the old bytes still match) after the text2 stages.
 
 ## Corrected chain, 2026-11-21 (main session) — supersedes parts of the section above

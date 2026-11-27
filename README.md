@@ -1,52 +1,67 @@
-# <Game title> English translation
+# Hikaru no Go (GBA) English translation
 
-Unofficial English fan translation of **<Game title>** (<platform>, <publisher>, <year>): the source text and tools
-that build the patch.
+Unofficial English fan translation of **Hikaru no Go** (GBA, Konami, Japan-only): the source
+text and tools that build the patch.
 
-**Just want to play?** Download the patch from [Releases](../../releases) and follow its README. This repository holds
-no game data you can play; you need your own dump of the Japanese game.
+The original English patch (v0.3, by the RHN team - <http://www.ricbit.com/mundobizarro/hikaru.php>)
+covered the dialogue and menus. This project finishes the job: every piece of in-game text that
+is *drawn as graphics* is redrawn in English (menu chrome, tabs, panels, bubbles, marquee,
+match-setup pads, link screens), the text the v0.3 patch missed is inserted on top of it, and
+the name-entry keypad boots on the A-Z 0-9 grid instead of Japanese kana.
 
-**Found a bug?** [Report it](../../issues/new/choose): untranslated text, typos, overflow, crashes. Attaching a savestate
-helps most.
+**Just want to play?** See "Install" below. This repository holds no game data you can play;
+you need your own dump of the Japanese game.
+
+**Found a bug?** [Report it](../../issues/new/choose): untranslated text, typos, overflow,
+crashes. Attaching a savestate helps most.
+
+## Install
+
+1. Dump **Hikaru no Go (Japan).gba** (8 MiB, SHA-1 `a96299f55026b959ed806bff0fb4a440d33e65af`).
+2. Apply the upstream **v0.3 English patch** (get it from the page linked above).
+3. Apply **`hikago_en_gfx_addendum.bps`** from [Releases](../../releases) to the result.
+
+Any GBA patcher works (e.g. `fliip/beat`, LunarIPS). If you are rebuilding from this repo,
+step 3 is automatic - see below.
 
 ## Translation status
 
 | Part | Status |
 |---|---|
-| <Dialogue / story> | <Translated> |
-| <Menus, items, skills, system messages> | <Translated> |
-| <Title screen, logos, graphics with text> | <Translated / Left in Japanese> |
-| <Name entry> | <Translated / Japanese kana only> |
-| <Songs, voiced lines, credits roll> | <Left in Japanese> |
+| Dialogue, menus, system messages | Translated (v0.3 text + our second-set overlay) |
+| Text drawn as graphics (menus, tabs, panels, marquee, bubbles, pads) | Redrawn in English |
+| Title screen, logo, brush-kanji splashes, decorative signage | Left in Japanese (deliberate) |
+| Name entry | A-Z 0-9 keypad; kana mode disabled (no Latin font for kana anyway) |
+| The 決定 (confirm) key label on the name keypad | Left in Japanese |
 
-Known issues: <none known / see [Issues](../../issues)>.
-
-## What's here
-
-| Path | What it is |
-|---|---|
-| `script/` | Every text block: original Japanese and English. Translation fixes go here. |
-| `glossary.md` | Binding names, terms and style rules. |
-| `tools/` | Python build chain: extract, insert, lint, release. |
-| `tests/` | pytest suite (ROM-dependent tests skip when the ROM is absent). |
-| `docs/re/` | Reverse-engineering notes. |
-| `docs/decisions.md`, `docs/status.md` | Rulings with their reasons; current progress and open bugs. |
-| `docs/fonts.md` | Fonts used and their licences. |
-| `AGENTS.md` | Instructions for coding agents (`CLAUDE.md` points to it). |
-| `.codex/agents/`, `.opencode/agents/` | Subagent types (translator, reviewer, visual QA, playtester, graphics) for Codex and opencode; Claude Code gets them from the plugin. |
+Known issues: see [Issues](../../issues).
 
 ## Build your own patched ROM
 
 Needs Python 3.12+ and your own dump of the Japanese game.
 
 ```sh
-git clone https://github.com/minhnhattonthat/<repo>
-cd <repo>
-# copy your dump to: rom/<file>
-#   (<size> bytes, SHA-1 <sha1>; the build refuses any other dump, see rom.sha1)
-python -X utf8 tools/build.py                          # -> build/<game>_en.<ext>
-python -X utf8 tools/check.py                          # tests + text lint
+git clone --recurse-submodules https://github.com/gdubois/hikaru
+cd hikaru
+# copy your dump to: rom/Hikaru no Go (Japan).gba
+#   (8 MiB, SHA-1 a96299f55026b959ed806bff0fb4a440d33e65af; the build refuses any other dump)
+python3 -X utf8 build.py   # -> build/Hikaru no Go (English).gba  (applies v0.3 + all our stages)
+python3 -X utf8 tools/check.py   # tests + text lint
 ```
+
+## What's here
+
+| Path | What it is |
+|---|---|
+| `text/` | Every text slot: Japanese and English, one TSV per pointer table. Translation fixes go here. |
+| `patches/` | Byte-swap stages (the v0.3 text diff, graphics redraws, the name-entry keypad patch). |
+| `glossary.md` | Binding names, terms and style rules. |
+| `tools/` | Python build chain: extract, insert, paint, lint, emulator QA, release. |
+| `tests/` | pytest suite (ROM-dependent tests skip when the ROM is absent). |
+| `docs/re/` | Reverse-engineering notes. |
+| `docs/decisions.md`, `docs/status.md` | Rulings with their reasons; current progress and open bugs. |
+| `docs/fonts.md` | Fonts used and their licences. |
+| `AGENTS.md` | Instructions for coding agents (`CLAUDE.md` points to it). |
 
 ## Support
 
@@ -56,8 +71,9 @@ If you enjoy this translation, you can support my work on Ko-fi:
 
 ## Licence
 
-Tools and English translation: MIT. The original Japanese text in `script/` is <publisher>'s and is included only so
-the translation can be checked against it. <Game title> is (c) <publisher>; this project is not affiliated with them.
-Do not share patched ROMs.
+Tools and English translation: MIT. The original Japanese text is Konami's and is included
+only so the translation can be checked against it. Hikaru no Go is (c) Konami; this project is
+not affiliated with them. Do not share patched ROMs.
 
-The translation was made with extensive AI assistance (Claude by Anthropic). Corrections are very welcome.
+The translation was made with extensive AI assistance (Claude by Anthropic). Corrections are
+very welcome.

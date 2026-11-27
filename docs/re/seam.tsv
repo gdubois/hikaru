@@ -114,7 +114,7 @@ tests/test_gfx_link.py	test-generic
 tests/test_gfx_linkmsg.py	test-offset
 tests/test_gfx_marquee.py	test-generic
 tests/test_gfx_matchlabels.py	test-offset
-tests/test_gfx_namebuttons.py	test-generic
+tests/test_gfx_platedrop.py	test-generic
 tests/test_gfx_panel.py	test-generic
 tests/test_gfx_plate.py	test-generic
 tests/test_gfx_platemap.py	test-generic
