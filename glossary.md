@@ -3,12 +3,12 @@
 Binding for every translator and reviewer. Agents propose additions in reports; only the controller edits this file.
 
 ## Rulings (asked of the user once; options and reasons in docs/decisions.md)
-- Honorifics: **kept** (-san, -sensei, -kun). Name order: **Western** (given first) for all new copy, per `tools/shared/TRANSLATION-RULES.md` 2 (decisions.md #32); v0.3's shipped strings stay Japanese order until a bulk pass touches them.
+- Honorifics: **kept** (-san, -sensei, -kun). Name order: **Western** (given first) everywhere, per `tools/shared/TRANSLATION-RULES.md` 2; v0.3's shipped Japanese-order strings get a bulk reorder pass (decisions.md #33).
 - Romanisation source: **the v0.3 text patch** (decisions.md #2).
 - Credits: **stay Japanese** where they are decorative kanji (decisions.md #8).
 - Register / flavour: follow v0.3 wording; it is the source of every term below that v0.3 already translated.
-- Abbreviations: the length ladder of `tools/shared/TRANSLATION-RULES.md` 1 - full name, then first name only, then first-name letters + final period (decisions.md #32 supersedes ruling 9's blanket ban for new copy; shipped per-string font rulings 12/15/17/20 stand).
-- Full copy rules: `tools/shared/TRANSLATION-RULES.md` (binding; this file is the game's dictionary, rules 3).
+- Abbreviations: the fitting ladder of `tools/shared/TRANSLATION-RULES.md` 1 - names: full, first-name-only, truncated + period; other UI strings: full term, dictionary-approved shorter rendering, truncated + period (decisions.md #32/#33 supersede ruling 9's blanket ban; shipped per-string font rulings 12/15/17/20 stand as shipped).
+- Full copy rules: `tools/shared/TRANSLATION-RULES.md` (**FINAL 14-rule set**, binding incl. shipped strings; this file is the game's dictionary, rules 3; myth-entity names stay romanised - rules 4).
 ## Style rules
 - Punctuation map: 「」 -> "...", 『』 -> '...', ・・・ -> ..., ！？ -> !?, <more>.
 - <voice notes per character, or point to docs/style-reference.md>

@@ -212,6 +212,12 @@
   readable means a code patch (OBJ priority/position), out of text scope and a JP-visible change.
 
 ## Next
+- **Bulk compliance pass for the final copy rules** (decisions.md 32/33/34, `tools/shared/TRANSLATION-RULES.md`):
+  shipped v0.3 strings are in scope - Western name order in text stages and redrawn art
+  (`Shindou Hikaru` -> `Hikaru Shindou`), dialogue case audit (mixed case; ALL-CAPS lines stay
+  caps only where the source shouted/emphasised), class consistency per rendering surface
+  (drawn FULL CAPS, engine menu rows Title Case). Audit: grep shipped stages + `text/` against
+  the glossary's Western-order rows. Not dispatched yet.
 - Archive title (`gfx.archive.records`) is fixed and shipped (pass 35) - if a future pass
   repaints it, regenerate chunky from `tools/gfx_unstage.py` output and probe the *settled*
   panel for the ink ramp, not a mid-frame palette dump.
@@ -350,3 +356,4 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/shared-tool-package-seeded-submodule-and-port-backs-2026-11-25.md
 - docs/passes/shared-tool-extraction-landed-2026-11-25.md
 - docs/passes/pass-65-2026-11-26-the-boot-seam-adopted-and-the-seam-inventory-comes-home.md
+- docs/passes/pass-66-2026-11-27-the-final-14-rule-copy-set-binds-the-shipped-v0-3-strings.md

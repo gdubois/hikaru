@@ -48,7 +48,7 @@ Hard limit of 2 subagents at a time
 
 ## Rulings
 - Edit source files only with the file-edit tool; scripts here read/analyse, never sed/heredoc rewrites.
-- Names/terms follow the v0.3 patch (honorifics kept); see glossary. Copy rules for new work: `tools/shared/TRANSLATION-RULES.md` (Western name order, the length ladder; decisions.md 32).
+- Names/terms follow the v0.3 patch (honorifics kept); see glossary. Copy rules: `tools/shared/TRANSLATION-RULES.md` **FINAL 14-rule set, binding incl. shipped strings** (Western name order, fitting ladder, mixed-case sentences, class consistency; decisions.md 32/33/34; bulk compliance pass queued in status.md).
 - Graphics text is in scope: all of it redrawn to English.
 - Pre-approved run: continue through phase checkpoints, report at the end; update `docs/status.md` at every phase end.
 - Never push/publish without the user's say-so.
