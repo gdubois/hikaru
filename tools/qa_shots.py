@@ -19,7 +19,9 @@ import numpy as np
 from PIL import Image
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "shared", "tools"))
 from qa_tour import tour  # noqa: E402
+import shotpair  # noqa: E402
 
 TOOLS = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(TOOLS)
@@ -53,8 +55,13 @@ def main():
         shot(JP, route, f, a)
         shot(EN, route, f, b)
         n = int((np.asarray(Image.open(a)) != np.asarray(Image.open(b))).any(axis=2).sum())
-        print("%-11s f=%-6d %s  %s" % (name, f,
-                                       "DIFF %6d px" % n if n else "SAME      ", b))
+        extra = ""
+        if n:  # adjudication pair: JP left, EN right, whole screen at x3
+            pair = os.path.join(OUT, name + "_pair.png")
+            shotpair.pair(a, b, pair, None, 3)
+            extra = "  pair " + pair
+        print("%-11s f=%-6d %s  %s%s" % (name, f,
+                                         "DIFF %6d px" % n if n else "SAME      ", b, extra))
     # A rebuild under a running battery mixes two images into one set of rows: the counts then
     # look plausible and nobody notices. Fail loudly instead.
     for rom, s in start.items():

@@ -1,6 +1,6 @@
 # Status
 
-## Resume here (2026-11-28, after pass 72)
+## Resume here (2026-11-28, after pass 73)
 - **History rewritten and pushed 2026-11-25** (`filter-repo`, then `git push --force-with-lease`, user
   approved; entry: `docs/passes/purge-2026-11-25-upstream-files-and-screenshots-out-of-git.md`): every
   SHA changed. Any other clone of this repo needs `git fetch && git reset --hard origin/main` (or a fresh
@@ -24,8 +24,10 @@
 - Gate: `python3 -X utf8 tools/check.py` (tests + lints, ~30 s), run by `tools/hooks/pre-commit` - a fresh
   clone needs `git config core.hooksPath tools/hooks` once or the gate is dead. The emulator tests skip
   themselves off the gitignored `rom/`; the patch-shaped gates always run.
-- Tool layer: `tools/shared` is pinned at `f52e7a0` (gba-re-tools). The 11 mGBA runners boot through that
-  package's `ensure_env()` and take its `--poke` grammar; the seam inventory and the stay verdicts are this
+- Tool layer: `tools/shared` is pinned at `3ba6200` (gba-re-tools). The 11 mGBA runners boot through that
+  package's `ensure_env()` and take its `--poke` grammar; since pass 73 `atlasmap` is a package
+  boot-probe behind the same seam (`probeboot`), and `gfxpatch merge`, `zerowindow` and `shotpair` are
+  package tools; the seam inventory and the stay verdicts are this
   repo's `docs/re/seam.tsv` + `docs/re/tool-seam.md` (moved out of the package, re-measured byte-identically:
   104 tools / 17 generic / 87 game-bound, 32 tests / 13 asserting shipped addresses, 86 of 136 files juggling
   `sys.path`). Entry: `docs/passes/pass-65-2026-11-26-the-boot-seam-adopted-and-the-seam-inventory-comes-home.md`.
@@ -233,6 +235,11 @@
   readable means a code patch (OBJ priority/position), out of text scope and a JP-visible change.
 
 ## Next
+- **OPEN BUG (user report 2026-11-28): softlock when changing a setting in the freeplay
+  setup.** Reproduce first: `tools/routes/freeplay*` reach the rules/values screens
+  (`freeplay_panel`, `komi_values`, `hcap_values` battery rows), change a value, confirm the
+  hang on the English build AND the JP base (engine bug vs our patch). If English-only, the
+  suspect list is our repainted rule labels / `gfx.hud` stages, then text-table offsets.
 - Ruling 36 engine slice: DONE in pass 70 (shipped, see the ruling-36 note above and the pass-70 entry).
 - Bulk compliance pass (decisions.md 32/33/34): DONE in pass 69 - the 9 v0.3 JP-order strings are fixed,
   `tools/compliance.py` keeps the gate (name order + Avoid spellings over the v0.3 corpus and our stages).
@@ -381,3 +388,4 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-70-2026-11-27-ruling-36-shipped-the-name-entry-keypad-boots-on-a-z-data-only.md
 - docs/passes/pass-71-2026-11-27-the-dead-mode-plates-dropped-the-release-becomes-a-v0-3-addendum.md
 - docs/passes/pass-72-2026-11-28-options-band-recentered-the-underlines-returned-to-the-jp-bytes.md
+- docs/passes/pass-73-2026-11-28-the-art-pass-boot-probes-move-into-the-package-atlasmap-runs-through-the-mgba-seam.md

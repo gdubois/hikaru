@@ -42,7 +42,7 @@ below still name every tool by its short name; `tools/shared/README.md` lists wh
 
 ## Finding where art lives
 - `hunt.py` - bisect ROM windows by mutation to find what paints a screen box
-- `atlasmap.py` - zeroing sweep that maps every visible tile in a window to its screen rect
+- `atlasmap.py` - wrapper for the package's boot-probe tile map (mGBA seam since pass 73); defaults BUILD rom + `work/route_opt.txt`
 - `atlasgrid.py` - exact 8x8 cell origin per atlas tile from an atlasmap TSV
 - `sweep2tsv.py` - mgba_sweep log -> atlasmap TSV
 - `vramfind.py` - do a screen's VRAM tile blocks exist verbatim in ROM?
@@ -92,7 +92,7 @@ below still name every tool by its short name; `tools/shared/README.md` lists wh
 - `applypoke.py` - apply "<off> <oldhex> <newhex>" scratch pokes to a ROM copy, asserting the old bytes match (never ship a poked ROM)
 - `gfx_diff2tsv.py` - painted ROM -> gfx stage TSV (contiguous runs, old bytes from the ROM the stage applies to)
 - `gfx_labels.py` - redraw tile-drawn menu labels (label codec, atlas cells, preview)
-- `gfx_labelbands.py` - typeset one label over a tile-atlased region (atlas cells)
+- `gfx_labelbands.py` - typeset one label over a tile-atlased region (atlas cells); refuses `--tile` origins outside `--box` (pass 72 guard)
 - `gfx_labelpaint.py` - place lettering at pixel positions on BG-tile surfaces (`labelpaint_tiles.txt` = its sweep log)
 - `gfx_matchlabels.py` - match-setup labels: OBJ cells, white body + JP-colour outline
 - `gfx_begpage.py` - the 初心者設定 (beginner setup) page's OBJ canvases (`patches/gfx_begpage.tsv`); `--scratch ROM` paints a copy of the JP ROM without touching `build/`, `--boxes` prints each label's Japanese ink box
@@ -141,7 +141,7 @@ seam of the shared tool package - rulings 29-31 in `docs/decisions.md`, contract
 - `text2.py`, `tbl.py`, `sjis.py`, `scriptmap.py`, `textindex.py`
 
 ## QA
-- `qa_tour.py`, `qa_shots.py` - route tours + shots; `smoke.py` does the boot gate
+- `qa_tour.py`, `qa_shots.py` - route tours + shots; a DIFF row also writes `<screen>_pair.png` (package `shotpair`); `smoke.py` does the boot gate
 - `splitstatus.py` - keep `docs/status.md` to the standing state: move the pass log into `docs/passes/` (one file per entry) and check the split is still complete
 - `romdiff.py` - what a patch changed, by region
 - `audit.py` - whole-build byte audit: every changed byte must be a declared write (record span, pointer slot, free area or gfx run), no text record overlaps another or the free area, no gfx run lands on a text record, all pointers and in-place records decode to their EN. Gated by `tests/test_audit.py`.

@@ -104,3 +104,7 @@
 - (gfx-tools) A painter that crops a tile from the screen canvas by (origin+row/col) silently
   rewrites NOTHING if you pass dummy tile origins (OFF:0:0): every lookup lands outside the box
   and keeps the source byte. Pass true screen origins or select tiles from the map file (pass 72).
+- (emulator-qa) A wrapper that rewrites `sys.argv` and then imports an mgba_env tool re-execs
+  with the REWRITTEN argv (ensure_env replays sys.argv) - the tool re-runs the wrapper with the
+  callee-style arguments and dies in argparse. Pass argv to the callee instead (`main(argv=None)`
+  -> `parse_args(argv[1:])`; parse_args does not skip a prog name) (pass 73).
