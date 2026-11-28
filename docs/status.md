@@ -56,8 +56,10 @@
   3. **Game 2 (`AKEJ`, 16 MB) is its own repo at `../hikaru2`** (seeded 2026-11-25). Kinship:
      `docs/re/hikaru2.md` + `tools/romkin.py` - the dumps share **1 of ~2000 4 KiB blocks** (no offset,
      atlas run, route or stage transfers) while the *formats* do (`HG` containers, uncompressed SJIS,
-     4-byte pointer tables), and 31 of 78 glossary terms reappear. There is **no upstream text patch**,
-     so that project starts at Phase 1 (recon), not at graphics. Ruling 31 (2026-11-25) **supersedes 30's
+     4-byte pointer tables), and 31 of 78 glossary terms reappear. There is **no upstream text
+     patch** - that project did its own extraction/insertion (7,296 EN rows shipped) and is deep in
+     the program (gfx through its pass 74, battery green, awaiting the playtest); standing state:
+     `../hikaru2/docs/status.md`. Ruling 31 (2026-11-25) **supersedes 30's
      timing**: the shared package is extracted **now** - `tools/shared` is a submodule of
      `github.com/gdubois/gba-re-tools`, now **in use**: `tools/shared/tools/` holds 26 game-agnostic tools
      (`tools/shared/tools/<name>.py ROM ...`) plus their logic tests, `tools/shared/tools/coupling.py` re-measures
