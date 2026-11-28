@@ -24,6 +24,8 @@ crashes. Attaching a savestate helps most.
 Any GBA patcher works (e.g. `fliip/beat`, LunarIPS). If you are rebuilding from this repo,
 step 3 is automatic - see below.
 
+The latest addendum is **v0.4.1** (2026-11-28); it supersedes the 2026-11-27 build.
+
 ## Translation status
 
 | Part | Status |
@@ -31,8 +33,8 @@ step 3 is automatic - see below.
 | Dialogue, menus, system messages | Translated (v0.3 text + our second-set overlay) |
 | Text drawn as graphics (menus, tabs, panels, marquee, bubbles, pads) | Redrawn in English |
 | Title screen, logo, brush-kanji splashes, decorative signage | Left in Japanese (deliberate) |
-| Name entry | A-Z 0-9 keypad; kana mode disabled (no Latin font for kana anyway) |
-| The 決定 (confirm) key label on the name keypad | Left in Japanese |
+| Name entry | A-Z 0-9 keypad; kana modes removed and the three dead mode buttons blanked |
+| Name-pad confirm key | Redrawn as `OK` |
 
 Known issues: see [Issues](../../issues).
 
