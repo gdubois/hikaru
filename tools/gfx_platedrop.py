@@ -15,10 +15,15 @@ single-drawn 8x8 tiles (CONFIRM); lettering it is a plain tile edit.
 
     python3 tools/gfx_platedrop.py <post-text rom> out.tsv
 
-CHROME: raw 4bpp tiles whose blanking removes the plate dividers and the x112 edge
-column - offsets from the same sweep. The panel outlines themselves survive: they
-are generic panel chrome no zeroing sweep in 0x2CE900-0x2D1000, 0x3E0000-0x3EA000,
-0x354000-0x354600 or 0x68000-0x69400 reaches (engine-drawn furniture).
+The label windows sit on the HG-04 payload grid (`0x3E9054 + 0x20k`, header
+`0x3E9044` + 16); the f4600 sweep maps every on-grid 0x20 window to exactly one
+8x8 cell (`work/qa/p75/sweepA.log`), so a window blanks one cell, never half of
+two. The plate DIVIDERS are left alone: they live in the 8bpp record at
+`0x3DA054` (blocks `0x3DA064 + 0x40k`) and are shared with the kept confirm
+cell - pass 71's "CHROME" list stepped 0x20 through `0x3E2BF4-0x3E2E54`, off
+that grid, which is what left the light streak and stray dashes in the shipped
+button row. The panel outlines survive every sweep tried (0x2CE900-0x2D1000,
+0x3E0000-0x3EA000, 0x354000-0x354600, 0x68000-0x69400): engine-drawn furniture.
 """
 from collections import Counter
 import sys
@@ -27,15 +32,14 @@ sys.path.insert(0, __file__.rsplit("/", 1)[0])
 sys.path.insert(0, __file__.rsplit("/", 1)[0] + "/shared/tools")
 
 
-# dead-cell label/plate tiles (f4600 azart sweep). The 0x3E90E0 window straddles the
-# confirm glyph tile 0x3E90D4: pass 71's sweep windows ran off the payload grid, so
-# some of them cut tiles in half. CONFIRM is blanked after LABELS, so the paint is
-# unaffected; re-deriving the plate windows on the payload grid is a separate slice.
-LABELS = [0x3E90E0, 0x3E9100, 0x3E9120, 0x3E9140, 0x3E9160, 0x3E9180, 0x3E91A0,
-          0x3E91C0, 0x3E91E0, 0x3E9200, 0x3E93A0, 0x3E93C0, 0x3E93E0,
-          0x3E9400, 0x3E9420, 0x3E9440, 0x3E9460, 0x3E9480, 0x3E94A0, 0x3E94C0]
-# plate chrome: divider pair rows (x112-207) + the x112 edge column
-CHROME = list(range(0x3E2BF4, 0x3E2E54, 0x20)) + [0x3E2814, 0x3E2834]
+# dead-cell label tiles (3 JP mode buttons, x112-208 of the button row), on the
+# payload grid: address DESCENDS as screen x ascends, y152-159 block first then
+# y144-151. 0x3E91B4/0x3E91D4 and 0x3E9474 are referenced by several cells, all
+# inside the same dead span, so blanking them cannot touch a kept cell.
+LABELS = [0x3E90F4, 0x3E9114, 0x3E9134, 0x3E9154, 0x3E9174, 0x3E9194, 0x3E91B4,
+          0x3E91D4, 0x3E91F4, 0x3E9214,
+          0x3E9394, 0x3E93B4, 0x3E93D4, 0x3E93F4, 0x3E9414, 0x3E9434, 0x3E9454,
+          0x3E9474, 0x3E9494, 0x3E94B4, 0x3E94D4]
 # confirm cell (決定): 8x8 tiles on the record's payload grid, screen y144-151 then
 # y152-159, and within a row address DESCENDS as screen x ascends (x208/216/224/232).
 # The whole 32x16 box is x208-240 - the label is drawn into it, nothing else lives
@@ -70,13 +74,13 @@ def paint_ok(rom):
 
 def main():
     rom = bytearray(open(sys.argv[1], "rb").read())
-    for o in LABELS + CHROME + CONFIRM:
+    for o in LABELS + CONFIRM:
         m = Counter(nibbles(rom, o)).most_common(1)[0][0]
         rom[o:o + 32] = bytes([m | m << 4] * 32)
     paint_ok(rom)
     orig = bytes(open(sys.argv[1], "rb").read())
     rows = []
-    for o in sorted({o + k for o in LABELS + CHROME + CONFIRM for k in range(32)}):
+    for o in sorted({o + k for o in LABELS + CONFIRM for k in range(32)}):
         if orig[o] != rom[o]:
             rows.append((o, "%02X" % orig[o], "%02X" % rom[o]))
     runs = []

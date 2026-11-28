@@ -7,7 +7,7 @@ import os
 import sys
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "tools"))
-from gfx_platedrop import LABELS, CHROME, CONFIRM
+from gfx_platedrop import LABELS, CONFIRM
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 TABLE = os.path.join(HERE, "..", "patches", "gfx_platedrop.tsv")
@@ -16,7 +16,7 @@ JP_ROM = os.path.join(HERE, "..", "rom", "Hikaru no Go (Japan).gba")
 
 def plate_tile_bytes():
     cov = set()
-    for base in LABELS + CHROME + CONFIRM:
+    for base in LABELS + CONFIRM:
         cov.update(range(base, base + 32))
     return cov
 
@@ -33,15 +33,41 @@ def test_table_shape():
         assert len(bytes.fromhex(old)) == len(bytes.fromhex(new)), "run length changed"
 
 
+def test_windows_sit_on_the_record_grid():
+    """Pass 71's windows ran `0x14` off the HG-04 payload grid, so every window cut
+    two tiles in half and the shipped button row kept a light streak plus stray
+    dashes (docs/re/name-entry.md §Ruling 36 art)."""
+    for o in LABELS + CONFIRM:
+        assert o % 0x20 == 0x3E9054 % 0x20, "window %x is off the payload grid" % o
+
+
 def test_runs_stay_in_the_mapped_tiles():
     cov = plate_tile_bytes()
-    assert len(cov) // 32 >= 40, "tile window list lost tiles"
+    assert len(cov) // 32 == len(LABELS) + len(CONFIRM), "tile windows overlap"
     for row in open(TABLE, encoding="utf-8").read().splitlines():
         if row.startswith("#") or not row.strip():
             continue
         off, _, new = row.split("\t")
         off, n = int(off), len(bytes.fromhex(new))
         assert all(off + i in cov for i in range(n)), "run %d leaves the mapped tiles" % off
+
+
+def test_dead_cells_end_up_blank():
+    """Applying the shipped table to the base dump must leave every label tile a
+    single flat index - an off-grid window would leave JP glyph ink behind."""
+    if not os.path.exists(JP_ROM):
+        pytest.skip("rom/ not present (gitignored input; see README)")
+    rom = bytearray(open(JP_ROM, "rb").read())
+    for row in open(TABLE, encoding="utf-8").read().splitlines():
+        if row.startswith("#") or not row.strip():
+            continue
+        off, old, new = row.split("\t")
+        off, old, new = int(off), bytes.fromhex(old), bytes.fromhex(new)
+        assert rom[off:off + len(old)] == old, "table does not apply to the base dump"
+        rom[off:off + len(new)] = new
+    for o in LABELS:
+        face = rom[o] & 0xF
+        assert rom[o:o + 32] == bytes([face | face << 4]) * 32, "tile %x not blanked" % o
 
 
 def confirm_canvas():

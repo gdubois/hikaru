@@ -122,3 +122,7 @@
   recorded as an engine-side art swap requirement. Check the grid against the record before
   believing any sweep's ghosting (pass 71 shipped half-blanked plate drops that way; pass 75
   re-derived `0x3E9054 + 0x20k` for the HG-04 row art).
+  The sibling 8bpp chrome grid is 0x40 blocks (`sentinel.py --step 0x40`); 0x20 windows there blank half
+  of each block. And check *sharing* before blanking an "empty" cell: one chrome block painted 64 px of
+  the button row across x104-240, shared with the kept confirm cell, so the dead cells' dividers could
+  not be dropped at all - pass 76 deleted that half of the stage instead.

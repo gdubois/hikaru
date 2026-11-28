@@ -76,10 +76,10 @@ by literal scan). No free space, no code hook, no `bl`.
 - The latin name is accepted downstream: pressing 決定 on the patched ROM completes the scene into
   the shop dialog (`p2btn/p2_gba_f008465.png`).
 
-## Ruling 36 art: plates dropped, confirm cell lettered (passes 71 + 75)
+## Ruling 36 art: plates dropped, confirm cell lettered (passes 71 + 75 + 76)
 
-`patches/gfx_platedrop.tsv` (painter `tools/gfx_platedrop.py`) blanks the three
-dead-cell label/plate tiles plus the divider chrome on the LIVE A-Z row art, and pass
+`patches/gfx_platedrop.tsv` (painter `tools/gfx_platedrop.py`) blanks the three dead-cell label tiles
+on the LIVE A-Z row art, and pass
 75 replaced the confirm cell's JP 決定 with `OK`: house 5x7 scaled 2x = 22x14 px at
 x213-234 / y145-158, ink idx 15, the eight tiles blanked to their face (idx 0) first.
 
@@ -104,12 +104,17 @@ carries the position.
 The panel outlines survive every sweep tried (0x2CE900-0x2D1000, 0x3E0000-0x3EA000,
 0x354000-0x354600, 0x68000-0x69400) - engine-drawn furniture, unchanged since pass 71.
 
-**Open (found pass 75):** the LABELS/CHROME windows the painter still blanks are the
-pass-71 off-grid ones (`0x3E90E0 + 0x20k`, `0x3E2BF4 + 0x20k`), so the three dead
-plates come out half-blanked - a light band with stray dashes across x112-205 /
-y128-143 of the shipped button row (`work/qa/p75/battery_row.png`). Re-derive LABELS on
-`0x3E9054 + 0x20k` and CHROME on the 8bpp record `0x3DA054` (blocks `0x3DA064 + 0x40k`),
-then re-shoot the `name_entry`/`name_warn` rows.
+**Resolved (pass 76).** The half-blanked look was pass 71's windows running off the art's real grids.
+`LABELS` now holds the 21 label tiles on the payload grid (`0x3E9054 + 0x20k`): `0x3E90F4, 0x3E9114,
+0x3E9134, 0x3E9154, 0x3E9174, 0x3E9194, 0x3E91B4, 0x3E91D4, 0x3E91F4` (y152-159) and
+`0x3E9394 … 0x3E94D4` (y144-151). Some of those tiles repeat inside the dead span (one tile paints up
+to 136 px of band), so a blank covers several dead cells at once; kept cells are outside the list.
+The plate **dividers** are not in that record - they are 8bpp chrome in the record `0x3DA054` (blocks
+`0x3DA064 + 0x40k` = windows at `0x3DA054 + 0x20k`; one block spreads 64 px of band across x104-240 at
+two y-bands, map: `work/qa/p76/chrome.log`) and the same blocks feed the kept confirm cell, so blanking
+them would cut the live row's dividers too. Pass 76 therefore **deletes** pass 71's `CHROME` list: the
+labels drop to their plate face, the dividers stay chrome, the plates read flat grey like the JP dead
+plates (`work/qa/p76/panel_new.png` vs `work/qa/shots/name_entry_jp.png`).
 
 Proof (pass 75): `work/qa/p75/ok_row.png` (f4600), `ok_pair.png` (f5300 warn, and the
 cursor parked on the cell by `--poke 6000:0x0200B150:0x00050d00` at f6400 - the yellow
