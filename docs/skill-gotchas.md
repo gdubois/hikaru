@@ -94,3 +94,13 @@
 - (release) When your patch is built ON TOP of an upstream fan patch, publish a second BPS whose base
   is (JP + upstream patch), not the JP ROM: the addendum carries only your bytes and never
   redistributes upstream's text (game-1 pass 71: 69 KB addendum vs 220 KB full patch).
+- (platform-gba) Tile-atlased label art can be staged as a VERBATIM ROM copy into VRAM and
+  runtime-blitted at sub-tile (non-8-aligned) offsets: BG-tilemap decoding and 64-px palette
+  pinning then find nothing, and zero-window sweeps give partial bboxes whose snapped origins
+  are off by up to 7 px - treat sweep origins as selection hints only (game-1 pass 72, options band).
+- (emulator-qa) mGBA screenshots expand GBA 5-bit palettes as (v5*255+16)>>5 (top-bit replicate);
+  re-expanding with *255//31 misses every colour - compare 5-bit to 5-bit when matching tile
+  indices to screen pixels (pass 72).
+- (gfx-tools) A painter that crops a tile from the screen canvas by (origin+row/col) silently
+  rewrites NOTHING if you pass dummy tile origins (OFF:0:0): every lookup lands outside the box
+  and keeps the source byte. Pass true screen origins or select tiles from the map file (pass 72).

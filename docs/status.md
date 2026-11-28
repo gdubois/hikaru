@@ -1,6 +1,6 @@
 # Status
 
-## Resume here (2026-11-27, after pass 71)
+## Resume here (2026-11-28, after pass 72)
 - **History rewritten and pushed 2026-11-25** (`filter-repo`, then `git push --force-with-lease`, user
   approved; entry: `docs/passes/purge-2026-11-25-upstream-files-and-screenshots-out-of-git.md`): every
   SHA changed. Any other clone of this repo needs `git fetch && git reset --hard origin/main` (or a fresh
@@ -15,9 +15,9 @@
   `docs/re/upstream.md`. Never `git add -f` them; a working tree can be restored from
   `work/purge-files/`. Every gate that reads one skips when it is absent, so a bare clone still runs
   the whole check.
-- Latest build `build/Hikaru no Go (English).gba` sha1 `a6296d8fc27e89c2bc713c490deb140233e8dafa`
-  (pass 71; `tools/smoke.py` clean). The published artifact is the **v0.3 addendum**
-  `dist/hikago_en_gfx_addendum.bps` (69,483 B, self-verified; base = JP dump + upstream v0.3 text,
+- Latest build `build/Hikaru no Go (English).gba` sha1 `bc0fc1de009310aab59ff36a68ad8cad265daa0e`
+  (pass 72; `tools/smoke.py` clean). The published artifact is the **v0.3 addendum**
+  `dist/hikago_en_gfx_addendum.bps` (69,424 B, self-verified; base = JP dump + upstream v0.3 text,
   built at `work/qa/addendum/v03.gba`, sha1 `6fa52f27…`) - released as a GitHub release with the
   rewritten README. The old full-patch `dist/hikago_en_gfx_68182f5f.bps` is superseded (it embeds
   upstream's text bytes). Free ROM space `0x7fc78b` (unchanged since pass 56).
@@ -33,9 +33,10 @@
   **0 `open`**. Every record of the `0x2CF250` link-dialog table is lettered (pass 64 painted the last,
   `gfx.linkmsg.friend`); the two `dead` rows are tile runs the engine never draws (`match.deadtwins`,
   `match.beghint3choice`), not dialogs. Pass 70 moved `gfx.name.keypad` to `painted` (engine patch stage).
-- Battery (`tools/qa_shots.py`, 19 screens, re-run on `a6296d8f` after pass 71): SAME `boot` `archive`
+- Battery (`tools/qa_shots.py`, 19 screens, re-run on `bc0fc1de` after pass 72): SAME `boot` `archive`
   `title` `modes` `hub`; DIFF `name_entry` 11648, `name_warn` 11142 (both move by design: A-Z grid
-  at boot, dead plates blanked - pass 71), `options` 2457, `crt_record`/`record_games`/
+  at boot, dead plates blanked - pass 71), `options` 2504 (pass 72 recentered the labels onto the
+  restored JP underlines), `crt_record`/`record_games`/
   `record_details` 5638 (save's kana name renders grid-aligned latin `ＡＡ`, ruling-36 side effect),
   `match_setup` 10435, `multiplayer` 10336, `freeplay` 2027, `match_tabs` 4013, `komi_values` 9543,
   `hcap_values` 9555, `beginner_page` 9682, `freeplay_panel` 754. Rows outside the name screens
@@ -379,3 +380,4 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-69-2026-11-27-bulk-compliance-western-name-order-for-shipped-v0-3-strings.md
 - docs/passes/pass-70-2026-11-27-ruling-36-shipped-the-name-entry-keypad-boots-on-a-z-data-only.md
 - docs/passes/pass-71-2026-11-27-the-dead-mode-plates-dropped-the-release-becomes-a-v0-3-addendum.md
+- docs/passes/pass-72-2026-11-28-options-band-recentered-the-underlines-returned-to-the-jp-bytes.md

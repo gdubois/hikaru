@@ -267,9 +267,19 @@ skips rows and the shift search starts shifting the line off-centre to dodge hol
 Gotcha fixed in `line_mask`: the canvas width must add per-char tracking, not just
 `font.getlength(line)` — otherwise the last glyph is clipped (ERASE DAT."A"→ speck).
 
-Result: 97 merged tile rows in `patches/gfx_labels.tsv`; JP-vs-English diff on
-`tools/routes/options.txt` @ f5300 shows changes confined to the three label bands
-(2457 px), underlines byte-identical to the JP.
+Result (re-cut pass 72, 2026-11-28): the pass-8 pass mis-centred the words and ate the bars
+(pass-8 had claimed byte-identical underlines; that was false until this pass). Fix in
+`patches/gfx_labels.tsv`: the eight stage rows feeding the bar rows are DROPPED (JP bytes
+survive), the 21 kanji-removal rows stay as pass-8 shipped (re-clearing from raw JP with
+`--shot` protection does not reproduce pass-8's removal - the label sheet is staged verbatim
+into VRAM 0xC0BF+ and runtime-blitted at sub-tile offsets, so tilemap/palette pinning fails),
+and the three words are re-typeset with boxes centred on the measured bar spans
+RENAME x60-126 y32-34, ERASE DATA x60-203 y67-70, END x60-94 y103-106:
+`56:15:72:17`, `56:51:152:16`, `60:87:32:16`, `--tiles-from` an atlasmap sweep of the CURRENT
+build at f5300. 89 band rows; battery `options` diff 2504 px.
+Pass-72 gotchas: `--tile OFF:0:0` poisons the crop (screen coords land outside the box, the
+pass silently rewrites nothing); atlasmap origins are only SELECTION hints for partial kanji
+cells; mGBA screenshots expand palettes `(v5*255+16)>>5` - compare 5-bit to 5-bit.
 
 ## Name-entry screen (pass 9, 2026-11-22): blocked on the atlas codec
 
