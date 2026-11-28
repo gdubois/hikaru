@@ -14,7 +14,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from skill import SCRIPTS  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-rom = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, "build", "Hikaru no Go (English).gba")
+DEFAULT = os.path.join(ROOT, "build", "Hikaru no Go (English).gba")
+rom = next((a for a in sys.argv[1:] if not a.startswith("-")), DEFAULT)
 dotnet = os.path.join(ROOT, "tools", "dotnet")
 env = dict(os.environ, DOTNET_ROOT=dotnet) if os.path.isdir(dotnet) else os.environ
 sys.exit(subprocess.run(
