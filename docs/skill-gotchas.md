@@ -108,3 +108,11 @@
   with the REWRITTEN argv (ensure_env replays sys.argv) - the tool re-runs the wrapper with the
   callee-style arguments and dies in argparse. Pass argv to the callee instead (`main(argv=None)`
   -> `parse_args(argv[1:])`; parse_args does not skip a prog name) (pass 73).
+- (platform-gba) A run of 0x08-prefixed values right after a function is often that function's
+  literal pool, not a text pointer table - text tables extracted from it make every consumer
+  repoint strings the engine actually copies FIXED-LENGTH (ldm/stm) through the pool; a repointed
+  string then renders as junk (`ts` for `Tsum.`, pass 74). Confirm with disasm before trusting a
+  pointer column; ship in-place inside the slot's real headroom (distance to the next slot).
+- (platform-gba) Label+value segments in fixed menu panels clip at the JP layout's width: a
+  label one glyph longer than JP silently drops the value's trailing glyph (`0%` -> `0`).
+  Count glyphs against the JP label, not the ROM slot bytes (pass 74).

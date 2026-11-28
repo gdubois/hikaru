@@ -1,6 +1,6 @@
 # Status
 
-## Resume here (2026-11-28, after pass 73)
+## Resume here (2026-11-28, after pass 74)
 - **History rewritten and pushed 2026-11-25** (`filter-repo`, then `git push --force-with-lease`, user
   approved; entry: `docs/passes/purge-2026-11-25-upstream-files-and-screenshots-out-of-git.md`): every
   SHA changed. Any other clone of this repo needs `git fetch && git reset --hard origin/main` (or a fresh
@@ -15,16 +15,18 @@
   `docs/re/upstream.md`. Never `git add -f` them; a working tree can be restored from
   `work/purge-files/`. Every gate that reads one skips when it is absent, so a bare clone still runs
   the whole check.
-- Latest build `build/Hikaru no Go (English).gba` sha1 `bc0fc1de009310aab59ff36a68ad8cad265daa0e`
-  (pass 72; `tools/smoke.py` clean). The published artifact is the **v0.3 addendum**
+- Latest build `build/Hikaru no Go (English).gba` sha1 `8b40f3618002e7268390c5c05feec85ebd4970f4`
+  (pass 74; `tools/smoke.py` clean). The published artifact is the **v0.3 addendum**
   `dist/hikago_en_gfx_addendum.bps` (69,424 B, self-verified; base = JP dump + upstream v0.3 text,
   built at `work/qa/addendum/v03.gba`, sha1 `6fa52f27…`) - released as a GitHub release with the
   rewritten README. The old full-patch `dist/hikago_en_gfx_68182f5f.bps` is superseded (it embeds
-  upstream's text bytes). Free ROM space `0x7fc78b` (unchanged since pass 56).
+  upstream's text bytes). Free ROM space `0x7fc78b` (unchanged since pass 56 - the pass-74 label fix
+  shipped in-slot, no free-area bytes consumed).
 - Gate: `python3 -X utf8 tools/check.py` (tests + lints, ~30 s), run by `tools/hooks/pre-commit` - a fresh
   clone needs `git config core.hooksPath tools/hooks` once or the gate is dead. The emulator tests skip
   themselves off the gitignored `rom/`; the patch-shaped gates always run.
-- Tool layer: `tools/shared` is pinned at `3ba6200` (gba-re-tools). The 11 mGBA runners boot through that
+- Tool layer: `tools/shared` is pinned at `a63c609` (gba-re-tools; the pass-74 bump adds rule 16/17
+  copy-rule wording to `TRANSLATION-RULES.md`). The 11 mGBA runners boot through that
   package's `ensure_env()` and take its `--poke` grammar; since pass 73 `atlasmap` is a package
   boot-probe behind the same seam (`probeboot`), and `gfxpatch merge`, `zerowindow` and `shotpair` are
   package tools; the seam inventory and the stay verdicts are this
@@ -35,15 +37,15 @@
   **0 `open`**. Every record of the `0x2CF250` link-dialog table is lettered (pass 64 painted the last,
   `gfx.linkmsg.friend`); the two `dead` rows are tile runs the engine never draws (`match.deadtwins`,
   `match.beghint3choice`), not dialogs. Pass 70 moved `gfx.name.keypad` to `painted` (engine patch stage).
-- Battery (`tools/qa_shots.py`, 19 screens, re-run on `bc0fc1de` after pass 72): SAME `boot` `archive`
+- Battery (`tools/qa_shots.py`, 19 screens, re-run on `8b40f361` after pass 74): SAME `boot` `archive`
   `title` `modes` `hub`; DIFF `name_entry` 11648, `name_warn` 11142 (both move by design: A-Z grid
   at boot, dead plates blanked - pass 71), `options` 2504 (pass 72 recentered the labels onto the
   restored JP underlines), `crt_record`/`record_games`/
-  `record_details` 5638 (save's kana name renders grid-aligned latin `ＡＡ`, ruling-36 side effect),
+  `record_details` 5629 (was 5638: the `Tsum` label fix, pass 74 - the `%` returns to the segment),
   `match_setup` 10435, `multiplayer` 10336, `freeplay` 2027, `match_tabs` 4013, `komi_values` 9543,
-  `hcap_values` 9555, `beginner_page` 9682, `freeplay_panel` 754. Rows outside the name screens
-  byte-equal to the `68182f5f` run. The header names each image's sha1.
-- Nothing is open; the remaining slices:
+  `hcap_values` 9555, `beginner_page` 9682, `freeplay_panel` 754. Rows outside the record screens
+  byte-equal to the `bc0fc1de` run. The header names each image's sha1.
+- Nothing is open in the shipped build; the remaining slices:
   1. **No link dialog has ever been seen through a real link session.** All 12 shipped records were forced by
      repointing the box-script entry operand at `0x2CF59C`. A two-instance cable session would confirm the
      records the game actually selects; it needs a link harness this repo does not have (GBA link lives in
@@ -65,6 +67,10 @@
      Port-back already here: the palette region-dump off-by-one that shifted the pass-48 sheet's hues is fixed in
      `tools/mgba_run.py` (`u8[0:region.size]`, proven 1024 bytes at f700 of `boot.txt`); `mgba_run.py` is
      offset-class and stays repo-side, so both repos keep their own copy of that fix.
+  4. **User softlock report (2026-11-28) - open, awaiting exact steps.** Not reproducible on the
+     English build: `tools/routes/p74_all.txt` (change every freeplay-setup value, commit each,
+     start) reaches a live 9x9 and stays live at f30000 with the SELECT menu working
+     (pass-74 entry, `work/qa/p75soft/strip.png`). Needs the user's exact value/mode sequence.
 - Standing rules: at most 2 subagents; a live subagent never builds and never runs `qa_shots.py`
   (scratch ROMs only, `--scratch work/gfx/pNN/scratch.gba`), the coordinator owns `build/` + battery +
   smoke + BPS; after every `commit()` check `git show --stat HEAD` against the expected path list, because
@@ -236,10 +242,10 @@
 
 ## Next
 - **OPEN BUG (user report 2026-11-28): softlock when changing a setting in the freeplay
-  setup.** Reproduce first: `tools/routes/freeplay*` reach the rules/values screens
-  (`freeplay_panel`, `komi_values`, `hcap_values` battery rows), change a value, confirm the
-  hang on the English build AND the JP base (engine bug vs our patch). If English-only, the
-  suspect list is our repainted rule labels / `gfx.hud` stages, then text-table offsets.
+  setup. NOT reproduced on the English build** (pass 74): `tools/routes/p74_all.txt` changes EVERY
+  value (handicap, komi, board, FX, each committed), starts the match - live game at f30000,
+  SELECT opens, Cancel works (`work/qa/p75soft/strip.png`). Awaiting the user's exact steps
+  (which value, which mode) before any engine/text hunt continues.
 - Ruling 36 engine slice: DONE in pass 70 (shipped, see the ruling-36 note above and the pass-70 entry).
 - Bulk compliance pass (decisions.md 32/33/34): DONE in pass 69 - the 9 v0.3 JP-order strings are fixed,
   `tools/compliance.py` keeps the gate (name order + Avoid spellings over the v0.3 corpus and our stages).
@@ -389,3 +395,4 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-71-2026-11-27-the-dead-mode-plates-dropped-the-release-becomes-a-v0-3-addendum.md
 - docs/passes/pass-72-2026-11-28-options-band-recentered-the-underlines-returned-to-the-jp-bytes.md
 - docs/passes/pass-73-2026-11-28-the-art-pass-boot-probes-move-into-the-package-atlasmap-runs-through-the-mgba-seam.md
+- docs/passes/pass-74-2026-11-28-the-records-panel-label-ships-in-slot-as-tsum-the-pointer-table-was-a-literal-pool.md
