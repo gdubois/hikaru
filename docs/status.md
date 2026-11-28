@@ -1,6 +1,6 @@
 # Status
 
-## Resume here (2026-11-28, after pass 74)
+## Resume here (2026-11-28, after pass 75)
 - **History rewritten and pushed 2026-11-25** (`filter-repo`, then `git push --force-with-lease`, user
   approved; entry: `docs/passes/purge-2026-11-25-upstream-files-and-screenshots-out-of-git.md`): every
   SHA changed. Any other clone of this repo needs `git fetch && git reset --hard origin/main` (or a fresh
@@ -15,8 +15,8 @@
   `docs/re/upstream.md`. Never `git add -f` them; a working tree can be restored from
   `work/purge-files/`. Every gate that reads one skips when it is absent, so a bare clone still runs
   the whole check.
-- Latest build `build/Hikaru no Go (English).gba` sha1 `8b40f3618002e7268390c5c05feec85ebd4970f4`
-  (pass 74; `tools/smoke.py` clean). The published artifact is the **v0.3 addendum**
+- Latest build `build/Hikaru no Go (English).gba` sha1 `94b7821334417351878f95014cd821e156b545fd`
+  (pass 75; `tools/smoke.py` clean). The published artifact is the **v0.3 addendum**
   `dist/hikago_en_gfx_addendum.bps` (69,424 B, self-verified; base = JP dump + upstream v0.3 text,
   built at `work/qa/addendum/v03.gba`, sha1 `6fa52f27…`) - released as a GitHub release with the
   rewritten README. The old full-patch `dist/hikago_en_gfx_68182f5f.bps` is superseded (it embeds
@@ -37,22 +37,24 @@
   **0 `open`**. Every record of the `0x2CF250` link-dialog table is lettered (pass 64 painted the last,
   `gfx.linkmsg.friend`); the two `dead` rows are tile runs the engine never draws (`match.deadtwins`,
   `match.beghint3choice`), not dialogs. Pass 70 moved `gfx.name.keypad` to `painted` (engine patch stage).
-- Battery (`tools/qa_shots.py`, 19 screens, re-run on `8b40f361` after pass 74): SAME `boot` `archive`
-  `title` `modes` `hub`; DIFF `name_entry` 11648, `name_warn` 11142 (both move by design: A-Z grid
-  at boot, dead plates blanked - pass 71), `options` 2504 (pass 72 recentered the labels onto the
-  restored JP underlines), `crt_record`/`record_games`/
-  `record_details` 5629 (was 5638: the `Tsum` label fix, pass 74 - the `%` returns to the segment),
-  `match_setup` 10435, `multiplayer` 10336, `freeplay` 2027, `match_tabs` 4013, `komi_values` 9543,
-  `hcap_values` 9555, `beginner_page` 9682, `freeplay_panel` 754. Rows outside the record screens
-  byte-equal to the `bc0fc1de` run. The header names each image's sha1.
-- Nothing is open in the shipped build; the remaining slices:
+- Battery (`tools/qa_shots.py`, 19 screens; full run on `8b40f361` after pass 74, the two name rows
+  re-shot on `94b78213` after pass 75): SAME `boot` `archive` `title` `modes` `hub`; `name_entry`
+  DIFF 11845 (was 11648) and `name_warn` DIFF 11323 (was 11142) - both move by design (plate drop,
+  then the `OK` label), `options` 2504 (pass 72 recentered the labels onto the restored JP underlines),
+  `crt_record`/`record_games`/`record_details` 5629 (was 5638: the `Tsum` label fix, pass 74 - the
+  `%` returns to the segment), `match_setup` 10435, `multiplayer` 10336, `freeplay` 2027,
+  `match_tabs` 4013, `komi_values` 9543, `hcap_values` 9555, `beginner_page` 9682,
+  `freeplay_panel` 754. Rows outside the record screens byte-equal to the `bc0fc1de` run. The header names each image's sha1.
+- One cosmetic bug open (item 2 below); otherwise the remaining slices:
   1. **No link dialog has ever been seen through a real link session.** All 12 shipped records were forced by
      repointing the box-script entry operand at `0x2CF59C`. A two-instance cable session would confirm the
      records the game actually selects; it needs a link harness this repo does not have (GBA link lives in
      mGBA's Qt frontend, not the headless `libmgba` driven here - `docs/re/link-records-64.md`).
-  2. **English 決定 on the name keypad** (the last visible JP string outside the kept-JP ruling): the
-     confirm-cell tiles are double-drawn, so tile lettering ghosts; needs an engine-side art swap -
-     dead ends pinned in `docs/re/name-entry.md` §"What remains for ruling 36" (pass 71).
+  2. **The dead name-keypad plates read half-blanked** (open, found pass 75): pass 71's
+     `LABELS`/`CHROME` windows sit off the art's real block grids, so the three blanked plates
+     keep a light band plus stray dashes (x112-205 / y128-143, `work/qa/p75/battery_row.png`).
+     Re-derive `LABELS` on `0x3E9054+0x20k` (4bpp record `0x3E9044`) and `CHROME` on the 8bpp
+     record `0x3DA054` (`0x3DA064+0x40k`); recipe + proof: `docs/re/name-entry.md` §Ruling 36 art.
   3. **Game 2 (`AKEJ`, 16 MB) is its own repo at `../hikaru2`** (seeded 2026-11-25). Kinship:
      `docs/re/hikaru2.md` + `tools/romkin.py` - the dumps share **1 of ~2000 4 KiB blocks** (no offset,
      atlas run, route or stage transfers) while the *formats* do (`HG` containers, uncompressed SJIS,
@@ -94,14 +96,16 @@
 - Savestate hazard: a state's shot is the VRAM of the build it was saved on. `tools/ss_obj.py ROM STATE`
   matches the state's OAM tile bytes against the ROM you pass it, so its *run list* is ROM-grounded but
   its *shot* is frozen; confirm every paint with a cold route run.
-- Ruling 36 is FULLY SHIPPED (passes 70+71): `patches/nameentry_az.tsv` (data-only, 4 words) boots the
-  name-entry keypad on the A-Z grid with latin typing and makes kana unreachable; pass 71's
+- Ruling 36 is FULLY SHIPPED (passes 70+71+75): `patches/nameentry_az.tsv` (data-only, 4 words) boots
+  the name-entry keypad on the A-Z grid with latin typing and makes kana unreachable; pass 71's
   `patches/gfx_platedrop.tsv` blanks the three dead-cell plates/labels and the divider chrome on the
-  LIVE A-Z row art (raw tiles 0x3E9040-0x3E9500 + 0x3E2BF4-0x3E2E54), replacing the pass-12
-  `gfx_namebuttons.tsv`. Panel outlines are engine furniture; the confirm cell keeps its JP 決定
-  glyph (see the slice note above). Side effect to know: the player-name display shares the keypad
-  row table, so an OLD save whose name was entered in kana renders grid-aligned latin letters
-  (`ああ` -> `ＡＡ`); new names are latin-only, and RENAME fixes an old save. No fix planned.
+  LIVE A-Z row art (tiles 0x3E2814-0x3E2854, 0x3E2BF4-0x3E2E54, 0x3E9074-0x3E94E0), replacing the
+  pass-12 `gfx_namebuttons.tsv`; pass 75 lettered the confirm cell `決定 -> OK` in the same stage
+  (8 tiles, house 5x7 at 2x) - pass 71's "double-drawn, lettering ghosts" note was a sweep running
+  off the record's payload grid, corrected in `docs/re/name-entry.md` §Ruling 36 art. Panel outlines
+  are engine furniture. Side effect to know: the player-name display shares the keypad row table, so
+  an OLD save whose name was entered in kana renders grid-aligned latin letters (`ああ` -> `ＡＡ`);
+  new names are latin-only, and RENAME fixes an old save. No fix planned.
 
 ## Done
 - Step 0 (repo setup): template, tools (skill.py, tbl/bps/romdiff), pre-commit hook (`core.hooksPath tools/hooks`), `rom.sha1` pinned (4 dumps), build.py + tests/test_text_patch.py identity test (base JP + `patches/hikago_v0.3_text.bps` == English v0.3 sha1), mesen (MesenQA AppImage + vendored dotnet 10.0.15), gba_bios, smoke boots the original ROM (KONAMI splash, frame 540).
@@ -248,7 +252,8 @@
   value (handicap, komi, board, FX, each committed), starts the match - live game at f30000,
   SELECT opens, Cancel works (`work/qa/p75soft/strip.png`). Awaiting the user's exact steps
   (which value, which mode) before any engine/text hunt continues.
-- Ruling 36 engine slice: DONE in pass 70 (shipped, see the ruling-36 note above and the pass-70 entry).
+- Ruling 36 (name keypad): engine slice DONE pass 70, dead plates dropped pass 71, confirm cell
+  lettered `OK` pass 75; only the half-blanked plate artifact is open (Resume-here item 2).
 - Bulk compliance pass (decisions.md 32/33/34): DONE in pass 69 - the 9 v0.3 JP-order strings are fixed,
   `tools/compliance.py` keeps the gate (name order + Avoid spellings over the v0.3 corpus and our stages).
 - Archive title (`gfx.archive.records`) is fixed and shipped (pass 35) - if a future pass
@@ -398,3 +403,4 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-72-2026-11-28-options-band-recentered-the-underlines-returned-to-the-jp-bytes.md
 - docs/passes/pass-73-2026-11-28-the-art-pass-boot-probes-move-into-the-package-atlasmap-runs-through-the-mgba-seam.md
 - docs/passes/pass-74-2026-11-28-the-records-panel-label-ships-in-slot-as-tsum-the-pointer-table-was-a-literal-pool.md
+- docs/passes/pass-75-2026-11-28-the-confirm-cell-letters-ok-and-the-sweep-grid-is-corrected.md

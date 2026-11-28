@@ -76,18 +76,46 @@ by literal scan). No free space, no code hook, no `bl`.
 - The latin name is accepted downstream: pressing 決定 on the patched ROM completes the scene into
   the shop dialog (`p2btn/p2_gba_f008465.png`).
 
-## What remains for ruling 36
+## Ruling 36 art: plates dropped, confirm cell lettered (passes 71 + 75)
 
-The art half landed in pass 71: `patches/gfx_platedrop.tsv` blanks the three
-dead-cell label/plate tiles and the divider chrome on the LIVE A-Z row art (raw
-tiles 0x3E9040-0x3E9500 + 0x3E2BF4-0x3E2E54, mapped by the f4600 zeroing sweep,
-`work/qa/p71/azart_sweep.txt`). The panel outlines survive every sweep tried
-(0x2CE900-0x2D1000, 0x3E0000-0x3EA000, 0x354000-0x354600, 0x68000-0x69400) -
-engine-drawn furniture. The confirm cell's 決定 glyph is kept: its tiles are
-double-drawn (glyph at y144-151 AND y148-155), so tile lettering ghosts
-(`work/qa/p71/ok_cell.png`); an English label there is an engine-side art swap.
-Repointing the body art operand 0x083E9044→0x083E3324 (pass-70-lettered setA)
-draws at the wrong anchor (cand6/7) - the body record carries the position.
+`patches/gfx_platedrop.tsv` (painter `tools/gfx_platedrop.py`) blanks the three
+dead-cell label/plate tiles plus the divider chrome on the LIVE A-Z row art, and pass
+75 replaced the confirm cell's JP 決定 with `OK`: house 5x7 scaled 2x = 22x14 px at
+x213-234 / y145-158, ink idx 15, the eight tiles blanked to their face (idx 0) first.
+
+The live row art is the HG-04 record at `0x3E9044`, payload grid `0x3E9054 + 0x20k`.
+Swept on that grid every 0x20 window maps exactly ONE 8x8 cell
+(`work/qa/p75/sweepA.log`, 51 windows at f4600): y144-151 runs `0x3E9674`(x0) →
+`0x3E9314`(x232) with address descending as x ascends, y152-159 runs `0x3E92F4` →
+`0x3E9074`. The 決定 glyph is `0x3E9374/54/34/14` (x208/216/224/232, y144-151) +
+`0x3E90D4/B4/94/74` (same x, y152-159) - eight single-drawn tiles, so the English
+label was always a plain tile edit; no engine art swap was needed.
+
+Pass 71's "the 決定 tiles are double-drawn (glyph at y144-151 AND y148-155), so tile
+lettering ghosts" (`work/qa/p71/ok_cell.png`) was a sweep artefact: its windows ran at
+`0x3E9040 + 0x20k`, i.e. `0x14` off the payload grid, so each window straddled two
+tiles and each lettered half lit up in two cells - the same shape pass 12 measured on
+the *kana-mode* record, whose grid really is `addr % 32 == 0x14`
+(`docs/re/graphics.md` §"Name-entry mode buttons (pass 12)"). Pass 71 inherited that
+note onto the wrong record. Repointing the body art operand 0x083E9044→0x083E3324
+(pass-70-lettered setA) still draws at the wrong anchor (cand6/7): the body record
+carries the position.
+
+The panel outlines survive every sweep tried (0x2CE900-0x2D1000, 0x3E0000-0x3EA000,
+0x354000-0x354600, 0x68000-0x69400) - engine-drawn furniture, unchanged since pass 71.
+
+**Open (found pass 75):** the LABELS/CHROME windows the painter still blanks are the
+pass-71 off-grid ones (`0x3E90E0 + 0x20k`, `0x3E2BF4 + 0x20k`), so the three dead
+plates come out half-blanked - a light band with stray dashes across x112-205 /
+y128-143 of the shipped button row (`work/qa/p75/battery_row.png`). Re-derive LABELS on
+`0x3E9054 + 0x20k` and CHROME on the 8bpp record `0x3DA054` (blocks `0x3DA064 + 0x40k`),
+then re-shoot the `name_entry`/`name_warn` rows.
+
+Proof (pass 75): `work/qa/p75/ok_row.png` (f4600), `ok_pair.png` (f5300 warn, and the
+cursor parked on the cell by `--poke 6000:0x0200B150:0x00050d00` at f6400 - the yellow
+cursor box crosses the label's bottom row but `OK` stays readable), battery rows
+`name_entry` DIFF 11845 px / `name_warn` DIFF 11323 px against the `8b40f361` run -
+both move by design (plate drop + label).
 
 ## Corrections to pass 68 (do not re-derive)
 

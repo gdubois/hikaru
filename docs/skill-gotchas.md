@@ -116,3 +116,9 @@
 - (platform-gba) Label+value segments in fixed menu panels clip at the JP layout's width: a
   label one glyph longer than JP silently drops the value's trailing glyph (`0%` -> `0`).
   Count glyphs against the JP label, not the ROM slot bytes (pass 74).
+- (platform-gba) A zeroing-window sweep maps one tile per window only when it steps on the
+  container's block grid (record header + 16, stride = block size): a window `0x14` off that grid
+  straddles two tiles, lights a half in two cells, and fakes "double-drawn" art - which then gets
+  recorded as an engine-side art swap requirement. Check the grid against the record before
+  believing any sweep's ghosting (pass 71 shipped half-blanked plate drops that way; pass 75
+  re-derived `0x3E9054 + 0x20k` for the HG-04 row art).
