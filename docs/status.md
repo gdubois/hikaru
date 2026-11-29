@@ -6,7 +6,9 @@
   SHA changed. Any other clone of this repo needs `git fetch && git reset --hard origin/main` (or a fresh
   clone) - it cannot merge. Pre-rewrite bundle: `work/pre-purge.bundle` (gitignored - move it somewhere
   durable if it matters). The user declined a GitHub support request, so old commits may still be
-  reachable on GitHub by SHA (cached views, dangling objects).
+  reachable on GitHub by SHA (cached views, dangling objects). **Rebased again 2026-11-29** onto the user's
+  GitHub `README.md` edit (`1961f10`), so every SHA in pass entries 74-84 shifted once more; clones need
+  `git fetch && git reset --hard origin/main` again.
 - HEAD: the commit that last rewrote this block - `git log -1 --format=%H` on `main`; treat this block as
   current only while `git status --porcelain` is empty.
 - **Untracked inputs** (upstream's files and screenshots of the game, gitignored since the purge):
