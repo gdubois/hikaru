@@ -252,6 +252,16 @@
   (which value, which mode) before any engine/text hunt continues.
 - Ruling 36 (name keypad): DONE - engine slice pass 70, dead plates dropped pass 71, confirm cell
   lettered `OK` pass 75, plates blanked flat on the record grid pass 76.
+- **Name-plate cap watch (game 2 pass 84, 2026-11-29)**: game 2's name plates draw NOTHING past 10
+  characters (plate-spec table `0x086C2F00`, index `2*(cells-1)+plate`). Game 1's Name/Rank row is
+  left-anchored and *clips* at 5 cells instead (pass 36 byte probes) and no spec table is located here,
+  so that cap is not proven to apply. Nothing shipped is affected: the long forms `Akira Touya` /
+  `Akari Fujisaki` / `Hikaru Shindou` (11/14/14 B, `text/untranslated.tsv:18-20`, literals
+  `0x144B1C/0x144B0C/0x144B08`) have no `text/script.tsv` row, so no stage writes them, and
+  `crt_record` f13000 draws the code-generated `A A` (`work/qa/g1name/`). If those queue rows ever
+  ship, use rules-1 rung 2 (`Akira`/`Akari`/`Hikaru`); the kifu list that would show them needs the
+  save-present route variant pass 50 says is missing. Cross-game detail:
+  `../hikaru2/docs/re/kinship-with-game1.md` 2026-11-29 section.
 - Bulk compliance pass (decisions.md 32/33/34): DONE in pass 69 - the 9 v0.3 JP-order strings are fixed,
   `tools/compliance.py` keeps the gate (name order + Avoid spellings over the v0.3 corpus and our stages).
 - Archive title (`gfx.archive.records`) is fixed and shipped (pass 35) - if a future pass
