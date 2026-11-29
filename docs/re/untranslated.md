@@ -34,3 +34,11 @@ Notes:
   0x2D59C8+); leftover JP runs between them (0x2D55EE+ etc.) are tails after
   NUL-terminated English = invisible, and the 0x2D0846+ JP block has no pointers
   (dead copy). Not translated on purpose.
+
+## Re-check on the pass-76 build (2026-11-29)
+`jp_left.py build/"Hikaru no Go (English).gba" --orig "rom/Hikaru no Go (Japan).gba" --sjis
+--min 4`: 2,278 runs / 29,146 B unchanged - all of it relocated dead text. Adding
+`--gba-ptrs` (keep only runs some aligned 0x08 pointer reaches): **0 runs**. The text layer of
+the shipped patch is clean at ROM level; nothing here needs a pass. (Base must be the
+non-Rev-1 dump - `build.py BASE`; scanning against Rev 1 reports 0 for the wrong reason, every
+byte comparison fails on the shifted dump.)
