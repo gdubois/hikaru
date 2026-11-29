@@ -77,5 +77,5 @@ Tools and English translation: MIT. The original Japanese text is Konami's and i
 only so the translation can be checked against it. Hikaru no Go is (c) Konami; this project is
 not affiliated with them. Do not share patched ROMs.
 
-The translation was made with extensive AI assistance (Qwen3.8-Next). Corrections are
+The translation was made with extensive AI assistance (Qwen-3.8-Flash-Next). Corrections are
 very welcome.
