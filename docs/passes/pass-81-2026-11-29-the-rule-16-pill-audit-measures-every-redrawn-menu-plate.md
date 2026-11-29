@@ -13,8 +13,10 @@ the JP shot and the EN shot.
 | ring f11200 | ms_VAL9 (175,2)32x32 | 3/3 | 0/7 | 8/9 | fixed (centered) |
 | ring f14080 | ms_VAL13 (175,2)32x32 | 2/4 | 0/7 | 8/9 | fixed (centered) |
 | ring f14080 | ms_TENS13 (143,2)32x32 | 2/4 | 28/0 | 8/9 | fixed (centered) |
-| ring f11200 | ms_BEG/SETUP2 (BEGINNER SETUP, two words) | 4/1, 1/1 | 0/17, 28/0 | 8/7, 0/1 | ok |
+| ring f11200 | ms_BEG/SETUP2 (BEGINNER SETUP, two words) | 4/1, 1/1 | 8/7, 0/1 | same | ok - first measured once their ink was corrected to the plate's own 181818 |
 | pad entries (9/13/19, BLACK/WHITE/NIGIRI/NONE) | KEEP | pinned | 0..9 | unchanged | see the table comment: the JP plate paints ink inside the cell rect, so the mask is not the word; decoded from the stage the EN words are centered (13/19 cols 7..25 of 32, NIGIRI 4/4) |
+| SELECT-bar word f14070 | bw_word (64,61)112x16 | 42/43 | 44/45 | same | ok (centered by construction) |
+| side panel f14000 | pn_top / pn_bot (185,79)42x23, (185,124)42x23 | 0,0 / 0,0 | 0,0 / 0,0 | same | ok (one indent) |
 
 **The ring value digits were the offender.** The board-size value cells carry bare digits (the 九 family
 shares its tens block between 十三 and 十九, so "13X13" was impossible - pass 23's fix carries 9 / 13 / 19 as
@@ -32,9 +34,17 @@ which overlaps the 32x32 value-digit cell at (175,2) - a box on the EN rect meas
 well (h-margins 13/4 mixing two words). The JP rect at (207,0) is clean and reads 2/3; the EN word has no
 enbox so `block()` centers it by construction. Recorded in the table rather than faked with an eyeballed box.
 
+**Two surfaces needed no fix.** The SELECT-bar word box is `gfx_barwords`' whole painted canvas - the four OBJ
+cells of its strip (x64..176, y61..77, ink index 7 = FFFFFF in both shots) - and `block()` centers the word on
+the 112 px canvas (`px0 = (112 - width)//2`), so the one word up at f14070 measures the path all six take:
+EN 44/45, JP 42/43. The free-play side panel's two label rows (PRISONERS above MOVES, in each player box)
+already sit on one indent - the kana rows' own left edge x185 - in EN as in JP: 2 bands, indents 0,0, spread 0
+in both shots. Their box stops at x226 because the value counter's OBJ art (x227, y87-93 / y132-139, the same
+pixels on both sides) would otherwise read as a third band.
+
 JP's own baseline on the same rows reports ms_SETUP 2/5, ms_ON2 3/6 and ms_BEG 4/1 off-centre - hand-drawn
 JP art we do not touch, kept in the table as the reference column.
 
-**Not yet measured** (the table's last comment block keeps the list): the in-match SELECT bar
-(`gfx_tabs`/`gfx_barwords`), the records panel label (`gfx_panel`), the name-entry mode buttons
-(`gfx_plate`/`gfx_platedrop`) and the link-setup menu rows (`gfx_linksetup`/`gfx_linkstartable`/`gfx_begpage`).
+**Not yet measured** (the table's last comment block keeps the list): the six 16x16 in-match tab labels
+(`gfx_tabs`), the name-entry mode buttons (`gfx_plate`/`gfx_platedrop`) and the link-setup menu rows
+(`gfx_linksetup`/`gfx_linkstartable`/`gfx_begpage`).

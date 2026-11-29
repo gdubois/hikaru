@@ -56,10 +56,26 @@ ms_START	pill	87	64	64	32	FFFF73
 #   in their cells (13 = cols 7..25 of 32, 19 the same, NIGIRI 4/4), and the kanji hug their plates the
 #   way the JP drew them. Nothing to move: the letters are already centered and the art never moves.
 #
+# AUDITED (pass 81) - the in-match SELECT-bar word (tools/gfx_barwords.py) and the free-play side panel
+#   labels (tools/gfx_panel.py). Routes: tools/routes/freeplay.txt --frames 14070 --shot 14070 (the bar is up
+#   f13400-14070) and tools/routes/freeplay_side.txt --frames 14000 --shot 14000 (the panel is permanent).
+#   bw_word is the whole canvas gfx_barwords paints: the four OBJ cells of its strip (docstring CELLS +
+#   ORIGIN) = x64..176, y61..77. OBJ index 7 -> FFFFFF on both shots. block() centers the word on the 112 px
+#   canvas by construction (px0 = (112 - width)//2), so the word shown at this frame measures the code path
+#   every word goes through.
+bw_word	pill	64	61	112	16	FFFFFF
+#   pn_top / pn_bot are the two kana label rows of each player box that gfx_panel clears and re-letters:
+#   x185-215, y79-85 (アゲハマ -> PRISONERS) and y95-101 (モクスウ -> MOVES), and the same pair at
+#   y124-130 / y140-146 in the lower box - a plain vertical column, so the indent outranks centring.
+#   ink = pool index 0x3f, the kana's own white, present in both shots. The box stops at x226: the value
+#   counter's OBJ art starts at x227 (rows y87-93 / y132-139, identical in JP and EN) and would read as a
+#   third band; the EN labels end by x222, so nothing of the lettering is cut.
+pn_top	menu	185	79	42	23	FFFFFF
+pn_bot	menu	185	124	42	23	FFFFFF
+
 # NOT YET MEASURED - redrawn plates that still need a box read off their own shot (stage file -> screen):
-#   patches/gfx_tabs.tsv, patches/gfx_barwords.tsv - in-match SELECT-bar buttons; tools/routes/match_tabs.txt,
+#   patches/gfx_tabs.tsv - the six 16x16 in-match tab labels; tools/routes/match_tabs.txt,
 #       tools/routes/freeplay.txt.
-#   patches/gfx_panel.tsv - the records panel label; tools/routes/record_games.txt.
 #   patches/gfx_plate.tsv, patches/gfx_platedrop.tsv - name-entry mode buttons (HIRA/GANA, KATA/KANA, A-Z-0-9,
 #       Ok); tools/routes/name_decide.txt, tools/routes/name_softkeys.txt.
 #   patches/gfx_linksetup.tsv, patches/gfx_linkstartable.tsv, patches/gfx_begpage.tsv - link-setup menu rows
