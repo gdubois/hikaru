@@ -18,14 +18,15 @@ python3 -X utf8 tools/kanahunt.py --only rom         # ROM sweep only
 python3 -X utf8 tools/kanahunt.py --rows             # every hit row, not compressed runs
 python3 -X utf8 tools/raw_sheet.py OUT --lo LO --hi HI [--fmt raw8]   # JP block over EN block
 python3 -X utf8 tools/raw_sheet.py OUT --sel work/gfx/g1hunt/survivors.gfx_bubbles.tsv.hex
+python3 -X utf8 tools/shared/tools/survview.py ROM OUT.png work/gfx/g1hunt/survivors.NAME.tsv.hex ...
 ```
 
 Full captured run: `work/gfx/g1hunt/hunt.txt` (compressed) and `hunt_rows.txt`
 (`--rows`, every offset). Maps the driver writes: `mapA/mapK/mapS/mapC.tsv` in
-`work/gfx/g1hunt/`. Note `tools/kanahunt.py:67-72`: this clone's `tools/shared` pointer
-(174fb37) predates `kana_ink.py`, so the driver falls back to the sibling repo's shared
-checkout (`../hikaru2/tools/shared/tools/kana_ink.py`, which carries 82d08d4). Bump the
-submodule and the fallback stops firing.
+`work/gfx/g1hunt/`. `tools/kanahunt.py:67-72` has a sibling-repo fallback for `kana_ink.py`
+that fired only while this clone's `tools/shared` pointer lagged (174fb37 predated the
+detector). Pass 79 bumped the pointer to `56eb937`, which ships `kana_ink.py` and
+`survview.py`, so the fallback no longer runs; it stays as a guard for a stale checkout.
 
 ## Template sets
 
@@ -114,6 +115,17 @@ ROM mode, set C — tiles the shipped stages left byte-identical (449 total):
 
 **Fix candidates: 0.** Nothing in the EN cart draws a Japanese glyph that the battery
 covers.
+
+**Re-run 2026-11-29 (after pass 78, same build, `--only rom`):** the survivor set is
+identical - `gfx_matchlabels` 37, `gfx_panel` 41, `gfx_rankup` 24, `gfx_rankdown` 27,
+`gfx_plate` 10, `gfx_platedrop` 6, `other` 205, every other stage 0. Item 6 re-read at the
+tile level with the shared montage tool (`work/gfx/g1hunt/surv_all.png`,
+`surv_zoom2.png`, `surv_other2.png`): the residue is bubble outline arcs, antialiased
+curves, gradient fills, dither/hatch and single stray pixels - no tile in the set carries a
+glyph body, in the patched stages or outside them. Tightening `--rom-classes` from 3 to 4
+shrinks the counts only slightly (the chrome here is 4-class), which confirms the keys are
+*fragment* keys, not whole-glyph ones: a match is a shape coincidence, never evidence of a
+drawn kana. Fix candidates from the re-run: 0.
 
 ## What the hunt does *not* clear
 

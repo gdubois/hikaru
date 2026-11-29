@@ -1,6 +1,6 @@
 # Status
 
-## Resume here (2026-11-29, after pass 78)
+## Resume here (2026-11-29, after pass 79)
 - **History rewritten and pushed 2026-11-25** (`filter-repo`, then `git push --force-with-lease`, user
   approved; entry: `docs/passes/purge-2026-11-25-upstream-files-and-screenshots-out-of-git.md`): every
   SHA changed. Any other clone of this repo needs `git fetch && git reset --hard origin/main` (or a fresh
@@ -27,8 +27,8 @@
 - Gate: `python3 -X utf8 tools/check.py` (tests + lints, ~30 s), run by `tools/hooks/pre-commit` - a fresh
   clone needs `git config core.hooksPath tools/hooks` once or the gate is dead. The emulator tests skip
   themselves off the gitignored `rom/`; the patch-shaped gates always run.
-- Tool layer: `tools/shared` is pinned at `e6a390d` (gba-re-tools; pass 78's bump adds the savestate
-  bridge - `ss_warp`, `ss_save`, `ss_disp`, `ss_obj` + their pins - and the pass-74 rule 16/17
+- Tool layer: `tools/shared` is pinned at `56eb937` (gba-re-tools; pass 79's bump adds `survview`, the
+  savestate bridge (pass 78) - `ss_warp`, `ss_save`, `ss_disp`, `ss_obj` + their pins - and the pass-74 rule 16/17
   copy-rule wording). The 11 mGBA runners boot through that
   package's `ensure_env()` and take its `--poke` grammar; since pass 73 `atlasmap` is a package
   boot-probe behind the same seam (`probeboot`), and `gfxpatch merge`, `zerowindow` and `shotpair` are
@@ -36,7 +36,7 @@
   the package CLIs. The seam inventory and the stay verdicts are this
   repo's `docs/re/seam.tsv` + `docs/re/tool-seam.md` (re-measured 2026-11-29:
   107 tools / 20 generic-classed / 87 game-bound, 35 tests / 15 asserting shipped addresses, 89 of 142 files juggling
-  `sys.path`). Entry: `docs/passes/pass-78-2026-11-29-the-savestate-bridge-moves-into-the-package.md`.
+  `sys.path`). Entry: `docs/passes/pass-79-2026-11-29-the-kana-survivors-are-re-read-tile-by-tile-and-the-montage-tool-moves-into-the-package.md`.
 - Text index (94 targets): 75 `painted`, 6 `shipped`, 5 `kept-jp`, 4 `nothing`, 2 `dead`, 2 `out-of-scope`,
   **0 `open`**. Every record of the `0x2CF250` link-dialog table is lettered (pass 64 painted the last,
   `gfx.linkmsg.friend`); the two `dead` rows are tile runs the engine never draws (`match.deadtwins`,
@@ -419,3 +419,4 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-76-2026-11-28-the-dead-plates-blank-flat-the-chrome-drop-is-deleted.md
 - docs/passes/pass-77-2026-11-29-the-kana-ink-gate-is-pinned-counts-not-zero.md
 - docs/passes/pass-78-2026-11-29-the-savestate-bridge-moves-into-the-package.md
+- docs/passes/pass-79-2026-11-29-the-kana-survivors-are-re-read-tile-by-tile-and-the-montage-tool-moves-into-the-package.md
