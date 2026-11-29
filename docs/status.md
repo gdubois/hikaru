@@ -15,8 +15,8 @@
   `docs/re/upstream.md`. Never `git add -f` them; a working tree can be restored from
   `work/purge-files/`. Every gate that reads one skips when it is absent, so a bare clone still runs
   the whole check.
-- Latest build `build/Hikaru no Go (English).gba` sha1 `97a2121086f4384f605fde3d4866d97dbe6cf149`
-  (pass 76; `tools/smoke.py` clean). The published artifact is the **v0.3 addendum**
+- Latest build `build/Hikaru no Go (English).gba` sha1 `f199e2678b7d0836c7a25d5e93b071b4be80ad20`
+  (pass 80; `tools/smoke.py` not re-run this pass). The published artifact is the **v0.3 addendum**
   `dist/hikago_en_gfx_addendum.bps` (69,406 B, self-verified against this build; base = JP dump +
   upstream v0.3 text, rebuilt at `work/qa/addendum/v03.gba`, sha1 `6fa52f27…`) - released as a GitHub release with the
   rewritten README. The old full-patch `dist/hikago_en_gfx_68182f5f.bps` is superseded (it embeds
@@ -27,9 +27,9 @@
 - Gate: `python3 -X utf8 tools/check.py` (tests + lints, ~30 s), run by `tools/hooks/pre-commit` - a fresh
   clone needs `git config core.hooksPath tools/hooks` once or the gate is dead. The emulator tests skip
   themselves off the gitignored `rom/`; the patch-shaped gates always run.
-- Tool layer: `tools/shared` is pinned at `56eb937` (gba-re-tools; pass 79's bump adds `survview`, the
-  savestate bridge (pass 78) - `ss_warp`, `ss_save`, `ss_disp`, `ss_obj` + their pins - and the pass-74 rule 16/17
-  copy-rule wording). The 11 mGBA runners boot through that
+- Tool layer: `tools/shared` is pinned at `2843359` (gba-re-tools; pass 79's bump adds `survview` and the
+  savestate bridge (pass 78) - `ss_warp`, `ss_save`, `ss_disp`, `ss_obj` + their pins - and the pass-74 rule
+  16/17 copy-rule wording; the newest bump adds `pillalign`, the rule-16 pill/menu geometry checker). The 11 mGBA runners boot through that
   package's `ensure_env()` and take its `--poke` grammar; since pass 73 `atlasmap` is a package
   boot-probe behind the same seam (`probeboot`), and `gfxpatch merge`, `zerowindow` and `shotpair` are
   package tools; pass 78 deleted this repo's `mgba_state.py`, `ss_disp.py`, `ss_obj.py` in favour of
@@ -51,6 +51,14 @@
   `bc0fc1de` run. The header names each image's sha1. Since pass 77 the battery also pins
   per-shot kana-ink counts in `tools/qa_kana.tsv` (19 shots: 0 hits except `name_entry` and
   `name_warn` at 6 each, the EN keycaps matching kana-fragment templates).
+- **Rule 16 geometry is measured, not eyeballed**: the box table is `docs/qa/pillboxes.tsv`
+  (`tools/shared/tools/pillalign.py`). Pass 80 measured the Options panel - three labels were sitting on
+  three different indents (x61 / x81 / x61) with JP-era ink left under ERASE DATA - retypeset them on one
+  indent and took the letter specks off the rule lines; the check is green at the default `--tol 2`. Rows for
+  the 9x9 rules pill (`gfx_matchlabels`), the in-match SELECT bar (`gfx_tabs`/`gfx_barwords`), the records
+  label (`gfx_panel`), the name-entry buttons (`gfx_plate`/`gfx_platedrop`) and the link-setup menu
+  (`gfx_linksetup`/`gfx_linkstartable`/`gfx_begpage`) still need their boxes read off their route shots;
+  the routes are named in the table's comments.
 - Nothing is open in the shipped build; the remaining slices:
   1. **No link dialog has ever been seen through a real link session.** All 12 shipped records were forced by
      repointing the box-script entry operand at `0x2CF59C`. A two-instance cable session would confirm the
@@ -420,3 +428,4 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-77-2026-11-29-the-kana-ink-gate-is-pinned-counts-not-zero.md
 - docs/passes/pass-78-2026-11-29-the-savestate-bridge-moves-into-the-package.md
 - docs/passes/pass-79-2026-11-29-the-kana-survivors-are-re-read-tile-by-tile-and-the-montage-tool-moves-into-the-package.md
+- docs/passes/pass-80-2026-11-29-options-labels-sit-on-one-indent-the-pillalign-table-lands.md

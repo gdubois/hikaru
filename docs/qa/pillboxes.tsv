@@ -1,0 +1,26 @@
+# pillalign.py box table - rule 16 (redrawn text centered in its pill; one indent down a plain menu).
+#   python3 -X utf8 tools/shared/tools/pillalign.py <shot> docs/qa/pillboxes.tsv [--tol N] [--only name,...]
+# Coordinates are screen pixels on the shot named above each group. ink = the RRGGBB the plate canvas
+# paints the letters with on that shot (the plate stage knows the index -> palette row); add a fuzz column
+# only if the letters are antialiased/gradient rather than flat.
+#
+# AUDITED (pass 80) - the Options panel (Rename / Erase data / End), route tools/routes/options.txt:
+#   python3 -X utf8 tools/mgba_run.py <scratch.gba> --frames 6100 --route tools/routes/options.txt --shot 5900
+#   (title -> Start -> ... -> Options panel; the panel is up from ~f5050 and still up at f5900).
+#   Plate canvas = the label bands at 0x3c1e00-0x3c3000 (tools/gfx_labelbands.py -> patches/gfx_labels.tsv).
+#   The box window starts at x64, the panel's text margin, so the JP rule dashes at x60..63 sit outside it:
+#   the bands the tool then finds are exactly the three words, and the spread it prints is the indent error.
+name	kind	x	y	w	h	ink
+options	menu	64	16	144	92	101010
+#
+# NOT YET MEASURED - redrawn plates that still need a box read off their own shot (stage file -> screen):
+#   patches/gfx_matchlabels.tsv  (tools/gfx_matchlabels.py) - the 9x9 rules pill (RING / NIGIRI / 9X9 / 5.5,
+#       the rule-16 canonical offender) and the komi/COLOR pad entries; route tools/routes/freeplay_side.txt,
+#       tools/routes/match_setup.txt.
+#   patches/gfx_tabs.tsv, patches/gfx_barwords.tsv - in-match SELECT-bar buttons; tools/routes/match_tabs.txt,
+#       tools/routes/freeplay.txt.
+#   patches/gfx_panel.tsv - the records panel label; tools/routes/record_games.txt.
+#   patches/gfx_plate.tsv, patches/gfx_platedrop.tsv - name-entry mode buttons (HIRA/GANA, KATA/KANA, A-Z-0-9,
+#       Ok); tools/routes/name_decide.txt, tools/routes/name_softkeys.txt.
+#   patches/gfx_linksetup.tsv, patches/gfx_linkstartable.tsv, patches/gfx_begpage.tsv - link-setup menu rows
+#       (plain vertical menu -> indent check); tools/routes/multiplayer.txt, tools/routes/beg_page.txt.
