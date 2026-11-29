@@ -95,9 +95,14 @@ pd_OK	pill	208	144	32	16	FFFFFF
 # KEEP - the three JP mode-button labels on the same keypad row (x112-208, y144-159) are BLANKED by the
 # stage (ruling 36: only the A-Z mode is reachable), so that row carries no redrawn text to centre.
 #
+# pl_GAME is the in-match plate strip label that tools/gfx_plate.py repaints (対局 -> GAME). The box is
+# the stage's own --box (default "194,1,221,12") - the Japanese ink box plus margin, the only zone where ink
+# and panel separate. The strip is byte-mapped 8bpp (one byte per pixel, tools/plate_map.tsv), so there is no
+# OBJ/BG map to read: the box IS the stage's placement. ink = 29252d, the colour of the bytes the stage writes
+# for every letter body pixel (mask sampled at wx,wy = 196,3 - 68 of 71 body pixels); 39 pixels of the same
+# colour sit in the JP box, the kanji's own strokes. Shot: freeplay.txt f14070, both sides.
+pl_GAME	pill	194	1	28	12	29252D
+
 # NOT YET MEASURED - redrawn plates that still need a box read off their own shot (stage file -> screen):
-#   patches/gfx_plate.tsv - the in-match plate strip label (対局 -> GAME): the byte-mapped 8bpp strip at
-#       x177-232 y0-13. Its box comes from tools/plate_base.png (the committed strip screenshot, BASE_X 176
-#       BASE_Y 0) plus tools/plate_map.tsv, not from OAM. Shot: the match screen, freeplay.txt f14070.
 #   patches/gfx_linksetup.tsv, patches/gfx_linkstartable.tsv, patches/gfx_begpage.tsv - link-setup menu rows
 #       (plain vertical menu -> indent check); tools/routes/multiplayer.txt, tools/routes/beg_page.txt.
