@@ -1,6 +1,6 @@
 # Status
 
-## Resume here (2026-11-29, after pass 79)
+## Resume here (2026-11-29, after pass 84)
 - **History rewritten and pushed 2026-11-25** (`filter-repo`, then `git push --force-with-lease`, user
   approved; entry: `docs/passes/purge-2026-11-25-upstream-files-and-screenshots-out-of-git.md`): every
   SHA changed. Any other clone of this repo needs `git fetch && git reset --hard origin/main` (or a fresh
@@ -15,16 +15,16 @@
   `docs/re/upstream.md`. Never `git add -f` them; a working tree can be restored from
   `work/purge-files/`. Every gate that reads one skips when it is absent, so a bare clone still runs
   the whole check.
-- Latest build `build/Hikaru no Go (English).gba` sha1 `81812180016a38ab8eebeb133ba489b90cf5880b`
-  (passes 80-81; the passes-81 tab/pad/plate commits moved **no stage bytes** - rebuilding at
-  `5348d6f` reproduced the same sha1, they were measurement-only). `tools/smoke.py --smoke` green on
-  it 2026-11-29 (`smoke ok: final frame has content`), and the 19-screen battery +
-  `tools/qa_kana.tsv` counts green on it. Free ROM space `0x7fc78b` (unchanged since pass 56).
-- The published shape is the **upstream-v0.3 addendum**, re-cut 2026-11-29:
-  `dist/hikago_en_gfx_addendum.bps` 69,444 B, base = `work/qa/addendum/v03.gba`
-  (sha1 `6fa52f27afcdaa9b8427d20be0a0661ce8fec931`, crc32 `8EC93109`) -> result crc32 `4C011C16`,
-  self-verified. Notes drafted at `dist/notes-v0.4.2.md`. The GitHub release asset is still the
-  pass-74 bytes (69,424 B); uploading the 69,444 B one needs the user's say-so.
+- Latest build `build/Hikaru no Go (English).gba` sha1 `993e06433a8439a4c5c1d1e68e2b872010c79b0d`,
+  crc32 `389798CF` (pass 84 centred the link dialogs' READY caption; passes 80-83 moved no stage bytes
+  beyond that). `tools/smoke.py` green on it, the 19-screen battery + `tools/qa_kana.tsv` counts green,
+  `tools/check.py` 232 passed / 1 skipped. Free ROM space `0x7fc78b` (unchanged since pass 56).
+- The published shape is the **upstream-v0.3 addendum** (our tag `v0.4.2-gfx-addendum`), re-cut 2026-11-29
+  on the pass-84 image:
+  `dist/hikago_en_gfx_addendum.bps` 69,484 B, base = `work/qa/addendum/v03.gba`
+  (sha1 `6fa52f27afcdaa9b8427d20be0a0661ce8fec931`, crc32 `8EC93109`) -> result crc32 `389798CF`,
+  self-verified. **Released** as GitHub `v0.4.2-gfx-addendum` (user's go-ahead 2026-11-29); the body is
+  `dist/notes-v0.4.2.md`. No ROM image uploaded.
 - **Addendum base trap (paid 2026-11-29):** cutting that file against the bare JP dump instead of
   `work/qa/addendum/v03.gba` gives a 219,553 B full-shape patch at the same name - self-verified,
   plausible, wrong contract (the README tells players to apply upstream's v0.3 text first). The
@@ -230,9 +230,9 @@
   `tools/compliance.py` + `tests/test_compliance.py`, 0 violations.
 
 ## In progress
-- **Live (2026-11-29)**: `LinkSetupAudit1` - pass 82, the last three rule-16 surfaces (`gfx_linksetup`,
-  `gfx_linkstartable`, `gfx_begpage`); their box sources are the `patches/*_cells.txt` tile lists and
-  `gfx_begpage.py`'s docstring, so no OAM dump is needed (handoff entry `582413a`).
+- **Closed (pass 84, 2026-11-29)**: the rule-16 audit is finished - every redrawn surface is either a green
+  row in `docs/qa/pillboxes.tsv` or a documented exception, and the last offender (the link dialogs' READY
+  caption, 3 px left) is fixed and measures 7/8.
 - **Rule-16 audit, passes 80-81: six surfaces green** (`pillalign.py` exit 0 on JP and EN in identical
   rects): options panel (pass 80, one column indent, JP-era ink cleared), `ms_*` ring digits (the one real
   offender - the 9/13/19 values hugged the shared cell boundary, `6f13f05`), `bw_word` SELECT bar,
@@ -276,20 +276,16 @@
   readable means a code patch (OBJ priority/position), out of text scope and a JP-visible change.
 
 ## Next
-- **OPEN BUG (pass 82): `tools/gfx_atlas_text.py`'s raster is not the stage contract at an odd line x.** For
-  the link start dialog (link record n9, run `0x3CB0A4`) the tool at `--line 68,60` reproduces the shipped
-  `patches/gfx_linkstartable.tsv` byte for byte, but at `--line 68,63` the 80 rows it emits leave 317 bytes of
-  the payload different from what `tests/test_gfx_linkmsg.py`'s own painter (`canvas`/`load_map`/`roles`/
-  `tile_for`/`enc`) writes - `0x11` where the painter writes `0x01`, first at `0x3CB264`. Repro: set that
-  test's READY constant to `(68, 63, "GAME READY TO START.")`, paint the record with
-  `python3 -X utf8 tools/gfx_atlas_text.py <text-only rom> --run 0x3CB0A4 --map
-  patches/gfx_linkstartable_cells.txt --base docs/re/graphics/link_startable_forced.png --line
-  68,63:"GAME READY TO START." --out <gba>`, emit rows with `python3 -X utf8 tools/gfx_diff2tsv.py --base
-  <text-only rom> <gba> patches/gfx_linkstartable.tsv`, then
-  `python3 -X utf8 -m pytest -q tests/test_gfx_linkmsg.py::test_stage_is_the_painters_output` fails on those
-  317 bytes (failing pair kept at `work/gfx/p83/p_startable_x63.gba` + `gfx_linkstartable_x63.tsv`,
-  gitignored). Consequence: the 3 px READY centring fix (numbers in `docs/qa/pillboxes.tsv`) has to come from
-  the test's pipeline, not from `--line`.
+- **RESOLVED (pass 84): the pass-82 "odd-x raster" bug was inverted - `tools/gfx_atlas_text.py` IS the stage
+  contract at any line x.** The tool and `tests/test_gfx_linkmsg.py`'s painter are the same functions; they
+  agree byte for byte at `--line 68,63` as well. What differed was the *input ROM*: `roles()` reads the ink
+  and outline palette indices out of the ROM it is handed, so running the tool over the already-lettered
+  build (the usage printed in the tool's own header) resolves different colours than the test, which undoes
+  every stage row first. Feed it the image the stage starts from: `tools/gfx_stage_revert.py` (new tool),
+  paint, then `tools/gfx_diff2tsv.py --base` that same image. The 3 px READY centring shipped on that recipe
+  (80 rows / 1,210 B, was 77 rows) and measures `pl_LINKSTARTABLE` 7/8 in `docs/qa/pillboxes.tsv`.
+  `tests/test_gfx_linkmsg.py::test_the_rows_are_the_tools_output_on_the_reverted_image` now runs the tool that
+  way for every link record and demands the shipped tiles, so a hand-moved row fails.
 - **OPEN BUG (user report 2026-11-28): softlock when changing a setting in the freeplay
   setup. NOT reproduced on the English build** (pass 74): `tools/routes/p74_all.txt` changes EVERY
   value (handicap, komi, board, FX, each committed), starts the match - live game at f30000,
@@ -465,3 +461,4 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-81-2026-11-29-the-rule-16-pill-audit-measures-every-redrawn-menu-plate.md
 - docs/passes/pass-82-2026-11-29-the-link-dialog-captions-join-the-pill-table-and-the-ready-line-sits-three-pixels-left.md
 - docs/passes/pass-83-2026-11-29-the-release-chain-re-cuts-the-addendum-on-its-real-base.md
+- docs/passes/pass-84-2026-11-29-the-odd-x-raster-was-never-broken-the-painter-needs-the-reverted-image.md

@@ -115,15 +115,16 @@ pl_GAME	pill	194	1	28	12	29252D
 # with --only, otherwise the other dialog's bare plate sits in the box. Measured h-margins l/r (delta):
 #   pl_LINKSETUP - EN (poke n8) 28/27 (1), unpatched JP control 11/10 (1).
 #   start dialog (poke n9), box (56,56)128x32 - EN 4/11 (delta -7), unpatched JP control 7/7 (0).
-# The start dialog's READY caption is this audit's one live offender, deliberately left as a comment rather
-# than a row: a row would put a known-failing surface into the table. The JP kanji 対話の準備 is centered in
-# its plate and the EN line "GAME READY TO START." is not - its ink sits at x60..172 in a box running
-# x56..183, 4 px of plate left, 11 right. Lettering-only fix, measured: the pass-63b painter 1 px right (x62)
-# gives 6/9, at x63 it gives 7/8 - ink x63..175, centre x119, the JP kanji's own centre. It did not land:
-# rows emitted by tools/gfx_atlas_text.py at x63 break the stage contract - tests/test_gfx_linkmsg.py's own
-# painter (canvas/roles/tile_for/enc) reproduces the shipped x60 rows byte for byte and differs from the
-# tool's raster by 317 bytes at x63 (0x01 where the tool writes 0x11). Whoever moves the line regenerates
-# patches/gfx_linkstartable.tsv through the test's pipeline, and moves the line constant with it.
+pl_LINKSETUP	pill	40	48	160	48	FFFFFF
+pl_LINKSTARTABLE	pill	56	56	128	32	FFFFFF
+# Both rows need --only (the other dialog's bare plate would sit in the box): linksetup EN 28/27, JP
+# control 11/10; READY EN 7/8 - ink x63..175, centre x119, the JP kanji 対話の準備's own centre.
+# READY was this audit's one live offender (4/11 at x60) until pass 84 shifted the line to x63.
+# The shift had to be re-derived, not moved by hand: gfx_atlas_text.py resolves the ink and outline
+# indices out of the ROM it is handed, so rows generated over the lettered build differ from the stage
+# test's painter (which undoes the rows first) by 317 bytes at 0x3CB264 - byte-for-byte equal at x60,
+# which is why the shipped rows hid it. tools/gfx_stage_revert.py makes the image the painter starts
+# from; tests/test_gfx_linkmsg.py runs the tool on it and demands the shipped tiles.
 #
 # EXCEPTION (pass 82) - patches/gfx_begpage.tsv, the beginner-rule page (tools/routes/beg_page.txt f13000):
 # no pill row is provable off the shot. The page composites 16 OBJ canvases and the pixels the stage paints

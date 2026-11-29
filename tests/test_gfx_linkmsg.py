@@ -4,7 +4,9 @@ tools/gfx_atlas_text.py paints from the committed cell maps, the line recipes an
 roles shot - an edited map, a drifted old byte or a re-typed line all fail here (the pattern of
 tests/test_gfx_link.py)."""
 import os
+import subprocess
 import sys
+import tempfile
 
 import numpy as np
 import pytest
@@ -53,7 +55,7 @@ PASSES = (
      [(56, 78, "SETTING UP THE"),
       (70, 68, "GAME. PLEASE WAIT.")]),
     (0x3CB0A4, "patches/gfx_linkstartable_cells.txt", BASE_READY,
-     [(68, 60, "GAME READY TO START.")]),
+     [(68, 63, "GAME READY TO START.")]),  # x63: ink centre = the JP kanji's, rule 16 (pass 84)
     (0x3CB874, "patches/gfx_linksaved1_cells.txt", BASE_SAVED1,
      [(49, 51, "SAVED GAME DATA EXISTS."),
       (64, 67, "CHOOSING START OVER"),
@@ -167,3 +169,31 @@ def test_the_copy_fits_measured_boxes():
         assert widest <= jp_widest[run] + 1, (run, widest, jp_widest[run])
     widths = [len(t) * 6 for _, _, t in PASSES[0][3]]
     assert widths == [72, 138, 120], widths
+
+
+def test_the_rows_are_the_tools_output_on_the_reverted_image():
+    """Run tools/gfx_atlas_text.py the way the stage was made - on the image the stage *starts
+    from*, with the table's own lines - and demand its tiles equal the shipped bytes. Hand-shifted
+    rows pass the painter test above and still ship the wrong plate: roles() reads the ink and
+    outline indices out of the ROM it is handed, so painting over an already-lettered atlas
+    resolves different colours (pass 84: 317 bytes of wrong nibbles at the odd start x)."""
+    rom = open(ROM, "rb").read()
+    with tempfile.TemporaryDirectory() as d:
+        pre = os.path.join(d, "pre.gba")
+        subprocess.run([sys.executable, "tools/gfx_stage_revert.py", ROM] +
+                       [x for t in TSVS for x in ("--tsv", t)] +
+                       ["--out", pre], check=True, capture_output=True)
+        assert open(pre, "rb").read() != rom
+        for run, mapfile, baseimg, lines in PASSES:
+            out = os.path.join(d, "painted.gba")
+            args = [sys.executable, "tools/gfx_atlas_text.py", pre, "--run", hex(run),
+                    "--map", mapfile, "--base", baseimg, "--out", out]
+            for top, x, text in lines:
+                args += ["--line", "%d,%d:%s" % (top, x, text)]
+            subprocess.run(args, check=True, capture_output=True)
+            got = open(out, "rb").read()
+            for t, _cells in sorted(load_map(mapfile, run)):
+                lo, hi = run + t * TILE, run + (t + 1) * TILE
+                assert got[lo:hi] == rom[lo:hi], \
+                    "record 0x%X tile %d: the tool's byte at 0x%X is 0x%02X, the stage ships 0x%02X" \
+                    % (run, t, lo, got[lo], rom[lo])
