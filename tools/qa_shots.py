@@ -28,6 +28,7 @@ ROOT = os.path.dirname(TOOLS)
 JP = os.path.join(ROOT, "rom", "Hikaru no Go (Japan).gba")
 EN = os.path.join(ROOT, "build", "Hikaru no Go (English).gba")
 OUT = os.path.join(ROOT, "work", "qa", "shots")
+KANA = os.path.join(TOOLS, "qa_kana.tsv")
 
 
 def sha1(path):
@@ -72,6 +73,36 @@ def main():
     if os.path.exists(side) and open(side).read().strip() != start[EN]:
         sys.exit("%s is not the image build.py recorded in %s (%s): rebuild before reading "
                  "these rows" % (EN, side, open(side).read().strip()[:12]))
+    # Drawn JP text is a build bug, not a pixel-diff story: hunt the kana ink in the EN shots
+    # this battery just wrote (pass 89). The SJIS-labelled panel-kana windows (mapA) are the
+    # signal - the shape pools collide with Latin/chrome tiles, so they stay triage tools.
+    # Even mapA collides on the EN name-entry keyboard (the templates are 8x8 fragments of
+    # 12x12 glyphs), so the gate is the pinned per-shot hit count: a new shot or a changed
+    # count fails, same idea as game 2's qa_baseline.tsv.
+    hunt = subprocess.run([sys.executable, "-X", "utf8", os.path.join(TOOLS, "kanahunt.py"),
+                           "--only", "shot"], capture_output=True, text=True, encoding="utf-8")
+    run = dict((ln.split("\t")[1], int(ln.split("\t")[2]))
+               for ln in hunt.stdout.splitlines() if ln.startswith("kana\t"))
+    if not run:
+        sys.exit("the kana hunt printed no counts:\n%s" % hunt.stdout[-500:])
+    base = {}
+    if os.path.exists(KANA):
+        for ln in open(KANA, encoding="utf-8").read().splitlines():
+            path, n = ln.split("\t")
+            base[path] = int(n)
+    if not base:
+        open(KANA, "w", encoding="utf-8").write(
+            "".join("%s\t%d\n" % kv for kv in sorted(run.items())))
+        print("kana: %d shots pinned -> %s" % (len(run), KANA))
+    else:
+        bad = ["%s %s -> %d" % (p, base.get(p, "new"), run[p])
+               for p in sorted(run) if base.get(p) != run[p]]
+        bad += ["%s is no longer scanned" % p for p in sorted(base) if p not in run]
+        for line in bad:
+            print("KANA MISMATCH  %s" % line)
+        if bad:
+            sys.exit("%d kana-count mismatches vs %s" % (len(bad), KANA))
+        print("kana: %d shots, counts match %s" % (len(run), KANA))
 
 
 if __name__ == "__main__":

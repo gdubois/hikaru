@@ -244,6 +244,7 @@ def main():
         return [f"{code}: {n} hits {first} .. {last}" for code, (first, last, n)
                 in sorted(by.items(), key=lambda kv: -kv[1][2])]
 
+    shot_hits = {}                                  # gate: the EN shots must be kana-free
     if a.only != "rom":
         for mapname, fmt, label in (
                 ("mapA.tsv", "raw8", "A: SJIS-labelled panel-kana windows"),
@@ -254,11 +255,20 @@ def main():
             print(f"\n## shot mode, {label}: {len(keys)} keys x {len(shots) + 1} shots")
             for png in shots + [PANEL]:
                 hits = list(scan_shot(keys, os.path.join(ROOT, png), a.classes))
+                if mapname == "mapA.tsv" and png != PANEL:
+                    # gate on the SJIS-labelled windows only: the shape pools (mapK/S/C)
+                    # collide with ordinary Latin and chrome tiles, so they stay triage tools
+                    shot_hits[png] = shot_hits.get(png, 0) + len(hits)
                 print(f"shot {png}: {len(hits)} hits"
                       + ("  <- the JP panel the map came from (control)" if png == PANEL else ""))
                 for line in compressed(hits) if not a.rows else [
                         f"{w} {c}" for w, c in hits]:
                     print("  " + line)
+        # one machine-readable row per shot; `qa_shots.py` pins these counts, because the EN
+        # name-entry keyboard legitimately collides with kana fragments and a blanket zero
+        # gate cannot say that - a *changed* count can.
+        for png, n in sorted(shot_hits.items()):
+            print("kana\t%s\t%d" % (png, n))
 
     allspans = [(lo, hi, n) for n, ss in spans.items() for lo, hi in ss]
 

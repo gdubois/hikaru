@@ -1,6 +1,6 @@
 # Status
 
-## Resume here (2026-11-28, after pass 76)
+## Resume here (2026-11-29, after pass 77)
 - **History rewritten and pushed 2026-11-25** (`filter-repo`, then `git push --force-with-lease`, user
   approved; entry: `docs/passes/purge-2026-11-25-upstream-files-and-screenshots-out-of-git.md`): every
   SHA changed. Any other clone of this repo needs `git fetch && git reset --hard origin/main` (or a fresh
@@ -46,7 +46,9 @@
   5638: the `Tsum` label fix, pass 74 - the `%` returns to the segment), `match_setup` 10435,
   `multiplayer` 10336, `freeplay` 2027, `match_tabs` 4013, `komi_values` 9543, `hcap_values` 9555,
   `beginner_page` 9682, `freeplay_panel` 754. Rows outside the record screens byte-equal to the
-  `bc0fc1de` run. The header names each image's sha1.
+  `bc0fc1de` run. The header names each image's sha1. Since pass 77 the battery also pins
+  per-shot kana-ink counts in `tools/qa_kana.tsv` (19 shots: 0 hits except `name_entry` and
+  `name_warn` at 6 each, the EN keycaps matching kana-fragment templates).
 - Nothing is open in the shipped build; the remaining slices:
   1. **No link dialog has ever been seen through a real link session.** All 12 shipped records were forced by
      repointing the box-script entry operand at `0x2CF59C`. A two-instance cable session would confirm the
@@ -413,3 +415,4 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-74-2026-11-28-the-records-panel-label-ships-in-slot-as-tsum-the-pointer-table-was-a-literal-pool.md
 - docs/passes/pass-75-2026-11-28-the-confirm-cell-letters-ok-and-the-sweep-grid-is-corrected.md
 - docs/passes/pass-76-2026-11-28-the-dead-plates-blank-flat-the-chrome-drop-is-deleted.md
+- docs/passes/pass-77-2026-11-29-the-kana-ink-gate-is-pinned-counts-not-zero.md
