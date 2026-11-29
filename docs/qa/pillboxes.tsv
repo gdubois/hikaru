@@ -105,4 +105,7 @@ pl_GAME	pill	194	1	28	12	29252D
 
 # NOT YET MEASURED - redrawn plates that still need a box read off their own shot (stage file -> screen):
 #   patches/gfx_linksetup.tsv, patches/gfx_linkstartable.tsv, patches/gfx_begpage.tsv - link-setup menu rows
-#       (plain vertical menu -> indent check); tools/routes/multiplayer.txt, tools/routes/beg_page.txt.
+#       (plain vertical menu -> indent check); tools/routes/multiplayer.txt f7970, tools/routes/beg_page.txt
+#       f13000. Boxes without any dump: the *_cells.txt tables beside the two link tsvs give every repainted
+#       8x8 tile's screen rect (union per label); gfx_begpage.py's docstring / docs/re/graphics.md pin each
+#       canvas' screen box.

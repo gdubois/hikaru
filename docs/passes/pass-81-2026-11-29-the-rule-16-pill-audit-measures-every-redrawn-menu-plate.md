@@ -55,8 +55,16 @@ renders as FFFFFF at those rects - proven pixel-exact by decoding the VRAM tiles
 equals the shot's white pixel set at the same rect (PASS 38/38, GIVE UP 64/64, SET UP 49/49). All six read
 centred in EN (h-margins delta <= 1, v 2/1); the JP art sits on the same rects.
 
-**Not yet measured** (the table's last comment block keeps the list): the link-setup menu rows
-(`gfx_linksetup`/`gfx_linkstartable`/`gfx_begpage`) - plain vertical menus, so indent checks.
+**Not yet measured** (the table's last comment block keeps the list): the three link-setup stages. The boxes
+are already in the repo, no OAM dump needed: `patches/gfx_linksetup_cells.txt` /
+`patches/gfx_linkstartable_cells.txt` list every repainted 8x8 tile with its screen rect (`addr len x,y...`),
+so each label's box is the union of its tile rects; `gfx_begpage.py`'s docstring and
+`docs/re/graphics.md` ("Beginner setup page labels (pass 46)") pin each canvas' screen box and size. Shots:
+`tools/mgba_run.py ROM --route tools/routes/multiplayer.txt --frames 7970 --shot 7970` (通信設定 up from
+~f7150) and `--route tools/routes/beg_page.txt --frames 13000 --shot 13000`, JP ROM
+`rom/Hikaru no Go (Japan).gba` and the scratch build; these are plain vertical menus, so the indent check
+(`menu` rows) outranks centring - and `gfx_begpage` centres each word in its own canvas, which is the pill
+case.
 
 **The name-entry pad needed no fix.** `gfx_platedrop` keeps one label on that screen: the confirm cell's
 `OK`, drawn at `OK_X/OK_Y` = (213,145) at 2x into the cell's own 32x16 tile grid (x208-240 / y144-159, the
