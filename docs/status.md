@@ -225,6 +225,11 @@
   `tools/compliance.py` + `tests/test_compliance.py`, 0 violations.
 
 ## In progress
+- **Live (2026-11-29)**: `PillMenuAudit3` continuing the rule-16 audit as pass 81 - the surfaces pass 80
+  enumerated but did not measure (rules pill, SELECT bar, records label, name-entry buttons, link setup).
+  Options panel green in pass 80. Pending coordinator work this leaves behind: the `options` shot's pin in
+  `tools/qa_kana.tsv`/`qa_baseline.tsv` (2504 px, pinned at pass 72) is stale after pass 80 - re-pin at the
+  release rebuild; `dist/hikago_en_gfx_addendum.bps` predates pass 80.
 - Scene lettering (tatami-room hanging scroll, club-room 将棋部 banner and blackboard,
   located in `docs/re/chrome.md`) is background signage/prop art: KEPT Japanese per
   decisions.md #8, flag to the user if they want it redrawn.
