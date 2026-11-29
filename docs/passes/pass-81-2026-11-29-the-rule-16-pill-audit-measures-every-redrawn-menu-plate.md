@@ -18,6 +18,7 @@ the JP shot and the EN shot.
 | SELECT-bar word f14070 | bw_word (64,61)112x16 | 42/43 | 44/45 | same | ok (centered by construction) |
 | side panel f14000 | pn_top / pn_bot (185,79)42x23, (185,124)42x23 | 0,0 / 0,0 | 0,0 / 0,0 | same | ok (one indent) |
 | SELECT-bar tabs f14070 | tb_PASS/END/GIVEUP/PAUSE/UNDO/SETUP (x=33,63,93,132,162,192) y=26 16x16 | h 0..2 / 1..3 | h 0..4 / 1..5 | same | ok (centered in the cell) |
+| name-entry pad f6380 | pd_OK (208,144)32x16 | 8/9 | 5/5 | same | ok (OK centered) |
 
 **The ring value digits were the offender.** The board-size value cells carry bare digits (the 九 family
 shares its tens block between 十三 and 十九, so "13X13" was impossible - pass 23's fix carries 9 / 13 / 19 as
@@ -53,5 +54,15 @@ renders as FFFFFF at those rects - proven pixel-exact by decoding the VRAM tiles
 equals the shot's white pixel set at the same rect (PASS 38/38, GIVE UP 64/64, SET UP 49/49). All six read
 centred in EN (h-margins delta <= 1, v 2/1); the JP art sits on the same rects.
 
-**Not yet measured** (the table's last comment block keeps the list): the name-entry mode buttons
-(`gfx_plate`/`gfx_platedrop`) and the link-setup menu rows (`gfx_linksetup`/`gfx_linkstartable`/`gfx_begpage`).
+**Not yet measured** (the table's last comment block keeps the list): the in-match plate strip label
+(`gfx_plate`, the byte-mapped 8bpp strip at x177-232 y0-13 - its box has to come from `tools/plate_base.png`
+and `tools/plate_map.tsv` rather than OAM) and the link-setup menu rows
+(`gfx_linksetup`/`gfx_linkstartable`/`gfx_begpage`).
+
+**The name-entry pad needed no fix.** `gfx_platedrop` keeps one label on that screen: the confirm cell's
+`OK`, drawn at `OK_X/OK_Y` = (213,145) at 2x into the cell's own 32x16 tile grid (x208-240 / y144-159, the
+`CONFIRM` tile list). ink = index 15, the JP glyph's own brightest index, FFFFFF on both shots: EN reads
+5/5 h, 1/1 v - dead centre; the JP 決定 glyph on the same box reads 8/9, 2/6. The three JP mode-button
+labels are *blanked* by the stage (ruling 36: only the A-Z mode is reachable), so that row carries no
+redrawn text and gets a KEEP row. Route: `tools/routes/name_entry.txt` f6380 (`name_decide`/`name_softkeys`
+stay on the room prompt - they never open the pad).
