@@ -1,6 +1,6 @@
 # Status
 
-## Resume here (2026-11-29, after pass 77)
+## Resume here (2026-11-29, after pass 78)
 - **History rewritten and pushed 2026-11-25** (`filter-repo`, then `git push --force-with-lease`, user
   approved; entry: `docs/passes/purge-2026-11-25-upstream-files-and-screenshots-out-of-git.md`): every
   SHA changed. Any other clone of this repo needs `git fetch && git reset --hard origin/main` (or a fresh
@@ -27,14 +27,16 @@
 - Gate: `python3 -X utf8 tools/check.py` (tests + lints, ~30 s), run by `tools/hooks/pre-commit` - a fresh
   clone needs `git config core.hooksPath tools/hooks` once or the gate is dead. The emulator tests skip
   themselves off the gitignored `rom/`; the patch-shaped gates always run.
-- Tool layer: `tools/shared` is pinned at `a63c609` (gba-re-tools; the pass-74 bump adds rule 16/17
-  copy-rule wording to `TRANSLATION-RULES.md`). The 11 mGBA runners boot through that
+- Tool layer: `tools/shared` is pinned at `e6a390d` (gba-re-tools; pass 78's bump adds the savestate
+  bridge - `ss_warp`, `ss_save`, `ss_disp`, `ss_obj` + their pins - and the pass-74 rule 16/17
+  copy-rule wording). The 11 mGBA runners boot through that
   package's `ensure_env()` and take its `--poke` grammar; since pass 73 `atlasmap` is a package
   boot-probe behind the same seam (`probeboot`), and `gfxpatch merge`, `zerowindow` and `shotpair` are
-  package tools; the seam inventory and the stay verdicts are this
-  repo's `docs/re/seam.tsv` + `docs/re/tool-seam.md` (moved out of the package, re-measured byte-identically:
-  104 tools / 17 generic / 87 game-bound, 32 tests / 13 asserting shipped addresses, 86 of 136 files juggling
-  `sys.path`). Entry: `docs/passes/pass-65-2026-11-26-the-boot-seam-adopted-and-the-seam-inventory-comes-home.md`.
+  package tools; pass 78 deleted this repo's `mgba_state.py`, `ss_disp.py`, `ss_obj.py` in favour of
+  the package CLIs. The seam inventory and the stay verdicts are this
+  repo's `docs/re/seam.tsv` + `docs/re/tool-seam.md` (re-measured 2026-11-29:
+  107 tools / 20 generic-classed / 87 game-bound, 35 tests / 15 asserting shipped addresses, 89 of 142 files juggling
+  `sys.path`). Entry: `docs/passes/pass-78-2026-11-29-the-savestate-bridge-moves-into-the-package.md`.
 - Text index (94 targets): 75 `painted`, 6 `shipped`, 5 `kept-jp`, 4 `nothing`, 2 `dead`, 2 `out-of-scope`,
   **0 `open`**. Every record of the `0x2CF250` link-dialog table is lettered (pass 64 painted the last,
   `gfx.linkmsg.friend`); the two `dead` rows are tile runs the engine never draws (`match.deadtwins`,
@@ -92,7 +94,7 @@
   paths - dump serially.
 - Dispatch hazard, learned the hard way: `task` returned two job ids whose agents never registered - no
   transcript, no result, ~40 minutes lost. Confirm every dispatch with `read proc://` before relying on it.
-- Savestate hazard: a state's shot is the VRAM of the build it was saved on. `tools/ss_obj.py ROM STATE`
+- Savestate hazard: a state's shot is the VRAM of the build it was saved on. `tools/shared/tools/ss_obj.py ROM STATE`
   matches the state's OAM tile bytes against the ROM you pass it, so its *run list* is ROM-grounded but
   its *shot* is frozen; confirm every paint with a cold route run.
 - Ruling 36 is FULLY SHIPPED (passes 70+71+75+76): `patches/nameentry_az.tsv` (data-only, 4 words) boots
@@ -416,3 +418,4 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-75-2026-11-28-the-confirm-cell-letters-ok-and-the-sweep-grid-is-corrected.md
 - docs/passes/pass-76-2026-11-28-the-dead-plates-blank-flat-the-chrome-drop-is-deleted.md
 - docs/passes/pass-77-2026-11-29-the-kana-ink-gate-is-pinned-counts-not-zero.md
+- docs/passes/pass-78-2026-11-29-the-savestate-bridge-moves-into-the-package.md

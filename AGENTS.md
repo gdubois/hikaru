@@ -14,9 +14,10 @@ Hard limit of 2 subagents at a time
   The ones that bite: `freeplay_side` (in-match side panel, no key needed), `match_start` (a live ranked
   9x9 game), `win9_record` (the tuned win-by-resignation game, win at f30753), `rank_probe`,
   `multiplayer`.
-  Mid-game scenes no key route reaches: save a state with `tools/mgba_state.py`, then
-  `tools/mgba_warp.py ROM STATE --shot F` (looker only - a state freezes RAM, not ROM; confirm any
-  edit with a cold route run). A rank banner needs a rank *transition*, not just a win: `rankup*.txt` wins
+  Mid-game scenes no key route reaches: snapshot a route with `tools/shared/tools/ss_save.py ROM
+  --route R --shot F --out S`, then `tools/mgba_warp.py ROM S --shot F` (looker only - a state
+  freezes RAM, not ROM; confirm any edit with a cold route run).
+  A rank banner needs a rank *transition*, not just a win: `rankup*.txt` wins
   and still shows none - the result-card object table at `0x321E00` picks the bubble, and the value it
   reads is never written anywhere in a routed tour. `docs/re/graphics.md` §Rank-up banner, closed issue #1.
 - Release:  `python3 -X utf8 tools/shared/tools/bps.py make "rom/Hikaru no Go (Japan).gba" "build/Hikaru no Go (English).gba" dist/NAME.bps` (self-verifying; never publish without the user)
