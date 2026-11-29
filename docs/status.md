@@ -276,6 +276,20 @@
   readable means a code patch (OBJ priority/position), out of text scope and a JP-visible change.
 
 ## Next
+- **OPEN BUG (pass 82): `tools/gfx_atlas_text.py`'s raster is not the stage contract at an odd line x.** For
+  the link start dialog (link record n9, run `0x3CB0A4`) the tool at `--line 68,60` reproduces the shipped
+  `patches/gfx_linkstartable.tsv` byte for byte, but at `--line 68,63` the 80 rows it emits leave 317 bytes of
+  the payload different from what `tests/test_gfx_linkmsg.py`'s own painter (`canvas`/`load_map`/`roles`/
+  `tile_for`/`enc`) writes - `0x11` where the painter writes `0x01`, first at `0x3CB264`. Repro: set that
+  test's READY constant to `(68, 63, "GAME READY TO START.")`, paint the record with
+  `python3 -X utf8 tools/gfx_atlas_text.py <text-only rom> --run 0x3CB0A4 --map
+  patches/gfx_linkstartable_cells.txt --base docs/re/graphics/link_startable_forced.png --line
+  68,63:"GAME READY TO START." --out <gba>`, emit rows with `python3 -X utf8 tools/gfx_diff2tsv.py --base
+  <text-only rom> <gba> patches/gfx_linkstartable.tsv`, then
+  `python3 -X utf8 -m pytest -q tests/test_gfx_linkmsg.py::test_stage_is_the_painters_output` fails on those
+  317 bytes (failing pair kept at `work/gfx/p83/p_startable_x63.gba` + `gfx_linkstartable_x63.tsv`,
+  gitignored). Consequence: the 3 px READY centring fix (numbers in `docs/qa/pillboxes.tsv`) has to come from
+  the test's pipeline, not from `--line`.
 - **OPEN BUG (user report 2026-11-28): softlock when changing a setting in the freeplay
   setup. NOT reproduced on the English build** (pass 74): `tools/routes/p74_all.txt` changes EVERY
   value (handicap, komi, board, FX, each committed), starts the match - live game at f30000,
@@ -449,3 +463,4 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-79-2026-11-29-the-kana-survivors-are-re-read-tile-by-tile-and-the-montage-tool-moves-into-the-package.md
 - docs/passes/pass-80-2026-11-29-options-labels-sit-on-one-indent-the-pillalign-table-lands.md
 - docs/passes/pass-81-2026-11-29-the-rule-16-pill-audit-measures-every-redrawn-menu-plate.md
+- docs/passes/pass-82-2026-11-29-the-link-dialog-captions-join-the-pill-table-and-the-ready-line-sits-three-pixels-left.md

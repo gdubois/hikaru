@@ -103,9 +103,41 @@ pd_OK	pill	208	144	32	16	FFFFFF
 # colour sit in the JP box, the kanji's own strokes. Shot: freeplay.txt f14070, both sides.
 pl_GAME	pill	194	1	28	12	29252D
 
-# NOT YET MEASURED - redrawn plates that still need a box read off their own shot (stage file -> screen):
-#   patches/gfx_linksetup.tsv, patches/gfx_linkstartable.tsv, patches/gfx_begpage.tsv - link-setup menu rows
-#       (plain vertical menu -> indent check); tools/routes/multiplayer.txt f7970, tools/routes/beg_page.txt
-#       f13000. Boxes without any dump: the *_cells.txt tables beside the two link tsvs give every repainted
-#       8x8 tile's screen rect (union per label); gfx_begpage.py's docstring / docs/re/graphics.md pin each
-#       canvas' screen box.
+# LINK DIALOGS (pass 82) - patches/gfx_linksetup.tsv (link-record n8) and patches/gfx_linkstartable.tsv
+# (n9) repaint the two link-cable dialog captions. Neither dialog appears on a plain run of the route, so
+# both sides were shot forced the way pass 63b did: the record-table operand at 0x2CF59C poked to
+# 0x082CF2D0 / 0x082CF2E0 (work/gfx/p63b/poke_n8.tsv, poke_n9.tsv), route tools/routes/multiplayer.txt,
+# frame f7970. The boxes are the union of the label cells in the committed maps: gfx_linksetup_cells.txt
+# -> x40..199 y48..95 (= pass 63b's live box (40,48)-(200,96)), gfx_linkstartable_cells.txt -> x56..183
+# y56..87; each map's first line is the solid plate tile that covers the whole screen and is no label.
+# ink = FFFFFF - the HG-04 letter bodies on these dialogs are flat white; the plate gloss band at rows 48-56
+# is grey, so it stays outside the ink (pass 63b's gloss trap). Each row needs its own shot - run pillalign
+# with --only, otherwise the other dialog's bare plate sits in the box. Measured h-margins l/r (delta):
+#   pl_LINKSETUP - EN (poke n8) 28/27 (1), unpatched JP control 11/10 (1).
+#   start dialog (poke n9), box (56,56)128x32 - EN 4/11 (delta -7), unpatched JP control 7/7 (0).
+# The start dialog's READY caption is this audit's one live offender, deliberately left as a comment rather
+# than a row: a row would put a known-failing surface into the table. The JP kanji 対話の準備 is centered in
+# its plate and the EN line "GAME READY TO START." is not - its ink sits at x60..172 in a box running
+# x56..183, 4 px of plate left, 11 right. Lettering-only fix, measured: the pass-63b painter 1 px right (x62)
+# gives 6/9, at x63 it gives 7/8 - ink x63..175, centre x119, the JP kanji's own centre. It did not land:
+# rows emitted by tools/gfx_atlas_text.py at x63 break the stage contract - tests/test_gfx_linkmsg.py's own
+# painter (canvas/roles/tile_for/enc) reproduces the shipped x60 rows byte for byte and differs from the
+# tool's raster by 317 bytes at x63 (0x01 where the tool writes 0x11). Whoever moves the line regenerates
+# patches/gfx_linkstartable.tsv through the test's pipeline, and moves the line constant with it.
+#
+# EXCEPTION (pass 82) - patches/gfx_begpage.tsv, the beginner-rule page (tools/routes/beg_page.txt f13000):
+# no pill row is provable off the shot. The page composites 16 OBJ canvases and the pixels the stage paints
+# do not land where the canvas' screen box says, so a box read off that shot measures another surface than
+# the one the stage writes. Both sides' box-local ink extents (letter ink = blue body, mask B-R>15):
+#   COUNT (canvas 63,94 32x16): JP ink x77..85 lm14 rm9 = EN ink x77..85 lm14 rm9, the same 16 px - the
+#       repainted "COUNT" is not on screen at this frame; what measures is JP's own 目算 digits.
+#   NORMAL (canvas 160,2 80x32): the patched canvas holds "NORMAL" centred at canvas x7..71 (screen
+#       167..231, lm6 rm8) but composited screen ink stops at x224 - the word's right half is not drawn.
+#   Canvases that do composite: JP ink -> EN ink (box-local lm/rm): SETUP 64,4 32x16: 65..93 lm1 rm2 ->
+#       64..94 lm0 rm1; WARNING 208,100 32x16: 213..235 lm5 rm4 -> 209..237 lm1 rm2; TERRITORY 160,24
+#       64x16: 163..221 lm3 rm2 -> 164..223 lm4 rm0; NONE 27,99 32x16: 29..42 lm2 rm16 -> 27..54 lm0 rm4;
+#       YES 210,142 16x16: 212..225 lm2 rm0 -> 211..223 lm1 rm2; ON 32,20 32x16: 35..56 lm3 rm7 ->
+#       41..53 lm9 rm10; OFF 176,100 32x16: 179..207 lm3 rm0 -> 182..200 lm6 rm7.
+#   UNDO (canvas 174,158 64x16) has no ink to measure at f13000 - its value row sits below the 160 px screen.
+#   BEGINNER (32,4) and HINT (2,99) each have another label's canvas on top of their right end
+#       (SETUP 64,4 and NONE 27,99), so the composited shot cannot separate them either.
