@@ -72,10 +72,22 @@ bw_word	pill	64	61	112	16	FFFFFF
 #   third band; the EN labels end by x222, so nothing of the lettering is cut.
 pn_top	menu	185	79	42	23	FFFFFF
 pn_bot	menu	185	124	42	23	FFFFFF
+# tb_* are the six 16x16 SELECT-bar tab cells that tools/gfx_tabs.py re-letters. Read off the frame's own
+# OBJ table (OAM at f14070, dumped with the shot): entries 14..19 are 16x16 (shape 2), y=26, tile indices
+# matching the six label blocks the stage names (ROM 0x4F5980..0x4F5C00) in PASS/END GAME/GIVE UP/PA USE/
+# UN DO/SET UP order -> x = 33, 63, 93, 132, 162, 192. ink = OBJ palette 0 index 7 = 7868e0 from the frame's
+# palette the stage's INK index 7 renders as FFFFFF at those rects - proven pixel-exact: the set of index-7
+# pixels decoded from the VRAM tiles equals the set of white pixels in the shot at the same rect (PASS 38/38,
+# GIVE UP 64/64, SET UP 49/49). In the JP art index 7 is a plate colour, not the strokes, so the JP column
+# measures that block; the EN column is the one that reads a word.
+tb_PASS	pill	33	26	16	16	FFFFFF
+tb_END	pill	63	26	16	16	FFFFFF
+tb_GIVEUP	pill	93	26	16	16	FFFFFF
+tb_PAUSE	pill	132	26	16	16	FFFFFF
+tb_UNDO	pill	162	26	16	16	FFFFFF
+tb_SETUP	pill	192	26	16	16	FFFFFF
 
 # NOT YET MEASURED - redrawn plates that still need a box read off their own shot (stage file -> screen):
-#   patches/gfx_tabs.tsv - the six 16x16 in-match tab labels; tools/routes/match_tabs.txt,
-#       tools/routes/freeplay.txt.
 #   patches/gfx_plate.tsv, patches/gfx_platedrop.tsv - name-entry mode buttons (HIRA/GANA, KATA/KANA, A-Z-0-9,
 #       Ok); tools/routes/name_decide.txt, tools/routes/name_softkeys.txt.
 #   patches/gfx_linksetup.tsv, patches/gfx_linkstartable.tsv, patches/gfx_begpage.tsv - link-setup menu rows

@@ -17,6 +17,7 @@ the JP shot and the EN shot.
 | pad entries (9/13/19, BLACK/WHITE/NIGIRI/NONE) | KEEP | pinned | 0..9 | unchanged | see the table comment: the JP plate paints ink inside the cell rect, so the mask is not the word; decoded from the stage the EN words are centered (13/19 cols 7..25 of 32, NIGIRI 4/4) |
 | SELECT-bar word f14070 | bw_word (64,61)112x16 | 42/43 | 44/45 | same | ok (centered by construction) |
 | side panel f14000 | pn_top / pn_bot (185,79)42x23, (185,124)42x23 | 0,0 / 0,0 | 0,0 / 0,0 | same | ok (one indent) |
+| SELECT-bar tabs f14070 | tb_PASS/END/GIVEUP/PAUSE/UNDO/SETUP (x=33,63,93,132,162,192) y=26 16x16 | h 0..2 / 1..3 | h 0..4 / 1..5 | same | ok (centered in the cell) |
 
 **The ring value digits were the offender.** The board-size value cells carry bare digits (the 九 family
 shares its tens block between 十三 and 十九, so "13X13" was impossible - pass 23's fix carries 9 / 13 / 19 as
@@ -45,6 +46,12 @@ pixels on both sides) would otherwise read as a third band.
 JP's own baseline on the same rows reports ms_SETUP 2/5, ms_ON2 3/6 and ms_BEG 4/1 off-centre - hand-drawn
 JP art we do not touch, kept in the table as the reference column.
 
-**Not yet measured** (the table's last comment block keeps the list): the six 16x16 in-match tab labels
-(`gfx_tabs`), the name-entry mode buttons (`gfx_plate`/`gfx_platedrop`) and the link-setup menu rows
-(`gfx_linksetup`/`gfx_linkstartable`/`gfx_begpage`).
+**The tabs needed no fix.** The six SELECT-bar tab cells are the frame's own OBJ entries 14..19: 16x16, y=26,
+x = 33, 63, 93, 132, 162, 192, tile indices matching the six label blocks the stage names (ROM
+0x4F5980..0x4F5C00) in PASS / END GAME / GIVE UP / PA USE / UN DO / SET UP order. The stage's ink index 7
+renders as FFFFFF at those rects - proven pixel-exact by decoding the VRAM tiles: the index-7 pixel set
+equals the shot's white pixel set at the same rect (PASS 38/38, GIVE UP 64/64, SET UP 49/49). All six read
+centred in EN (h-margins delta <= 1, v 2/1); the JP art sits on the same rects.
+
+**Not yet measured** (the table's last comment block keeps the list): the name-entry mode buttons
+(`gfx_plate`/`gfx_platedrop`) and the link-setup menu rows (`gfx_linksetup`/`gfx_linkstartable`/`gfx_begpage`).
