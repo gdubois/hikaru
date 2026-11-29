@@ -15,15 +15,20 @@
   `docs/re/upstream.md`. Never `git add -f` them; a working tree can be restored from
   `work/purge-files/`. Every gate that reads one skips when it is absent, so a bare clone still runs
   the whole check.
-- Latest build `build/Hikaru no Go (English).gba` sha1 `f199e2678b7d0836c7a25d5e93b071b4be80ad20`
-  (pass 80; `tools/smoke.py` not re-run this pass). The published artifact is the **v0.3 addendum**
-  `dist/hikago_en_gfx_addendum.bps` (69,406 B, self-verified against this build; base = JP dump +
-  upstream v0.3 text, rebuilt at `work/qa/addendum/v03.gba`, sha1 `6fa52f27…`) - released as a GitHub release with the
-  rewritten README. The old full-patch `dist/hikago_en_gfx_68182f5f.bps` is superseded (it embeds
-  upstream's text bytes). Free ROM space `0x7fc78b` (unchanged since pass 56 - the pass-74 label fix
-  shipped in-slot, no free-area bytes consumed).
-- The GitHub release asset is still the pass-74 bytes (`69,424 B`); uploading the rebuilt
-  `69,406 B` one needs the user's say-so.
+- Latest build `build/Hikaru no Go (English).gba` sha1 `81812180016a38ab8eebeb133ba489b90cf5880b`
+  (passes 80-81; the passes-81 tab/pad/plate commits moved **no stage bytes** - rebuilding at
+  `5348d6f` reproduced the same sha1, they were measurement-only). `tools/smoke.py --smoke` green on
+  it 2026-11-29 (`smoke ok: final frame has content`), and the 19-screen battery +
+  `tools/qa_kana.tsv` counts green on it. Free ROM space `0x7fc78b` (unchanged since pass 56).
+- The published shape is the **upstream-v0.3 addendum**, re-cut 2026-11-29:
+  `dist/hikago_en_gfx_addendum.bps` 69,444 B, base = `work/qa/addendum/v03.gba`
+  (sha1 `6fa52f27afcdaa9b8427d20be0a0661ce8fec931`, crc32 `8EC93109`) -> result crc32 `4C011C16`,
+  self-verified. Notes drafted at `dist/notes-v0.4.2.md`. The GitHub release asset is still the
+  pass-74 bytes (69,424 B); uploading the 69,444 B one needs the user's say-so.
+- **Addendum base trap (paid 2026-11-29):** cutting that file against the bare JP dump instead of
+  `work/qa/addendum/v03.gba` gives a 219,553 B full-shape patch at the same name - self-verified,
+  plausible, wrong contract (the README tells players to apply upstream's v0.3 text first). The
+  `bps.py make` base argument IS the release contract; sanity-check the byte count (~69 KB).
 - Gate: `python3 -X utf8 tools/check.py` (tests + lints, ~30 s), run by `tools/hooks/pre-commit` - a fresh
   clone needs `git config core.hooksPath tools/hooks` once or the gate is dead. The emulator tests skip
   themselves off the gitignored `rom/`; the patch-shaped gates always run.
@@ -235,9 +240,10 @@
   pixel-proven), `pd_OK` name-entry confirm cell, `pl_GAME` plate strip. No surface needed art or engine
   work. New proven route: the name-entry pad is reached by `tools/routes/name_entry.txt` f6380 - the
   `name_decide`/`name_softkeys` routes never open the pad.
-- Coordinator pins to re-do at the release rebuild: the `options` shot's `tools/qa_kana.tsv`/
-  `qa_baseline.tsv` entry (2504 px, pinned at pass 72) is stale after pass 80; `dist/hikago_en_gfx_addendum.bps`
-  predates passes 80-82.
+- Coordinator pins: **done at the 2026-11-29 release rebuild** - the kana counts needed no re-pin
+  (`tools/qa_kana.tsv` 19 shots, counts match on the current build; there is no
+  `tools/qa_baseline.tsv` in this repo, the 2504 px figure was a JP|EN diff count, not a gate), and
+  `dist/hikago_en_gfx_addendum.bps` is re-cut over passes 80-81.
 - Scene lettering (tatami-room hanging scroll, club-room 将棋部 banner and blackboard,
   located in `docs/re/chrome.md`) is background signage/prop art: KEPT Japanese per
   decisions.md #8, flag to the user if they want it redrawn.
