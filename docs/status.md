@@ -434,3 +434,4 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-78-2026-11-29-the-savestate-bridge-moves-into-the-package.md
 - docs/passes/pass-79-2026-11-29-the-kana-survivors-are-re-read-tile-by-tile-and-the-montage-tool-moves-into-the-package.md
 - docs/passes/pass-80-2026-11-29-options-labels-sit-on-one-indent-the-pillalign-table-lands.md
+- docs/passes/pass-81-2026-11-29-the-rule-16-pill-audit-measures-every-redrawn-menu-plate.md

@@ -11,11 +11,52 @@
 #   The box window starts at x64, the panel's text margin, so the JP rule dashes at x60..63 sit outside it:
 #   the bands the tool then finds are exactly the three words, and the spread it prints is the indent error.
 options	menu	64	16	144	92	101010
+# AUDITED (pass 81) - the 対局設定 ring screen (the board-size / colour / komi / handicap value cells and
+#   the two centre buttons), route tools/routes/match_setup.txt: --frames 15600 --shot 11200,14080,15340
+#   (the screen is up from ~f10600; f11200 = 9x9, f14080 = 13x13, f15340 = 19x19).
+#   Every box is one gfx_matchlabels RECORDS block (name, payload, span, (tile, screen x, screen y, tiles))
+#   so the rect is the stage's own cell, never a reading off the shot. ink FFFFFF = body nibble 7 on the
+#   menu bank, FFFF73 = the same nibble on the two centre buttons (the stage doc says index 7 is white
+#   there and yellow on the buttons); the shot histograms confirm both. ms_BOARD is the EN cell only -
+#   the stage moves 路盤 from (207,0) to (170,0) so "BOARD" fits (POSITIONS), so JP is measured in its
+#   own row and the two rects are both stage data.
+ms_AUTO	pill	2	4	32	16	FFFFFF
+ms_SETUP	pill	34	4	32	16	FFFFFF
+ms_ON	pill	70	4	32	16	FFFFFF
+ms_ON2	pill	32	42	32	16	FFFFFF
+ms_FX	pill	0	26	32	64	FFFFFF
+#   ms_BOARD has no EN row: the stage moves the 32x64 BOARD cell to (170,0), which overlaps the
+#   32x32 value-digit cell at (175,2), so an EN box on that rect would hold the size digit's ink
+#   too (measured: h-margins 13/4 mixing the two words). JP keeps its own cell at (207,0), where
+#   the box is clean, so the row below measures JP's identical centring. The EN word has no enbox,
+#   so block() centers it in the cell by construction (canvas decode: cols 1..30 of 32).
+ms_BOARD_jp	pill	207	0	32	64	FFFFFF
+ms_VAL9	pill	175	2	32	32	FFFFFF
+ms_VAL13	pill	175	2	32	32	FFFFFF
+ms_TENS13	pill	143	2	32	32	FFFFFF
+ms_BLACK	pill	192	62	32	64	FFFFFF
+ms_VAL55	pill	24	92	32	32	FFFFFF
+ms_KOMI	pill	24	91	16	32	FFFFFF
+ms_KOMI2	pill	56	108	16	32	FFFFFF
+ms_NONE	pill	204	126	32	32	FFFFFF
+ms_HCAP	pill	156	142	48	16	FFFFFF
+ms_STONES	pill	204	142	32	16	FFFFFF
+ms_BEG	pill	2	142	64	16	181818
+ms_SETUP2	pill	66	142	32	16	181818
+ms_GAME	pill	103	48	32	16	FFFF73
+ms_START	pill	87	64	64	32	FFFF73
+# MEASURED, KEEP (pass 81) - the pad entries the same route opens (盤面選択 9/13/19, 手番
+#   BLACK/WHITE/NIGIRI/NONE, 置き石 + コミ NONE): cells (112,53)16x16, (129,71)32x16, (147,89)32x16 and
+#   (179,89)/(129,89)16x16, shot at f12300 / f14100 / f15900 / f18200 (route match_ring.txt, `a` opens a
+#   pad at f11800/13660/15520/17800, `b` closes it 720 frames later). pillalign cannot judge these: the
+#   pad's plate canvas (JP art, prio3 behind the word) paints ink nibble 7 INSIDE the cell rect, so the
+#   ink mask holds plate pixels, and the untouched JP shot reports the same pinned margins - EN h-margins
+#   9 0/0, 13 0/3, 19 0/6, BLACK 1/0, WHITE 1/2, NIGIRI 0/5, NONE 0/0 vs JP 9 0/0, 13 0/3, 19 0/3,
+#   BLACK 0/0, WHITE 0/3, NIGIRI 0/2, NONE 3/5. Decoded from the stage instead: the EN words sit centered
+#   in their cells (13 = cols 7..25 of 32, 19 the same, NIGIRI 4/4), and the kanji hug their plates the
+#   way the JP drew them. Nothing to move: the letters are already centered and the art never moves.
 #
 # NOT YET MEASURED - redrawn plates that still need a box read off their own shot (stage file -> screen):
-#   patches/gfx_matchlabels.tsv  (tools/gfx_matchlabels.py) - the 9x9 rules pill (RING / NIGIRI / 9X9 / 5.5,
-#       the rule-16 canonical offender) and the komi/COLOR pad entries; route tools/routes/freeplay_side.txt,
-#       tools/routes/match_setup.txt.
 #   patches/gfx_tabs.tsv, patches/gfx_barwords.tsv - in-match SELECT-bar buttons; tools/routes/match_tabs.txt,
 #       tools/routes/freeplay.txt.
 #   patches/gfx_panel.tsv - the records panel label; tools/routes/record_games.txt.

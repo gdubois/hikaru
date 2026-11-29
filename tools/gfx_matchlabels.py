@@ -94,7 +94,7 @@ RECORDS = (
     # 九路盤 is two OBJ cells: the value half (九) above and the fixed half 路盤/BOARD
     # below at 0x4E6634. The value is a kanji digit pair - see 三/十 under it.
     ("九", 0x4E6A74, 0x200, [(0, 175, 2, 4, 4)], (2, 2, 30, 29), (2,),
-     ("9",), 5, (0, 0, 14, 31)),
+     ("9",), 5, (7, 4, 24, 26)),
     # 盤面選択 (the board-size setting) shows its value as a tens + units pair, each one
     # 0x200 block cut from the family chained at 0x4E6A74: 九 | blank | 三 | 十. The game
     # DMA's a pair into OBJ VRAM: 0x10600 feeds the tens cell (143,2), 0x10400 the units
@@ -104,11 +104,13 @@ RECORDS = (
     # That makes "9X9"/"13X13"/"19X19" impossible - the 9x9 and 19x19 plates end in the same
     # art, and 9X9 is not a suffix of 19X19 - so the cells carry bare digits the way the
     # Japanese does (九 / 十三 / 十九): 九 "9", its tens cell left blank, 十 "1", 三 "3",
-    # reading 9 / 13 / 19 over BOARD. The digits hug the cell boundary so the pairs are tight.
+    # reading 9 / 13 / 19 over BOARD. Each digit is centered in its own cell, as the JP
+    # kanji are (rule 16, pass 81: they used to hug the shared boundary to tighten the
+    # pair, which left one digit left-hugging and the next right-hugging on one plate).
     ("三", 0x4E6E74, 0x200, [(0, 175, 2, 4, 4)], (1, 3, 29, 27), (3,),
-     ("3",), 5, (0, 0, 14, 31)),
+     ("3",), 5, (7, 4, 24, 26)),
     ("十", 0x4E7074, 0x200, [(0, 143, 2, 4, 4)], (1, 1, 29, 29), (1,),
-     ("1",), 5, (15, 0, 29, 31)),
+     ("1",), 5, (7, 4, 24, 26)),
     ("路盤", 0x4E6634, 0x400, [(0, 207, 0, 4, 8)], (1, 3, 30, 59), (3,),
      ("BOARD",)),
     ("黒番", 0x4E729C, 0x400, [(0, 192, 62, 4, 8)], (2, 2, 30, 62), (2, 34),
