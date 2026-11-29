@@ -27,7 +27,7 @@
 - Gate: `python3 -X utf8 tools/check.py` (tests + lints, ~30 s), run by `tools/hooks/pre-commit` - a fresh
   clone needs `git config core.hooksPath tools/hooks` once or the gate is dead. The emulator tests skip
   themselves off the gitignored `rom/`; the patch-shaped gates always run.
-- Tool layer: `tools/shared` is pinned at `2843359` (gba-re-tools; pass 79's bump adds `survview` and the
+- Tool layer: `tools/shared` is pinned at `bc90bc3` (gba-re-tools; pass 79's bump added `survview` and the
   savestate bridge (pass 78) - `ss_warp`, `ss_save`, `ss_disp`, `ss_obj` + their pins - and the pass-74 rule
   16/17 copy-rule wording; the newest bump adds `pillalign`, the rule-16 pill/menu geometry checker). The 11 mGBA runners boot through that
   package's `ensure_env()` and take its `--poke` grammar; since pass 73 `atlasmap` is a package

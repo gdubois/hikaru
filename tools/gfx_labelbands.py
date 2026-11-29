@@ -12,6 +12,7 @@ Tile cells come from tools/atlasmap.py (binary zeroing sweep), so
 
   gfx_labelbands.py ROM --box X:Y:W:H --text WORD [--scale S] [--fg I] [--outline I]
                       [--tile OFF:X:Y ...] [--tiles-from MAP.TSV --only X:Y:W:H]
+                      [--align center|left|right]
                       --tsv patches/gfx_labels.tsv --png PREVIEW.png [--apply]
 """
 import argparse
@@ -111,6 +112,9 @@ def main():
     ap.add_argument("--font", help="TTF to typeset with (default: the built-in 5x7 ROM font)")
     ap.add_argument("--size", type=int, default=16, help="--font pixel size")
     ap.add_argument("--tracking", type=int, default=1, help="--font extra px between glyphs")
+    ap.add_argument("--align", choices=("center", "left", "right"), default="center",
+                    help="put the line in the box at this edge (a vertical menu column "
+                         "shares one align, rule 16)")
     ap.add_argument("--fg", type=lambda x: int(x, 0), default=1)
     ap.add_argument("--outline", type=lambda x: int(x, 0),
                     help="dilate the glyphs one pixel in this index (JP ink is outlined)")
@@ -144,6 +148,9 @@ def main():
     pal = read_pal(a.pal) if a.pal else None
     bar = {}
 
+    def xoff(iw):
+        return 0 if a.align == "left" else bw - iw if a.align == "right" else (bw - iw) // 2
+
     mask = [0] * (bw * bh)
     lines = a.text.split("|")
     paint = {(x0 + dx - bx, y0 + dy - by) for _, x0, y0 in tiles
@@ -161,7 +168,7 @@ def main():
             for ddx in range(-8, 9):
                 bad = 0
                 for k, im in enumerate(ims):
-                    px = (bw - im.width) // 2 + ddx
+                    px = xoff(im.width) + ddx
                     py = (bh - len(lines) * lh) // 2 + k * lh + ddy
                     p = im.load()
                     for j in range(im.height):
@@ -176,7 +183,7 @@ def main():
                   file=sys.stderr)
         y = (bh - len(lines) * lh) // 2 + best[2]
         for im in ims:
-            stamp(mask, bw, bh, (bw - im.width) // 2 + best[1], y, im)
+            stamp(mask, bw, bh, xoff(im.width) + best[1], y, im)
             y += lh
     else:
         lh = 8 * a.scale
@@ -185,7 +192,7 @@ def main():
             tw = text_w(lnn, a.scale)
             if tw > bw:
                 raise SystemExit("text %r is %d px wide, box is %d" % (lnn, tw, bw))
-            blit(mask, bw, bh, (bw - tw) // 2, y, lnn, a.scale, 1)
+            blit(mask, bw, bh, xoff(tw), y, lnn, a.scale, 1)
             y += lh
 
     img = [a.bg] * (bw * bh)
