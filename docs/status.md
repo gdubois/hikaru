@@ -225,11 +225,19 @@
   `tools/compliance.py` + `tests/test_compliance.py`, 0 violations.
 
 ## In progress
-- **Live (2026-11-29)**: `PillMenuAudit3` continuing the rule-16 audit as pass 81 - the surfaces pass 80
-  enumerated but did not measure (rules pill, SELECT bar, records label, name-entry buttons, link setup).
-  Options panel green in pass 80. Pending coordinator work this leaves behind: the `options` shot's pin in
-  `tools/qa_kana.tsv`/`qa_baseline.tsv` (2504 px, pinned at pass 72) is stale after pass 80 - re-pin at the
-  release rebuild; `dist/hikago_en_gfx_addendum.bps` predates pass 80.
+- **Live (2026-11-29)**: `LinkSetupAudit1` - pass 82, the last three rule-16 surfaces (`gfx_linksetup`,
+  `gfx_linkstartable`, `gfx_begpage`); their box sources are the `patches/*_cells.txt` tile lists and
+  `gfx_begpage.py`'s docstring, so no OAM dump is needed (handoff entry `582413a`).
+- **Rule-16 audit, passes 80-81: six surfaces green** (`pillalign.py` exit 0 on JP and EN in identical
+  rects): options panel (pass 80, one column indent, JP-era ink cleared), `ms_*` ring digits (the one real
+  offender - the 9/13/19 values hugged the shared cell boundary, `6f13f05`), `bw_word` SELECT bar,
+  `pn_top`/`pn_bot` side panel, six SELECT-bar tab cells (OAM-derived rects, ink index 7 = FFFFFF
+  pixel-proven), `pd_OK` name-entry confirm cell, `pl_GAME` plate strip. No surface needed art or engine
+  work. New proven route: the name-entry pad is reached by `tools/routes/name_entry.txt` f6380 - the
+  `name_decide`/`name_softkeys` routes never open the pad.
+- Coordinator pins to re-do at the release rebuild: the `options` shot's `tools/qa_kana.tsv`/
+  `qa_baseline.tsv` entry (2504 px, pinned at pass 72) is stale after pass 80; `dist/hikago_en_gfx_addendum.bps`
+  predates passes 80-82.
 - Scene lettering (tatami-room hanging scroll, club-room 将棋部 banner and blackboard,
   located in `docs/re/chrome.md`) is background signage/prop art: KEPT Japanese per
   decisions.md #8, flag to the user if they want it redrawn.
