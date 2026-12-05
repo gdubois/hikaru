@@ -1,0 +1,12 @@
+# Name-entry keypad: make the three dead kana buttons (row 5, cols 7/9/11) unselectable.
+# THUMB code patch, offsets/old bytes verified against the base JP ROM (docs/re/name-entry.md).
+# RIGHT handler (keys read at 0x1aac2, key 0x10): col 6 used to branch to the normal col+=1
+#   path; now it falls into the button region and jumps straight to OK (col 13), skipping the
+#   dead cells.  0x1aad4 bls->blt; 0x1aae0 "adds r0,r2,#2" -> "movs r0,#13".
+# Snap (0x1abb4, the common move exit): in the button region (col>6, row>4, i.e. row 5) eject
+#   any dead col (7-12) back to col 6 and keep OK (13).  The row normalise there was a no-op
+#   (row is always 5) and its r1 source (movs r1,#1) is gone, so the row block is nopped.
+109268	07d9	07db
+109280	901c	0d20
+109504	687b0138012108436873	687b0d2800d006206873
+109514	a87b01380843a873	00bf00bf00bf00bf

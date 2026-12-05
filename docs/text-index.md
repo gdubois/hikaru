@@ -83,7 +83,7 @@ gfx.linkmsg.saved1 | link dialog, saved link game exists | HG-04 dialog record (
 gfx.linkmsg.saved2 | link dialog, saved game but other partner | HG-04 dialog record (BG plate atlas) | 4bpp HG-04 record tiles placed by an HG-01 24x8 BG map (tools/hgmap.py); map cell (col,row) -> (24+8c,40+8r) | 中断データがありますが / 相手が異なります | SAVED GAME DATA / EXISTS BUT THE OPPONENT / IS DIFFERENT | HG-03 0x325280 | live cells (40,48)-(200,96) | patches/gfx_linksaved2.tsv | 0x3CCB84+0xD40 | painted
 gfx.linkmsg.saved3 | link dialog, confirm deleting a saved link game | HG-04 dialog record (BG plate atlas) | 4bpp HG-04 record tiles placed by an HG-01 24x8 BG map (tools/hgmap.py); map cell (col,row) -> (24+8c,40+8r) | 中断データを消去します / 前回の対局は引き分けと / なりますがよろしいですか？ | IF YOU DELETE THE SAVED / GAME, IT WILL COUNT AS A / DRAW. ARE YOU SURE? | HG-03 0x325280 | live cells (32,40)-(208,104) | patches/gfx_linksaved3.tsv | 0x3CD8D4+0x1380 | painted
 
-## shipped (6)
+## shipped (7)
 
 ID | SCREEN | KIND | ENCODING | JP | EN | PALETTE | BOX | STAGE | RANGES | STATUS
 --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
@@ -93,6 +93,7 @@ text.upstream | all screens | engine | upstream v0.3 BPS | - | - | n/a | - | pat
 gfx.archive.records | archive panel | OBJ tile art | 4bpp run, 32x16 label | 対局記録 | RECORDS | OBJ pal bank 0 remapped on the settled panel: 8-15 act as a grey ramp (f13000 probe, 4px bands tile-packed): 8->lum 41, 9->74, 10->107, 11->132, 12->148, 13->177, 14->214, 15->255, 0->plate 215; JP uses 8-15, EN ink 8 | archive title slot | patches/gfx_labels.tsv | 0x4FEC74+0x200 | shipped
 gfx.linkmsg.dialog | link-cable dialog message | chunky 4bpp tile atlas | chunky 4bpp, low nibble = left pixel, index 0 draws transparent | three lines of kana system message | STARTING LINK PLAY. / CHECK THAT THE CABLE IS / CONNECTED CORRECTLY. | per-cell OBJ palette: white ink, dark-blue outline, index 0 frame | (32,40)-(208,104) | patches/gfx_link_dialog.tsv | 0x3C2FF4+0x1260 | shipped
 gfx.banners.v03 | mode/location banners (23 labels) | BG tile art shipped by the upstream patch | 4bpp | - | English already in the v0.3 BPS | - | 0x7E8948-0x7EE988 | patches/hikago_v0.3_text.bps | file:docs/re/hikago/graphics/ | shipped
+nameentry.keys | name-entry screen | keypad cursor handlers | THUMB instructions | - | dead kana cells unselectable | - | - | patches/nameentry_keys.tsv | * | shipped
 
 ## dead (2)
 
