@@ -122,6 +122,35 @@ cursor box crosses the label's bottom row but `OK` stays readable), battery rows
 `name_entry` DIFF 11845 px / `name_warn` DIFF 11323 px against the `8b40f361` run -
 both move by design (plate drop + label).
 
+## Keypad navigation: dead buttons unselectable + row clamp (nameentry_keys.tsv)
+
+`patches/nameentry_keys.tsv` (4 in-place code bytes, no hook) makes the three dead mode buttons
+(row 5, cols 7/9/11) impossible to select and keeps the OK/confirm cell (col 13) reachable:
+
+- **Snap** (`0x1ABC0`/`0x1ABCA`): the original row block that parked the cursor on a dead cell was
+  nop'd; the surviving snap ejects dead cols 7-12 back to col 6 and preserves col 13 (OK).
+- **RIGHT handler** (`0x1AAD4` `bls`→`blt`, `0x1AAE0` `adds r0,r2,#2`→`movs r0,#13`): at col 6 the
+  cursor now falls into the button region and jumps straight to OK (col 13), skipping the dead
+  cells, instead of stepping col 6→7.
+- **Row clamp** (this session's fix): the snap's row bound was unclamped, so a cursor pushed to
+  row 6 (off-grid) stuck there. Clamped to `row <= 5`; the cursor now settles at row 5.
+
+### Row-5 gating verified (disassembly, base vs build at `0x1AAC0-0x1AB12`)
+
+The col 6→13 jump is gated by the row check at `0x1AAD8` (`cmp r0,#4 / bls 0x1aae6`): rows 0-4
+(the letter grid) take the normal `col+=1` path, so the grid is intact. Only row 5 (the button
+row) runs the button-region logic — col 6-12 → 13, col 13 → buzzer. The `bls`→`blt` change only
+moves the col-6 boundary; it does not widen the jump to the letter rows.
+
+### Proof (cold `mgba_run.py` on the build, route `freeplay_side` to f14000)
+
+- Cursor state at f14000 identical on base and build: col=13, **row=5**, slot=2, mode=0. The
+  row-clamp fix holds (was stuck at row 6 before).
+- The build types `AA` (`0x0200B154` = `82 60 82 60 81 40 81 40`); the base types ああ.
+- Note: `tools/routes/freeplay_side.txt` is calibrated for the **base JP ROM** (its own header
+  says so); it reaching the board on the base but not on the build is route calibration, not a
+  regression from the keypad patch. The build's name entry is functional (types, cursor moves).
+
 ## Corrections to pass 68 (do not re-derive)
 
 - `F8010004 <v>` with v != 0 is not an interpreter hang: it is an unsatisfiable *wait* (mode is 0

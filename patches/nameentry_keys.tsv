@@ -4,9 +4,11 @@
 #   path; now it falls into the button region and jumps straight to OK (col 13), skipping the
 #   dead cells.  0x1aad4 bls->blt; 0x1aae0 "adds r0,r2,#2" -> "movs r0,#13".
 # Snap (0x1abb4, the common move exit): in the button region (col>6, row>4, i.e. row 5) eject
-#   any dead col (7-12) back to col 6 and keep OK (13).  The row normalise there was a no-op
-#   (row is always 5) and its r1 source (movs r1,#1) is gone, so the row block is nopped.
+#   any dead col (7-12) back to col 6 and keep OK (13), then hard-clamp row=5 (movs r0,#5;
+#   strb r0,[r5,#0xe]).  The old (row-1)|1 normalise needed r1=1 set by the col block, which
+#   this rewrite drops; the cursor reaches row 6 via DOWN on the special-char row and an
+#   unclamped row sticks off-grid (freeplay_side repro: cursor parked at (13,6), f14000).
 109268	07d9	07db
 109280	901c	0d20
 109504	687b0138012108436873	687b0d2800d006206873
-109514	a87b01380843a873	00bf00bf00bf00bf
+109514	a87b01380843a873	0520a87300bf00bf
