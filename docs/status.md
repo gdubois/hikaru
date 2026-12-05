@@ -1,6 +1,6 @@
 # Status
 
-## Resume here (2026-12-05, after pass 85)
+## Resume here (2026-12-05, after pass 86)
 - **History rewritten and pushed 2026-11-25** (`filter-repo`, then `git push --force-with-lease`, user
   approved; entry: `docs/passes/purge-2026-11-25-upstream-files-and-screenshots-out-of-git.md`): every
   SHA changed. Any other clone of this repo needs `git fetch && git reset --hard origin/main` (or a fresh
@@ -17,10 +17,11 @@
   `docs/re/upstream.md`. Never `git add -f` them; a working tree can be restored from
   `work/purge-files/`. Every gate that reads one skips when it is absent, so a bare clone still runs
   the whole check.
-- Latest build `build/Hikaru no Go (English).gba` sha1 `687c740121a57485d120e95aa2cab228e1177099`,
-  crc32 `F9E64252` (pass 85 added the `nameentry_keys` code stage - 4 in-place THUMB bytes, no
-  new ROM bytes, free space `0x7fc78b` unchanged since pass 56). `tools/smoke.py` green on it,
-  the 19-screen battery + `tools/qa_kana.tsv` counts green, `tools/check.py` 232 passed / 1 skipped.
+- Latest build `build/Hikaru no Go (English).gba` sha1 `8842ffadb12ebff6b1ba11969b65a39a90ffcf04`
+  (pass 86 straightened the three options underlines in `patches/gfx_labels.tsv`; free space
+  `0x7fc78b` unchanged since pass 56). `tools/smoke.py` green on it, `tools/check.py`
+  232 passed / 1 skipped. **Not released**: the published `v0.4.3-gfx-addendum` is still the
+  pass-85 image; recut the addendum from this build only on the user's say-so.
 - The published shape is the **upstream-v0.3 addendum** (our tag `v0.4.3-gfx-addendum`), cut 2026-12-05
   on the pass-85 image:
   `dist/hikago_en_gfx_addendum.bps` 69,512 B (sha1 `e63ae33425d41f618ce73eb659efb69e95441da4`),
@@ -50,12 +51,12 @@
   **0 `open`**. Every record of the `0x2CF250` link-dialog table is lettered (pass 64 painted the last,
   `gfx.linkmsg.friend`); the two `dead` rows are tile runs the engine never draws (`match.deadtwins`,
   `match.beghint3choice`), not dialogs. Pass 70 moved `gfx.name.keypad` to `painted` (engine patch stage).
-- Battery (`tools/qa_shots.py`, 19 screens, full run on `687c7401` after pass 85): SAME `boot`
+- Battery (`tools/qa_shots.py`, 19 screens, full run on `8842ffad` after pass 86): SAME `boot`
   `archive` `title` `modes` `hub`; `name_entry` 11312 and `name_warn` 10790 px - unchanged from
-  the pass-76 run (pass 85 is a code-only patch, zero pixel delta); `options` 2539,
-  `komi_values` 9449, `hcap_values` 9461, `match_setup` 10341 (passes 80-84's art; the older
-  numbers this block carried were from the pass-76 run). Rows outside the record screens
-  byte-equal to the earlier runs. The header names each image's sha1. Since pass 77 the battery
+  the pass-76 run; `options` 2661 (pass 86 straightened the three underlines; the pass-85 run
+  measured 2539 on the jagged bars), `komi_values` 9449, `hcap_values` 9461, `match_setup`
+  10341 (passes 80-84's art). Rows outside the record screens byte-equal to the earlier runs.
+  The header names each image's sha1. Since pass 77 the battery
   also pins per-shot kana-ink counts in `tools/qa_kana.tsv` (19 shots: 0 hits except `name_entry`
   and `name_warn` at 6 each, the EN keycaps matching kana-fragment templates).
 - **Rule 16 geometry is measured, not eyeballed**: the box table is `docs/qa/pillboxes.tsv`
@@ -465,3 +466,4 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-83-2026-11-29-the-release-chain-re-cuts-the-addendum-on-its-real-base.md
 - docs/passes/pass-84-2026-11-29-the-odd-x-raster-was-never-broken-the-painter-needs-the-reverted-image.md
 - docs/passes/pass-85-2026-12-05-the-dead-kana-cells-can-never-hold-the-cursor-and-the-mgba-freeze-hazard.md
+- docs/passes/pass-86-2026-12-05-the-three-options-underlines-are-rectangularised-and-the-zero-ink-diff-proved-the-record.md

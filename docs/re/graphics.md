@@ -281,6 +281,18 @@ Pass-72 gotchas: `--tile OFF:0:0` poisons the crop (screen coords land outside t
 pass silently rewrites nothing); atlasmap origins are only SELECTION hints for partial kanji
 cells; mGBA screenshots expand palettes `(v5*255+16)>>5` - compare 5-bit to 5-bit.
 
+**Pass 86 (2026-12-05): the bars themselves are now straight.** `tools/gfx_bar.py`
+rectangularises every contiguous 8/9/10 tile run in the record into uniform bar rows
+(modal colour per row, full 8px wide, strays cleared) and merges the result into the
+existing `gfx_labels.tsv` rows - 39 of the 43 tiles already had a pass-80 row at their
+offset, so the stage rows were edited in place, not appended (two writers per offset fail
+`test_shipped_stages_do_not_collide`). Proof the record is the live source: zeroing all
+8/9/10 in it on a scratch ROM and diffing the f5300 shot changes exactly the three
+on-screen bar bands and nothing else. The tilemap route (`p6_bgmap` mapBase/scroll vs a
+live VRAM dump) reads all-zero cells here - dead end, don't retry. The small blue dash
+under the RENAME/END bars is a separate JP accent tile, untouched.
+Entry: `docs/passes/pass-86-2026-12-05-the-three-options-underlines-are-rectangularised-and-the-zero-ink-diff-proved-the-record.md`.
+
 ## Name-entry screen (pass 9, 2026-11-22): blocked on the atlas codec
 
 Route `tools/routes/name_entry.txt` (title -> A, START, then A twice; screenshot
