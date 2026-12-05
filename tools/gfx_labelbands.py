@@ -19,7 +19,7 @@ import argparse
 import sys
 
 sys.path.insert(0, "tools")
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageChops, ImageDraw, ImageFont
 
 from gbagfx import decode, encode, read_pal
 from gfx_labels import blit, text_w
@@ -53,7 +53,7 @@ def tiles_from_tsv(path, only):
 
 
 
-def line_mask(line, font, tracking):
+def line_mask(line, font, tracking, bold=False):
     """one TTF line -> 1-px bitmap with per-character tracking"""
     asc, desc = font.getmetrics()
     # canvas must fit advances + tracking, not just the font's own advance total
@@ -64,6 +64,9 @@ def line_mask(line, font, tracking):
     for ch in line:
         d.text((x, 1), ch, fill=255, font=font)
         x += int(font.getlength(ch)) + tracking
+    if bold:
+        # fake bold for a 1px-stem dot font: OR the glyph with itself shifted 1px right
+        m = ImageChops.lighter(m, ImageChops.offset(m, 1, 0))
     return m.crop(m.getbbox())
 
 
@@ -112,6 +115,9 @@ def main():
     ap.add_argument("--font", help="TTF to typeset with (default: the built-in 5x7 ROM font)")
     ap.add_argument("--size", type=int, default=16, help="--font pixel size")
     ap.add_argument("--tracking", type=int, default=1, help="--font extra px between glyphs")
+    ap.add_argument("--bold", action="store_true",
+                    help="1px horizontal dilation of the rasterised glyphs (fake bold; "
+                         "pair with --tracking 2 so letters do not touch)")
     ap.add_argument("--align", choices=("center", "left", "right"), default="center",
                     help="put the line in the box at this edge (a vertical menu column "
                          "shares one align, rule 16)")
@@ -158,7 +164,7 @@ def main():
              if 0 <= x0 + dx - bx < bw and 0 <= y0 + dy - by < bh}
     if a.font:
         font = ImageFont.truetype(a.font, a.size)
-        ims = [line_mask(l, font, a.tracking) for l in lines]
+        ims = [line_mask(l, font, a.tracking, a.bold) for l in lines]
         widest = max(im.width for im in ims)
         if widest > bw:
             raise SystemExit("text %r is %d px wide, box is %d" % (lines[0], widest, bw))

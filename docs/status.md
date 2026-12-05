@@ -1,6 +1,6 @@
 # Status
 
-## Resume here (2026-12-05, after pass 86)
+## Resume here (2026-12-05, after pass 87)
 - **History rewritten and pushed 2026-11-25** (`filter-repo`, then `git push --force-with-lease`, user
   approved; entry: `docs/passes/purge-2026-11-25-upstream-files-and-screenshots-out-of-git.md`): every
   SHA changed. Any other clone of this repo needs `git fetch && git reset --hard origin/main` (or a fresh
@@ -30,6 +30,13 @@
   self-verified. **Released** as GitHub `v0.4.3-gfx-addendum` (user's say-so 2026-12-05; first cut
   as v0.5, retagged at their correction); the body is
   `dist/notes-v0.4.3.md`. No ROM image uploaded. Supersedes v0.4 / v0.4.1 / v0.4.2.
+- **Pass 87 (2026-12-05) bounded two user complaints with measurements, shipped no new art**: the bold
+  re-typeset of the options words CLIPS (bold footprint wider than the mapped atlas cell; overflow
+  offsets collide across bands) and was reverted - build is back to `8842ffad…`; the OK label cannot
+  move up inside the pass-75 record (it carries only tile rows y144-159 while the visible button box
+  is y125-156) and sweep B (`work/gfx/p87/sweepB.log`) proves the button's upper tiles are not in the
+  next record block either. Both stay OPEN in `Next` with their measurements; entry
+  `docs/passes/pass-87-2026-12-05-the-bold-footprint-clips-at-the-cell-edge-and-the-ok-cell-has-no-upper-tiles.md`.
 - **Addendum base trap (paid 2026-11-29):** cutting that file against the bare JP dump instead of
   `work/qa/addendum/v03.gba` gives a 219,553 B full-shape patch at the same name - self-verified,
   plausible, wrong contract (the README tells players to apply upstream's v0.3 text first). The
@@ -289,6 +296,19 @@
   (80 rows / 1,210 B, was 77 rows) and measures `pl_LINKSTARTABLE` 7/8 in `docs/qa/pillboxes.tsv`.
   `tests/test_gfx_linkmsg.py::test_the_rows_are_the_tools_output_on_the_reverted_image` now runs the tool that
   way for every link record and demands the shipped tiles, so a hand-moved row fails.
+- **OPEN (user report, bounded pass 87): bold/legible options words** - the house outline font is what
+  the "DATA is missing pixels" complaint sees; a bold stamp clips at the cell edge because the bold
+  canvas overflows the mapped atlas cells. Fix needs a zeroing sweep on `options.txt` f5900 to map the
+  overflow columns per band (per-row stride sign varies; extrapolated offsets collide), or a narrower
+  bold face that fits the mapped cells. `tools/gfx_bandtext.py --bold --clear 1-7 --tiles-map` is ready.
+- **OPEN (user report, bounded pass 87): name-entry OK not centred / overhangs the cell border** - ink
+  y145-158 sits in the bottom two tile rows of a button whose visible box is y125-156 (borders
+  y124/y156); the HG-04 record (`0x3E9044`, payload `0x3E9054+0x20k`) has no tiles above y144 and
+  sweep B mapped rows y128-143 to x0-104 only. Centring needs the record that owns those tiles
+  (sweep 0x3E8xxx/0x3DAxxx on the payload grid) or an engine art swap.
+- **OPEN (user report): dark grid lines on the options background** - strays measure (140,132,140)
+  against the plate face (181,173,181); the plate art lives in the 864-tile sheet `0x5E90C0-0x5EC080`
+  shared by every plated screen, so brightening needs a palette-idx probe of the sheet first.
 - **OPEN BUG (user report 2026-11-28): softlock when changing a setting in the freeplay
   setup. NOT reproduced on the English build** (pass 74): `tools/routes/p74_all.txt` changes EVERY
   value (handicap, komi, board, FX, each committed), starts the match - live game at f30000,
@@ -467,3 +487,4 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-84-2026-11-29-the-odd-x-raster-was-never-broken-the-painter-needs-the-reverted-image.md
 - docs/passes/pass-85-2026-12-05-the-dead-kana-cells-can-never-hold-the-cursor-and-the-mgba-freeze-hazard.md
 - docs/passes/pass-86-2026-12-05-the-three-options-underlines-are-rectangularised-and-the-zero-ink-diff-proved-the-record.md
+- docs/passes/pass-87-2026-12-05-the-bold-footprint-clips-at-the-cell-edge-and-the-ok-cell-has-no-upper-tiles.md
