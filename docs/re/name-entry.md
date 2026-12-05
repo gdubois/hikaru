@@ -127,8 +127,9 @@ both move by design (plate drop + label).
 `patches/nameentry_keys.tsv` (4 in-place code bytes, no hook) makes the three dead mode buttons
 (row 5, cols 7/9/11) impossible to select and keeps the OK/confirm cell (col 13) reachable:
 
-- **Snap** (`0x1ABC0`/`0x1ABCA`): the original row block that parked the cursor on a dead cell was
-  nop'd; the surviving snap ejects dead cols 7-12 back to col 6 and preserves col 13 (OK).
+- **Snap** (`0x1ABC0`/`0x1ABCA`): ejects dead cols 7-12 back to col 6 and preserves col 13 (OK).
+  Shipped shape: one backward `bls` (real offset, like the gate's) + one `b`, **no nops, no
+  `#0` branches** - the freeze hazard below is why.
 - **RIGHT handler** (`0x1AAD4` `bls`→`blt`, `0x1AAE0` `adds r0,r2,#2`→`movs r0,#13`): at col 6 the
   cursor now falls into the button region and jumps straight to OK (col 13), skipping the dead
   cells, instead of stepping col 6→7.
@@ -141,6 +142,23 @@ The col 6→13 jump is gated by the row check at `0x1AAD8` (`cmp r0,#4 / bls 0x1
 (the letter grid) take the normal `col+=1` path, so the grid is intact. Only row 5 (the button
 row) runs the button-region logic — col 6-12 → 13, col 13 → buzzer. The `bls`→`blt` change only
 moves the col-6 boundary; it does not widen the jump to the letter rows.
+
+### mGBA freeze hazard: `beq #0` + nop fill (bisect-proven, 2026-12-05)
+
+An earlier rewrite of the snap padded the dead row block with `0x00bf` nops and a `beq #0`
+sentinel. On that build mGBA froze mid-game on the name-entry path: the frame counter stops
+ticking and the watchpoint on the name buffer storms at `0x1abce` (the nop region). A bisect
+over the name-entry commits exonerated the RIGHT-handler patch; the snap shape was the trigger.
+The shipped form uses real branch offsets only (the gate at `0x1AAD8` already proves backward
+`bls` with real offsets executes fine), capstone-verified against the patched ROM.
+
+### Eject proof (route `tools/routes/namekey_eject.txt`, cold build)
+
+Counter dump around the LEFT press (`ramwp.py --addr 0x0200B14C --type change` + per-frame
+dumps of `0x0200B144`): f6510-6518 col=13; **f6520 col=6** (the handler writes 12, the gate +
+snap eject to 6 in the same frame); f6526-6560 col 6→5→4 at the auto-repeat cadence. Dead cols
+7-12 are never rested on, the death counter keeps ticking (no freeze), 2094 watchpoint hits all
+legitimate.
 
 ### Proof (cold `mgba_run.py` on the build, route `freeplay_side` to f14000)
 

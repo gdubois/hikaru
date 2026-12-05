@@ -1,6 +1,6 @@
 # Status
 
-## Resume here (2026-11-29, after pass 84)
+## Resume here (2026-12-05, after pass 85)
 - **History rewritten and pushed 2026-11-25** (`filter-repo`, then `git push --force-with-lease`, user
   approved; entry: `docs/passes/purge-2026-11-25-upstream-files-and-screenshots-out-of-git.md`): every
   SHA changed. Any other clone of this repo needs `git fetch && git reset --hard origin/main` (or a fresh
@@ -17,10 +17,10 @@
   `docs/re/upstream.md`. Never `git add -f` them; a working tree can be restored from
   `work/purge-files/`. Every gate that reads one skips when it is absent, so a bare clone still runs
   the whole check.
-- Latest build `build/Hikaru no Go (English).gba` sha1 `993e06433a8439a4c5c1d1e68e2b872010c79b0d`,
-  crc32 `389798CF` (pass 84 centred the link dialogs' READY caption; passes 80-83 moved no stage bytes
-  beyond that). `tools/smoke.py` green on it, the 19-screen battery + `tools/qa_kana.tsv` counts green,
-  `tools/check.py` 232 passed / 1 skipped. Free ROM space `0x7fc78b` (unchanged since pass 56).
+- Latest build `build/Hikaru no Go (English).gba` sha1 `687c740121a57485d120e95aa2cab228e1177099`,
+  crc32 `F9E64252` (pass 85 added the `nameentry_keys` code stage - 4 in-place THUMB bytes, no
+  new ROM bytes, free space `0x7fc78b` unchanged since pass 56). `tools/smoke.py` green on it,
+  the 19-screen battery + `tools/qa_kana.tsv` counts green, `tools/check.py` 232 passed / 1 skipped.
 - The published shape is the **upstream-v0.3 addendum** (our tag `v0.4.2-gfx-addendum`), re-cut 2026-11-29
   on the pass-84 image:
   `dist/hikago_en_gfx_addendum.bps` 69,484 B, base = `work/qa/addendum/v03.gba`
@@ -48,16 +48,14 @@
   **0 `open`**. Every record of the `0x2CF250` link-dialog table is lettered (pass 64 painted the last,
   `gfx.linkmsg.friend`); the two `dead` rows are tile runs the engine never draws (`match.deadtwins`,
   `match.beghint3choice`), not dialogs. Pass 70 moved `gfx.name.keypad` to `painted` (engine patch stage).
-- Battery (`tools/qa_shots.py`, 19 screens, full run on `97a21210` after pass 76): SAME `boot` `archive`
-  `title` `modes` `hub`; `name_entry` DIFF 11312 (was 11845) and `name_warn` DIFF 10790 (was 11323) -
-  the plate drop re-derived on the record grid plus the `OK` label, `options` 2504 (pass 72 recentered
-  the labels onto the restored JP underlines), `crt_record`/`record_games`/`record_details` 5629 (was
-  5638: the `Tsum` label fix, pass 74 - the `%` returns to the segment), `match_setup` 10435,
-  `multiplayer` 10336, `freeplay` 2027, `match_tabs` 4013, `komi_values` 9543, `hcap_values` 9555,
-  `beginner_page` 9682, `freeplay_panel` 754. Rows outside the record screens byte-equal to the
-  `bc0fc1de` run. The header names each image's sha1. Since pass 77 the battery also pins
-  per-shot kana-ink counts in `tools/qa_kana.tsv` (19 shots: 0 hits except `name_entry` and
-  `name_warn` at 6 each, the EN keycaps matching kana-fragment templates).
+- Battery (`tools/qa_shots.py`, 19 screens, full run on `687c7401` after pass 85): SAME `boot`
+  `archive` `title` `modes` `hub`; `name_entry` 11312 and `name_warn` 10790 px - unchanged from
+  the pass-76 run (pass 85 is a code-only patch, zero pixel delta); `options` 2539,
+  `komi_values` 9449, `hcap_values` 9461, `match_setup` 10341 (passes 80-84's art; the older
+  numbers this block carried were from the pass-76 run). Rows outside the record screens
+  byte-equal to the earlier runs. The header names each image's sha1. Since pass 77 the battery
+  also pins per-shot kana-ink counts in `tools/qa_kana.tsv` (19 shots: 0 hits except `name_entry`
+  and `name_warn` at 6 each, the EN keycaps matching kana-fragment templates).
 - **Rule 16 geometry is measured, not eyeballed**: the box table is `docs/qa/pillboxes.tsv`
   (`tools/shared/tools/pillalign.py`). Pass 80 measured the Options panel - three labels were sitting on
   three different indents (x61 / x81 / x61) with JP-era ink left under ERASE DATA - retypeset them on one
@@ -464,3 +462,4 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-82-2026-11-29-the-link-dialog-captions-join-the-pill-table-and-the-ready-line-sits-three-pixels-left.md
 - docs/passes/pass-83-2026-11-29-the-release-chain-re-cuts-the-addendum-on-its-real-base.md
 - docs/passes/pass-84-2026-11-29-the-odd-x-raster-was-never-broken-the-painter-needs-the-reverted-image.md
+- docs/passes/pass-85-2026-12-05-the-dead-kana-cells-can-never-hold-the-cursor-and-the-mgba-freeze-hazard.md
