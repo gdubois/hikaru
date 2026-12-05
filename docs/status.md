@@ -21,13 +21,14 @@
   crc32 `F9E64252` (pass 85 added the `nameentry_keys` code stage - 4 in-place THUMB bytes, no
   new ROM bytes, free space `0x7fc78b` unchanged since pass 56). `tools/smoke.py` green on it,
   the 19-screen battery + `tools/qa_kana.tsv` counts green, `tools/check.py` 232 passed / 1 skipped.
-- The published shape is the **upstream-v0.3 addendum** (our tag `v0.5-gfx-addendum`), cut 2026-12-05
+- The published shape is the **upstream-v0.3 addendum** (our tag `v0.4.3-gfx-addendum`), cut 2026-12-05
   on the pass-85 image:
   `dist/hikago_en_gfx_addendum.bps` 69,512 B (sha1 `e63ae33425d41f618ce73eb659efb69e95441da4`),
   base = `work/qa/addendum/v03.gba`
   (sha1 `6fa52f27afcdaa9b8427d20be0a0661ce8fec931`, crc32 `8EC93109`) -> result crc32 `F9E64252`,
-  self-verified. **Released** as GitHub `v0.5-gfx-addendum` (user's say-so 2026-12-05); the body is
-  `dist/notes-v0.5.md`. No ROM image uploaded. Supersedes v0.4 / v0.4.1 / v0.4.2.
+  self-verified. **Released** as GitHub `v0.4.3-gfx-addendum` (user's say-so 2026-12-05; first cut
+  as v0.5, retagged at their correction); the body is
+  `dist/notes-v0.4.3.md`. No ROM image uploaded. Supersedes v0.4 / v0.4.1 / v0.4.2.
 - **Addendum base trap (paid 2026-11-29):** cutting that file against the bare JP dump instead of
   `work/qa/addendum/v03.gba` gives a 219,553 B full-shape patch at the same name - self-verified,
   plausible, wrong contract (the README tells players to apply upstream's v0.3 text first). The
