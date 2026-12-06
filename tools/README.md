@@ -109,6 +109,10 @@ below still name every tool by its short name; `tools/shared/README.md` lists wh
 - `gfx_strippng.py` - strip PNGs for the bubble/bar canvases
 - `gfx_unstage.py` - rebuild a stage's "unstaged" base ROM (undo one patch)
   - `gfx_stagescan.py` - `overlaps`: no two stage TSV rows claim the same ROM bytes; `diff BASE SCRATCH`: every byte the scratch changes falls inside the merged union of declared spans. Gated by `tests/test_gfx_stagescan.py`
+- `gfx_preview.py` - preview a repaint as an image before any byte moves: shared `gfx_canvas`
+  as a CLI (`--text/--x/--y/--scale`, `--rule y,x0,x1`, `--line x0,y0,x1,y1`) printing stamped
+  extent and ink and writing a PNG; geometry (width, centring, endpoints) is checked here, not
+  discovered in a ROM shot after the build
 - `gfxpatch.py` - apply `offset old_hex new_hex` TSV stages, with selftest
 - `upstream_gfx.py` - diff our graphics stages against upstream's redrawn `docs/re/hikago/graphics/*.bmp`
 

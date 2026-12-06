@@ -343,6 +343,14 @@
   readable means a code patch (OBJ priority/position), out of text scope and a JP-visible change.
 
 ## Next
+- **Potential improvements (user ack 2026-12-06, not started unless noted)**: (1) route the
+  unverified screens - credits, ending, save-present kifu list - and add battery rows (pass 92 in
+  flight); (2) end-to-end long custom name through the 5-cell Name/Rank row (pass 92 in flight);
+  (3) adopt the shared `gfx_canvas` preview in the repaint loop - landed as `tools/gfx_preview.py`
+  this session; (4) tone review of the shipped dialog against `glossary.md` and TRANSLATION-RULES
+  (compliance.py gates spelling and name order, not awkwardness) - not started; (5) the in-match
+  W/B chip and turn strings, only after measuring whether any routed match screen shows them -
+  not started.
 - **RESOLVED (pass 84): the pass-82 "odd-x raster" bug was inverted - `tools/gfx_atlas_text.py` IS the stage
   contract at any line x.** The tool and `tests/test_gfx_linkmsg.py`'s painter are the same functions; they
   agree byte for byte at `--line 68,63` as well. What differed was the *input ROM*: `roles()` reads the ink
