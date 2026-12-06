@@ -298,10 +298,15 @@
   the field, walk to OK, press A), resident in the slot from f7700, whole sentence legible at
   f8400; its ink index went 15 -> 9, JP's body yellow rather than JP's outline orange. Two cold
   runs of the route diff 0 px. `docs/re/marquee.md` §Message B.
-- Not tile art, needs BG-layer work (queued, not dispatched): the link menu's cyan dialog block and
-  its name-plate kana - no OBJ covers those boxes, slots #10-#25 there are all-zero, sweeping the
-  0x93300-0x93420 atlas changes 0 px; the text is on BG0/1/2 (DISPCNT 0x1740 / 0x1140). MatchLabels
-  (pass 23) paints only the tile labels of those two screens.
+- Closed (pass 93, 2026-12-06): the link menu's BG-layer slice this bullet queued was already
+  English in the build. The cyan dialog block was painted by pass 32 (`patches/gfx_link_dialog.tsv`,
+  wired in `build.py`'s `GFX_STAGES`) and its sibling records lettered in passes 61/64; the
+  name-plate kana no longer draws as kana - ruling 36's AZ keypad side effect renders the default
+  placeholder `A A` (the glyph bank `0x093304+0x80` itself stays out-of-scope per pass 59).
+  Measured at f7970 of `tools/routes/multiplayer.txt`: the JP|EN diff is four label bands and
+  nothing else, kana ink 0 (`tools/qa_kana.tsv`); the battery shot is byte-identical to the
+  cold-run shot. Entry
+  `docs/passes/pass-93-2026-12-06-the-link-menu-s-queued-bg-layer-slice-was-already-closed-measured-nothing-painted.md`.
 - Out of scope, verified: the 23 location/mode labels (`hikago.xml <graphics>`,
   0x7e8948-0x7ee988) already render English in our build - the v0.3 BPS carries that art.
   Done: the archive screen (pass 6, `p6_labels.py`), the options screen labels
@@ -529,3 +534,4 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-88-2026-12-06-the-plate-strays-become-the-tile-face-and-the-komi-label-goes-dark-without-its-edge.md
 - docs/passes/pass-89-2026-12-06-the-ok-button-face-is-8bpp-chrome-and-the-centred-label-lands.md
 - docs/passes/pass-90-2026-12-06-the-bold-arrives-as-in-place-dilation-because-re-typeset-geometry-drifts-into-the-gaps.md
+- docs/passes/pass-93-2026-12-06-the-link-menu-s-queued-bg-layer-slice-was-already-closed-measured-nothing-painted.md
