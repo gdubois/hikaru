@@ -45,7 +45,9 @@ value cells carry bare digits, the JP digit split - see the 三/十 records),
 初心者設定 -> "BEGINNER" across the 初心 band (the 32x32 cell's bottom row and the
 16x16 cell beside it, one contiguous run at 0x4E96DC +0x300) plus "SETUP" in its own
 cell, and 目半's 16 px column takes "KOMI" in the 3 px set (gfx_font.FONT3, pitch 4 =
-15 px - the same fit the 16 px SELECT-bar tabs use). 演出 is a ON/OFF toggle in a
+15 px - the same fit the 16 px SELECT-bar tabs use). The 3 px set draws without its 1 px
+outline: at pitch 4 the outline fills the whole inter-letter gap and fuses the word into a
+blob (pass 87, the komi_values KOMI label). 演出 is a ON/OFF toggle in a
 30 px cell: "EFFECTS" is 41 px, so it takes Main's short word "FX". 手合割設定 is the handicap
 pad's title: three cells, 32+32+16, and the 16 px 定 cell holds no English (see the record note),
 so the phrase "HANDICAP SETUP" - glossary 設定 -> SETUP, decisions.md ruling 19 - is one run in the
@@ -138,14 +140,17 @@ RECORDS = (
     # mid-height, so the English pair reads "-3.5" (docs/decisions.md pass 45).
     ("逆", 0x4E9A74, 0x80, [(0, 8, 106, 2, 2)], (0, 0, 15, 15), (0,),
      ("-"), 5, (5, 0, 15, 15)),
+    # The 3 px set cannot carry its dark edge (it fills the 1 px letter gaps), and white
+    # ink without the edge vanishes on this light plate - the JP kanji's own core ink is
+    # the dark ramp (nibbles 1/3 in the JP tile), so the body itself goes dark.
     ("目半", 0x4E9CF4, 0x100, [(0, 56, 108, 2, 4)], (0, 0, 15, 31), (0, 16),
-     ("KOMI",), 3),
+     ("KO", "MI"), 3, (0, 0, 15, 31), (OUTLINE, FILL)),
     # komi 無 (no komi): the ring shows the label canvas 0x4EA894 (16x32 at (24,91)) next
     # to the value canvas 0x4EA694 (32x32 at (40,107)) = "KOMI NONE", the same shape as the
     # handicap pad label + its painted NONE.
     ("無", 0x4EA694, 0x200, [(0, 40, 107, 4, 4)], (1, 0, 29, 28), (2,), ("NONE",)),
     ("コミ", 0x4EA894, 0x100, [(0, 24, 91, 2, 4)], (1, 1, 14, 29), (0, 16),
-     ("KOMI",), 3),
+     ("KO", "MI"), 3, (0, 0, 15, 31), (OUTLINE, FILL)),
     ("初心者", 0x4E96DC, 0x300, [(0, 34, 142, 4, 2), (8, 2, 126, 4, 4)],
      (2, 2, 62, 31), (16,), ("BEGINNER",), 5, (2, 16, 62, 31)),
     ("設定", 0x4E95DC, 0x100, [(0, 66, 142, 4, 2)], (0, 0, 31, 15), (0,),
@@ -364,6 +369,8 @@ def block(rom, rec):
         sys.exit("%s: %r does not fit the %dx%d cell" % (jp, lines, box_w, box_h))
     top0 = ey0 + (box_h - height) // 2
     body_n, edge_n = rec[9] if len(rec) > 9 else (WHITE, OUTLINE)
+    if gw == 3:  # the 3 px set lives at pitch 4: a 1 px outline fills the whole inter-letter gap and fuses the word
+        edge_n = FILL
     body = set()
     for row, text in enumerate(lines):
         px = ex0 + (box_w - (len(text) * (gw * scale + gap) - gap)) // 2

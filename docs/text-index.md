@@ -3,7 +3,7 @@
 Every piece of text in the patch in one place. Source of truth: `docs/text-index.tsv`, cross-checked against the shipped patch stages by `tools/textindex.py` (run from `tools/check.py`'s pytest suite).
 `RANGES` are ROM offsets in the post-text image; `*` means the whole write-set of `STAGE`. Notes are in the TSV only (`tools/textindex.py --dump ID`).
 
-## painted (75)
+## painted (76)
 
 ID | SCREEN | KIND | ENCODING | JP | EN | PALETTE | BOX | STAGE | RANGES | STATUS
 --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
@@ -31,7 +31,7 @@ gfx.link.boardword | match-setup menu | OBJ labels | 4bpp strip runs | 路盤 | 
 gfx.link.black | match-setup menu | OBJ labels | 4bpp strip runs | 黒番 | BLACK | body 7, edge 1 | ink box (2,2,30,62) | patches/gfx_matchlabels.tsv | 0x4E729C+0x400 | painted
 gfx.link.white | match-setup menu | OBJ labels | 4bpp strip runs | 白番 | WHITE | body 7, edge 1 | ink box (2,2,30,62) | patches/gfx_matchlabels.tsv | 0x4E769C+0x400 | painted
 gfx.link.komi55 | match-setup menu | OBJ labels | 4bpp strip runs | 五 | 5.5 | body 7, edge 1 | ink box (1,3,31,28) | patches/gfx_matchlabels.tsv | 0x4EA474+0x200 | painted
-gfx.link.komi | match-setup menu | OBJ labels | 3px FONT3 stretched 2x | 目半 | KOMI | body 7, edge 1 | 16x32 cell | patches/gfx_matchlabels.tsv | 0x4E9CF4+0x100 | painted
+gfx.link.komi | match-setup menu | OBJ labels | 3px FONT3 stretched 2x, two lines | 目半 | KOMI | body 1 (dark ramp; the 3 px set carries no edge, and white without it vanishes on the light plate) | 16x32 cell | patches/gfx_matchlabels.tsv | 0x4E9CF4+0x100 | painted
 gfx.link.beginner | match-setup menu | OBJ labels | 4bpp strip runs | 初心者 | BEGINNER | body 7, edge 1 | ink box (2,2,62,31) | patches/gfx_matchlabels.tsv | 0x4E96DC+0x300 | painted
 gfx.link.setup2 | match-setup menu | OBJ labels | 4bpp strip runs | 設定 | SETUP | body 7, edge 1 | ink box (0,0,31,15) | patches/gfx_matchlabels.tsv | 0x4E95DC+0x100 | painted
 gfx.link.handicap | match-setup menu | OBJ labels | 4bpp strip runs | 置き石 | HANDICAP | body 7, edge 1 | ink box (0,0,47,15) | patches/gfx_matchlabels.tsv | 0x4E9434+0x180 | painted
@@ -82,6 +82,7 @@ gfx.linkmsg.startable | link dialog, both sides ready | HG-04 dialog record (BG 
 gfx.linkmsg.saved1 | link dialog, saved link game exists | HG-04 dialog record (BG plate atlas) | 4bpp HG-04 record tiles placed by an HG-01 24x8 BG map (tools/hgmap.py); map cell (col,row) -> (24+8c,40+8r) | 中断データがあります / 初めからを選択すると / 中断データは消去されます | SAVED GAME DATA EXISTS. / CHOOSING START OVER / ERASES THE SAVED DATA. | HG-03 0x325280 | live cells (32,40)-(208,104) | patches/gfx_linksaved1.tsv | 0x3CB874+0x1300 | painted
 gfx.linkmsg.saved2 | link dialog, saved game but other partner | HG-04 dialog record (BG plate atlas) | 4bpp HG-04 record tiles placed by an HG-01 24x8 BG map (tools/hgmap.py); map cell (col,row) -> (24+8c,40+8r) | 中断データがありますが / 相手が異なります | SAVED GAME DATA / EXISTS BUT THE OPPONENT / IS DIFFERENT | HG-03 0x325280 | live cells (40,48)-(200,96) | patches/gfx_linksaved2.tsv | 0x3CCB84+0xD40 | painted
 gfx.linkmsg.saved3 | link dialog, confirm deleting a saved link game | HG-04 dialog record (BG plate atlas) | 4bpp HG-04 record tiles placed by an HG-01 24x8 BG map (tools/hgmap.py); map cell (col,row) -> (24+8c,40+8r) | 中断データを消去します / 前回の対局は引き分けと / なりますがよろしいですか？ | IF YOU DELETE THE SAVED / GAME, IT WILL COUNT AS A / DRAW. ARE YOU SURE? | HG-03 0x325280 | live cells (32,40)-(208,104) | patches/gfx_linksaved3.tsv | 0x3CD8D4+0x1380 | painted
+gfx.plate.gridstray | options background plate (every screen reusing the plate sheet) | BG art, 8bpp | plain 8bpp tile bytes, one byte per pixel | - | - | ink byte 52 (grid lines and right-edge strays); face = each tile majority face byte | options plate grid, full sheet | patches/gfx_plategrid.tsv | 0x5E90C0+0x2FC0 | painted
 
 ## shipped (7)
 

@@ -1,6 +1,6 @@
 # Status
 
-## Resume here (2026-12-05, after pass 87)
+## Resume here (2026-12-06, after pass 88)
 - **History rewritten and pushed 2026-11-25** (`filter-repo`, then `git push --force-with-lease`, user
   approved; entry: `docs/passes/purge-2026-11-25-upstream-files-and-screenshots-out-of-git.md`): every
   SHA changed. Any other clone of this repo needs `git fetch && git reset --hard origin/main` (or a fresh
@@ -17,9 +17,9 @@
   `docs/re/upstream.md`. Never `git add -f` them; a working tree can be restored from
   `work/purge-files/`. Every gate that reads one skips when it is absent, so a bare clone still runs
   the whole check.
-- Latest build `build/Hikaru no Go (English).gba` sha1 `8842ffadb12ebff6b1ba11969b65a39a90ffcf04`
-  (pass 86 straightened the three options underlines in `patches/gfx_labels.tsv`; free space
-  `0x7fc78b` unchanged since pass 56). `tools/smoke.py` green on it, `tools/check.py`
+- Latest build `build/Hikaru no Go (English).gba` sha1 `89851f894ac4b996ae9a360465344a399bfc1129`
+  (pass 88 removed the options-plate strays and darkened the KOMI label; free space `0x7fc78b`
+  unchanged since pass 56). `tools/smoke.py` green on it, `tools/check.py`
   232 passed / 1 skipped. **Not released**: the published `v0.4.3-gfx-addendum` is still the
   pass-85 image; recut the addendum from this build only on the user's say-so.
 - The published shape is the **upstream-v0.3 addendum** (our tag `v0.4.3-gfx-addendum`), cut 2026-12-05
@@ -37,6 +37,14 @@
   is y125-156) and sweep B (`work/gfx/p87/sweepB.log`) proves the button's upper tiles are not in the
   next record block either. Both stay OPEN in `Next` with their measurements; entry
   `docs/passes/pass-87-2026-12-05-the-bold-footprint-clips-at-the-cell-edge-and-the-ok-cell-has-no-upper-tiles.md`.
+- **Pass 88 (2026-12-06) removed the options-plate strays and darkened the KOMI label**:
+  `patches/gfx_plategrid.tsv` (tool `tools/gfx_plategrid.py`) rewrites stray ink byte 52 per tile
+  to that tile's majority face byte (85 tiles of the shared sheet `0x5E90C0-0x5EC080`; the 8 px
+  plate texture itself is the game's art and stays), and the KOMI label (`0x4E9CF4` menu,
+  `0x4EA894` beside NONE) paints a dark body because the 3 px set cannot carry its dark edge -
+  the edge fills the 1 px letter gaps - and white without the edge vanishes on the light plate;
+  the JP kanji's own core ink is the dark ramp. Entry:
+  `docs/passes/pass-88-2026-12-06-the-plate-strays-become-the-tile-face-and-the-komi-label-goes-dark-without-its-edge.md`.
 - **Addendum base trap (paid 2026-11-29):** cutting that file against the bare JP dump instead of
   `work/qa/addendum/v03.gba` gives a 219,553 B full-shape patch at the same name - self-verified,
   plausible, wrong contract (the README tells players to apply upstream's v0.3 text first). The
@@ -54,15 +62,16 @@
   repo's `docs/re/seam.tsv` + `docs/re/tool-seam.md` (re-measured 2026-11-29:
   107 tools / 20 generic-classed / 87 game-bound, 35 tests / 15 asserting shipped addresses, 89 of 142 files juggling
   `sys.path`). Entry: `docs/passes/pass-79-2026-11-29-the-kana-survivors-are-re-read-tile-by-tile-and-the-montage-tool-moves-into-the-package.md`.
-- Text index (94 targets): 75 `painted`, 6 `shipped`, 5 `kept-jp`, 4 `nothing`, 2 `dead`, 2 `out-of-scope`,
-  **0 `open`**. Every record of the `0x2CF250` link-dialog table is lettered (pass 64 painted the last,
-  `gfx.linkmsg.friend`); the two `dead` rows are tile runs the engine never draws (`match.deadtwins`,
-  `match.beghint3choice`), not dialogs. Pass 70 moved `gfx.name.keypad` to `painted` (engine patch stage).
-- Battery (`tools/qa_shots.py`, 19 screens, full run on `8842ffad` after pass 86): SAME `boot`
+- Text index (96 targets): 76 `painted`, 7 `shipped`, 5 `kept-jp`, 4 `nothing`, 2 `dead`,
+  2 `out-of-scope`, **0 `open`**. Pass 88 added `gfx.plate.gridstray` and re-described
+  `gfx.link.komi` (dark body, no edge). Every record of the `0x2CF250` link-dialog table is
+  lettered (pass 64 painted the last, `gfx.linkmsg.friend`); the two `dead` rows are tile runs
+  the engine never draws (`match.deadtwins`, `match.beghint3choice`), not dialogs.
+- Battery (`tools/qa_shots.py`, 19 screens, full run on `89851f89` after pass 88): SAME `boot`
   `archive` `title` `modes` `hub`; `name_entry` 11312 and `name_warn` 10790 px - unchanged from
-  the pass-76 run; `options` 2661 (pass 86 straightened the three underlines; the pass-85 run
-  measured 2539 on the jagged bars), `komi_values` 9449, `hcap_values` 9461, `match_setup`
-  10341 (passes 80-84's art). Rows outside the record screens byte-equal to the earlier runs.
+  the pass-76 run; `options` 3271 (was 2661: the pass-88 plate strays, +610 px), `komi_values`
+  9775, `hcap_values` 9765, `match_setup` 10673 (+326/+304/+332: the dark-body KOMI label on the
+  three screens that show it). Rows outside those four byte-equal to the earlier runs.
   The header names each image's sha1. Since pass 77 the battery
   also pins per-shot kana-ink counts in `tools/qa_kana.tsv` (19 shots: 0 hits except `name_entry`
   and `name_warn` at 6 each, the EN keycaps matching kana-fragment templates).
@@ -306,9 +315,10 @@
   y124/y156); the HG-04 record (`0x3E9044`, payload `0x3E9054+0x20k`) has no tiles above y144 and
   sweep B mapped rows y128-143 to x0-104 only. Centring needs the record that owns those tiles
   (sweep 0x3E8xxx/0x3DAxxx on the payload grid) or an engine art swap.
-- **OPEN (user report): dark grid lines on the options background** - strays measure (140,132,140)
-  against the plate face (181,173,181); the plate art lives in the 864-tile sheet `0x5E90C0-0x5EC080`
-  shared by every plated screen, so brightening needs a palette-idx probe of the sheet first.
+- **RESOLVED (pass 88): dark grid lines on the options background** - the strays and the
+  too-dark lines are one ink byte (52) inside the shared plate sheet `0x5E90C0-0x5EC080`;
+  `patches/gfx_plategrid.tsv` rewrites them per tile to that tile's majority face byte, keeping
+  each tile's gradient step. The 8 px plate texture is the game's art and stays.
 - **OPEN BUG (user report 2026-11-28): softlock when changing a setting in the freeplay
   setup. NOT reproduced on the English build** (pass 74): `tools/routes/p74_all.txt` changes EVERY
   value (handicap, komi, board, FX, each committed), starts the match - live game at f30000,
@@ -488,3 +498,4 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-85-2026-12-05-the-dead-kana-cells-can-never-hold-the-cursor-and-the-mgba-freeze-hazard.md
 - docs/passes/pass-86-2026-12-05-the-three-options-underlines-are-rectangularised-and-the-zero-ink-diff-proved-the-record.md
 - docs/passes/pass-87-2026-12-05-the-bold-footprint-clips-at-the-cell-edge-and-the-ok-cell-has-no-upper-tiles.md
+- docs/passes/pass-88-2026-12-06-the-plate-strays-become-the-tile-face-and-the-komi-label-goes-dark-without-its-edge.md
