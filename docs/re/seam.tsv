@@ -17,6 +17,9 @@ tools/compliance.py	generic
 tools/disasm.py	offset
 tools/gbagfx.py	generic
 tools/gfx_atlas_text.py	offset
+tools/gfx_bandtext.py	generic
+tools/gfx_bar.py	offset
+tools/gfx_barprobe.py	offset
 tools/gfx_barwords.py	offset
 tools/gfx_begpage.py	offset,rom-name
 tools/gfx_blocksheet.py	offset
@@ -32,10 +35,12 @@ tools/gfx_matchlabels.py	offset,rom-name
 tools/gfx_panel.py	offset,rom-name
 tools/gfx_plate.py	rom-name
 tools/gfx_platedrop.py	offset
+tools/gfx_plategrid.py	offset
 tools/gfx_platemap.py	offset
 tools/gfx_present.py	offset
 tools/gfx_rankdown.py	offset,rom-name
 tools/gfx_rankup.py	offset,rom-name
+tools/gfx_stage_revert.py	rom-name
 tools/gfx_stagescan.py	rom-name
 tools/gfx_strippng.py	offset,rom-name
 tools/gfx_tabs.py	offset

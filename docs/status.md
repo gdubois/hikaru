@@ -54,6 +54,12 @@
   **Released** as GitHub `v0.4.4-gfx-addendum`; the body is `dist/notes-v0.4.4.md`. No ROM image
   uploaded. Supersedes v0.4.3. Covers passes 86-94: rectangular underlines, dilation bold, plate
   strays + dark KOMI, OK chrome face, kifu repaint + recenter.
+- **Shared-package test pass (2026-12-06)**: every gba-re-tools index row that said "no test" is
+  pinned now (`tools/shared` @ `83f1d8e`: 15 new test files + `gfxpatch.coalesce`, the pass-94
+  stage-stacking bookkeeping, promoted from the scratch union script), and two real bugs were fixed
+  and pinned there: `hg03_sheet` died on a zero-container sheet, `ramdiff --gran` hung when a change
+  started mid-block. The parent `pytest -q` (and `tools/check.py`) collects the shared tests, so both
+  repos gate them.
 - **Pass 87 (2026-12-05) bounded two user complaints with measurements, shipped no new art**: the bold
   re-typeset of the options words CLIPS (bold footprint wider than the mapped atlas cell; overflow
   offsets collide across bands) and was reverted - build is back to `8842ffad…`; the OK label cannot

@@ -19,10 +19,9 @@ package README (2026-11-26) - the repo that can re-measure the rows owns them.
   (from this repo's root; the boot-seam pass of 2026-11-26 proved its own churn pure - the rows
   regenerated here are byte-identical to the package's last `seam-hikaru.tsv`, sha256
   `b28be64e…2a689f55`, so nothing moved and no row re-classed.)
-- Current counts (2026-11-29, re-measured after pass 78 promoted the savestate lookers and the
-  pass 72-77 tools landed): **107 tools / 20 generic-classed / 87 game-bound; 35 tests, 15 of them
-  asserting shipped addresses (those stay with the game); 89 of 142 files juggle `sys.path` to reach
-  `tools/`.**
+- Current counts (2026-12-06, re-measured after passes 86-94): **112 tools / 21 generic-classed / 91
+  game-bound; 35 tests, 15 of them asserting shipped addresses (those stay with the game); 90 of 147
+  files juggle `sys.path` to reach `tools/`.**
 
 **`generic` is a filter, not a verdict - here is the verdict (refreshed pass 78).** Moved: the tools
 in the `tools/shared/README.md` index (`hg03.py`, `hg03_sheet.py`, `plate_core.py` included;
@@ -31,7 +30,7 @@ in the `tools/shared/README.md` index (`hg03.py`, `hg03_sheet.py`, `plate_core.p
 `mgba_state.py`, `ss_disp.py` and `ss_obj.py` - game 2's pass 91 deleted its copies, and its worker
 proved the package CLIs write byte-identical states, dumps and objmap rows).
 
-The 20 generic-classed rows that stay in this repo, each saying so in its own docstring or here: the
+The 21 generic-classed rows that stay in this repo, each saying so in its own docstring or here: the
 gate tools `check.py check_rom.py textindex.py splitstatus.py skill.py` (one pinned `rom.sha1`, one
 `text-index.tsv`, one pass log, one vendored skill folder); the shims `gbagfx.py ramwp.py tbl.py` -
 the implementation already lives in the package, these ten-line files only keep `tools/<name>.py`
@@ -40,10 +39,11 @@ call sites and `import <name>` working; `rankprobe.py` (this game's rank-banner 
 `compliance.py` (imports this repo's `slots`); `kana_sheet.py` (montages a kana_ink template map for
 the eye pass - generic, but this repo's hunt is its only caller; it moves if game 2 asks for it); the
 tools whose helper is repo-bound, the binding visible in the line that imports it -
-`gfx_labelbands.py` imports `gbagfx.py`/`gfx_labels.py`, and `layers mgba_shots patchdiff poke
-ppu_regs ramgrab regscan` import this repo's `mgba_run` (`Session`, `plan_of` - `mgba_run.py` is
-offset-class: routes, screen boxes, the `Session` those tools import, so it stays repo-side and this
-repo carries its fixes); plus `gfx_labelpaint.py`, whose baked knowledge is this repo's name-entry
+`gfx_labelbands.py` imports `gbagfx.py`/`gfx_labels.py`, `gfx_bandtext.py` imports
+`gfx_labelbands.line_mask`, and `layers mgba_shots patchdiff poke ppu_regs ramgrab regscan` import
+this repo's `mgba_run` (`Session`, `plan_of` - `mgba_run.py` is offset-class: routes, screen
+boxes, the `Session` those tools import, so it stays repo-side and this repo carries its fixes);
+plus `gfx_labelpaint.py`, whose baked knowledge is this repo's name-entry
 button `FACES` geometry rather than an address (game 2's pass 41 quarantined its own copy of that
 machinery as dead - this repo's is the live one). Nothing was parameterized to move any of them: a
 tool that needs a repo helper stays with the helper. Two rows left the generic set with this
