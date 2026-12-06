@@ -20,8 +20,8 @@ from mgba import ffi  # noqa: E402
 
 rom, state = sys.argv[1], sys.argv[2]
 RANGES = [tuple(int(x, 0) for x in r.split(":")) for r in sys.argv[3:]] or [(0x4000, 0x8000)]
-# label bands: card 1 rows y72-88 / y92-108, card 2 rows y124-136 / y136-152, x180-224
-BOXES = [(180, 72, 224, 90), (180, 92, 224, 110), (180, 120, 224, 138), (180, 138, 224, 156)]
+# kifu viewer (pass 91): header 棋譜, 棋譜保存 and 終了 button faces, right column
+BOXES = [(190, 2, 236, 26), (184, 108, 236, 130), (192, 140, 228, 156)]
 JP = open("rom/Hikaru no Go (Japan).gba", "rb").read()
 EN = open("build/Hikaru no Go (English).gba", "rb").read()
 
