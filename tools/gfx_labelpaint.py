@@ -19,13 +19,15 @@ from gfx_font import FONT6
 
 TILE = re.compile(r"^(0x[0-9A-Fa-f]+) \+0x20\s+\d+ px\s+bbox \((\d+), ?(\d+), ?(\d+), ?(\d+)\)")
 BG, INK = 0, 0xE
-# Button faces from the sweep map: (x, y, w, h, lines). The kana buttons are blanked:
-# ruling 36 (decisions.md #36) rips kana entry out - the engine patch
-# (patches/nameentry_az.tsv, pass 70) makes them no-ops and boots the A-Z grid, and
-# the ruling says the buttons are not drawn. HIRA/KANA kept the second line reading as
-# a word when kana existed; the kana faces are simply absent now.
-FACES = [(176, 144, 32, 12, ("A-Z", "0-9")),
-         (208, 144, 32, 12, ("OK",))]
+# Label faces: (x, y, w, h, lines[, ink[, glyph top[, blank]]]). ink is the palette
+# index the word is drawn in (default INK); blank overrides the modal plate index
+# (ink-heavy tiles have no plate majority to take); glyph top defaults to the rect
+# centre - pass the y of a fully covered tile band when the rect's lower rows have
+# tiles with x-span gaps (the kifu buttons' row-2 tiles do, so the word stays in
+# row 1's band).
+FACES = [(195, 11, 32, 16, ("GAMES",), 15, None, 0),
+         (186, 112, 48, 14, ("SAVE",), 7, 112, None),
+         (198, 141, 32, 14, ("END",), 7, 142, None)]
 
 
 def load_tiles(path):
@@ -43,9 +45,14 @@ def load_tiles(path):
         x0, y0, x1, y1 = (int(m.group(i)) for i in (2, 3, 4, 5))
         if x1 - x0 > 40 or y1 - y0 > 16:
             continue
-        x0 &= ~7
-        y0 &= ~7
-        cells = [(x0, y0)] if x1 - x0 <= 16 else [(x0, y0), ((x1 - 8) & ~7, y0)]
+        if x1 - x0 == 7 and y1 - y0 == 7:
+            # exact 8x8 OBJ region from the marker-poke sweep; origins may be off
+            # the 8 px grid, so no flooring here
+            cells = [(x0, y0)]
+        else:
+            x0 &= ~7
+            y0 &= ~7
+            cells = [(x0, y0)] if x1 - x0 <= 16 else [(x0, y0), ((x1 - 8) & ~7, y0)]
         out[int(m.group(1), 16)] = cells
     return out
 
@@ -70,7 +77,8 @@ def main():
 
     orig, last, missing = {}, {}, set()
 
-    def put(x, y, idx):
+    def put(x, y, idx, strict=True):
+        found = False
         for addr, cells in tiles.items():
             for cx, cy in cells:
                 if cx <= x < cx + 8 and cy <= y < cy + 8:
@@ -80,14 +88,23 @@ def main():
                     orig.setdefault(off, rom[off])
                     rom[off] = rom[off] & ~(0xF << shift) | (val << shift)
                     last[off] = rom[off]
-                    return
-        missing.add((x, y))
-    for fx, fy, fw, fh, lines in FACES:
+                    found = True
+        if strict and not found:
+            missing.add((x, y))
+    for face in FACES:
+        fx, fy, fw, fh, lines = face[:5]
+        ink = face[5] if len(face) > 5 else INK
+        gtop = face[6] if len(face) > 6 else None
+        blank_idx = face[7] if len(face) > 7 else None
         for y in range(fh):
             for x in range(fw):
-                put(fx + x, fy + y, None)
+                # blanking skips pixels no label tile covers (chrome, not ink);
+                # only the glyph pass is strict
+                put(fx + x, fy + y, blank_idx, strict=False)
         gap = (fh - 6 * len(lines)) // (len(lines) - 1) if len(lines) > 1 else 0
         top = fy + (fh - (6 * len(lines) + gap * (len(lines) - 1))) // 2
+        if gtop is not None:
+            top = gtop
         for row, word in enumerate(lines):
             x0 = fx + (fw - ((len(word) - 1) * 6 + 5)) // 2
             for i, ch in enumerate(word):
@@ -95,7 +112,7 @@ def main():
                 for gy in range(6):
                     for gx in range(5):
                         if g[gy][gx] == "#":
-                            put(x0 + i * 6 + gx, top + row * (6 + gap) + gy, INK)
+                            put(x0 + i * 6 + gx, top + row * (6 + gap) + gy, ink)
 
     print("tiles %d, unmapped pixels %d%s"
           % (len(tiles), len(missing),
