@@ -27,9 +27,9 @@ Byte-histogram of the block settled the depth; the trap is now in `docs/skill-go
   visible face y125-156) plus the 8 CONFIRM tiles of the `0x3E9044` record (`gfx_platedrop`'s
   list) blanked to transparent, killing the old bottom-hung label (ink y145-158, overhanging
   the y156 border).
-- Build `e4807511912ded612cbdc6477a84aa4a9c102efb`. Cold shot f4600,
-  `work/gfx/p89/ne103/Hikaru_no_Go__English__gba_f004600.png`, 8x crop
-  `work/gfx/p89/ok103_8x.png`: white `OK` centred on the chrome face, no overhang, old label
+- Build `eb092380fa48c3ef896ca2feed9269fe61828d0c`. Cold shot f4600,
+  `work/gfx/p89/ne104/Hikaru_no_Go__English__gba_f004600.png`, 8x crop
+  `work/gfx/p89/ok104_8x.png`: white `OK` centred on the chrome face, no overhang, old label
   gone. (A >200-grey pixel scan is useless on this crop - the bevel highlight and face share
   the range; the crop is the proof.)
 
