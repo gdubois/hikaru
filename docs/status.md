@@ -1,6 +1,6 @@
 # Status
 
-## Resume here (2026-12-06, after the W/B result-card fix; kifu repaint in progress)
+## Resume here (2026-12-06, after passes 92-93: kifu painted, link menu measured closed)
 - **History rewritten and pushed 2026-11-25** (`filter-repo`, then `git push --force-with-lease`, user
   approved; entry: `docs/passes/purge-2026-11-25-upstream-files-and-screenshots-out-of-git.md`): every
   SHA changed. Any other clone of this repo needs `git fetch && git reset --hard origin/main` (or a fresh
@@ -17,8 +17,8 @@
   `docs/re/upstream.md`. Never `git add -f` them; a working tree can be restored from
   `work/purge-files/`. Every gate that reads one skips when it is absent, so a bare clone still runs
   the whole check.
-- Latest build `build/Hikaru no Go (English).gba` sha1 `71e212ff6f395b6daa9ebfc90f89f0b572de611d`
-  (result-card score lines now `White`/`Black` in place; kifu stage not wired yet).
+- Latest build `build/Hikaru no Go (English).gba` sha1 `2bc13918ebc0b7450463f9660ddd0803eda35948`
+  (pass 92 wired `patches/gfx_kifu.tsv`; result-card `White`/`Black` from the W/B ruling below).
   `tools/check.py` 232 passed / 1 skipped. **Not released**: the published `v0.4.3-gfx-addendum`
   is still the pass-85 image; recut the addendum from this build only on the user's say-so.
 - **W/B -> White/Black (user ask), measured 2026-12-06**: result-card score lines
@@ -29,13 +29,17 @@
   36/37 (`W %s`, `B %d`) stay W/B for the same reason, and the unmeasured in-match chip
   `B%s%d/W%s%d` plus the `" B "/" W "` turn strings stay too (no screen shows their slot).
   Do not "fix" these by widening without re-proving relocation renders.
-- **Kifu screen repaint in flight** (post-game 棋譜 / 棋譜保存 / 終了): pass 91 cracked the
-  mechanism (OBJ palette half, gamma-tolerant matching, VRAM write-latch, double-drawn tiles,
-  gloss overlay - probes in `work/gfx/p91/`) but ran out of budget before landing paint; its
-  unverified `patches/gfx_kifu.tsv` is parked at `work/gfx/p91/gfx_kifu_unverified.tsv`
-  (an on-disk `patches/gfx_kifu.tsv` with no text-index rows FAILS `tools/check.py` - 5 failures).
-  Pass 92 (subagent KifuPaint2) executes the pivot list: sweep the three label windows,
-  OBJ-palette knob for `tools/gfx_labelpaint.py`, paint GAMES/SAVE/END, prove, wire, commit.
+- **Kifu screen CLOSED (pass 92, commits `783c310`+`e3c1dd8`)**: GAMES / SAVE / END painted
+  (`patches/gfx_kifu.tsv`, wired last in GFX_STAGES); labels sit in the grey ramp, every tile has
+  a ROM twin and both copies are patched; verified on the coordinator build at f33000
+  (`work/gfx/p92v/kifu_5x.png`). Cosmetic open: the words ride row 1 of each button face,
+  slightly high (noted in the entry). Pass 91's mechanism notes (OBJ-half guess wrong, gloss
+  overlay, VRAM latch, gamma) live in `work/gfx/p91/` probes.
+- **Link-menu BG kana CLOSED (pass 93, commit `ab5ccde`)**: measured already English at
+  `multiplayer` f7970 (pass 32 dialog stage + ruling-36 AZ keypad); JP|EN diff confined to four
+  bands, battery shot byte-identical. Nothing painted, nothing to prove.
+- **Open, blocked on the user**: the freeplay softlock (not reproducible on the EN build; needs
+  exact steps) and the release recut (needs say-so). Scene lettering stays Japanese by decision #8.
 - The published shape is the **upstream-v0.3 addendum** (our tag `v0.4.3-gfx-addendum`), cut 2026-12-05
   on the pass-85 image:
   `dist/hikago_en_gfx_addendum.bps` 69,512 B (sha1 `e63ae33425d41f618ce73eb659efb69e95441da4`),
