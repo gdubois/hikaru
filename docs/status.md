@@ -540,3 +540,4 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-90-2026-12-06-the-bold-arrives-as-in-place-dilation-because-re-typeset-geometry-drifts-into-the-gaps.md
 - docs/passes/pass-92-2026-12-06-the-kifu-labels-paint-in-a-grey-ramp-and-every-tile-has-a-twin.md
 - docs/passes/pass-93-2026-12-06-the-link-menu-s-queued-bg-layer-slice-was-already-closed-measured-nothing-painted.md
+- docs/passes/pass-94-2026-12-06-the-kifu-words-drop-to-the-face-centre-and-the-row-2-gap-pins-the-end-rect.md

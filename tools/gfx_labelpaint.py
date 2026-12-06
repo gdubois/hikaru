@@ -22,12 +22,13 @@ BG, INK = 0, 0xE
 # Label faces: (x, y, w, h, lines[, ink[, glyph top[, blank]]]). ink is the palette
 # index the word is drawn in (default INK); blank overrides the modal plate index
 # (ink-heavy tiles have no plate majority to take); glyph top defaults to the rect
-# centre - pass the y of a fully covered tile band when the rect's lower rows have
-# tiles with x-span gaps (the kifu buttons' row-2 tiles do, so the word stays in
-# row 1's band).
+# centre. Pass 94 centred the words on the visible faces: SAVE's row 2 is fully
+# covered (the widened sweep found tiles at x218/x226), so gtop 115 balances the
+# face y99-136; END's row-2 tiles gap at x218-225, so its rect starts at x194 and
+# the rect-centred word (x201-217, y145-150) stays inside the covered span.
 FACES = [(195, 11, 32, 16, ("GAMES",), 15, None, 0),
-         (186, 112, 48, 14, ("SAVE",), 7, 112, None),
-         (198, 141, 32, 14, ("END",), 7, 142, None)]
+         (186, 112, 48, 14, ("SAVE",), 7, 115, None),
+         (194, 141, 32, 14, ("END",), 7, None, None)]
 
 
 def load_tiles(path):
