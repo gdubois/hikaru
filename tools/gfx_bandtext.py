@@ -22,19 +22,23 @@ from gfx_labelbands import line_mask # noqa: E402
 BAR_IDX = {8, 9, 10}
 
 
-def decode(b):
+def decode(b, bpp=2):
+    if bpp == 8:
+        return list(b)
     return [(b[y * 4 + x // 2] & 15 if x % 2 == 0 else b[y * 4 + x // 2] >> 4)
             for y in range(8) for x in range(8)]
 
 
-def encode(px):
+def encode(px, bpp=2):
+    if bpp == 8:
+        return bytes(px)
     out = bytearray(32)
     for i, v in enumerate(px):
         r, c = divmod(i, 8)
         if c % 2 == 0:
-            out[r * 4 + c // 2] = (out[r * 4 + c // 2] & 0xF0) | v
+            out[r * 4 + c // 2] = v & 15
         else:
-            out[r * 4 + c // 2] = (out[r * 4 + c // 2] & 0x0F) | (v << 4)
+            out[r * 4 + c // 2] |= (v & 15) << 4
     return bytes(out)
 
 
@@ -56,6 +60,8 @@ def main():
     ap.add_argument("--tracking", type=int, default=2)
     ap.add_argument("--bold", action="store_true")
     ap.add_argument("--fg", type=int, default=1)
+    ap.add_argument("--bpp", type=int, default=2, choices=(2, 8),
+                    help="tile depth of the target record (chrome blocks are 8bpp)")
     ap.add_argument("--clear", default="1,2,6,7",
                     help="source indices the old text owns (kanji ink classes)")
     ap.add_argument("--yoff", type=int, default=2, help="glyph top inside the box")
@@ -86,9 +92,10 @@ def main():
         y += im.height + 1
     rom = bytearray(open(a.rom, "rb").read())
     rows = {}
+    TL = {2: 32, 8: 64}[a.bpp]
     for off, x, y0 in cells:
-        old = bytes(rom[off:off + 32])
-        src = decode(old)
+        old = bytes(rom[off:off + TL])
+        src = decode(old, a.bpp)
         crop = []
         for r in range(8):
             for c in range(8):
@@ -99,13 +106,13 @@ def main():
                                 else (0 if v in clear else v))
                 else:
                     crop.append(v)
-        rows[off] = (old, encode(crop))
-        rom[off:off + 32] = rows[off][1]
+        rows[off] = (old, encode(crop, a.bpp))
+        rom[off:off + TL] = rows[off][1]
     if a.bar_align:
         by0, by1 = (int(v) for v in a.bar_align.split(":"))
         spans = collections.defaultdict(list)
         for off, x, y0 in cells:
-            src = decode(bytes(rom[off:off + 32]))
+            src = decode(bytes(rom[off:off + TL]), a.bpp)
             for r in range(8):
                 sy = y0 + r
                 if not by0 <= sy <= by1:
@@ -116,7 +123,7 @@ def main():
         cl = min(s for row in spans.values() for s, e in row)
         cr = max(e for row in spans.values() for s, e in row) + 1
         for off, x, y0 in cells:
-            src = decode(bytes(rom[off:off + 32]))
+            src = decode(bytes(rom[off:off + TL]), a.bpp)
             crop = list(src)
             touched = False
             for r in range(8):
@@ -138,8 +145,8 @@ def main():
                         crop[r * 8 + c] = 0
                         touched = True
             if touched:
-                rows[off] = (rows[off][0], encode(crop))
-                rom[off:off + 32] = rows[off][1]
+                rows[off] = (rows[off][0], encode(crop, a.bpp))
+                rom[off:off + TL] = rows[off][1]
         print("bar rows y%d-%d aligned to x%d-%d" % (by0, by1, cl, cr - 1))
     if a.apply:
         open(a.rom, "wb").write(rom)

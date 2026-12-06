@@ -17,11 +17,11 @@
   `docs/re/upstream.md`. Never `git add -f` them; a working tree can be restored from
   `work/purge-files/`. Every gate that reads one skips when it is absent, so a bare clone still runs
   the whole check.
-- Latest build `build/Hikaru no Go (English).gba` sha1 `89851f894ac4b996ae9a360465344a399bfc1129`
-  (pass 88 removed the options-plate strays and darkened the KOMI label; free space `0x7fc78b`
-  unchanged since pass 56). `tools/smoke.py` green on it, `tools/check.py`
-  232 passed / 1 skipped. **Not released**: the published `v0.4.3-gfx-addendum` is still the
-  pass-85 image; recut the addendum from this build only on the user's say-so.
+- Latest build `build/Hikaru no Go (English).gba` sha1 `eb092380fa48c3ef896ca2feed9269fe61828d0c`
+  (pass 89 centred the name-entry OK label on the 8bpp chrome button face and blanked the old
+  bottom-hung one; free space `0x7fc78b` unchanged since pass 56). `tools/smoke.py` green on it,
+  `tools/check.py` 232 passed / 1 skipped. **Not released**: the published `v0.4.3-gfx-addendum`
+  is still the pass-85 image; recut the addendum from this build only on the user's say-so.
 - The published shape is the **upstream-v0.3 addendum** (our tag `v0.4.3-gfx-addendum`), cut 2026-12-05
   on the pass-85 image:
   `dist/hikago_en_gfx_addendum.bps` 69,512 B (sha1 `e63ae33425d41f618ce73eb659efb69e95441da4`),
@@ -35,7 +35,8 @@
   offsets collide across bands) and was reverted - build is back to `8842ffad…`; the OK label cannot
   move up inside the pass-75 record (it carries only tile rows y144-159 while the visible button box
   is y125-156) and sweep B (`work/gfx/p87/sweepB.log`) proves the button's upper tiles are not in the
-  next record block either. Both stay OPEN in `Next` with their measurements; entry
+  next record block either. The OK half stayed OPEN in `Next` with its measurements until pass 89
+  (the face tiles were in the 8bpp chrome record, not the swept one); entry
   `docs/passes/pass-87-2026-12-05-the-bold-footprint-clips-at-the-cell-edge-and-the-ok-cell-has-no-upper-tiles.md`.
 - **Pass 88 (2026-12-06) removed the options-plate strays and darkened the KOMI label**:
   `patches/gfx_plategrid.tsv` (tool `tools/gfx_plategrid.py`) rewrites stray ink byte 52 per tile
@@ -45,6 +46,12 @@
   the edge fills the 1 px letter gaps - and white without the edge vanishes on the light plate;
   the JP kanji's own core ink is the dark ramp. Entry:
   `docs/passes/pass-88-2026-12-06-the-plate-strays-become-the-tile-face-and-the-komi-label-goes-dark-without-its-edge.md`.
+- **Pass 89 (2026-12-06) centred the name-entry OK label**: the button face is 8bpp chrome
+  (0x40 blocks, white 0xFF), not part of the HG-04 record pass 87 swept; `gfx_bandtext --bpp 8`
+  stamps `OK` centred (ink x212-227 / y133-145 in the y125-156 face) via
+  `patches/gfx_okcenter.tsv`, and the 8 CONFIRM tiles of `0x3E9044` blank (the overhanging old
+  label is gone). Entry:
+  `docs/passes/pass-89-2026-12-06-the-ok-button-face-is-8bpp-chrome-and-the-centred-label-lands.md`.
 - **Addendum base trap (paid 2026-11-29):** cutting that file against the bare JP dump instead of
   `work/qa/addendum/v03.gba` gives a 219,553 B full-shape patch at the same name - self-verified,
   plausible, wrong contract (the README tells players to apply upstream's v0.3 text first). The
@@ -310,11 +317,12 @@
   canvas overflows the mapped atlas cells. Fix needs a zeroing sweep on `options.txt` f5900 to map the
   overflow columns per band (per-row stride sign varies; extrapolated offsets collide), or a narrower
   bold face that fits the mapped cells. `tools/gfx_bandtext.py --bold --clear 1-7 --tiles-map` is ready.
-- **OPEN (user report, bounded pass 87): name-entry OK not centred / overhangs the cell border** - ink
-  y145-158 sits in the bottom two tile rows of a button whose visible box is y125-156 (borders
-  y124/y156); the HG-04 record (`0x3E9044`, payload `0x3E9054+0x20k`) has no tiles above y144 and
-  sweep B mapped rows y128-143 to x0-104 only. Centring needs the record that owns those tiles
-  (sweep 0x3E8xxx/0x3DAxxx on the payload grid) or an engine art swap.
+- **RESOLVED (pass 89): name-entry OK not centred / overhangs the cell border** - the button face
+  is not in the HG-04 record at all: it is 8bpp chrome in 0x40 blocks (`0x3E26E4`-`0x3E2F64`,
+  `0x3DF024`-`0x3DF824`), so `gfx_bandtext --bpp 8` stamps `OK` centred on the face (ink
+  x212-227 / y133-145) and the 8 CONFIRM tiles of `0x3E9044` blank, removing the overhang.
+  `patches/gfx_okcenter.tsv`; entry
+  `docs/passes/pass-89-2026-12-06-the-ok-button-face-is-8bpp-chrome-and-the-centred-label-lands.md`.
 - **RESOLVED (pass 88): dark grid lines on the options background** - the strays and the
   too-dark lines are one ink byte (52) inside the shared plate sheet `0x5E90C0-0x5EC080`;
   `patches/gfx_plategrid.tsv` rewrites them per tile to that tile's majority face byte, keeping
@@ -499,3 +507,4 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-86-2026-12-05-the-three-options-underlines-are-rectangularised-and-the-zero-ink-diff-proved-the-record.md
 - docs/passes/pass-87-2026-12-05-the-bold-footprint-clips-at-the-cell-edge-and-the-ok-cell-has-no-upper-tiles.md
 - docs/passes/pass-88-2026-12-06-the-plate-strays-become-the-tile-face-and-the-komi-label-goes-dark-without-its-edge.md
+- docs/passes/pass-89-2026-12-06-the-ok-button-face-is-8bpp-chrome-and-the-centred-label-lands.md
