@@ -17,9 +17,8 @@
   `docs/re/upstream.md`. Never `git add -f` them; a working tree can be restored from
   `work/purge-files/`. Every gate that reads one skips when it is absent, so a bare clone still runs
   the whole check.
-- Latest build `build/Hikaru no Go (English).gba` sha1 `eb092380fa48c3ef896ca2feed9269fe61828d0c`
-  (pass 89 centred the name-entry OK label on the 8bpp chrome button face and blanked the old
-  bottom-hung one; free space `0x7fc78b` unchanged since pass 56). `tools/smoke.py` green on it,
+- Latest build `build/Hikaru no Go (English).gba` sha1 `9782966819e623324f44effb724bbb57cf5f66d2`
+  (pass 90 thickened the three options words in place; free space `0x7fc78b` unchanged since pass 56).
   `tools/check.py` 232 passed / 1 skipped. **Not released**: the published `v0.4.3-gfx-addendum`
   is still the pass-85 image; recut the addendum from this build only on the user's say-so.
 - The published shape is the **upstream-v0.3 addendum** (our tag `v0.4.3-gfx-addendum`), cut 2026-12-05
@@ -52,6 +51,12 @@
   `patches/gfx_okcenter.tsv`, and the 8 CONFIRM tiles of `0x3E9044` blank (the overhanging old
   label is gone). Entry:
   `docs/passes/pass-89-2026-12-06-the-ok-button-face-is-8bpp-chrome-and-the-centred-label-lands.md`.
+- **Pass 90 (2026-12-06) shipped the options words bold**: `gfx_bandtext --thicken` dilates the
+  shipped thin ink 1 px right in place (no font: re-typeset geometry drifts into the atlas gaps and
+  its `--clear` erases stems the mask misses - pass 87's revert, explained); 53 cells folded into
+  `patches/gfx_labels.tsv` so the one-row-per-offset contract holds and no new stage exists; ink diff
+  on the shot: 0 lost, +142/+166/+69 px added for RENAME/ERASE DATA/END. Entry:
+  `docs/passes/pass-90-2026-12-06-the-bold-arrives-as-in-place-dilation-because-re-typeset-geometry-drifts-into-the-gaps.md`.
 - **Addendum base trap (paid 2026-11-29):** cutting that file against the bare JP dump instead of
   `work/qa/addendum/v03.gba` gives a 219,553 B full-shape patch at the same name - self-verified,
   plausible, wrong contract (the README tells players to apply upstream's v0.3 text first). The
@@ -508,3 +513,4 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-87-2026-12-05-the-bold-footprint-clips-at-the-cell-edge-and-the-ok-cell-has-no-upper-tiles.md
 - docs/passes/pass-88-2026-12-06-the-plate-strays-become-the-tile-face-and-the-komi-label-goes-dark-without-its-edge.md
 - docs/passes/pass-89-2026-12-06-the-ok-button-face-is-8bpp-chrome-and-the-centred-label-lands.md
+- docs/passes/pass-90-2026-12-06-the-bold-arrives-as-in-place-dilation-because-re-typeset-geometry-drifts-into-the-gaps.md

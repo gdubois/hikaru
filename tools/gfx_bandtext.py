@@ -8,6 +8,11 @@ atlasgrid over a zero-sweep) says which 8x8 tile draws which screen box, the
 palette index classes are known (kanji ink cleared, bar and plate kept), and
 line_mask() supplies the proven glyph bitmap.
 
+`--thicken` is the pass-90 fake bold: no font at all. It reads the shipped thin
+ink out of the mapped cells and ORs each ink pixel into its right neighbour, so
+the bold footprint is exactly the thin footprint shifted 1 px - never a
+re-typeset width that would drift glyphs into unmapped atlas gaps.
+
 Rows are written as OFF<TAB>old<TAB>new hex, old = the bytes on the base JP
 ROM, so they merge into patches/gfx_labels.tsv one row per offset.
 """
@@ -54,11 +59,14 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("rom")
     ap.add_argument("--box", required=True, help="bx:by:bw:bh screen box")
-    ap.add_argument("--text", required=True)
+    ap.add_argument("--text", help="label text (not needed with --thicken)")
     ap.add_argument("--font", default="tools/fonts/DotGothic16-Regular.ttf")
     ap.add_argument("--size", type=int, default=16)
     ap.add_argument("--tracking", type=int, default=2)
     ap.add_argument("--bold", action="store_true")
+    ap.add_argument("--thicken", action="store_true",
+                    help="fake bold in place: dilate the shipped ink 1 px right, no font")
+    ap.add_argument("--ink", default="1", help="palette indices that count as word ink")
     ap.add_argument("--fg", type=int, default=1)
     ap.add_argument("--bpp", type=int, default=2, choices=(2, 8),
                     help="tile depth of the target record (chrome blocks are 8bpp)")
@@ -80,35 +88,60 @@ def main():
             if bx <= x < bx + bw and by <= y < by + bh:
                 cells.append((off, x, y))
     assert cells, "no tiles in map for box"
-    mask = [0] * (bw * bh)
-    font = ImageFont.truetype(a.font, a.size)
-    ims = [line_mask(l, font, a.tracking, a.bold) for l in a.text.split("|")]
-    widest = max(im.width for im in ims)
-    if widest > bw:
-        raise SystemExit("text %r is %d px wide, box is %d" % (a.text, widest, bw))
-    y = a.yoff
-    for im in ims:
-        stamp(mask, bw, bh, (bw - im.width) // 2, y, im)
-        y += im.height + 1
     rom = bytearray(open(a.rom, "rb").read())
     rows = {}
     TL = {2: 32, 8: 64}[a.bpp]
-    for off, x, y0 in cells:
-        old = bytes(rom[off:off + TL])
-        src = decode(old, a.bpp)
-        crop = []
-        for r in range(8):
-            for c in range(8):
-                sx, sy = x + c, y0 + r
-                v = src[r * 8 + c]
-                if bx <= sx < bx + bw and by <= sy < by + bh:
-                    crop.append(a.fg if mask[(sy - by) * bw + sx - bx]
-                                else (0 if v in clear else v))
-                else:
-                    crop.append(v)
-        rows[off] = (old, encode(crop, a.bpp))
-        rom[off:off + TL] = rows[off][1]
-    if a.bar_align:
+    if a.thicken:
+        ink = {int(v) for v in a.ink.split(",") if v != ""}
+        grid = {}
+        for off, x, y0 in cells:
+            src = decode(bytes(rom[off:off + TL]), a.bpp)
+            for r in range(8):
+                for c in range(8):
+                    sx, sy = x + c, y0 + r
+                    if bx <= sx < bx + bw and by <= sy < by + bh and src[r * 8 + c] in ink:
+                        grid[(sx, sy)] = src[r * 8 + c]
+        for off, x, y0 in cells:
+            old = bytes(rom[off:off + TL])
+            src = decode(old, a.bpp)
+            crop = list(src)
+            for r in range(8):
+                for c in range(8):
+                    sx, sy = x + c, y0 + r
+                    if bx <= sx < bx + bw and by <= sy < by + bh:
+                        if (sx, sy) not in grid and (sx - 1, sy) in grid:
+                            crop[r * 8 + c] = grid[(sx - 1, sy)]
+            if crop != src:
+                rows[off] = (old, encode(crop, a.bpp))
+                rom[off:off + TL] = rows[off][1]
+    else:
+        assert a.text, "--text required without --thicken"
+        mask = [0] * (bw * bh)
+        font = ImageFont.truetype(a.font, a.size)
+        ims = [line_mask(l, font, a.tracking, a.bold) for l in a.text.split("|")]
+        widest = max(im.width for im in ims)
+        if widest > bw:
+            raise SystemExit("text %r is %d px wide, box is %d" % (a.text, widest, bw))
+        y = a.yoff
+        for im in ims:
+            stamp(mask, bw, bh, (bw - im.width) // 2, y, im)
+            y += im.height + 1
+        for off, x, y0 in cells:
+            old = bytes(rom[off:off + TL])
+            src = decode(old, a.bpp)
+            crop = []
+            for r in range(8):
+                for c in range(8):
+                    sx, sy = x + c, y0 + r
+                    v = src[r * 8 + c]
+                    if bx <= sx < bx + bw and by <= sy < by + bh:
+                        crop.append(a.fg if mask[(sy - by) * bw + sx - bx]
+                                    else (0 if v in clear else v))
+                    else:
+                        crop.append(v)
+            rows[off] = (old, encode(crop, a.bpp))
+            rom[off:off + TL] = rows[off][1]
+    if a.bar_align and not a.thicken:
         by0, by1 = (int(v) for v in a.bar_align.split(":"))
         spans = collections.defaultdict(list)
         for off, x, y0 in cells:
