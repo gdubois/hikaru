@@ -1,4 +1,0 @@
-# boot: clear logos/title, into main menu
-360 -
-60 a
-120 -

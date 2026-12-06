@@ -1,2 +1,0 @@
-# idle: no presses, just frames (for boot-time observation)
-6000 -

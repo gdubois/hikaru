@@ -1,8 +1,0 @@
-# long boot: KONAMI->Nintendo?->title, press A to reach menu
-1200 -
-30 a
-60 -
-30 a
-60 -
-30 a
-300 -
