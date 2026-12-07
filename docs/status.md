@@ -1,6 +1,13 @@
 # Status
 
-## Resume here (2026-12-07, after pass 97 underline ruling and the history recovery)
+## Resume here (2026-12-07, after pass 98: the kifu name row is engine-blocked, ruling 39)
+- **Pass 98 (kifu name row, measured)**: the row draws ONE NUL-terminated string through the record
+  pointer at `0x67888` (repoint proof `work/gfx/p98/scratch_gba_f043500.png`); pass 96's "two
+  fields" claim was wrong, corrected in place. Row font ~11 px/char hard-clips at the band edge
+  x≈184 (name starts x≈45): ~12.6 chars, so `Akari Fujisaki` clips mid-word - full western-order
+  names are engine-blocked for all four long names. Ruling 39: keep v0.3's single tokens; the
+  widen-field/shrink-row-font engine slice is queued as improvement (8). No ROM change: build sha1
+  unchanged, nothing re-cut.
 - **History rewritten and pushed 2026-11-25** (`filter-repo`, then `git push --force-with-lease`, user
   approved; entry: `docs/passes/purge-2026-11-25-upstream-files-and-screenshots-out-of-git.md`): every
   SHA changed. Any other clone of this repo needs `git fetch && git reset --hard origin/main` (or a fresh
@@ -391,11 +398,19 @@
   evidence in pass-91) - per-row alignment ships in the meantime (OptionsArt); (7) stone-count
   notation rows (`1W cannot escape...`) and the `at B` diagram row: reword inside the field or
   prove a relocation render first (pass 95 queue).
+  (8) the kifu summary name row field: widen the band or shrink the row font so full western-order
+  names fit - `Akari Fujisaki` is 14 chars against the measured ~12.6-char field (pass 98, ruling 39) -
+  engine slice, not started.
 - **Open defect (pass 96, still open in v0.5): the kifu summary's name row shows given names only**
-  (EN "Akari" where JP reads the full name). The name record at `0x679f8` / EN `0x67888` lost its
-  surname field to the v0.3 western-order swap and the row renders surname+given as two fields;
-  re-ordering rendered names is the engine slice ruling 36 keeps open, so the text pass leaves it
-  given-name-only. (JP's black row is the placeholder あ, EN "A" - faithful, not a bug.) Proof:
+  (EN "Akari" where JP reads the full name). Mechanism corrected 2026-12-07 (pass 98): the row draws
+  ONE NUL-terminated string - the EN copy in place at the JP slot `0x679f8` - through the record
+  pointer at `0x67888` (repoint proof: a relocated string moves the drawn name,
+  `work/gfx/p98/scratch_gba_f043500.png`); there is no second surname field. The row font is ~11 px/char
+  and hard-clips at the band edge x≈184 with the name starting x≈45: a ~12.6-char field, so
+  `Akari Fujisaki` clips mid-word and no full western-order name fits any of the four long names.
+  Ruling 39: keep v0.3's single-token names (they mirror how the source calls the cast); widening the
+  field or shrinking the row font is the engine slice, queued as improvement (8). (JP's black row is
+  the placeholder あ, EN "A" - faithful, not a bug.) Proof:
   `work/gfx/p97/Hikaru_no_Go__{English,Japan}__gba_f043500.png`, same `kifu_saved` route.
 - **RESOLVED (pass 84): the pass-82 "odd-x raster" bug was inverted - `tools/gfx_atlas_text.py` IS the stage
   contract at any line x.** The tool and `tests/test_gfx_linkmsg.py`'s painter are the same functions; they
@@ -611,3 +626,4 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-95-2026-12-06-the-text-audit-becomes-a-tool-and-the-whites-arrive-without-a-repoint.md
 - docs/passes/pass-96-2026-12-06-three-coverage-blind-spots-the-end-button-never-opens-and-the-name-row-never-clips.md
 - docs/passes/pass-97-2026-12-07-the-underline-is-five-rows-in-two-tile-rows-and-the-record-has-no-cells-beyond-the-bar.md
+- docs/passes/pass-98-2026-12-07-the-name-row-is-one-string-through-a-record-pointer-and-the-band-edge-clips-at-twelve-chars.md

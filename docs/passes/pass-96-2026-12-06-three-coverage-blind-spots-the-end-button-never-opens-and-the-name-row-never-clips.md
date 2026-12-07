@@ -31,6 +31,10 @@ with a clean end of string (no cut glyph, margin to the right edge):
 `shots/ks_build_namerow.png` vs `shots/ks_base_namerow.png` (6x crops of y0-36). That is a
 string/table defect (v0.3 western-order swap emptying the surname field the row reads), text
 scope, not a graphics clip.
+**Corrected 2026-12-07 (pass 98)**: there is no surname field and no order swap at work - the row
+draws one NUL-terminated string (the v0.3 EN copy in place at the JP slot) through the record pointer
+at `0x67888`, and the v0.3 string is simply the single token. The row field hard-clips at ~12.6 chars
+(band edge x≈184, name from x≈45), so a full name is engine-blocked: ruling 39 in `docs/decisions.md`.
 
 ## 2. Save-present kifu list: routed
 `tools/routes/kifu_saved.txt` = win9 body + `500 -` settle (len 43550). Cold-boot shots:
