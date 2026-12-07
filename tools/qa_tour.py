@@ -51,6 +51,12 @@ SCREENS: dict[str, tuple[str, list[int]]] = {
     # plate on screen. The rank-DOWN bubble (pass 56) has no entry because no shipped
     # route reaches its spawn gate; it is proven on a scratch ROM only (issue #1).
     "freeplay_panel": ("tools/routes/freeplay_side.txt", [41000]),
+    # Pass 96 coverage: the post-match kifu screen (not-saved list, then the save-present
+    # record summary after the kifu-save press) and the terminal screen (kifu summary with
+    # the glove on END; no staff-credit roll exists on this cartridge and the power-off
+    # marquee past END did not open on any routed tail - pass 96).
+    "kifu_saved": ("tools/routes/kifu_saved.txt", [33000, 43500]),
+    "credits": ("tools/routes/credits.txt", [46500]),
 }
 
 Sheet = tuple[str, str, list[int]]  # name, route, shot frames

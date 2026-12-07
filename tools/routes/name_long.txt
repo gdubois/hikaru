@@ -1,0 +1,34 @@
+# name_long.txt - save-present boot into the RECORDS panel with a LONG profile name,
+# to measure the Name/Rank row's 5-cell clip (pass 36) with a real 11-char string.
+# Typed names cannot get there: the WRAM name copy at 0x0200B154 is four BE-SJIS pairs
+# (the slot counter at +0xF saturates at 4 with the buffer full - work/gfx/p92/
+# namecap_w.bin), so a typed name caps at 4 chars. The long form therefore comes from
+# the SRAM profile: the name is the NUL-terminated SJIS at 0x02A0 (found by diffing the
+# game's own save after typing four chars, type4.sav vs win1.sav; the 0x690C block an
+# earlier pass guessed is a duplicate a fresh profile clears). longname2.sav = win1.sav
+# with 0x2A0 = "Akira Touya\0" (mgba_sav.py --set, checksums recomputed); the f6011
+# scene-init copy truncates to four pairs, so the row shows "Akir" - the row's source
+# can never exceed four chars, which is why the 5-cell clip (pass 36) cannot fire.
+# Prefix = the proven save-present nav (rank_probe / kifu panel): A on start at f4720,
+# hub -> 4 left + 2 up -> CRT at f6030 -> panel open ~f6400. Shot at f7500 = panel at rest.
+#   LD_PRELOAD=$PWD/tools/mgba-build/mgba-shim.so python3 tools/mgba_run.py \
+#     "rom/Hikaru no Go (Japan).gba" --route tools/routes/name_long.txt --frames 8000 \
+#     --sav work/gfx/p92/sav/longname2.sav --shot 7500 --shot-out work/gfx/p92/shots
+20 a
+4700 -
+20 a
+250 -
+20 left
+150 -
+20 left
+150 -
+20 left
+150 -
+20 left
+150 -
+20 up
+150 -
+20 up
+150 -
+20 a
+1500 -

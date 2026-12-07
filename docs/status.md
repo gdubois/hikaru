@@ -1,6 +1,6 @@
 # Status
 
-## Resume here (2026-12-06, after pass 94 and the v0.4.4 addendum release)
+## Resume here (2026-12-07, after pass 97 underline ruling and the history recovery)
 - **History rewritten and pushed 2026-11-25** (`filter-repo`, then `git push --force-with-lease`, user
   approved; entry: `docs/passes/purge-2026-11-25-upstream-files-and-screenshots-out-of-git.md`): every
   SHA changed. Any other clone of this repo needs `git fetch && git reset --hard origin/main` (or a fresh
@@ -11,16 +11,27 @@
   `git fetch && git reset --hard origin/main` again.
 - HEAD: the commit that last rewrote this block - `git log -1 --format=%H` on `main`; treat this block as
   current only while `git status --porcelain` is empty.
+- **History recovery 2026-12-07**: commits `ba63a78` ("x"), `df85e9e` and `d6a6a0b` were made from an
+  emptied index - their trees hold only `.gitignore` and `rom/`, every project file deleted from
+  history. `main` was reset (`--mixed`) to `760ee7c`, the last intact tree, and the true pass-91..97
+  state re-committed in one commit. The junk commits were unpushed, so no force-push was needed;
+  they remain in the reflog only. Clones see one extra SHA, never a rewrite.
 - **Untracked inputs** (upstream's files and screenshots of the game, gitignored since the purge):
   `patches/hikago_v0.3_text.bps`, `patches/upstream/`, `docs/re/hikago/`, `docs/re/graphics/`,
   `docs/re/refs/`, `tools/plate_base.png`, `tools/fonts/`. sha1s and where to fetch them:
   `docs/re/upstream.md`. Never `git add -f` them; a working tree can be restored from
   `work/purge-files/`. Every gate that reads one skips when it is absent, so a bare clone still runs
   the whole check.
-- Latest build `build/Hikaru no Go (English).gba` sha1 `bb328de7e1064979a01e7b73805e55906ab10aae`
-  (pass 94 centred the kifu words; coalesced `patches/gfx_kifu.tsv`). `tools/check.py` 232 passed /
-  1 skipped. **Released** as `v0.4.4-gfx-addendum` (user's say-so 2026-12-06), see the published-shape
-  block below.
+- Latest build `build/Hikaru no Go (English).gba` sha1 `f7ec78482b0653e16957a848eddb63cbc36e8c40`
+  (pass 95 text batch: 60 W/B expansions, zero repoints; free `0x7fc78b`). `tools/check.py`
+  322 passed / 6 skipped. Previous build `bb328de7...` **released** as `v0.4.4-gfx-addendum`
+  (user's say-so 2026-12-06), see the published-shape block below.
+- **Text audit (pass 95): `tools/textreview.py` owns the rule families** (wb/variants/case/
+  sentence/punct/stray/nameorder; corpus merged by offset, later stage wins). Shipped: zero
+  surname-first names, zero `seperated`, 60 tsumo-explanation strings now say White/Black in
+  place. Queued: stone-count notation rows and the `at B` diagram row (reword or prove a
+  relocation render first), sentence-case bulk pass, punct/stray families, `W %s`/`B %d`
+  (relocation garbles - see bullet below). Entry: `docs/passes/pass-95-...md`.
 - **W/B -> White/Black (user ask), measured 2026-12-06**: result-card score lines
   (`text/script.tsv` 34/35, ptrs `0xd248/0xd24c`) are `White`/`Black`, verified on-screen at
   `win9_record` f32000. The dash run of the JP `白----` was dropped: `White ----` outgrows the
@@ -88,6 +99,23 @@
   `patches/gfx_labels.tsv` so the one-row-per-offset contract holds and no new stage exists; ink diff
   on the shot: 0 lost, +142/+166/+69 px added for RENAME/ERASE DATA/END. Entry:
   `docs/passes/pass-90-2026-12-06-the-bold-arrives-as-in-place-dilation-because-re-typeset-geometry-drifts-into-the-gaps.md`.
+- **Pass 91 (2026-12-06) fixed the DATA glyph, the END bar offset and 105 plate face strays**:
+  20 chained rows in `patches/gfx_labels.tsv` (label record 0x3C2044) and 33+72 in
+  `patches/gfx_plategrid.tsv` (plate sheet 0x5E90C0-0x5EC080, pass-88 recipe); proof
+  `work/gfx/p91/s3.gba` + `shots_a/s3_gba_f005300.png`. The grey L/tick right of END sit in
+  0x5E8000-0x5E90C0, which is NOT an 8bpp plate sheet - any index rewrite there corrupts the
+  frame (evidence `shots_a/final_gba_f005300.png`) - and the equal-underline half of the report
+  stayed open here; pass 97 closes it: the underline is five rows in two tile rows and every bar
+  is already at its physical max. Entry:
+  `docs/passes/pass-91-2026-12-06-the-data-glyph-the-end-bar-offset-and-the-plate-face-strays-and-the-sheet-that-is-not-plate.md`.
+- **Pass 97 (2026-12-07) closes the equal-underline ask as impossible-by-record**: the options
+  underline is five pixel rows (teal x3, blue, purple) fed by two tile rows; the lower-row cells
+  (`work/gfx/p91/am91.tsv` tiles 114-121 / 1-4) cover exactly the shipped bar spans, so no bar can
+  grow without breaking the two-tone bar. Physical maxima RENAME 64 px / END 32 px / ERASE DATA
+  152 px - all already shipped (the "144 px" ERASE figure was stale; pixels show x56-207 today).
+  User ruling 2026-12-07: keep each bar at its physical max. Zero byte changes. New tool
+  `tools/gfx_tilecell.py` (paint a tile constant in a scratch ROM; the shot-diff bbox is its cell).
+  Entry: `docs/passes/pass-97-2026-12-07-the-underline-is-five-rows-in-two-tile-rows-and-the-record-has-no-cells-beyond-the-bar.md`.
 - **Addendum base trap (paid 2026-11-29):** cutting that file against the bare JP dump instead of
   `work/qa/addendum/v03.gba` gives a 219,553 B full-shape patch at the same name - self-verified,
   plausible, wrong contract (the README tells players to apply upstream's v0.3 text first). The
@@ -351,6 +379,11 @@
   (compliance.py gates spelling and name order, not awkwardness) - not started; (5) the in-match
   W/B chip and turn strings, only after measuring whether any routed match screen shows them -
   not started.
+  (6) equal-length option underlines need a blit-table RE pass (cells exist only where JP drew
+  ink; no plain u16 cell grid in ROM or VRAM; record tile-offset table at `0x53F184`; cell
+  evidence in pass-91) - per-row alignment ships in the meantime (OptionsArt); (7) stone-count
+  notation rows (`1W cannot escape...`) and the `at B` diagram row: reword inside the field or
+  prove a relocation render first (pass 95 queue).
 - **RESOLVED (pass 84): the pass-82 "odd-x raster" bug was inverted - `tools/gfx_atlas_text.py` IS the stage
   contract at any line x.** The tool and `tests/test_gfx_linkmsg.py`'s painter are the same functions; they
   agree byte for byte at `--line 68,63` as well. What differed was the *input ROM*: `roles()` reads the ink
@@ -558,6 +591,10 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-88-2026-12-06-the-plate-strays-become-the-tile-face-and-the-komi-label-goes-dark-without-its-edge.md
 - docs/passes/pass-89-2026-12-06-the-ok-button-face-is-8bpp-chrome-and-the-centred-label-lands.md
 - docs/passes/pass-90-2026-12-06-the-bold-arrives-as-in-place-dilation-because-re-typeset-geometry-drifts-into-the-gaps.md
+- docs/passes/pass-91-2026-12-06-the-data-glyph-the-end-bar-offset-and-the-plate-face-strays-and-the-sheet-that-is-not-plate.md
 - docs/passes/pass-92-2026-12-06-the-kifu-labels-paint-in-a-grey-ramp-and-every-tile-has-a-twin.md
 - docs/passes/pass-93-2026-12-06-the-link-menu-s-queued-bg-layer-slice-was-already-closed-measured-nothing-painted.md
 - docs/passes/pass-94-2026-12-06-the-kifu-words-drop-to-the-face-centre-and-the-row-2-gap-pins-the-end-rect.md
+- docs/passes/pass-95-2026-12-06-the-text-audit-becomes-a-tool-and-the-whites-arrive-without-a-repoint.md
+- docs/passes/pass-96-2026-12-06-three-coverage-blind-spots-the-end-button-never-opens-and-the-name-row-never-clips.md
+- docs/passes/pass-97-2026-12-07-the-underline-is-five-rows-in-two-tile-rows-and-the-record-has-no-cells-beyond-the-bar.md

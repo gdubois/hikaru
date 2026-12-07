@@ -1,0 +1,53 @@
+# name_type4.txt - type the longest name the keypad can hold (4 chars), confirm, then
+# walk hub -> CRT -> RECORDS panel: the Name/Rank row at its maximum typed length.
+# The buffer is four BE-SJIS pairs at 0x0200B154 (slot +0xF saturates at 4 with the
+# buffer full - work/gfx/p92/namecap_w.bin), so 4 chars is the longest name the game
+# can ever render in that row; the 5-cell clip (pass 36) can only matter for strings
+# that cannot reach the buffer from input. NOTE: the hub nav after confirm does NOT
+# reach the CRT on this path: left x4 + up x2 (crt_record's nav) leaves the glove on
+# the mid-desk even with a 1200-frame fade gap (work/gfx/p92/shots/t4b2 f11500), and
+# archive's down x2 + right x3 likewise (t4_base f9500/f10500); the same taps work on
+# the save-present path and on crt_record's two-char path. The max-name row proof is
+# therefore name_long.txt + longname2.sav (SRAM-injected name); this route is kept as
+# the typed-cap probe and the nav-failure record. Shot frames: hub at rest.
+#   LD_PRELOAD=$PWD/tools/mgba-build/mgba-shim.so python3 tools/mgba_run.py \
+#     "rom/Hikaru no Go (Japan).gba" --route tools/routes/name_type4.txt --frames 12000 \
+#     --shot 11500 --shot-out work/gfx/p92/shots
+900 -
+20 a
+3600 -
+20 start
+300 -
+20 a
+300 -
+20 a
+900 -
+300 -
+20 a
+100 -
+20 a
+100 -
+20 a
+100 -
+20 a
+150 -
+120 down
+60 -
+200 right
+60 -
+20 a
+1200 -
+20 left
+150 -
+20 left
+150 -
+20 left
+150 -
+20 left
+150 -
+20 up
+150 -
+20 up
+150 -
+20 a
+2500 -

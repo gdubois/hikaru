@@ -431,7 +431,7 @@
 0x286fbc	33	ここに白石を打たれると黒二子を取られてしまいます。	By playing here, W captures↓2B.	0x2870f8
 0x287180	28	黒番です。↓どう打てば白石を取れますか？	B's turn. How to capture W?	0x287264
 0x2871a9	35	正解です。↓白一子ずつが同時に取れます。	Correct. 1W captured at 2↓places.	0x28729c
-0x2871d2	49	白にこう打たれると白石を取れません。	By playing here, W avoids↓capture.	0x2872f8
+0x2871d2	49	白にこう打たれると白石を取れません。	By playing here, White avoids↓capture.	0x2872f8
 0x287380	28	黒番です。↓どう打てば白石を取れますか？	B's turn. How to capture W?	0x2874b4
 0x2873a9	22	正解です。↓白五子を取れます。	Correct. 5W captured.	0x2874ec
 0x2873c8	33	白にこう打たれると、先に黒二子が取られてしまいます。	By playing here, W captures↓2B.	0x2875a0
@@ -461,29 +461,29 @@
 0x2883b2	33	白にこう打たれると黒三子を取られてしまいます。	By playing here, W captures↓3B.	0x2884f0
 0x288570	26	黒番です。↓どう打てば白に対しアタリになりますか？	B's turn. How to atari W?	0x2886b8
 0x2885e2	36	白にこう打たれると白石を取る事はできません。	By playing here, W avoids↓capture.	0x288844
-0x28860f	36	白はどう打っても逃げられません。	W cannot escape no matter↓what.	0x288708
+0x28860f	36	白はどう打っても逃げられません。	White can't escape↓anyway.	0x288708
 0x2888c0	27	黒番です。↓白三子をアタリにするにはどのように打てば良いですか？	B's turn. How to atari 3W?	0x288a08
 0x288901	35	正解です。↓白三子の取りが約束されます。	Correct. 3W cannot avoid↓capture.	0x288a40
 0x28892a	36	白にこう打たれると白石を取れなくなります。	By playing here, W avoids↓capture.	0x288b24
 0x288955	19	アタリになりません。	It's not an atari.	0x288b40
-0x28896a	41	白はどう打っても逃げられません。	W cannot escape no matter↓what.	0x288a58
+0x28896a	41	白はどう打っても逃げられません。	White cannot escape no matter↓what.	0x288a58
 0x288bc0	27	黒番です。↓白四子をどのようにアタリにしますか？	B's turn. How to atari 4W?	0x288cfc
 0x288bf1	35	正解です。↓白四子の取りが約束されます。	Correct. 4W cannot avoid↓capture.	0x288d34
 0x288c1a	28	白にこう打たれると白に逃げられてしまいます。	By playing here, W escapes.	0x288e88
 0x288c47	19	アタリになりません。	It's not an atari.	0x288ea4
-0x288c5c	39	白はどう打っても逃げられません。	W cannot escape no matter↓what.	0x288d4c
+0x288c5c	39	白はどう打っても逃げられません。	White cannot escape no matter↓what.	0x288d4c
 0x288f20	27	黒番です。↓白三子をどのようにアタリにしますか？	B's turn. How to atari 3W?	0x289044
 0x288f51	35	正解です。↓白三子の取りが約束されます。	Correct. 3W cannot avoid↓capture.	0x28907c
 0x288f7a	36	白にこう打たれると白石を取れなくなります。	By playing here, W avoids↓capture.	0x289160
-0x288fa5	46	白はどう打っても逃げられません。	W cannot escape no matter↓what.	0x289094
+0x288fa5	46	白はどう打っても逃げられません。	White cannot escape no matter↓what.	0x289094
 0x2891e0	28	黒番です。↓白石を取るにはどう打つのが良いですか？	B's turn. How to capture W?	0x289360
 0x289213	35	正解です。↓白一子の取りが約束されます。	Correct. 1W cannot avoid↓capture.	0x289398
 0x28923c	49	白にこう打たれると白を逃がすだけでなく、黒五子が死にます。	By playing here, W avoids↓capture and kills 5B.	0x28947c
 0x289277	28	白にこう打たれると黒石は死にます。	By playing here, W kills B.	0x289560
 0x28929a	33	黒はどう打っても逃げられません。	B cannot escape no matter↓what.	0x289494 0x289578
-0x2892bb	40	白はどう打っても逃げられません。	W cannot escape no matter↓what.	0x2893b0
+0x2892bb	40	白はどう打っても逃げられません。	White cannot escape no matter↓what.	0x2893b0
 0x289670	34	黒番です。↓どう打てば白を両アタリにできますか？	B's turn. How to double↓atari W?	0x289764
-0x2896de	53	白にこう打たれると白石を取れません。	By playing here, W avoids↓capture.	0x289864
+0x2896de	53	白にこう打たれると白石を取れません。	By playing here, White avoids↓capture.	0x289864
 0x2898e0	34	黒番です。↓どう打てば白を両アタリにできますか？	B's turn. How to double↓atari W?	0x289a18
 0x28994e	37	白にこう打たれると白石を取れません。	By playing here, W avoids↓capture.	0x289b1c
 0x289973	33	白にこう打たれると黒一子を取られてしまいます。	By playing here, W captures↓1B.	0x289b74
@@ -536,7 +536,7 @@
 0x28bf30	27	黒番です。↓どう打てば白三子をアタリにできますか？	B's turn. How to atari 3W?	0x28c080
 0x28bf63	35	正解です。↓白三子の取りが約束されます。	Correct. 3W cannot avoid↓capture.	0x28c0b8
 0x28bfaf	32	白にこう打たれると黒石を取られてしまいます。	By playing here, W captures↓B.	0x28c1f4
-0x28bfdc	39	白はどう打っても逃げられません。	W cannot escape no matter↓what.	0x28c0d0
+0x28bfdc	39	白はどう打っても逃げられません。	White cannot escape no matter↓what.	0x28c0d0
 0x28c270	27	黒番です。↓白三子をどのようにアタリにしますか？	B's turn. How to atari 3W?	0x28c360
 0x28c2a1	21	正解です。↓白三子が死にます。	Correct. 3W is dead.	0x28c398
 0x28c2c0	36	白にここに打たれると白石を取れません。	By playing here, W avoids↓capture.	0x28c3f4
@@ -544,7 +544,7 @@
 0x28c4b1	37	正解です。↓白二子の取りが約束されます。	Correct. 2W is guaranteed↓captured.	0x28c5e8
 0x28c4da	37	白にこう打たれると白石を取れません。	By playing here, W avoids↓capture.	0x28c73c
 0x28c4ff	19	アタリになりません。	It's not an atari.	0x28c7cc
-0x28c514	47	白はどう打っても逃げられません。	W cannot escape no matter↓what.	0x28c600
+0x28c514	47	白はどう打っても逃げられません。	White cannot escape no matter↓what.	0x28c600
 0x28c850	27	黒番です。↓白一子をアタリにするにはどのように打てば良いですか？	B's turn. How to atari 1W?	0x28c98c
 0x28c891	35	正解です。↓シチョウで白一子が取れます。	Correct. 1W captured with↓ladder.	0x28c9c4
 0x28c8ba	39	白にこう打たれると黒二子を先に取られてしまいます。	By playing here, W first↓captures 2B.	0x28ca20
@@ -554,34 +554,34 @@
 0x28cbd0	53	白にこう打たれると白二子を取れず、黒四子が死にます。	By playing here, 2W avoids↓capture and captures 4B.	0x28cdfc
 0x28cc05	19	アタリになりません。	It's not an atari.	0x28cf14
 0x28cc1a	33	白はどう打っても逃げられません。	W cannot escape no matter↓what.	0x28cd30
-0x28cc3b	40	黒はどう打っても逃げられません。	B cannot escape no matter↓what.	0x28ce14
+0x28cc3b	40	黒はどう打っても逃げられません。	Black cannot escape no matter↓what.	0x28ce14
 0x28cf90	27	黒番です。↓白一子をアタリにするにはどのように打てば良いですか？	B's turn. How to atari 1W?	0x28d0d0
 0x28cfd1	35	正解です。↓白一子の取りが約束されます。	Correct. 1W cannot avoid↓capture.	0x28d108
 0x28cffa	37	白にこう打たれると白石を取れません。	By playing here, W avoids↓capture.	0x28d1ec
 0x28d01f	19	アタリになりません。	It's not an atari.	0x28d208
-0x28d034	47	白はどう打っても逃げられません。	W cannot escape no matter↓what.	0x28d120
+0x28d034	47	白はどう打っても逃げられません。	White cannot escape no matter↓what.	0x28d120
 0x28d290	27	黒番です。↓白二子をアタリにするにはどのように打てば良いですか？	B's turn. How to atari 2W?	0x28d3f8
 0x28d2d1	37	正解です。↓白二子の取りが約束されます。	Correct. 2W is guaranteed↓captured.	0x28d430
 0x28d2fa	45	白にこう打たれると黒三子がシチョウで取られてしまいます。	By playing here, W captures↓3B with ladder.	0x28d5a0
 0x28d333	33	これでは黒一子を取られてしまいます。	By playing here, W captures↓1B.	0x28d584
-0x28d358	43	白はどう打っても逃げられません。	W cannot escape no matter↓what.	0x28d448
+0x28d358	43	白はどう打っても逃げられません。	White cannot escape no matter↓what.	0x28d448
 0x28d6d0	27	黒番です。↓白一子をアタリにするにはどのように打てば良いですか？	B's turn. How to atari 1W?	0x28d808
 0x28d711	35	正解です。↓白一子の取りが約束されます。	Correct. 1W cannot avoid↓capture.	0x28d840
 0x28d73a	28	白にこう打たれると白に逃げられてしまいます。	By playing here, W escapes.	0x28d924
 0x28d767	19	アタリになりません。	It's not an atari.	0x28d940
-0x28d77c	39	白はどう打っても逃げられません。	W cannot escape no matter↓what.	0x28d858
+0x28d77c	39	白はどう打っても逃げられません。	White cannot escape no matter↓what.	0x28d858
 0x28d9c0	27	黒番です。↓白一子をアタリにするにはどのように打てば良いですか？	B's turn. How to atari 1W?	0x28db24
 0x28da01	35	正解です。↓白一子の取りが約束されます。	Correct. 1W cannot avoid↓capture.	0x28db5c
 0x28da2a	39	白にこう打たれると黒二子を先に取られてしまいます。	By playing here, W first↓captures 2B.	0x28dc40
 0x28da72	33	黒はどう打っても逃げられません。	B cannot escape no matter↓what.	0x28dc58
-0x28da93	48	白はどう打っても逃げられません。	W cannot escape no matter↓what.	0x28db74
+0x28da93	48	白はどう打っても逃げられません。	White cannot escape no matter↓what.	0x28db74
 0x28dd50	34	黒番です。↓どう打てば白を両アタリにできますか？	B's turn. How to double↓atari W?	0x28de74
 0x28dd81	29	正解です。↓どちらかの白二子が取れます。	Correct. Either 2W captured.	0x28deac
 0x28ddaa	52	白にこう打たれると白石を取れず、黒一子を取られてしまいます。	By playing here, W avoids↓capture and captures 1B.	0x28df78 0x28dfd0
 0x28e050	34	黒番です。↓どう打てば白を両アタリにできますか？	B's turn. How to double↓atari W?	0x28e198
 0x28e081	43	正解です。↓白三子か二子の取りが約束されます。	Correct. 3W or 2W is↓guaranteed captured.	0x28e1d0
 0x28e0b0	32	白にこう打たれると黒を取られてしまいます。	By playing here, W captures↓B.	0x28e29c
-0x28e0db	40	白にこう打たれると白石を取れません。	By playing here, W avoids↓capture.	0x28e2f4
+0x28e0db	40	白にこう打たれると白石を取れません。	By playing here, White avoids↓capture.	0x28e2f4
 0x28e370	44	黒番です。↓どう打てば白二子をウッテガエシにできますか？	B's turn. How to capture 2W↓with snapback?	0x28e4c0
 0x28e3a9	37	正解です。↓白二子の取りが約束されます。	Correct. 2W is guaranteed↓captured.	0x28e4f8
 0x28e3d2	28	白にこう打たれると白に逃げられてしまいます。	By playing here, W escapes.	0x28e5dc
@@ -599,10 +599,10 @@
 0x28ec79	35	正解です。↓白四子の取りが約束されます。	Correct. 4W cannot avoid↓capture.	0x28edf8
 0x28eca2	38	白にこう打たれると全体の白が連絡してしまいます。	By playing here, W is all↓connected.	0x28ef4c
 0x28ecd3	38	白にこう打たれると全体の白が連絡してしまいます。	By playing here, W is all↓connected.	0x28efa4
-0x28ed04	47	白はどう打っても逃げられません。	W cannot escape no matter↓what.	0x28ee10
+0x28ed04	47	白はどう打っても逃げられません。	White cannot escape no matter↓what.	0x28ee10
 0x28f020	26	黒番です。↓どう打てば黒は生きますか？	B's turn. How can B live?	0x28f11c
 0x28f047	37	正解です。↓二眼作って黒は生きます。	Correct. B makes 2 eyes and↓lives.	0x28f154
-0x28f06c	55	白が先にここへ打つと、黒は二眼作れず死にます。	If W plays here B can't make↓2 eyes and dies.	0x28f220 0x28f278
+0x28f06c	55	白が先にここへ打つと、黒は二眼作れず死にます。	If White plays here Black can't make↓2 eyes and dies.	0x28f220 0x28f278
 0x28f330	26	黒番です。↓どう打てば黒は生きますか？	B's turn. How can B live?	0x28f47c
 0x28f357	33	正解です。↓二眼できて黒は生きます。	Correct. B lives due to 2↓eyes.	0x28f4b4
 0x28f37c	45	白がここに打つと欠け眼になり、黒は死にます。	By playing here, W kills B↓due to fake eye.	0x28f510
@@ -656,25 +656,25 @@
 0x291eb9	37	正解です。↓白二子の取りが決まります。	Correct. 2W is guaranteed↓captured.	0x29200c
 0x291ee0	33	白にここに打たれると黒二子の取りが決まってしまいます。	By playing here, W captures↓2B.	0x2920f0 0x2921cc
 0x291f17	37	白はどう打っても取られてしまいます。	W will be captured no matter↓what.	0x292024
-0x291f3c	55	黒はどう打っても取られてしまいます。	B will be captured no matter↓what.	0x292100 0x2921dc
+0x291f3c	55	黒はどう打っても取られてしまいます。	Black will be captured no matter↓what.	0x292100 0x2921dc
 0x2922d0	29	黒番です。↓白二子を取るにはどのように打てば良いですか？	B's turn. How to capture 2W?	0x292424
 0x292309	37	正解です。↓白二子の取りが決まります。	Correct. 2W is guaranteed↓captured.	0x29245c
 0x292330	39	白にここに打たれると黒三子を先に取られてしまいます。	By playing here, W captures↓3B first.	0x2925b0
 0x292365	33	白はどう打っても逃げられません。	W cannot escape no matter↓what.	0x292474
-0x292386	45	黒はどう打っても逃げられません。	B cannot escape no matter↓what.	0x2925c0
+0x292386	45	黒はどう打っても逃げられません。	Black cannot escape no matter↓what.	0x2925c0
 0x2926b0	44	黒番です。↓どう打てば白一子を逃げられない形にできますか？	B's turn. How to prevent 1W↓from escaping?	0x292810
 0x2926eb	39	正解です。↓ゲタという形になり、白一子は逃げられません。	Correct. 1W cannot escape↓due to net.	0x292848
 0x292724	28	白がこう打つと白に逃げられてしまいます。	By playing here, W escapes.	0x29299c
 0x29274d	28	白がこう打つと白に逃げられてしまいます。	By playing here, W escapes.	0x292b44
-0x292776	45	白はどう打っても取られてしまいます。	W will be captured no matter↓what.	0x292860
+0x292776	45	白はどう打っても取られてしまいます。	White will be captured no matter↓what.	0x292860
 0x292ca0	44	黒番です。↓どう打てば白二子を逃げられない形にできますか？	B's turn. How to prevent 2W↓from escaping?	0x292ddc
 0x292cdb	39	正解です。↓ゲタになり、白二子の取りが約束されます。	Correct. 2W cannot escape↓due to net.	0x292e14
 0x292d10	37	白にこう打たれると白石を取れません。	By playing here, W avoids↓capture.	0x292f68 0x2930a0
-0x292d35	46	白はどう打っても逃げられません。	W cannot escape no matter↓what.	0x292e2c
+0x292d35	46	白はどう打っても逃げられません。	White cannot escape no matter↓what.	0x292e2c
 0x293200	44	黒番です。↓どう打てば白二子を逃げられない形にできますか？	B's turn. How to prevent 2W↓from escaping?	0x293330
 0x29323b	37	正解です。↓白二子の取りが約束されます。	Correct. 2W is guaranteed↓captured.	0x293368
 0x293264	37	白にこう打たれると白石を取れません。	By playing here, W avoids↓capture.	0x2934bc
-0x293289	42	白はどう打っても逃げられません。	W cannot escape no matter↓what.	0x293380
+0x293289	42	白はどう打っても逃げられません。	White cannot escape no matter↓what.	0x293380
 0x293540	44	黒番です。↓白三子をウッテガエシで取ってください。	B's turn. How to capture 3W↓with snapback?	0x29367c
 0x293573	37	正解です。↓白三子は逃げられず、白三子の取りが決まります。	Correct. 3W is guaranteed↓captured.	0x2936b4
 0x2935ae	29	白にこう打たれると、白三子に逃げられます。	By playing here, 3W escapes.	0x293798
@@ -721,7 +721,7 @@
 0x295470	28	黒番です。↓白石を取るにはどこに打てば良いですか？	B's turn. How to capture W?	0x2955c4
 0x2954a3	53	正解です。↓白二子の取りが約束され、黒は連絡できます。	Correct. 2W is guaranteed↓captured, B is connected.	0x2955fc
 0x2954da	36	白にこう打たれると白石を取れなくなります。	By playing here, W avoids↓capture.	0x295750
-0x295505	46	白はどう打っても逃げられません。	W cannot escape no matter↓what.	0x295614
+0x295505	46	白はどう打っても逃げられません。	White cannot escape no matter↓what.	0x295614
 0x2957d0	26	黒番です。↓どう打てば黒は生きますか？	B's turn. How can B live?	0x29590c
 0x2957f7	37	正解です。↓黒は二眼作って生きます。	Correct. B makes 2 eyes and↓lives.	0x295944
 0x29581c	39	白にこう打たれると、二眼作れず黒は死んでしまいます。	If W plays here, B can't↓make 2 eyes.	0x295a10
@@ -798,11 +798,11 @@
 0x298f68	18	ここには打てません。	Cannot play here.	0x29912c
 0x2991b0	26	黒番です。↓どう打てば黒は生きますか？	B's turn. How can B live?	0x2992c8
 0x2991d7	48	正解です。↓白二子をウッテガエシの形で取れ、黒は生きます。	Correct. B captures W with↓snapback and lives.	0x299300
-0x299212	49	白にこう打たれると黒は一眼だけで死にます。	If W plays here, B dies with↓only 1 eye.	0x2993cc
+0x299212	49	白にこう打たれると黒は一眼だけで死にます。	If White plays here, Black dies with↓1 eye.	0x2993cc
 0x299450	26	黒番です。↓どう打てば黒は生きますか？	B's turn. How can B live?	0x2995b0
 0x299477	41	正解です。↓黒は二眼確保できて生きます。	Correct. B guarantees 2 eyes↓and lives.	0x2995e8
 0x2994a0	39	白にこう打たれると二眼作れず黒は死にます。	If W plays here, B can't↓make 2 eyes.	0x299644
-0x2994cb	56	白にこう打たれると欠け眼で黒は死にます。	If W plays here B dies due↓to fake eye.	0x29969c
+0x2994cb	56	白にこう打たれると欠け眼で黒は死にます。	If White plays here Black dies due↓to fake eye.	0x29969c
 0x299720	26	黒番です。↓どう打てば黒は生きますか？	B's turn. How can B live?	0x2998b8
 0x299747	42	正解です。↓白二子と二子の取りを同時に決めて、生きます。	Correct. B captures 2W and↓2W and lives.	0x2998f0
 0x299780	42	白にこう打たれると、黒は一眼しかできず死にます。	If W plays here, B dies with↓only 1 eye.	0x2999bc
@@ -857,7 +857,7 @@
 0x29bf8f	44	白にこう打たれると白は二眼できて生きてしまいます。	By playing here, W makes 2↓eyes and lives.	0x29c240
 0x29c2c0	25	黒番です。↓どう打てば白は死にますか？	B's turn. How to kill W?	0x29c3cc
 0x29c2e7	44	正解です。↓白四子だけでなく、全ての白石を取れます。	Correct. B captures not just↓4W but all W.	0x29c404
-0x29c31c	55	白にこう打たれると白石を取れません。	By playing here, W avoids↓capture.	0x29c460 0x29c52c
+0x29c31c	55	白にこう打たれると白石を取れません。	By playing here, White avoids↓capture.	0x29c460 0x29c52c
 0x29c5b0	25	黒番です。↓どう打てば白は死にますか？	B's turn. How to kill W?	0x29c720
 0x29c5d7	58	正解です。↓白二子が両アタリで白二子を取れ、全体の白が死にます。	Correct. B captures 2W with↓double atari and all W dies.	0x29c758
 0x29c618	26	白にこう打たれると、白は生きてしまいます。	By playing here, W lives.	0x29c7b4
@@ -974,7 +974,7 @@
 0x2a20b0	25	黒番です。↓どう打てば白は死にますか？	B's turn. How to kill W?	0x2a21d0
 0x2a20d7	49	正解です。↓ここが眼形の急所で、白は二眼作れず死にます。	Correct. It's a key point. W↓can't make 2 eyes.	0x2a220c
 0x2a2110	18	ここには打てません。	Cannot play here.	0x2a222c
-0x2a2125	46	白にこう打たれると白は死にません。	By playing here, W avoids↓death.	0x2a228c
+0x2a2125	46	白にこう打たれると白は死にません。	By playing here, White avoids↓death.	0x2a228c
 0x2a2310	25	黒番です。↓どう打てば白は死にますか？	B's turn. How to kill W?	0x2a2440
 0x2a2337	31	正解です。↓二眼作れず白は死にます。	Correct. W can't make 2↓eyes.	0x2a247c
 0x2a235c	18	ここには打てません。	Cannot play here.	0x2a257c
@@ -1031,7 +1031,7 @@
 0x2a5490	26	黒番です。↓どう打てば黒は生きますか？	B's turn. How can B live?	0x2a55e0
 0x2a54b7	44	正解です。↓ここが急所で黒は二眼作って生きます。	Correct. It's a key point. B↓makes 2 eyes.	0x2a5618
 0x2a54e8	47	白にこう打たれると黒は二眼作れず結局死にます。	If W plays here B can't make↓2 eyes and dies.	0x2a5754
-0x2a5517	60	白にこう打たれると黒は結局二眼作れず死にます。	If W plays here B can't make↓2 eyes and dies.	0x2a581c
+0x2a5517	60	白にこう打たれると黒は結局二眼作れず死にます。	If White plays here Black can't make↓2 eyes and dies.	0x2a581c
 0x2a59b0	25	黒番です。↓どう打てば白は死にますか？	B's turn. How to kill W?	0x2a5afc
 0x2a59d7	35	正解です。↓ウッテガエシで白は死にます。	Correct. B kills W with↓snapback.	0x2a5b38
 0x2a5a00	18	ここには打てません。	Cannot play here.	0x2a5c38
@@ -1050,7 +1050,7 @@
 0x2a685f	37	白にここを取られると、結局黒は死にます。	If W plays here, B↓eventually dies.	0x2a6ba4 0x2a6c70 0x2a6d3c 0x2a6e08
 0x2a6f00	26	黒番です。↓どう打てば黒は生きますか？	B's turn. How can B live?	0x2a7038
 0x2a6f58	49	白にこう打たれると、結局二眼作れず黒は死にます。	If W plays here eventually B↓can't make 2 eyes.	0x2a721c
-0x2a6f89	58	白にこう打たれると、結局二眼作れず黒は死にます。	If W plays here eventually B↓can't make 2 eyes.	0x2a72e4
+0x2a6f89	58	白にこう打たれると、結局二眼作れず黒は死にます。	If White plays here eventually Black↓can't make 2 eyes.	0x2a72e4
 0x2a73d0	25	黒番です。↓どう打てば白は死にますか？	B's turn. How to kill W?	0x2a74f0
 0x2a73f7	48	正解です。↓白が二子取っても一子取り返して白死にです。	Correct. B loses 2B,↓captures 1W, and kills W.	0x2a752c
 0x2a742e	18	ここには打てません。	Cannot play here.	0x2a75bc
@@ -1058,11 +1058,11 @@
 0x2a76a0	26	黒番です。↓どう打てば黒は生きますか？	B's turn. How can B live?	0x2a77c0
 0x2a76c7	44	正解です。↓ここが急所で、二眼が約束されて生きます。	Correct. It's a key point. B↓makes 2 eyes.	0x2a77fc
 0x2a76fc	18	ここには打てません。	Cannot play here.	0x2a78fc
-0x2a7711	66	白にこう打たれると、結局二眼作れず黒は死にます。	If W plays here eventually B↓can't make 2 eyes.	0x2a795c
+0x2a7711	66	白にこう打たれると、結局二眼作れず黒は死にます。	If White plays here eventually Black↓can't make 2 eyes.	0x2a795c
 0x2a79e0	26	黒番です。↓どう打てば黒は生きますか？	B's turn. How can B live?	0x2a7b10
 0x2a7a07	46	正解です。↓白に眼形を取る手はなく、黒の生きが決まります。	Correct. W can't prevent B↓from making eyes.	0x2a7b4c
 0x2a7a42	18	ここには打てません。	Cannot play here.	0x2a7d2c
-0x2a7a57	60	白にこう打たれると、結局二眼作れず黒は死にます。	If W plays here eventually B↓can't make 2 eyes.	0x2a7d9c 0x2a7df4 0x2a7ebc
+0x2a7a57	60	白にこう打たれると、結局二眼作れず黒は死にます。	If White plays here eventually Black↓can't make 2 eyes.	0x2a7d9c 0x2a7df4 0x2a7ebc
 0x2a7fe0	26	黒番です。↓どう打てば黒は生きますか？	B's turn. How can B live?	0x2a8100
 0x2a8007	44	正解です。↓ここが急所で、二眼確保して黒は生きます。	Correct. It's a key point. B↓makes 2 eyes.	0x2a813c
 0x2a803c	18	ここには打てません。	Cannot play here.	0x2a823c
@@ -1115,7 +1115,7 @@
 0x2abf60	26	黒番です。↓どう打てば黒は生きますか？	B's turn. How can B live?	0x2ac070
 0x2abf87	37	正解です。↓ここが急所で、黒は生きます。	Correct. It's a key point. B↓lives.	0x2ac0ac
 0x2abfb0	18	ここには打てません。	Cannot play here.	0x2ac1ac
-0x2abfc5	62	白にこう打たれると、結局二眼作れず黒は死にます。	If W plays here eventually B↓can't make 2 eyes.	0x2ac244 0x2ac29c 0x2ac364 0x2ac42c 0x2ac564 0x2ac69c 0x2ac764 0x2ac82c
+0x2abfc5	62	白にこう打たれると、結局二眼作れず黒は死にます。	If White plays here eventually Black↓can't make 2 eyes.	0x2ac244 0x2ac29c 0x2ac364 0x2ac42c 0x2ac564 0x2ac69c 0x2ac764 0x2ac82c
 0x2ac990	26	黒番です。↓どう打てば黒は生きますか？	B's turn. How can B live?	0x2acae0
 0x2ac9b7	45	正解です。↓白が二子取っても一子取り返して生きます。	Correct. B loses 2B,↓captures 1W and lives.	0x2acb1c
 0x2ac9ec	18	ここには打てません。	Cannot play here.	0x2acbac
@@ -1176,17 +1176,17 @@
 0x2af517	26	正解です。↓ここが急所で、白がこう打つと	Correct. If W plays here,	0x2af688
 0x2af540	18	ここには打てません。	Cannot play here.	0x2af728
 0x2af555	37	白にこう打たれると、結局黒は死にます。	If W plays here, B↓eventually dies.	0x2af788
-0x2af57c	39	黒をこう打って生きです。	B can play here to live.	0x2af70c
+0x2af57c	39	黒をこう打って生きです。	Black can play here to live.	0x2af70c
 0x2af810	25	黒番です。↓どう打てば白は死にますか？	B's turn. How to kill W?	0x2af948
 0x2af837	26	正解です。↓ここが急所で、白がこう打てば	Correct. If W plays here,	0x2af984
 0x2af860	18	ここには打てません。	Cannot play here.	0x2afa28
 0x2af875	34	白にこう打たれると、白は死にません。	By playing here, W avoids↓death.	0x2afa88
-0x2af89a	41	黒がこう打って白死にです。	B can play here to kill W.	0x2afa08
+0x2af89a	41	黒がこう打って白死にです。	Black can play here to kill White.	0x2afa08
 0x2afb10	25	黒番です。↓どう打てば白は死にますか？	B's turn. How to kill W?	0x2afc6c
 0x2afb37	26	正解です。↓ここが急所で、白がこう打てば	Correct. If W plays here,	0x2afca8
 0x2afb60	18	ここには打てません。	Cannot play here.	0x2afd4c
 0x2afb75	50	白にこう打たれると、ここに一眼できて白は死にません。	By playing here, W makes 1↓eye and avoids death.	0x2afdac
-0x2afbaa	41	黒がこう打ち、白死にです。	B can play here to kill W.	0x2afd2c
+0x2afbaa	41	黒がこう打ち、白死にです。	Black can play here to kill White.	0x2afd2c
 0x2afe30	26	黒番です。↓どう打てば黒は生きますか？	B's turn. How can B live?	0x2aff80
 0x2afe57	9	正解です。	Correct.	0x2affbc
 0x2afe62	18	ここには打てません。	Cannot play here.	0x2b005c
@@ -1206,7 +1206,7 @@
 0x2b0790	18	ここには打てません。	Cannot play here.	0x2b09b4
 0x2b07a5	26	白にこう打たれると、白は生きます。	By playing here, W lives.	0x2b0a14
 0x2b07c8	17	白がこう打っても	If W plays here,	0x2b0944
-0x2b07d9	58	黒がこう打ってセキにはならず、白は死にます。	B can play here to kill W↓instead of seki.	0x2b0994
+0x2b07d9	58	黒がこう打ってセキにはならず、白は死にます。	Black can play here to kill White↓instead of seki.	0x2b0994
 0x2b0a90	26	黒番です。↓どう打てば黒は生きますか？	B's turn. How can B live?	0x2b0c10
 0x2b0ab7	26	正解です。↓ここが急所で、白がこう打てば	Correct. If W plays here,	0x2b0c4c
 0x2b0ae0	18	ここには打てません。	Cannot play here.	0x2b0cec
@@ -1270,7 +1270,7 @@
 0x2b3537	53	正解です。↓ここが急所で、白三子の取りが決まって生きです。	Correct. It's a key point. B↓captures 3W and lives.	0x2b36cc
 0x2b3572	18	ここには打てません。	Cannot play here.	0x2b376c
 0x2b3587	47	白にこう打たれると白石を取れず、黒は死にです。	If W plays here, B cannot↓capture W and dies.	0x2b37cc
-0x2b35b6	45	白がこう打てば、黒をこう打ちます。	If W plays here, B can play↓here.	0x2b3718
+0x2b35b6	45	白がこう打てば、黒をこう打ちます。	If White plays here, Black can play↓here.	0x2b3718
 0x2b3850	25	黒番です。↓どう打てば白は死にますか？	B's turn. How to kill W?	0x2b3988
 0x2b3877	34	正解です。↓黒二子は助かり、白は死にです。	Correct. B helps 2B and↓kills W.	0x2b39c4
 0x2b38a2	18	ここには打てません。	Cannot play here.	0x2b39e0
@@ -1339,7 +1339,7 @@
 0x2b6457	25	正解です。↓ここが急所で	Correct. It's key point.	0x2b65c4
 0x2b6470	18	ここには打てません。	Cannot play here.	0x2b6664
 0x2b6485	26	白にこう打たれると、欠け眼にならず白は生きてしまいます。	By playing here, W lives.	0x2b66cc 0x2b6794
-0x2b64be	53	黒がこう打ち、白は欠け眼になって死にます。	If B plays here, W dies due↓to fake eye.	0x2b6648
+0x2b64be	53	黒がこう打ち、白は欠け眼になって死にます。	If Black plays here, White dies due↓to fake eye.	0x2b6648
 0x2b6810	25	黒番です。↓どう打てば白は死にますか？	B's turn. How to kill W?	0x2b6960
 0x2b6837	26	正解です。↓二子に捨てるのが好手で	Correct. B sacrifices 2B,	0x2b699c
 0x2b685a	18	ここには打てません。	Cannot play here.	0x2b6a3c
@@ -1362,7 +1362,7 @@
 0x2b73f7	25	正解です。↓ここが急所で	Correct. It's key point.	0x2b7544
 0x2b7410	18	ここには打てません。	Cannot play here.	0x2b75e4
 0x2b7425	26	白にこう打たれると、白は生きてしまいます。	By playing here, W lives.	0x2b7644
-0x2b7450	51	黒がこう打ち、黒二子は取られず白死にです。	B can play here, avoid↓capture & kill W.	0x2b75c8
+0x2b7450	51	黒がこう打ち、黒二子は取られず白死にです。	Black can play here, avoid↓capture & kill White.	0x2b75c8
 0x2b76c0	25	黒番です。↓どう打てば白は死にますか？	B's turn. How to kill W?	0x2b7824
 0x2b76e7	25	正解です。↓ここが急所で	Correct. It's key point.	0x2b7860
 0x2b7700	18	ここには打てません。	Cannot play here.	0x2b7900
@@ -1378,12 +1378,12 @@
 0x2b8270	26	黒番です。↓どう打てば黒は生きますか？	B's turn. How can B live?	0x2b83e8
 0x2b82c0	18	ここには打てません。	Cannot play here.	0x2b84c4
 0x2b82d5	48	白にこう打たれると、黒は二眼作れず死んでしまいます。	If W plays here, B can't↓make 2 eyes and dies.	0x2b8524
-0x2b830a	57	黒がこう打ち、二眼確保して黒生きです。	B can play here, make 2 eyes↓& live.	0x2b84a8
+0x2b830a	57	黒がこう打ち、二眼確保して黒生きです。	Black can play here, make 2 eyes↓& live.	0x2b84a8
 0x2b85a0	25	黒番です。↓どう打てば白は死にますか？	B's turn. How to kill W?	0x2b86d0
 0x2b85c7	9	正解です。	Correct.	0x2b870c
 0x2b85d2	18	ここには打てません。	Cannot play here.	0x2b87ac
 0x2b85e7	26	白にこう打たれると、白は生きてしまいます。	By playing here, W lives.	0x2b880c
-0x2b8612	49	黒がこう打ち、黒一子は取られず白死にです。	B can play here, avoid↓capture & kill W.	0x2b8790
+0x2b8612	49	黒がこう打ち、黒一子は取られず白死にです。	Black plays here, avoids↓capture & kills White.	0x2b8790
 0x2b8890	26	黒番です。↓どう打てば黒は生きますか？	B's turn. How can B live?	0x2b89d0
 0x2b88b7	9	正解です。	Correct.	0x2b8a0c
 0x2b88c2	18	ここには打てません。	Cannot play here.	0x2b8aac
@@ -1396,12 +1396,12 @@
 0x2b8fd0	26	黒番です。↓どう打てば黒は生きますか?	B's turn. How can B live?	0x2b9104
 0x2b901f	18	ここには打てません。	Cannot play here.	0x2b91e0
 0x2b9034	25	白にこう打たれると、黒は死んでしまいます。	If W plays here, B dies.	0x2b9240
-0x2b905f	36	黒をこう打ち、黒生きです。	B can play here and live.	0x2b91c4
+0x2b905f	36	黒をこう打ち、黒生きです。	Black can play here and live.	0x2b91c4
 0x2b92c0	26	黒番です。↓どう打てば黒は生きますか？	B's turn. How can B live?	0x2b9418
 0x2b92e7	25	正解です。↓ここが急所で	Correct. It's key point.	0x2b9454
 0x2b9300	18	ここには打てません。	Cannot play here.	0x2b94f4
 0x2b9315	33	白にこう打たれると、黒は生きることができません。	If W plays here, B cannot↓live.	0x2b9554
-0x2b9346	45	黒をこう打ち、黒生きです。	By playing here, B lives.	0x2b94d8
+0x2b9346	45	黒をこう打ち、黒生きです。	By playing here, Black lives.	0x2b94d8
 0x2b95d0	26	黒番です。↓どう打てば黒は生きますか？	B's turn. How can B live?	0x2b9724
 0x2b95f7	9	正解です。	Correct.	0x2b9760
 0x2b9602	18	ここには打てません。	Cannot play here.	0x2b9874
@@ -1428,7 +1428,7 @@
 0x2ba5d7	9	正解です。	Correct.	0x2ba724
 0x2ba5e2	18	ここには打てません。	Cannot play here.	0x2ba7c4
 0x2ba5f7	44	白にこう打たれると、白は二眼作って生きてしまいます。	By playing here, W makes 2↓eyes and lives.	0x2ba824
-0x2ba62c	55	黒がこう打ち、欠け眼となり白は死にます。	If B plays here W dies due↓to fake eye.	0x2ba7a8
+0x2ba62c	55	黒がこう打ち、欠け眼となり白は死にます。	If Black plays here White dies due↓to fake eye.	0x2ba7a8
 0x2ba8a0	26	黒番です。↓どう打てば黒は生きますか？	B's turn. How can B live?	0x2baa14
 0x2ba8f0	18	ここには打てません。	Cannot play here.	0x2baaf0
 0x2ba905	48	白にこう打たれると、黒は二眼作れず死んでしまいます。	If W plays here, B can't↓make 2 eyes and dies.	0x2bab58 0x2babb0
@@ -1472,7 +1472,7 @@
 0x2bc487	27	正解です。↓ここが眼形の急所で	Correct. It's a key point.	0x2bc5c8
 0x2bc4a6	18	ここには打てません。	Cannot play here.	0x2bc668
 0x2bc4bb	42	白にこう打たれると、白に攻める手があり黒は死んでしまいます。	If W plays here, B dies from↓the attack.	0x2bc6d0 0x2bc728
-0x2bc4f8	43	黒をこう打ち、黒生きです。	By playing here, B lives.	0x2bc64c
+0x2bc4f8	43	黒をこう打ち、黒生きです。	By playing here, Black lives.	0x2bc64c
 0x2bc7b0	26	黒番です。↓どう打てば黒は生きますか？	B's turn. How can B live?	0x2bc8e8
 0x2bc7d7	27	正解です。↓白がこう打てば	Correct. If W plays here,	0x2bc924
 0x2bc7f2	18	ここには打てません。	Cannot play here.	0x2bc9c4
@@ -1564,25 +1564,25 @@
 0x2c01e7	45	正解です。↓ここが急所の攻め手で、白がこう打つと	Correct. It's a key point.↓If W plays here,	0x2c0324
 0x2c0218	18	ここには打てません。	Cannot play here.	0x2c03c4
 0x2c022d	26	白にこう打たれると、白は生きてしまいます。	By playing here, W lives.	0x2c0424
-0x2c0258	43	黒はこう打ち、白死にです。	B can play here to kill W.	0x2c03a8
+0x2c0258	43	黒はこう打ち、白死にです。	Black can play here to kill White.	0x2c03a8
 0x2c04a0	25	黒番です。↓どう打てば白は死にますか？	B's turn. How to kill W?	0x2c05a8
 0x2c04f0	18	ここには打てません。	Cannot play here.	0x2c0684
 0x2c0505	26	白にこう打たれると、白は生きてしまいます。	By playing here, W lives.	0x2c06e4
-0x2c0530	35	黒はこう打ち、白死にです。	B can play here to kill W.	0x2c0668
+0x2c0530	35	黒はこう打ち、白死にです。	Black can play here to kill White.	0x2c0668
 0x2c0760	25	黒番です。↓どう打てば白は死にますか？	B's turn. How to kill W?	0x2c0888
 0x2c0787	45	正解です。↓ここの切りが急所で、白がこう打てば	Correct. It's a key point.↓If W plays here,	0x2c08c4
 0x2c07b6	18	ここには打てません。	Cannot play here.	0x2c0964
 0x2c07cb	44	白にこう打たれると、白は二眼作って生きてしまいます。	By playing here, W makes 2↓eyes and lives.	0x2c09c4
-0x2c0800	35	黒はこう打ち、白死にです。	B can play here to kill W.	0x2c0948
+0x2c0800	35	黒はこう打ち、白死にです。	Black can play here to kill White.	0x2c0948
 0x2c0a40	25	黒番です。↓どう打てば白は死にますか？	B's turn. How to kill W?	0x2c0b6c
 0x2c0a90	18	ここには打てません。	Cannot play here.	0x2c0c48
 0x2c0aa5	26	白にこう打たれると、白は生きてしまいます。	By playing here, W lives.	0x2c0ca8
-0x2c0ad0	35	黒はこう打ち、白死にです。	B can play here to kill W.	0x2c0c2c
+0x2c0ad0	35	黒はこう打ち、白死にです。	Black can play here to kill White.	0x2c0c2c
 0x2c0d30	25	黒番です。↓どう打てば白は死にますか。	B's turn. How to kill W?	0x2c0e68
 0x2c0d57	31	正解です。↓ここのハネが急所で	Correct. Hane is a key↓point.	0x2c0ea4
 0x2c0d76	18	ここには打てません。	Cannot play here.	0x2c0fb8
 0x2c0d8b	26	白にこう打たれると、白は生きてしまいます。	By playing here, W lives.	0x2c1018
-0x2c0db6	45	黒はこう打ち、白死にです。	B can play here to kill W.	0x2c0f98
+0x2c0db6	45	黒はこう打ち、白死にです。	Black can play here to kill White.	0x2c0f98
 0x2c10a0	26	黒番です。↓どう打てば黒は生きますか？	B's turn. How can B live?	0x2c11c0
 0x2c10c7	9	正解です。	Correct.	0x2c11fc
 0x2c10d2	18	ここには打てません。	Cannot play here.	0x2c1310
@@ -1626,17 +1626,17 @@
 0x2c29d7	20	正解です。↓ここが好手で	Correct. Good move.	0x2c2b14
 0x2c29f0	18	ここには打てません。	Cannot play here.	0x2c2c28
 0x2c2a05	26	白にこう打たれると、白は生きてしまいます。	By playing here, W lives.	0x2c2c88
-0x2c2a30	35	黒はこう打ち、白死にです。	B can play here to kill W.	0x2c2c08
+0x2c2a30	35	黒はこう打ち、白死にです。	Black can play here to kill White.	0x2c2c08
 0x2c2d10	25	黒番です。↓どう打てば白は死にますか？	B's turn. How to kill W?	0x2c2e3c
 0x2c2d37	25	正解です。↓ここが急所で	Correct. It's key point.	0x2c2e78
 0x2c2d50	18	ここには打てません。	Cannot play here.	0x2c2eec
 0x2c2d65	26	白にこう打たれると、白は生きてしまいます。	By playing here, W lives.	0x2c2f2c 0x2c2f5c
-0x2c2d90	35	黒はこう打ち、白死にです。	B can play here to kill W.	0x2c2ecc
+0x2c2d90	35	黒はこう打ち、白死にです。	Black can play here to kill White.	0x2c2ecc
 0x2c2fe0	25	黒番です。↓どう打てば白は死にますか？	B's turn. How to kill W?	0x2c3118
 0x2c3007	25	正解です。↓ここが急所で	Correct. It's key point.	0x2c3154
 0x2c3020	18	ここには打てません。	Cannot play here.	0x2c31c8
 0x2c3035	26	白にこう打たれると、白は生きてしまいます。	By playing here, W lives.	0x2c3200
-0x2c3060	35	黒はこう打ち、白死にです。	B can play here to kill W.	0x2c31a8
+0x2c3060	35	黒はこう打ち、白死にです。	Black can play here to kill White.	0x2c31a8
 0x2c3280	25	黒番です。↓どう打てば白は死にますか？	B's turn. How to kill W?	0x2c33b4
 0x2c32a7	9	正解です。	Correct.	0x2c33f0
 0x2c32b2	18	ここには打てません。	Cannot play here.	0x2c3484
@@ -1646,12 +1646,12 @@
 0x2c3567	25	正解です。↓ここが急所で	Correct. It's key point.	0x2c36a0
 0x2c3580	18	ここには打てません。	Cannot play here.	0x2c3714
 0x2c3595	40	白にここの急所をゆずると、白は生きてしまいます。	By playing at this key↓point, W lives.	0x2c374c
-0x2c35c6	45	黒はこう打ち、白死にです。	B can play here to kill W.	0x2c36f4
+0x2c35c6	45	黒はこう打ち、白死にです。	Black can play here to kill White.	0x2c36f4
 0x2c37d0	25	黒番です。↓どう打てば白は死にますか？	B's turn. How to kill W?	0x2c3910
 0x2c37f7	20	正解です。↓ここに打つのが好手で	Correct. Good move.	0x2c394c
 0x2c3818	18	ここには打てません。	Cannot play here.	0x2c39c0
 0x2c382d	26	白にこう打たれると、白は生きてしまいます。	By playing here, W lives.	0x2c39f8
-0x2c3858	43	黒はこう打ち、白死にです。	B can play here to kill W.	0x2c39a0
+0x2c3858	43	黒はこう打ち、白死にです。	Black can play here to kill White.	0x2c39a0
 0x2c3a80	25	黒番です。↓どう打てば白は死にますか？	B's turn. How to kill W?	0x2c3ba8
 0x2c3aa7	9	正解です。	Correct.	0x2c3be4
 0x2c3ab2	18	ここには打てません。	Cannot play here.	0x2c3c38
@@ -1671,7 +1671,7 @@
 0x2c4237	25	正解です。↓ここが急所で	Correct. It's key point.	0x2c4364
 0x2c4250	18	ここには打てません。	Cannot play here.	0x2c43d8
 0x2c4265	26	白にこう打たれると、白は生きてしまいます。	By playing here, W lives.	0x2c4410
-0x2c4290	35	黒はこう打ち、白死にです。	B can play here to kill W.	0x2c43b8
+0x2c4290	35	黒はこう打ち、白死にです。	Black can play here to kill White.	0x2c43b8
 0x2c4490	25	黒番です。↓どう打てば白は死にますか？	B's turn. How to kill W?	0x2c45a0
 0x2c44b7	27	正解です。↓黒をここに打ち	Correct. By playing here,	0x2c45dc
 0x2c44d2	18	ここには打てません。	Cannot play here.	0x2c4690
@@ -1726,11 +1726,11 @@
 0x2c61a0	25	黒番です。↓どう打てば白は死にますか？	B's turn. How to kill W?	0x2c6304
 0x2c61ea	18	ここには打てません。	Cannot play here.	0x2c6390
 0x2c61ff	26	白にこう打たれると、白は生きてしまいます。	By playing here, W lives.	0x2c63c8
-0x2c622a	41	黒はこう打ち、白死にです。	B can play here to kill W.	0x2c6364
+0x2c622a	41	黒はこう打ち、白死にです。	Black can play here to kill White.	0x2c6364
 0x2c6450	25	黒番です。↓どう打てば白は死にますか？	B's turn. How to kill W?	0x2c6594
 0x2c64a6	18	ここには打てません。	Cannot play here.	0x2c6620
 0x2c64bb	39	白にこう打たれると、白に生きる手があり、黒失敗です。	By playing here, W can live.↓B fails.	0x2c6660 0x2c6690
-0x2c64f0	35	黒はこう打ち、白死にです。	B can play here to kill W.	0x2c65f4
+0x2c64f0	35	黒はこう打ち、白死にです。	Black can play here to kill White.	0x2c65f4
 0x2c6710	29	黒番です。↓どう打てばコウになりますか？	B's turn. How to form a kou?	0x2c6828
 0x2c6739	9	正解です。	Correct.	0x2c6864
 0x2c6744	18	ここには打てません。	Cannot play here.	0x2c68b8
@@ -1764,7 +1764,7 @@
 0x2c76d1	38	正解です。↓ここが正解の好手で、白がこう打てば	Correct. Good move. If W↓plays here,	0x2c7840
 0x2c7700	18	ここには打てません。	Cannot play here.	0x2c7884
 0x2c7715	35	白にこう打たれると、黒は連絡できません。	If W plays here, B can't↓connect.	0x2c78bc
-0x2c773e	37	黒はこう打ち、連絡できます。	B can play here to connect.	0x2c7868
+0x2c773e	37	黒はこう打ち、連絡できます。	Black can play here to connect.	0x2c7868
 0x2c7940	29	黒番です。↓白六子を取ってください。	B's turn. How to capture 6W?	0x2c7a98
 0x2c7965	44	正解です。↓このようにワリコミ一子捨てるのが好手で	Correct. With this wedge, B↓sacrifices 1B,	0x2c7ad4
 0x2c7998	18	ここには打てません。	Cannot play here.	0x2c7b48
@@ -2313,7 +2313,7 @@
 0x2f239e	51	ではどのように打てば自分の地を作れるのか、中盤での基本的な打ち方を説明しましょう。	Now I'll show some basic↓ways to play middlegame.	0x2f309c
 0x2f241a	48	自分の地を作るためには交点を囲まなければならないので	Since you surround↓intersections to take them,	0x2f30d8
 0x2f244f	35	石はなるべくつなげて打つのが良いでしょう。	it's good to connect your↓stones.	0x2f30e8
-0x2f24c7	55	白石は左右に分断されていて地を作りにくい状態なのに対し	Different from the white↓stones seperated in 2 areas,	0x2f3120
+0x2f24c7	55	白石は左右に分断されていて地を作りにくい状態なのに対し	Different from the white↓stones separated in 2 areas,	0x2f3120
 0x2f24fe	57	黒石は縦に連絡しているので、地を作りやすくなっています。	for black its easier to make↓territory when connected.	0x2f31c0
 0x2f2537	34	また、石が連絡していると相手にも取られにくいのです。	It's also harder to be↓captured.	0x2f31d0
 0x2f256c	50	では、このような並びの時、次は黒の手番だとします。どこに打つのが良いでしょう。	Now, it's black's turn.↓Where should black play?	0x2f31f8
@@ -2974,7 +2974,7 @@
 0x311343	42	佐為「これで黒石はタケフという形になりました。	Sai "Black stones formed a↓bamboo joint.	0x311c50
 0x311372	53	竹の筋のように石が並ぶことから、この名前がついたそうです。	The name comes from the↓formation looking like one.	0x311c60
 0x3113ad	54	この形になっていれば白にどのように打たれても連絡できるのです。	It guarantees connection, no↓matter how white plays.	0x311c70
-0x3113ec	61	佐為「さて、あかりちゃんは二分された石をつなごうと打ってきました。	Sai "Akari-chan is trying to↓connect her seperated↓stones.	0x311cac
+0x3113ec	61	佐為「さて、あかりちゃんは二分された石をつなごうと打ってきました。	Sai "Akari-chan is trying to↓connect her separated↓stones.	0x311cac
 0x31142f	52	黒石を連絡させたいのですが、どこに打つ手が良いでしょう。	For black stones to connect,↓where should we play?	0x311cbc
 0x311468	31	佐為「そうですね、ここが好手です。	Sai "That's right. Good↓play.	0x311d7c
 0x31148b	19	佐為「う〜ん、残念。	Sai "Hmm, too bad.	0x311ddc

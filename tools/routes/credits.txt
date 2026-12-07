@@ -1,0 +1,181 @@
+# credits.txt - the win9_record body to the kifu summary, then END: the game's terminal
+# screen. There is no staff-credit roll on this cartridge (repo-wide grep for credit/
+# ending finds only glossary.md's decision-8 line); END on the kifu summary ends the
+# game with the drawn marquee "ゲームを終了します / 電源をお切りください /
+# B：タイトルに戻る" (game over, power off, B returns to title) - the only ending-
+# shaped screen any route can reach. The tail settles 1500 frames after the summary
+# fade (presses during the fade are swallowed), steps SAVE->END, then presses A: the
+# END press does NOT open the marquee on any routed tail (pass 96: three variants,
+# frames to f47000, both ROMs), so the route lands on the terminal summary, glove on END.
+# Proven base + build: f46500.
+#   LD_PRELOAD=$PWD/tools/mgba-build/mgba-shim.so python3 tools/mgba_run.py \
+#     "rom/Hikaru no Go (Japan).gba" --route tools/routes/credits.txt --frames 47800 \
+#     --shot 46500 --shot-out work/gfx/p92/shots/cred_base
+# win9_record.txt - a 9x9 win by resignation whose result is BANKED in SRAM (pass 50).
+# Same body as rankup.txt up to the post-game kifu card (the card proves "14 moves / B +Res"),
+# plus one A on 棋譜保存, which writes the kifu: the card then shows `Game 1`.
+# Proof (scratch copy of the build, never build/):
+#   LD_PRELOAD=$PWD/tools/mgba-build/mgba-shim.so python3 tools/mgba_run.py \
+#       work/gfx/p50/scratch.gba --route tools/routes/win9_record.txt --frames 44000 \
+#       --sav work/gfx/p50/sav/win1.sav --ramdump 43000:sram=win1.bin
+# -> SRAM 0x00121 = 0x4D (rank points +77), 0x0012C = 0x78, kifu body at 0x01600,
+#    stats checksum 0x00105 0xD6 -> 0x83, "played" flag 0x00288 -> 1.
+# No rank-up banner yet: the rank-points -> star ladder is unmapped and any --sav load shifts
+# the title-screen key timing, so this body desyncs from a seeded save; it needs a
+# save-present variant (docs/re/graphics.md "Rank-up banner").
+20 a
+3600 -
+20 start
+300 -
+20 a
+300 -
+20 a
+900 -
+120 down
+60 -
+200 right
+60 -
+20 a
+150 -
+20 up
+150 -
+20 up
+150 -
+20 up
+150 -
+20 right
+150 -
+20 right
+150 -
+20 a
+800 -
+20 a
+600 -
+20 a
+600 -
+20 a
+600 -
+20 a
+600 -
+20 a
+400 -
+20 down
+250 -
+20 right
+250 -
+20 a
+400 -
+20 left
+300 -
+20 a
+600 -
+20 up
+250 -
+20 up
+250 -
+20 up
+250 -
+20 a
+800 -
+20 a
+400 -
+20 a
+400 -
+20 a
+400 -
+20 a
+400 -
+20 a
+400 -
+20 up
+220 -
+20 up
+220 -
+20 up
+220 -
+20 left
+220 -
+20 left
+220 -
+20 left
+220 -
+20 left
+220 -
+20 a
+900 -
+20 right
+220 -
+20 a
+900 -
+20 right
+220 -
+20 a
+900 -
+20 right
+220 -
+20 a
+900 -
+20 right
+220 -
+20 a
+900 -
+20 right
+220 -
+20 a
+900 -
+20 right
+220 -
+20 a
+900 -
+20 right
+220 -
+20 a
+900 -
+20 right
+220 -
+20 down
+300 -
+20 a
+400 -
+20 left
+250 -
+20 a
+400 -
+20 left
+250 -
+20 a
+400 -
+20 left
+250 -
+20 a
+400 -
+20 left
+250 -
+20 a
+400 -
+20 left
+250 -
+20 a
+400 -
+20 left
+250 -
+20 a
+400 -
+20 left
+250 -
+20 a
+400 -
+20 left
+250 -
+20 a
+400 -
+20 down
+300 -
+1500 -  # shot s00
+20 a
+8000 -
+1500 -
+20 down
+300 -
+20 a
+2500 -

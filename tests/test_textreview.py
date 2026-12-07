@@ -1,0 +1,65 @@
+"""textreview.py: the scan must fire on real rule breaks and stay quiet on the
+look-alikes - a scanner that cries wolf over "A/B/C" gets ignored, and an ignored
+scanner gates nothing."""
+import os
+import subprocess
+import sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, "tools"))
+
+import textreview as TR  # noqa: E402
+
+HEADER = "en_offset\tmax_len\tjp\ten\tptr"
+
+
+def rows_of(pairs):
+    # rows_of index i lands on corpus lineno i+2 (line 1 is the header)
+    return [(i + 2, en, [off, str(len(en) * 2), "", en, "0x0"])
+            for i, (off, en) in enumerate(pairs)]
+
+
+def test_wb_fires_on_stone_shorthand_not_on_options():
+    rows = rows_of([("0x100", "B's turn. How to capture W?"),
+                    ("0x110", "Choose from A/B/C"),
+                    ("0x120", "White captures one black stone.")])
+    found = TR.scan(rows)
+    assert {n for n, _, _ in found["wb"]} == {2}
+
+
+def test_caps_class_lowercase_dialog_and_term_drift():
+    rows = rows_of([("0x100", "GAME OVER"),
+                    ("0x110", "please give some komi."),
+                    ("0x120", "I hate Komi rules here."),
+                    ("0x130", "Komi is fine at the start of a line")])
+    found = TR.scan(rows)
+    assert any(n == 2 for n, _, _ in found["case"])       # GAME OVER caps class
+    assert any(n == 3 for n, _, _ in found["sentence"])   # lowercase dialog
+    assert not any(n == 5 for n, _, _ in found["sentence"])
+    fams = [note for n, _, note in found["variants"]]
+    assert any("komi" in f for f in fams)                 # komi vs Komi mid-sentence
+
+
+def test_nameorder_fires_surname_first_only_and_glyphs_tokenize():
+    rows = rows_of([("0x100", "I'm Shindou Hikaru."),
+                    ("0x110", "you met Touya↓Akira?"),
+                    ("0x120", "Hikaru Shindou waves."),
+                    ("0x130", "В select Г confirm")])
+    found = TR.scan(rows)
+    assert any(n == 2 for n, _, _ in found["nameorder"])
+    assert any(n == 3 for n, _, _ in found["nameorder"])   # split by the newline token
+    assert not any(n == 4 for n, _, _ in found["nameorder"])
+    assert TR.strip_tokens("В select Г").startswith("[ctrl:8442]")
+
+def test_cli_check_exit_and_patterns(tmp_path):
+    corpus = tmp_path / "text"
+    corpus.mkdir()
+    (corpus / "script.tsv").write_text(
+        HEADER + "\n" + "0x100\t20\tB\u0081AB\tB's turn. How to capture W?\t0x1\n",
+        encoding="utf-8")
+    r = subprocess.run([sys.executable, "-X", "utf8",
+                        os.path.join(ROOT, "tools", "textreview.py"),
+                        "--corpus", str(corpus), "--check", "--patterns"],
+                       capture_output=True, text=True)
+    assert r.returncode == 1
+    assert "wb patterns" in r.stdout and "x1" in r.stdout

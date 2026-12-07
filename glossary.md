@@ -17,7 +17,7 @@ Binding for every translator and reviewer. Agents propose additions in reports; 
 | JP | EN | max | notes | Avoid |
 |---|---|---|---|---|
 | 佐為 | Sai | - | the ghost; 309 dialogue lines, the biggest voice in the game | "Sa-i", "Fujiwara" |
-| ヒカル | Hikaru | - | title character; 進藤ヒカル = Shindou Hikaru | |
+| ヒカル | Hikaru | - | title character; 進藤ヒカル = Hikaru Shindou (western order, decisions 33) | "Shindou Hikaru" |
 | あかり | Akari | - | 藤崎あかり - Fujisaki Akari; `Akari-chan` keeps the honorific (style ruling) | bare "Fujisaki" in menus (the name field holds the player name) |
 | アキラ | Akira | - | 塔矢アキラ - Touya Akira | |
 | 進藤 | Shindou | - | Hikaru's family name; the title-screen brush kanji stays JP (decisions.md #8) | "Shindo", "Shindoh" |
