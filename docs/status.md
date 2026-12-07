@@ -435,20 +435,26 @@
   58/59, 87-90) are not drawn in-match; the "B's turn" templates are tutorial/diagram screens and
   stay in the relocation-gated wb queue. The in-match name row shows the same single token
   ("Akari") - a second field of the ruling-39 family the KifuName slice does not cover.
-  (6) equal-length option underlines need a blit-table RE pass (cells exist only where JP drew
-  ink; no plain u16 cell grid in ROM or VRAM; record tile-offset table at `0x53F184`; cell
-  evidence in pass-91) - per-row alignment ships in the meantime (OptionsArt); (7) stone-count
-  notation rows (`1W cannot escape...`) and the `at B` diagram row: reword inside the field or
+  (6) equal-length option underlines: the blit-table RE landed as pass 102 with a **hook-only**
+  verdict - the 0x53F184 u16 run is referenced by no ROM pointer and does not index the record's
+  bar tiles (the old "record tile-offset table" attribution was wrong); the live source is the
+  record at `0x083C2044` and the span is a runtime constant, so equal lengths need the
+  free-space trampoline hook (design in `docs/re/underline-blit.md`), built as a follow-up slice;
+  per-row alignment ships in the meantime (OptionsArt);
+  (7) stone-count notation rows (`1W cannot escape...`) and the `at B` diagram row: reword inside the field or
   prove a relocation render first (pass 95 queue).
 - (8) the kifu summary name row field: widen the band or shrink the row font so full western-order
   names fit - `Akari Fujisaki` is 14 chars against the measured ~12.6-char field (pass 98, ruling 39) -
-  engine slice **in progress**: pass 100 proved no ROM byte carries the clip or a scale flag (the
-  width lives only in the wram row table, rebuilt per-frame), so the KifuName follow-up ships a
-  per-row scale hook (bit2 of `+0x1a` via a free-space trampoline) as same-length rows in
-  `patches/gfx_kifu.tsv`.
-- Dispatched slice: the equal-length underline blit-table RE (item (6), **pass-102**) -
-  UnderlineRE-2 was killed at dispatch (2-agent cap) and re-dispatched 2026-12-07 when PtrProver
-  freed a slot; brief = item (6) plus the pass-91 cell evidence.
+  engine slice **closed negative**: pass 100 proved no ROM byte carries the clip or a scale flag
+  (the width lives only in the wram row table, rebuilt per-frame), and the follow-up's code hook
+  was **falsified and withdrawn** - a minimal trampoline on the printer path (0x285BE) blacks out
+  the name-entry screen (mechanism unknown; suspect a runtime check or copy of the code window),
+  so any engine attempt must solve that blocker first. Ruling 39 stands; the withdrawal addendum
+  lives in the pass-100 entry and `docs/re/kifu-name.md`.
+- Slice status: underline RE delivered pass 102 (hook-only); the hook build (widen RENAME/END to
+  the 152 px of ERASE DATA, procedural bar fill) is dispatched as a follow-up to UnderlineRE3.
+  Its stage rows ship in a new `patches/gfx_underline_hook.tsv` (the coverage gate exempts
+  `*_hook.tsv` stages); the coordinator adds the build.py stage line at commit time.
 - **Open defect (pass 96, still open in v0.5): the kifu summary's name row shows given names only**
   (EN "Akari" where JP reads the full name). Mechanism corrected 2026-12-07 (pass 98): the row draws
   ONE NUL-terminated string - the EN copy in place at the JP slot `0x679f8` - through the record
@@ -677,3 +683,4 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-99-2026-12-07-the-seventeen-rule-audit-classifies-every-finding-and-twenty-two-rows-get-capitalized.md
 - docs/passes/pass-100-2026-12-07-the-name-clip-is-the-runtime-row-geometry-and-no-rom-byte-carries-a-scale-flag.md
 - docs/passes/pass-101-2026-12-07-the-pointer-encoding-is-proven-for-every-row-and-bulk-relocation-is-safe-at-4-byte-aligned-destinations.md
+- docs/passes/pass-102-2026-12-07-the-underline-span-is-runtime-bounded-so-equal-lengths-need-a-hook-not-a-patch.md

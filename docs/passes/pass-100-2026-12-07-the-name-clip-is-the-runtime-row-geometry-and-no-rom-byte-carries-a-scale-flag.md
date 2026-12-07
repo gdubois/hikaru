@@ -35,6 +35,18 @@ added; `build.py` is untouched. Ruling 39 stands (v0.3 single tokens) until an e
 rebuild the name row's layout in code (widen the row entry + map span, or wire a per-row scale flag
 through `0x5DB0` -> `0x28424` -> `+0x1a` bit2), proven on a scratch ROM.
 
+## Addendum: the trampoline probe stage was written, then withdrawn
+
+A stage implementing the bit2 code hook (`patches/gfx_kifuname.tsv`: BL hook at `0x285BE` ->
+stackless trampoline in the `0x7FC7A0` cave ORing bit2 into `+0x1a` on string-pointer match) was
+written and wired into `build.py`, then WITHDRAWN after falsification probes: with a minimal
+trampoline that only repeats the original two instructions (`work/gfx/p100/Minim/`, `Minim2/`,
+trampoline at `0x7FC7A0` and at `0x7F1F04`) the name-entry screen is black at f4030, while the
+no-hook control (`Bclean/`, string relocated to `0x7FC7C0`) renders normally - ANY code hook on the
+printer path breaks that screen, mechanism unknown (suspect a runtime check/copy of the code
+window). Final state: TSV deleted, `build.py` line removed, nothing ships. The falsification shots
+and the calibrated THUMB BL encoding are recorded in `docs/re/kifu-name.md`.
+
 ## Acceptance deltas
 
 - No before/after pair showing the complete name exists, because no patch ships; the "after" state

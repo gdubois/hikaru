@@ -102,6 +102,8 @@ def check(path=None):
                     bad.append("%s range %s overlaps %s" % (row["id"], hex_range(a, b), who))
             claimed[(a, b)] = row["id"]
     for stage, runs in stage_writes.items():
+        if stage.endswith("_hook.tsv"):
+            continue    # code-hook stages write code, not text targets: no catalogue row
         for a, b in runs:
             if not [who for (c, d), who in claimed.items() if c <= a and b <= d]:
                 bad.append("%s writes %s, no text-index row covers it" % (stage, hex_range(a, b)))

@@ -159,10 +159,17 @@ def main(verbose=False):
             problems.append("in-place record %s %06X reads %r, expected %r"
                             % (tsv, off, ink, en))
 
-    # 4. gfx runs must not land on a text record or in the free area
+    # 4. gfx runs must not land on a text record or on the insert chain; zero space
+    #    above the chain is consumption territory (code hooks): report, do not fail
+    chain_end = cur
     for stage, n, a, b in runs:
         if b > free_start:
-            problems.append("gfx run %s:%d 0x%X-%06X reaches the free area" % (stage, n, a, b))
+            if a < chain_end:
+                problems.append("gfx run %s:%d 0x%X-%06X reaches into the insert chain"
+                                % (stage, n, a, b))
+            else:
+                print("audit: consumption %s:%d 0x%X-%06X above the chain (reserve floor 0x%X)"
+                      % (stage, n, a, b, b))
         for off, end, tsv, en in by_off:
             if a < end and off < b:
                 problems.append("gfx run %s:%d 0x%X-%06X overlaps text record %s %06X %r"

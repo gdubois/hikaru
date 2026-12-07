@@ -57,3 +57,28 @@ Ruling 39 stands (v0.3 single tokens) until then.
 - `work/gfx/p100/poke_af88/`, `poke_long/`, `poke_widen/`, `s3/` - probe variants (string pokes and
   bound pokes; none moved the clip).
 - `work/gfx/p98/row_zoom.png` - the vertical mid-glyph cut at the band edge.
+
+## Code-hook falsification (the trampoline probe, withdrawn)
+
+The natural code lever - a BL hook at `0x285BE` diverting to a stackless trampoline that ORs bit2
+into the object's `+0x1a` on string-pointer match - was built and falsified on scratch ROMs:
+
+- `Bclean` (string relocated to `0x7FC7C0`, no hook): name screen renders normally - the relocated
+  string and the cave region are not poison.
+- `Minim` (hook + minimal 3-instruction trampoline `ldr r0,[r7]; adds r1,#1; bx lr` at cave
+  `0x7FC7A0`): name-entry screen BLACK at f4030.
+- `Minim2` (same, trampoline at `0x7F1F04`): black again - not the cave, not live data at the code
+  site.
+- `ship`/`Honly` (full trampoline): black; the unhooked build renders.
+
+Any BL hook on the printer path blacks the name screen even when the trampoline repeats the
+original two instructions exactly; mechanism unexplained (suspect a runtime check/copy of that
+code window). So no code hook on this path is shippable, and the probe stage
+`patches/gfx_kifuname.tsv` was withdrawn: file deleted, `build.py` untouched.
+
+Recorded for the next engineer - the THUMB BL encoding, calibrated with capstone as oracle:
+`imm32 = (hw1&0x3FF)<<12 | (hw2&0x7FF)<<1 | (0x400000 if hw2 bit13) - (0x400000 if hw2 bit11)`;
+encoder `hw1 = 0xF000 | ((imm>>12)&0x3FF)`, `hw2 = 0xD000 | 0x1000 | (((imm>>22)&1)<<13) |
+((imm>>1)&0x7FF)` (J2 bit stays 0 for positive imm).
+
+- `work/gfx/p100/Bclean/`, `Minim/`, `Minim2/` - hook falsification shots (f4030).
