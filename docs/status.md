@@ -391,6 +391,12 @@
   evidence in pass-91) - per-row alignment ships in the meantime (OptionsArt); (7) stone-count
   notation rows (`1W cannot escape...`) and the `at B` diagram row: reword inside the field or
   prove a relocation render first (pass 95 queue).
+- **Open defect (pass 96, still open in v0.5): the kifu summary's name row shows given names only**
+  (EN "Akari" where JP reads the full name). The name record at `0x679f8` / EN `0x67888` lost its
+  surname field to the v0.3 western-order swap and the row renders surname+given as two fields;
+  re-ordering rendered names is the engine slice ruling 36 keeps open, so the text pass leaves it
+  given-name-only. (JP's black row is the placeholder あ, EN "A" - faithful, not a bug.) Proof:
+  `work/gfx/p97/Hikaru_no_Go__{English,Japan}__gba_f043500.png`, same `kifu_saved` route.
 - **RESOLVED (pass 84): the pass-82 "odd-x raster" bug was inverted - `tools/gfx_atlas_text.py` IS the stage
   contract at any line x.** The tool and `tests/test_gfx_linkmsg.py`'s painter are the same functions; they
   agree byte for byte at `--line 68,63` as well. What differed was the *input ROM*: `roles()` reads the ink
