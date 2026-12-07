@@ -65,6 +65,13 @@
   **Released** as GitHub `v0.4.4-gfx-addendum`; the body is `dist/notes-v0.4.4.md`. No ROM image
   uploaded. Supersedes v0.4.3. Covers passes 86-94: rectangular underlines, dilation bold, plate
   strays + dark KOMI, OK chrome face, kifu repaint + recenter.
+- **v0.5-gfx-addendum (2026-12-07)** recut on the passes 91-97 image, same v0.3 base:
+  `dist/hikago_en_gfx_addendum_v0.5.bps` 76,312 B (sha1 `40b96fdbab8e00c4aca3806f4229e6a06edcbcfd`),
+  result sha1 `23a1f495aa128f457d56e2b03d60d7c6f93c06f5`, crc32 `224F07F2`, self-verified and
+  re-applied to the v0.3 base byte-identical. **Released** as GitHub `v0.5-gfx-addendum` (user's
+  say-so 2026-12-07); the body is `dist/notes-v0.5.md`. No ROM image uploaded. Supersedes v0.4.4.
+  Covers passes 91-97: DATA glyph / END bar / plate-face strays, name order first-name-first, 60
+  W/B expansions, underline-at-physical-max ruling, text-audit tool.
 - **Shared-package test pass (2026-12-06)**: every gba-re-tools index row that said "no test" is
   pinned now (`tools/shared` @ `83f1d8e`: 15 new test files + `gfxpatch.coalesce`, the pass-94
   stage-stacking bookkeeping, promoted from the scratch union script), and two real bugs were fixed
