@@ -446,9 +446,9 @@
   width lives only in the wram row table, rebuilt per-frame), so the KifuName follow-up ships a
   per-row scale hook (bit2 of `+0x1a` via a free-space trampoline) as same-length rows in
   `patches/gfx_kifu.tsv`.
-- Queued slice (2-agent cap, 2026-12-07): the equal-length underline blit-table RE (item (6),
-  pass-101) - dispatched as UnderlineRE-2, killed and re-queued at the cap; brief = item (6) plus
-  the pass-91 cell evidence; re-dispatch when PtrProver or KifuName frees a slot.
+- Dispatched slice: the equal-length underline blit-table RE (item (6), **pass-102**) -
+  UnderlineRE-2 was killed at dispatch (2-agent cap) and re-dispatched 2026-12-07 when PtrProver
+  freed a slot; brief = item (6) plus the pass-91 cell evidence.
 - **Open defect (pass 96, still open in v0.5): the kifu summary's name row shows given names only**
   (EN "Akari" where JP reads the full name). Mechanism corrected 2026-12-07 (pass 98): the row draws
   ONE NUL-terminated string - the EN copy in place at the JP slot `0x679f8` - through the record
@@ -676,3 +676,4 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-98-2026-12-07-the-name-row-is-one-string-through-a-record-pointer-and-the-band-edge-clips-at-twelve-chars.md
 - docs/passes/pass-99-2026-12-07-the-seventeen-rule-audit-classifies-every-finding-and-twenty-two-rows-get-capitalized.md
 - docs/passes/pass-100-2026-12-07-the-name-clip-is-the-runtime-row-geometry-and-no-rom-byte-carries-a-scale-flag.md
+- docs/passes/pass-101-2026-12-07-the-pointer-encoding-is-proven-for-every-row-and-bulk-relocation-is-safe-at-4-byte-aligned-destinations.md
