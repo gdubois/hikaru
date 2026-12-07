@@ -22,10 +22,10 @@
   `docs/re/upstream.md`. Never `git add -f` them; a working tree can be restored from
   `work/purge-files/`. Every gate that reads one skips when it is absent, so a bare clone still runs
   the whole check.
-- Latest build `build/Hikaru no Go (English).gba` sha1 `f7ec78482b0653e16957a848eddb63cbc36e8c40`
-  (pass 95 text batch: 60 W/B expansions, zero repoints; free `0x7fc78b`). `tools/check.py`
-  322 passed / 6 skipped. Previous build `bb328de7...` **released** as `v0.4.4-gfx-addendum`
-  (user's say-so 2026-12-06), see the published-shape block below.
+- Latest build `build/Hikaru no Go (English).gba` sha1 `23a1f495aa128f457d56e2b03d60d7c6f93c06f5`
+  (passes 91-97: plate/DATA/END-bar art, 60 W/B expansions, name-order fixes). `tools/check.py`
+  322 passed / 6 skipped. **Released** as `v0.5-gfx-addendum` (user's say-so, 2026-12-07), see the
+  published-shape block below; previous build `bb328de7...` was `v0.4.4-gfx-addendum`.
 - **Text audit (pass 95): `tools/textreview.py` owns the rule families** (wb/variants/case/
   sentence/punct/stray/nameorder; corpus merged by offset, later stage wins). Shipped: zero
   surname-first names, zero `seperated`, 60 tsumo-explanation strings now say White/Black in
