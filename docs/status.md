@@ -440,9 +440,15 @@
   evidence in pass-91) - per-row alignment ships in the meantime (OptionsArt); (7) stone-count
   notation rows (`1W cannot escape...`) and the `at B` diagram row: reword inside the field or
   prove a relocation render first (pass 95 queue).
-  (8) the kifu summary name row field: widen the band or shrink the row font so full western-order
+- (8) the kifu summary name row field: widen the band or shrink the row font so full western-order
   names fit - `Akari Fujisaki` is 14 chars against the measured ~12.6-char field (pass 98, ruling 39) -
-  engine slice, not started.
+  engine slice **in progress**: pass 100 proved no ROM byte carries the clip or a scale flag (the
+  width lives only in the wram row table, rebuilt per-frame), so the KifuName follow-up ships a
+  per-row scale hook (bit2 of `+0x1a` via a free-space trampoline) as same-length rows in
+  `patches/gfx_kifu.tsv`.
+- Queued slice (2-agent cap, 2026-12-07): the equal-length underline blit-table RE (item (6),
+  pass-101) - dispatched as UnderlineRE-2, killed and re-queued at the cap; brief = item (6) plus
+  the pass-91 cell evidence; re-dispatch when PtrProver or KifuName frees a slot.
 - **Open defect (pass 96, still open in v0.5): the kifu summary's name row shows given names only**
   (EN "Akari" where JP reads the full name). Mechanism corrected 2026-12-07 (pass 98): the row draws
   ONE NUL-terminated string - the EN copy in place at the JP slot `0x679f8` - through the record
@@ -669,3 +675,4 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-97-2026-12-07-the-underline-is-five-rows-in-two-tile-rows-and-the-record-has-no-cells-beyond-the-bar.md
 - docs/passes/pass-98-2026-12-07-the-name-row-is-one-string-through-a-record-pointer-and-the-band-edge-clips-at-twelve-chars.md
 - docs/passes/pass-99-2026-12-07-the-seventeen-rule-audit-classifies-every-finding-and-twenty-two-rows-get-capitalized.md
+- docs/passes/pass-100-2026-12-07-the-name-clip-is-the-runtime-row-geometry-and-no-rom-byte-carries-a-scale-flag.md

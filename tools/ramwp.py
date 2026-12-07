@@ -4,6 +4,10 @@
 holds the code, its tests and its documentation)."""
 import importlib.util as _u
 import os
+import sys
+
+_TOOLS = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(_TOOLS, "shared", "tools"))  # shared module imports mgba_env by name
 
 _P = os.path.join(os.path.dirname(os.path.abspath(__file__)), "shared", "tools", "ramwp.py")
 _s = _u.spec_from_file_location("shared_ramwp", _P)
