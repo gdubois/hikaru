@@ -34,6 +34,15 @@
   history. `main` was reset (`--mixed`) to `760ee7c`, the last intact tree, and the true pass-91..97
   state re-committed in one commit. The junk commits were unpushed, so no force-push was needed;
   they remain in the reflog only. Clones see one extra SHA, never a rewrite.
+- **Repo recovery 2026-12-07, second wave**: two more junk "x" commits (`dcd01c4`, `95d038a`, both
+  unpushed, reflog-only) plus `core.worktree` pointed at a pytest tmp dir and a truncated
+  `.gitignore`. Cause: the commit hook environment leaks `GIT_DIR`/`GIT_WORK_TREE`/`GIT_INDEX_FILE`
+  into `check.py`; `test_clean`'s fixture git calls followed them onto THIS repo (fixture repo got
+  no `.git` -> "not a git repo, skipped"; this repo got commit "x" from the fixture's `commit -qm x`).
+  Recovered with `reset --mixed abd4167`, `git config --unset core.worktree`, `.gitignore` restored
+  from HEAD. Root fix in shared: `test_clean` scrubs `GIT_*` from fixture child envs and asserts
+  `git init` produced a repo (gba-re-tools `b556e30`, pushed); pass 99's TSV landed as `1087bf6`
+  with the gate green under the leaked env.
 - **Untracked inputs** (upstream's files and screenshots of the game, gitignored since the purge):
   `patches/hikago_v0.3_text.bps`, `patches/upstream/`, `docs/re/hikago/`, `docs/re/graphics/`,
   `docs/re/refs/`, `tools/plate_base.png`, `tools/fonts/`. sha1s and where to fetch them:
