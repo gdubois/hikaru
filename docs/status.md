@@ -358,6 +358,15 @@
   `tools/compliance.py` + `tests/test_compliance.py`, 0 violations.
 
 ## In progress
+- **Slices in flight (2026-12-07, user: "I want all of that done")**: wave 1 = PtrProver
+  (`tools/tbl_validate.py` pointer-table validator + relocation render prover, explains pass 91's
+  GARBLED render; gates the wb queue) and KifuName (kifu name-row engine slice so full
+  western-order names fit, `patches/gfx_kifuname.tsv`, pass-100 entry). Queued wave 2 = routes +
+  battery rows for credits / ending / save-present kifu list; in-match W/B chip measurement;
+  equal-length underline RE pass on the blit table at `0x53F184`. Wave 3 = bulk wb reword through
+  the proven relocation path (gated on wave 1's verdict) and the tone review of shipped dialog
+  against glossary + TRANSLATION-RULES. The freeplay softlock stays blocked on the user's repro
+  steps; nothing in this queue touches it.
 - **Closed (pass 84, 2026-11-29)**: the rule-16 audit is finished - every redrawn surface is either a green
   row in `docs/qa/pillboxes.tsv` or a documented exception, and the last offender (the link dialogs' READY
   caption, 3 px left) is fixed and measures 7/8.
@@ -410,13 +419,22 @@
 
 ## Next
 - **Potential improvements (user ack 2026-12-06, not started unless noted)**: (1) route the
-  unverified screens - credits, ending, save-present kifu list - and add battery rows (pass 92 in
-  flight); (2) end-to-end long custom name through the 5-cell Name/Rank row (pass 92 in flight);
+  unverified screens: credits and the save-present kifu list have battery rows since pass 96
+  (`credits` f46500, `kifu_saved` f33000/43500); the ending marquee is **measured inert** -
+  `tools/routes/p100_marquee.txt` tries b/start/select/a/double-a/held-b/start-again with ten
+  byte-identical shots, on top of pass 96's three variants: `docs/re/ending-marquee.md` records
+  it as dormant art with no known tile range, so no battery row and no text-index row until some
+  flow reaches it; (2) end-to-end long custom name through the 5-cell Name/Rank row (pass 92 in
+  flight);
   (3) adopt the shared `gfx_canvas` preview in the repaint loop - landed as `tools/gfx_preview.py`
   this session; (4) tone review of the shipped dialog against `glossary.md` and TRANSLATION-RULES
   (compliance.py gates spelling and name order, not awkwardness) - not started; (5) the in-match
-  W/B chip and turn strings, only after measuring whether any routed match screen shows them -
-  not started.
+  W/B chip and turn strings: **measured 2026-12-07, closed no-action** - `match_start` shots at
+  f15000/30000/45000 (`work/qa/chips/`) show the in-match panel as drawn stone chips plus
+  name/PRISONERS/MOVES rows and no W/B glyph anywhere, so the chip rows (script.tsv 10/11, 36/37,
+  58/59, 87-90) are not drawn in-match; the "B's turn" templates are tutorial/diagram screens and
+  stay in the relocation-gated wb queue. The in-match name row shows the same single token
+  ("Akari") - a second field of the ruling-39 family the KifuName slice does not cover.
   (6) equal-length option underlines need a blit-table RE pass (cells exist only where JP drew
   ink; no plain u16 cell grid in ROM or VRAM; record tile-offset table at `0x53F184`; cell
   evidence in pass-91) - per-row alignment ships in the meantime (OptionsArt); (7) stone-count

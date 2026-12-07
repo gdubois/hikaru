@@ -1,0 +1,36 @@
+# p100_marquee.txt - probe: does ANY input open the ending marquee past the kifu
+# summary? Body = credits.txt tail (summary, glove on END), then one input at a
+# time with settle time and a shot frame after each. Shots: f+1500 per step.
+a
+400 -
+20 left
+250 -
+20 a
+400 -
+20 left
+250 -
+20 a
+400 -
+20 left
+250 -
+20 a
+400 -
+20 down
+300 -
+1500 -  # summary settled, glove on END (s00)
+20 b
+2000 -  # s01 after b
+20 start
+2000 -  # s02 after start
+20 select
+2000 -  # s03 after select
+20 a
+3000 -  # s04 after a
+20 a
+300 -
+20 a
+3000 -  # s05 after double a
+10 b
+3000 -  # s06 after held b
+20 start
+3000 -  # s07 after start again
