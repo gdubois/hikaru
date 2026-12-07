@@ -51,8 +51,10 @@
   the whole check.
 - Latest build `build/Hikaru no Go (English).gba` sha1 `4269b7e11bc12953cad4d6eb45846dd502bbf929`
   (passes 91-97 art + pass 99 sentence-case fixes). `tools/check.py` 322 passed / 6 skipped.
-  **Released** image is still `v0.5-gfx-addendum` (sha1 `23a1f495…`, passes 91-97); pass 99's
-  text fixes are unreleased until the next cut.
+- **Released 2026-12-07** as GitHub `v0.6-gfx-addendum` on the tag of the commit that records it:
+  `dist/hikago_en_gfx_addendum_v0.6.bps` (76,424 bytes, cut on the v0.3 base `8EC93109`, self-
+  verifying, result sha1 `4269b7e1…` = the build above), body `dist/notes-v0.6.md` (gitignored,
+  attached as the release body). Supersedes v0.5.
 - **Text audit (pass 95, re-run pass 99): `tools/textreview.py` owns the rule families** (wb/
   variants/case/sentence/punct/stray/nameorder; corpus merged by offset, later stage wins). Shipped:
   zero surname-first names, zero `seperated`, 60 tsumo-explanation strings say White/Black, 21 more
