@@ -59,9 +59,10 @@
   variants/case/sentence/punct/stray/nameorder; corpus merged by offset, later stage wins). Shipped:
   zero surname-first names, zero `seperated`, 60 tsumo-explanation strings say White/Black, 21 more
   sentence starts capitalized (pass 99). Queued: wb 1,130 findings / 320 templates (tutorial prompts
-  + notation + chips: reword or prove a relocation render first - pass 91's relocation GARBLED on
-  the score table and no tutorial route exists to prove one). Entry: `docs/passes/pass-95-...md`,
-  `docs/passes/pass-99-...md`.
+  + notation + chips). Measured 2026-12-07 with `textreview.py --fit`: **3 of 1,130 rows** carry the
+  field slack for the +4-byte reword - the pool is packed (`max_len` = string+1, gap 0 between
+  neighbours), so the rest are relocation-only and pass 91's GARBLED relocation render is the gate,
+  not the reword. Entry: `docs/passes/pass-95-...md`, `docs/passes/pass-99-...md`.
 - **W/B -> White/Black (user ask), measured 2026-12-06**: result-card score lines
   (`text/script.tsv` 34/35, ptrs `0xd248/0xd24c`) are `White`/`Black`, verified on-screen at
   `win9_record` f32000. The dash run of the JP `白----` was dropped: `White ----` outgrows the
@@ -445,11 +446,10 @@
   (80 rows / 1,210 B, was 77 rows) and measures `pl_LINKSTARTABLE` 7/8 in `docs/qa/pillboxes.tsv`.
   `tests/test_gfx_linkmsg.py::test_the_rows_are_the_tools_output_on_the_reverted_image` now runs the tool that
   way for every link record and demands the shipped tiles, so a hand-moved row fails.
-- **OPEN (user report, bounded pass 87): bold/legible options words** - the house outline font is what
-  the "DATA is missing pixels" complaint sees; a bold stamp clips at the cell edge because the bold
-  canvas overflows the mapped atlas cells. Fix needs a zeroing sweep on `options.txt` f5900 to map the
-  overflow columns per band (per-row stride sign varies; extrapolated offsets collide), or a narrower
-  bold face that fits the mapped cells. `tools/gfx_bandtext.py --bold --clear 1-7 --tiles-map` is ready.
+- **RESOLVED (pass 90): bold/legible options words** - the bold ships as in-place dilation of the
+  shipped thin masks (`gfx_bandtext.py --bold`), not a re-typeset stamp: the bold footprint is wider
+  than the mapped atlas cell, so re-typeset geometry drifts into the gaps and clips (pass 87's
+  attempt, reverted); dilation keeps every glyph's geometry and fills the ink.
 - **RESOLVED (pass 89): name-entry OK not centred / overhangs the cell border** - the button face
   is not in the HG-04 record at all: it is 8bpp chrome in 0x40 blocks (`0x3E26E4`-`0x3E2F64`,
   `0x3DF024`-`0x3DF824`), so `gfx_bandtext --bpp 8` stamps `OK` centred on the face (ink

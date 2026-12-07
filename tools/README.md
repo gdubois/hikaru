@@ -145,6 +145,10 @@ seam of the shared tool package - rulings 29-31 in `docs/decisions.md`, contract
 
 ## Text engine (already translated upstream; only for fixing text bugs)
 - `text2.py`, `tbl.py`, `sjis.py`, `scriptmap.py`, `textindex.py`
+- `textreview.py` - rule-family scan over the shipped corpus (wb/nameorder/variants/case/sentence/
+  punct/stray/token; `--check` gates, `--patterns` dumps W/B templates); `--fit` measures per wb row
+  whether a White/Black reword (+4 B/token) fits its `max_len` field and the gap to the next string,
+  so the queue knows which rewords are in-place and which need a relocation proof
 
 ## QA
 - `qa_tour.py`, `qa_shots.py` - route tours + shots; a DIFF row also writes `<screen>_pair.png` (package `shotpair`); `smoke.py` does the boot gate

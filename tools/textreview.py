@@ -15,6 +15,7 @@ that read, not a substitute for it.
 from __future__ import annotations
 
 import argparse
+import bisect
 import os
 import re
 import sys
@@ -97,6 +98,49 @@ def scan(en_rows):
             found["variants"].append((0, name, "spelled %s ways: %s" % (len(seen), detail)))
     return found
 
+WB = re.compile(r"(?<![A-Za-z/])[BW](?![A-Za-z/])")
+
+
+def blen(s):
+    """ROM byte length of an EN string (SJIS pool; ASCII is the common case)."""
+    try:
+        return len(s.encode("shift_jis"))
+    except UnicodeEncodeError:
+        return len(s.encode("utf-8"))
+
+
+def fit_report(en_rows, script_offs):
+    """Can a W/B -> White/Black reword stay in its row's field, or must it relocate?
+
+    disp slack = max_len - bytes: the engine's read cap, so a longer string is cut.
+    gap slack = next script.tsv offset - bytes - 1: the overwrite margin, so a longer
+    string corrupts the neighbour. A row fits in place only with that much slack for
+    every +4-byte substitution it needs (W->White, B->Black). Rows from the other
+    two tables have no pool neighbours here: gap unknown, disp alone decides.
+    """
+    offs = sorted(script_offs)
+    fits = total = 0
+    print("== fit: W/B -> White/Black in place (+4 bytes per token)")
+    for lineno, en, cols in en_rows:
+        n = len(WB.findall(strip_tokens(en)))
+        if not n:
+            continue
+        total += 1
+        off = int(cols[0], 16)
+        bl = blen(en)
+        disp = int(cols[1]) - bl
+        i = bisect.bisect_right(offs, off)
+        gap = offs[i] - off - bl - 1 if i < len(offs) else None
+        ok = disp >= 4 * n and (gap is None or gap >= 4 * n)
+        fits += ok
+        print("  %-3s line %-5s off=0x%05x ml=%-3d bl=%-3d n=%d disp=%-4d gap=%-4s %s"
+              % ("FIT" if ok else "NO ", lineno, off, int(cols[1]), bl, n, disp,
+                 gap if gap is not None else "-", en[:48]))
+    print("fit: %d of %d wb rows fit in place; the rest need a relocation proof"
+          % (fits, total))
+    return fits, total
+
+
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
@@ -104,11 +148,16 @@ def main(argv=None):
     ap.add_argument("--corpus", default=os.path.join(ROOT, "text"))
     ap.add_argument("--patterns", action="store_true",
                     help="dump distinct W/B templates with counts")
+    ap.add_argument("--fit", action="store_true",
+                    help="per wb row: can the White/Black reword fit in place?")
     a = ap.parse_args(argv)
     merged = {}
+    script_offs = []
     for name in ("script.tsv", "untranslated.tsv", "compliance.tsv"):
         for lineno, en, cols in rows(os.path.join(a.corpus, name)):
             merged[cols[0]] = (lineno, en, cols)  # later stage overrides the earlier
+            if name == "script.tsv":
+                script_offs.append(int(cols[0], 16))
     en_rows = list(merged.values())
     found = scan(en_rows)
     if a.patterns:
@@ -119,6 +168,9 @@ def main(argv=None):
         print("== wb patterns (%d distinct)" % len(groups))
         for tmpl, (n, lineno) in sorted(groups.items(), key=lambda kv: -kv[1][0]):
             print("  x%-4d line %-5d %s" % (n, lineno, tmpl))
+    if a.fit:
+        fit_report(en_rows, script_offs)
+        return 0
     total = 0
     for key, items in found.items():
         if not items:
