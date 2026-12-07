@@ -189,7 +189,7 @@
 0x2739a1	31	ヒカル「なあ、あいつ、スゴイだろ。	Hikaru "Isn't that guy↓great.	0x273d8c
 0x2739c4	47	あんなに碁にまっすぐなヤツ、めずらしーよなー。	Not many people are as↓focused on go as him.	0x273db0
 0x2739f3	66	あいつはオレの目標なんだ。↓いつか絶対追いついて、追いこしてやるんだ。	He's my target. Someday I↓will catch up and be better↓than him.	0x273dec
-0x273ae7	27	ハンデをあげてくださいね。	please give some handicap.	0x273f78
+0x273ae7	27	ハンデをあげてくださいね。	Please give some handicap.	0x273f78
 0x273b02	49	ヒカル「じゃあ、九路盤、四子置きで勝負だ！！	Hikaru "I'll give 4 stones↓on 9x9. Game on!	0x273ff0
 0x27413f	41	この前と同じく九路盤、四子置きでいいよな。	Like before, I'll give 4↓stones on 9x9.	0x27430c
 0x27416a	35	九路盤なら、もう二子置きでいいよな。	I give 2 stones on 9x9 this↓time.	0x27431c
@@ -231,7 +231,7 @@
 0x27689a	44	ヒカル「あったりめーじゃん！やってくれるよな。	Hikaru "Of course! You are↓joining, right?	0x276f3c
 0x2768c9	51	いやー、実はさ、今度海王中との練習試合があるんだ。	Well actually we have a↓practice match with Kaio.	0x276f78
 0x2768fc	38	今回は５人ずつ代表を出して団体戦をやるんだけど	It's a 5-on-5 team match,↓however...	0x276f9c
-0x27692b	47	ごらんの通り、我が囲碁部は５人どころか３人すら集まらない状況でさ・・・	as you can see, we just↓barely had 3 members.	0x276fd8
+0x27692b	47	ごらんの通り、我が囲碁部は５人どころか３人すら集まらない状況でさ・・・	As you can see, we just↓barely had 3 members.	0x276fd8
 0x276972	69	筒井「海王中の囲碁部は名門だし、メンバーもたくさんいるんだろうなぁ。	Tsutsui "Kaio has a strong↓go club, so they have lots↓of players.	0x277040
 0x2769b7	46	ヒカル「筒井さん、そんなこと言ってたって何にもならないよ。	Hikaru "Tsutsui, there's no↓use saying that.	0x2770a8
 0x2769f2	53	それよりがんばって試合の日までにメンバーを集めようよ。	Let's focus on recruiting↓members before the match.	0x2770cc
@@ -1299,7 +1299,7 @@
 0x2b4937	41	正解です。↓白が打った後、黒をこう打つと	Correct. After W's turn, B↓plays here,	0x2b4ac0
 0x2b4960	18	ここには打てません。	Cannot play here.	0x2b4b60
 0x2b4975	43	白にこう打たれると、黒二子が取られ、白は生きてしまいます。	By playing here, W captures↓2B and lives.	0x2b4bc0
-0x2b49b0	22	黒三子が助かり、白は死にます。	helps 3B and kills W.	0x2b4b40
+0x2b49b0	22	黒三子が助かり、白は死にます。	Helps 3B and kills W.	0x2b4b40
 0x2b4c40	25	黒番です。↓どう打てば白は死にますか？	B's turn. How to kill W?	0x2b4dc0
 0x2b4c67	9	正解です。	Correct.	0x2b4dfc
 0x2b4c72	18	ここには打てません。	Cannot play here.	0x2b4e9c
@@ -1344,7 +1344,7 @@
 0x2b6837	26	正解です。↓二子に捨てるのが好手で	Correct. B sacrifices 2B,	0x2b699c
 0x2b685a	18	ここには打てません。	Cannot play here.	0x2b6a3c
 0x2b686f	26	白にこう打たれると、白は生きてしまいます。	By playing here, W lives.	0x2b6aac 0x2b6b04 0x2b6b5c
-0x2b689a	13	黒がこう打ち、白は死にます。	and kills W.	0x2b6a20
+0x2b689a	13	黒がこう打ち、白は死にます。	And kills W.	0x2b6a20
 0x2b6be0	25	黒番です。↓どう打てば白は死にますか？	B's turn. How to kill W?	0x2b6d34
 0x2b6c07	34	正解です。↓黒二子を助けて、白死にです。	Correct. B helps 2B and↓kills W.	0x2b6d70
 0x2b6c30	18	ここには打てません。	Cannot play here.	0x2b6d8c
@@ -1592,7 +1592,7 @@
 0x2c1417	26	正解です。↓ここの黒石を二子捨て	Correct. B sacrifices 2B,	0x2c155c
 0x2c1438	18	ここには打てません。	Cannot play here.	0x2c1670
 0x2c144d	26	白にこう打たれると、白は生きてしまいます。	By playing here, W lives.	0x2c16d0
-0x2c1478	20	さらに黒一子捨てて白死にです。	and 1B, and W dies.	0x2c1650
+0x2c1478	20	さらに黒一子捨てて白死にです。	And 1B, and W dies.	0x2c1650
 0x2c1750	26	黒番です。↓どう打てば黒は生きますか。	B's turn. How can B live?	0x2c1888
 0x2c1777	27	正解です。↓ここが眼形の急所で	Correct. It's a key point.	0x2c18c4
 0x2c1796	18	ここには打てません。	Cannot play here.	0x2c1968
@@ -1769,7 +1769,7 @@
 0x2c7965	44	正解です。↓このようにワリコミ一子捨てるのが好手で	Correct. With this wedge, B↓sacrifices 1B,	0x2c7ad4
 0x2c7998	18	ここには打てません。	Cannot play here.	0x2c7b48
 0x2c79ad	37	白にこう打たれると、白石を取れず黒失敗です。	If W plays here, B can't↓capture W.	0x2c7ba8
-0x2c79da	17	黒はこう打ち、白六子を取れます。	and captures 6W.	0x2c7b28
+0x2c79da	17	黒はこう打ち、白六子を取れます。	And captures 6W.	0x2c7b28
 0x2cbde7	33	正解されたので↓相手の黒番です。	Correct. Opponent takes↓black.	0x2ccd0c
 0x2cbe08	27	不正解なので↓あなたの黒番です。	Incorrect. You take black.	0x2ccd1c
 0x2cbe29	25	正解なのであなたの黒番です。	Correct. You take black.	0x2ccd5c
@@ -1946,7 +1946,7 @@
 0x2db180	49	最後に、自分のアゲハマで相手の地を埋めてしまいます。	Finally, put prisoners into↓opponent territory.	0x2dbab4
 0x2db1b5	57	ヒカル「つまり、アゲハマで相手の地を減らすことができるってわけ。	Hikaru "That's how prisoners↓reduce opponent territory.	0x2dbb38
 0x2db1f6	51	佐為「さあ、これで地を数える準備ができたわけですが・・・	Sai "Now we are almost ready↓to start counting...	0x2dbba4
-0x2db22f	52	このままでは盤上がごちゃごちゃしていて、数えづらいですね。	but the board is so messy↓it's difficult to count.	0x2dbbd0
+0x2db22f	52	このままでは盤上がごちゃごちゃしていて、数えづらいですね。	But the board is so messy↓it's difficult to count.	0x2dbbd0
 0x2db26a	69	そこで、地の数が変わらないように石を動かして、地を数えやすくします。	So we move stones without↓affecting territory, to make↓it easier.	0x2dbbe0
 0x2db2d2	37	ヒカル「ほら、ずいぶん数えやすくなっただろ？	Hikaru "See, this is easier,↓right?	0x2dbd94
 0x2db2ff	32	佐為「では、いよいよ地を数えます。	Sai "Now we can finally↓count.	0x2dbe00
@@ -1985,7 +1985,7 @@
 0x2dd665	71	このように、相手の石を取ることができる場合には、着手禁止点の例外となり、	Like that, if you can↓capture opponent stones,↓that's the exception,	0x2ddd04
 0x2dd6ae	47	佐為「この着手禁止点の例外には、これから何度となく出会うはずです。	Sai "You will see such↓exceptions frequently.	0x2ddd7c
 0x2dd6f1	59	気が付きにくい形も多いですから、見逃さないようにしましょうね。	They come in many forms so↓take caution to not miss↓any.	0x2ddda0
-0x2dd730	23	石を置くことができるのです。	and the play is legal.	0x2ddd14
+0x2dd730	23	石を置くことができるのです。	And the play is legal.	0x2ddd14
 0x2dea60	49	佐為「次の手で相手の石を取ってしまえるところに石を打つことを	Sai "When you are one move↓away from capturing,	0x2df534
 0x2deabc	31	それではアタリをかけるところをいっしょに見てみましょう。	Let's see an atari in↓action.	0x2df57c
 0x2deaf5	38	自分が黒石だとします。まず、ここに石を置いてみましょう。	I play black. First let's↓play here.	0x2df5cc
@@ -2019,7 +2019,7 @@
 0x2df0fb	43	ヒカル「じゃあ、ちょっといいこと教えてやるぜ。	Hikaru "Let me teach you↓some good stuff.	0x2dfc6c
 0x2df12a	23	これ、次は黒の手番だとする。	Say it's black's turn.	0x2dfca8
 0x2df147	44	この場所に黒石を打てば、↓白石にアタリをかけられるんだけど・・・	If black plays here, it's↓atari alright...	0x2dfcbc
-0x2df188	43	次に白石をここに打たれると、白に逃げられちゃうだろ？	but white can play here to↓escape, right?	0x2dfd04
+0x2df188	43	次に白石をここに打たれると、白に逃げられちゃうだろ？	But white can play here to↓escape, right?	0x2dfd04
 0x2df1bd	64	だけど、ここに黒石を打つと、２つの白石にアタリをかけることができるから、	But if black plays here,↓then it's 2 ataris at the↓same time.	0x2dfd4c
 0x2df206	52	一方の白石を守っても、もう１つの白石は取られてしまうし	If white defends this stone,↓that one is captured.	0x2dfd9c
 0x2df23d	44	こっちの白石を守っても、ここの白石は取られてしまうんだ。	Defend that one, and this↓one is captured.	0x2dfe44
@@ -2047,7 +2047,7 @@
 0x2e28ff	62	どのような石が生きているのか、また死んでいるのかを説明しましょう。	Now I'll explain what↓formations make stones alive↓or dead.	0x2e3550
 0x2e2942	74	石は囲まれると取られてしまうのが普通ですが、生きている石は絶対に取られません。	Stones normally get captured↓when surrounded, but not the↓alive stones.	0x2e35a4
 0x2e2991	51	例えばこの形は、黒石が白石に囲まれているのですが・・・	For example, here black is↓surrounded by white...	0x2e35c0
-0x2e29c8	63	白にとって矢印の場所は着手禁止点なので、打つことができません。	but white cannot play at↓arrows, for they are illegal↓plays.	0x2e35dc
+0x2e29c8	63	白にとって矢印の場所は着手禁止点なので、打つことができません。	But white cannot play at↓arrows, for they are illegal↓plays.	0x2e35dc
 0x2e2a07	67	従って、黒石は白石に囲まれているのに取られることのない生きている石となるのです。	Thus, these black stones↓cannot be captured, and they↓are alive.	0x2e35ec
 0x2e2a58	49	黒石のこの形は２つの眼(め)があるように見えることから	This group of black stones↓has 2 holes in them.	0x2e3608
 0x2e2ab0	73	二眼できていれば、その石は取られることがありません。↓つまり、生きているのです。	When you make two eyes, your↓stones cannot be captured,↓and are alive.	0x2e3628
@@ -2074,7 +2074,7 @@
 0x2e2e9d	21	白石をこう打たれても	If white plays here	0x2e3a80
 0x2e2eb2	31	黒をこう打てば二眼できるだろ。	black makes 2 eyes like↓this.	0x2e3ab4
 0x2e2ed1	20	また、ここに打たれても	If white plays here	0x2e3af8
-0x2e2ee8	19	こう打って二眼だ。	thats also 2 eyes.	0x2e3b2c
+0x2e2ee8	19	こう打って二眼だ。	that's 2 eyes too.	0x2e3b2c
 0x2e2efb	35	つまり、この状態で黒の生きは決まっているってわけ。	So black is alive no matter↓what.	0x2e3b60
 0x2e2f2e	5	正解！	Yes!	0x2e47d0
 0x2e2f35	20	はずれ！じゃあ、解説するよ。	Nope! I'll explain.	0x2e4800
@@ -2222,13 +2222,13 @@
 0x2ecd79	46	さて、この形で白三子は逃げることができるでしょうか？	Here, are the 3 white stones↓able to escape?	0x2ed1e8
 0x2ecdae	18	白がここに打って逃げます。	White plays here.	0x2ed234
 0x2ecdc9	33	しかしこのように黒石が出口をふさげば・・・	But black can block the↓exit...	0x2ed268
-0x2ecdf4	31	最後に白石を全部取ることができます。	and capture all white↓stones.	0x2ed290
+0x2ecdf4	31	最後に白石を全部取ることができます。	And capture all white↓stones.	0x2ed290
 0x2ece19	46	では、白石が１つ間をあけて、ここに打ってきたらどうなるでしょう？	So what if white plays 1↓intersection ahead?	0x2ed2f0
 0x2ece5a	17	ここで黒が黒石をこう打つと	Black plays here	0x2ed324
 0x2ece75	38	白はここに打てばアタリをかけることができますね。	and white plays here to↓atari black.	0x2ed364
 0x2ecea6	39	ここで、黒は逃げてはいけません。黒石をここに打つのです。	Black instead of escapes,↓plays here.	0x2ed3a4
 0x2ecedf	35	すると、白が黒一子を取ったとしても・・・	1 black stone is captured,↓but...	0x2ed3d8
-0x2ecf08	37	黒石をここに打った時点で、白の逃げ道はありませんね。	white has no way to escape↓anymore.	0x2ed418
+0x2ecf08	37	黒石をここに打った時点で、白の逃げ道はありませんね。	White has no way to escape↓anymore.	0x2ed418
 0x2ecf3d	22	これが鶴の巣ごもりという手筋です。	This is crane's nest.	0x2ed448
 0x2ecf60	51	ヒカル「鶴の巣ごもりっていう名前は、最後の白石の形が	Hikaru "It's called that↓because the white stones	0x2ed4b4
 0x2ecf95	53	鶴が巣にこもっている形に似ているところからつけられたんだってさ。	at the end of this tesuji↓look like a crane's nest.	0x2ed4d8
@@ -2328,7 +2328,7 @@
 0x2f27f1	56	どうしてかって、隣の石と、交点から出ている線がつながってないだろ？	See how they are not↓directly adjacent to each↓other?	0x2f33f0
 0x2f2834	63	だから、ナナメに並んだ石っていうのは、ちゃんと連絡していることにはならないんだ。	So, being diagonally↓connected isn't really being↓connected.	0x2f343c
 0x2f2885	37	例えば白石をこんなふうに打たれたとすると・・・	For example, white may play↓here...	0x2f344c
-0x2f28b4	31	ここの黒石は完全に連絡できなくなっちゃうんだ。	and now black stones are↓cut.	0x2f3490
+0x2f28b4	31	ここの黒石は完全に連絡できなくなっちゃうんだ。	And now black stones are↓cut.	0x2f3490
 0x2f28e3	39	ほら、こうやって見ると、黒石は連絡していないのがよくわかるよね。	In this case black failed to↓connect.	0x2f34a0
 0x2f2924	27	だから、黒石をナナメに連絡したい場合は、白石をこう打たれたら・・・	But when white plays here,	0x2f35bc
 0x2f2967	39	こんなふうに置いていくと、連絡させたことになるんだよ！	black can actually connect↓like this!	0x2f35e4
@@ -2389,7 +2389,7 @@
 0x2f59f4	31	それでは正解を見てみましょう。	Let's see the correct↓answer.	0x2f685c
 0x2f5a13	27	黒はこう打ち、白石にアタリをかけます。	Black plays here to atari.	0x2f6898
 0x2f5a3a	37	白石はアタリから逃げようとしてここに打ちますが・・・	White plays here to escape↓atari...	0x2f68fc
-0x2f5a6f	25	さらに黒はアタリをかけていきます。	but gets in atari again.	0x2f6944
+0x2f5a6f	25	さらに黒はアタリをかけていきます。	But gets in atari again.	0x2f6944
 0x2f5a92	47	次に白石がここに打っても、もう白石の逃げ道はありません。	Even if white plays here,↓they cannot escape.	0x2f698c
 0x2f5acb	31	そこで黒石はこう打って、白石を取ることができるのです。	And now black captures↓white.	0x2f69e0
 0x2f5b02	18	佐為「それではもう一問。	Sai "Another one.	0x2f6a60
@@ -2470,7 +2470,7 @@
 0x2fafe0	66	ヒカル「もうお互いに打つ手がないと判断したときに終局になるんだったよな。	Hikaru "A game ends when↓neither players want to make↓any move.	0x2fbc8c
 0x2fb064	51	ЗИを押すとメニューが出るから、まずはひととおり説明をながめてみてくれよな。	Press ЗИ to show the menu↓and we'll look at it.	0x2fbcd4
 0x2fb0fe	33	相手がＯＫすれば、そこで終局するってわけ。	Game ends when opponent↓agrees.	0x2fbd58
-0x2fb202	26	自分の手番から打ち直すことができますからね。	you don't lose your turn.	0x2fbe1c
+0x2fb202	26	自分の手番から打ち直すことができますからね。	You don't lose your turn.	0x2fbe1c
 0x2fb276	51	念のために操作方法を一覧表にまとめておきましょう。	Just as a reminder, there's↓a control cheatsheet.	0x2fbe64
 0x2fb2a9	37	佐為「この一覧表は対局中に↓ЙКで見ることができますから	Sai "Press ЙК to view it↓anytime.	0x2fbebc
 0x2fb2e2	47	操作方法がわからなくなったときには見てみてください。	Refer to it whenever you↓forget the controls.	0x2fbee0
@@ -2547,7 +2547,7 @@
 0x2fef33	37	佐為「う〜ん・・・ここはがっちりツイでいるのですが・・・	Sai "Hmm... It's a connect↓alright,	0x2ffbe8
 0x2fef6c	36	白がこのように打つと切られてしまいます。	but white can cut by playing↓here.	0x2ffbf8
 0x2fef95	32	佐為「ここをしっかりとツイでも・・・	Sai "Though we connect↓here...	0x2ffc50
-0x2fefba	32	白がこのように打つと切られてしまいます。	white can cut by playing↓here.	0x2ffc60
+0x2fefba	32	白がこのように打つと切られてしまいます。	White can cut by playing↓here.	0x2ffc60
 0x2fefe3	16	佐為「良い手ですね！	Sai "Good move!	0x2ffb98
 0x2feff8	40	佐為「ここに打てば、白にこう打たれても・・・	Sai "With that, if white↓plays here...	0x2ffcd0
 0x2ff025	35	ここに打てば、白にこう打たれても・・・	With that, if white plays↓here...	0x2ffba8
@@ -2775,7 +2775,7 @@
 0x3080a6	55	こう打つと、シチョウになって白の二子を取れるのですよ。	Playing here we can capture↓the stones with a ladder.	0x308f9c
 0x3080dd	51	佐為「そのとおりです！こちらからアタリをかけると、シチョウになりますね！	Sai "Exactly! Playing atari↓here starts a ladder!	0x308e28
 0x308126	44	佐為「う〜ん、残念。一見シチョウの形のようにも見えるのですが・・・	Sai "Hmm, no. It may seem↓like a ladder...	0x308ea4
-0x308169	46	白に逃げられると、そのまま黒がアタリになってしまいます。	but white when escaping puts↓black in atari.	0x308eb4
+0x308169	46	白に逃げられると、そのまま黒がアタリになってしまいます。	But white when escaping puts↓black in atari.	0x308eb4
 0x3081a2	23	佐為「これでは失敗ですね。	Sai "That's a failure.	0x308f00
 0x3081bd	66	こちらからアタリをかけると、シチョウになって白の二子を取れるのですよ。	If we atari from here, we↓can capture the stones with↓a ladder.	0x308f10
 0x308264	45	相手の石を辺やスミに追い詰めていく手筋です。	It's to chase opponent↓stones to the edge.	0x309024
@@ -3019,7 +3019,7 @@
 0x313301	37	ヒカル「気にすんなよ、いい碁だったぜ。	Hikaru "Don't worry, that↓was good.	0x314210
 0x31334f	41	ヒカル「オモシロかったぜ、またやろうな。	Hikaru "That was fun. Let's↓play again.	0x31423c
 0x3133a9	19	ヒカル「えへへ・・・	Hikaru "Heh heh...	0x3142cc
-0x3133be	39	わりぃ、わりぃ、手加減なしだったなー。	well there wasn't handicap↓after all.	0x314314
+0x3133be	39	わりぃ、わりぃ、手加減なしだったなー。	Well there wasn't handicap↓after all.	0x314314
 0x3133e5	25	ヒカル「よっしゃ！よっしゃ！オレの勝ちー！	Hikaru "Yes! Yes! I won!	0x314350
 0x313410	42	ヒカル「よし！オレ、絶対強くなってるよ・・・！	Hikaru "Alright! I will get↓stronger...!	0x314380
 0x31343f	40	ヒカル「持碁かァ。まさかワザとじゃないよな？	Hikaru "Draw game. No big↓deal, right?	0x3143b8
@@ -3076,7 +3076,7 @@
 0x315dd5	37	筒井「今のはよかったよ。この調子でがんばろう！	Tsutsui "That was good. Keep↓going!	0x316b14
 0x315e04	41	筒井「楽しかった。またお願いできるかな。	Tsutsui "It was fun. Let's↓play again.	0x316b30
 0x315e2d	51	筒井「今のは・・・やっぱりあれがまずかったのかな・・・	Tsutsui "Let's see... I knew↓that move was bad...	0x316b40
-0x315e64	24	それともあれかな・・・↓う〜ん・・・	or what about... hmm...	0x316b64
+0x315e64	24	それともあれかな・・・↓う〜ん・・・	Or what about... hmm...	0x316b64
 0x315e89	23	筒井「いや〜、まいったなぁ。	Tsutsui "Well, I lost.	0x316bbc
 0x315ea6	46	筒井「すごいよ！キミなら打倒海王も夢じゃないよ！	Tsutsui "Great! With you we↓can defeat Kaio!	0x316bcc
 0x315ed7	51	筒井「打倒海王の道のりはまだまだだな、ははは・・・	Tsutsui "Defeating Kaio is a↓long way away, huh.	0x316bec
@@ -3185,7 +3185,7 @@
 0x319c5e	14	アキラ「・・・・・・・・・	Akira "......	0x31a998
 0x319c79	16	・・・・・・おねがいします。	...let's begin.	0x31a9dc
 0x319c96	45	アキラ「・・・これが・・・↓キミの実力・・・！	Akira "...this is... your↓true strength...!	0x31aa34
-0x319cfa	32	そしていつかキミをつかまえてみせる！	and someday I will defeat↓you!	0x31aa8c
+0x319cfa	32	そしていつかキミをつかまえてみせる！	And someday I will defeat↓you!	0x31aa8c
 0x319d1f	22	アキラ「ボクの負けです・・・	Akira "I have lost...	0x31aa9c
 0x319d3c	14	アキラ「・・・・・・・・・	Akira "......	0x31aae8
 0x319d57	13	・・・・・・・・・・・・	............	0x31ab0c 0x31ab30
@@ -3285,7 +3285,7 @@
 0x31dbf0	11	・・・冗談よ。	...joking.	0x31e7ac
 0x31dbff	46	金子「なーんだ、強いなら強いって最初に言ってよね。	Kaneko "You should have said↓you are strong.	0x31e7c8
 0x31dc32	54	金子「んーなんていうか、マケマシタって言いたくない相手っているのよね・・・	Kaneko "Somehow I don't↓wanna say 'I lost' to you...	0x31e7d8
-0x31dc7d	22	なんていうわけにもいかないか・・・負けました。	but whatever. I lost.	0x31e7fc
+0x31dc7d	22	なんていうわけにもいかないか・・・負けました。	But whatever. I lost.	0x31e7fc
 0x31dcac	46	金子「こんなもんかしら。ウデを慣らすにはちょうどよかったわ。	Kaneko "I see. My wrist had↓a good exercise.	0x31e854
 0x31dce9	41	金子「バレー部の練習に戻るわ。じゃあね。	Kaneko "Off to volleyball↓club. See ya.	0x31e864
 0x31dd12	33	金子「ありがと。やっと調子でてきたわ。	Kaneko "Thanks. That felt↓good.	0x31e874
