@@ -1,6 +1,17 @@
 # Status
 
-## Resume here (2026-12-07, after pass 98: the kifu name row is engine-blocked, ruling 39)
+## Resume here (2026-12-07, after pass 99: the 17-rule audit classifies every finding, 22 rows capitalized)
+- **Pass 99 (17-rule audit, measured)**: `tools/textreview.py` over the merged 3,620-string corpus
+  (submodule pinned, no rule drift): 1,280 findings. Fixed: 21 true lowercase sentence starts after
+  a terminated predecessor (the other 104 sentence flags are genuine JP split-sentence continuations,
+  compliant) + one typo reworded in-slot (`that's 2 eyes too.` - the first fix overflowed the 19-byte
+  slot, relocated, and broke the in-place/idempotent gates; reworded, gates green, none loosened).
+  Judged compliant: punct 19 (JP source also lacks terminals - captions), stray 2 + case 3 (the
+  GAME/OV/OVER staggered banner mirrors JP fullwidth spaces, drawn caps), variants 1 (`Komi` x2 are
+  sentence-initial/notation, `komi` x17 mid-prose - correct English). Queued unchanged: wb 1,130
+  (320 templates) - reword needs a tutorial route or one proven relocated render first (pass 91's
+  relocation garbled). Build sha1 `4269b7e1…`, check 322 passed. Entry:
+  `docs/passes/pass-99-2026-12-07-the-seventeen-rule-audit-classifies-every-finding-and-twenty-two-rows-get-capitalized.md`.
 - **Pass 98 (kifu name row, measured)**: the row draws ONE NUL-terminated string through the record
   pointer at `0x67888` (repoint proof `work/gfx/p98/scratch_gba_f043500.png`); pass 96's "two
   fields" claim was wrong, corrected in place. Row font ~11 px/char hard-clips at the band edge
@@ -29,16 +40,17 @@
   `docs/re/upstream.md`. Never `git add -f` them; a working tree can be restored from
   `work/purge-files/`. Every gate that reads one skips when it is absent, so a bare clone still runs
   the whole check.
-- Latest build `build/Hikaru no Go (English).gba` sha1 `23a1f495aa128f457d56e2b03d60d7c6f93c06f5`
-  (passes 91-97: plate/DATA/END-bar art, 60 W/B expansions, name-order fixes). `tools/check.py`
-  322 passed / 6 skipped. **Released** as `v0.5-gfx-addendum` (user's say-so, 2026-12-07), see the
-  published-shape block below; previous build `bb328de7...` was `v0.4.4-gfx-addendum`.
-- **Text audit (pass 95): `tools/textreview.py` owns the rule families** (wb/variants/case/
-  sentence/punct/stray/nameorder; corpus merged by offset, later stage wins). Shipped: zero
-  surname-first names, zero `seperated`, 60 tsumo-explanation strings now say White/Black in
-  place. Queued: stone-count notation rows and the `at B` diagram row (reword or prove a
-  relocation render first), sentence-case bulk pass, punct/stray families, `W %s`/`B %d`
-  (relocation garbles - see bullet below). Entry: `docs/passes/pass-95-...md`.
+- Latest build `build/Hikaru no Go (English).gba` sha1 `4269b7e11bc12953cad4d6eb45846dd502bbf929`
+  (passes 91-97 art + pass 99 sentence-case fixes). `tools/check.py` 322 passed / 6 skipped.
+  **Released** image is still `v0.5-gfx-addendum` (sha1 `23a1f495…`, passes 91-97); pass 99's
+  text fixes are unreleased until the next cut.
+- **Text audit (pass 95, re-run pass 99): `tools/textreview.py` owns the rule families** (wb/
+  variants/case/sentence/punct/stray/nameorder; corpus merged by offset, later stage wins). Shipped:
+  zero surname-first names, zero `seperated`, 60 tsumo-explanation strings say White/Black, 21 more
+  sentence starts capitalized (pass 99). Queued: wb 1,130 findings / 320 templates (tutorial prompts
+  + notation + chips: reword or prove a relocation render first - pass 91's relocation GARBLED on
+  the score table and no tutorial route exists to prove one). Entry: `docs/passes/pass-95-...md`,
+  `docs/passes/pass-99-...md`.
 - **W/B -> White/Black (user ask), measured 2026-12-06**: result-card score lines
   (`text/script.tsv` 34/35, ptrs `0xd248/0xd24c`) are `White`/`Black`, verified on-screen at
   `win9_record` f32000. The dash run of the JP `白----` was dropped: `White ----` outgrows the
@@ -627,3 +639,4 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-96-2026-12-06-three-coverage-blind-spots-the-end-button-never-opens-and-the-name-row-never-clips.md
 - docs/passes/pass-97-2026-12-07-the-underline-is-five-rows-in-two-tile-rows-and-the-record-has-no-cells-beyond-the-bar.md
 - docs/passes/pass-98-2026-12-07-the-name-row-is-one-string-through-a-record-pointer-and-the-band-edge-clips-at-twelve-chars.md
+- docs/passes/pass-99-2026-12-07-the-seventeen-rule-audit-classifies-every-finding-and-twenty-two-rows-get-capitalized.md
