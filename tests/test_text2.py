@@ -118,3 +118,50 @@ def test_text2_repoint_skips_rekeyed_rows(tmp_path):
     assert rom[0x7FC78C:0x7FC790] == b"NEW\0", "rekeyed row clobbered"
     tgt = struct.unpack_from("<I", rom, 0x204)[0] - 0x08000000
     assert rom[tgt:tgt + 40] == b"Y" * 40, "repointed string clobbered at %s" % hex(tgt)
+
+
+def test_text2_extend_pads_idempotent(tmp_path):
+    """extend pads the image with NULs up to the requested size and is a no-op once
+    the image is big enough (build.py pads before the pool insert)."""
+    src = tmp_path / "s.gba"
+    src.write_bytes(b"\xAA" * 0x100)
+    for size, want in (("0x200", 0x200), ("0x200", 0x200), ("0x100", 0x200)):
+        r = subprocess.run([sys.executable, os.path.join(ROOT, "tools", "text2.py"),
+                            "extend", str(src), size], capture_output=True, text=True)
+        assert r.returncode == 0, r.stderr
+        assert len(src.read_bytes()) == want
+
+
+def test_text2_pool_repoints_overflow_rows(tmp_path):
+    """--pool places an overflow copy in the extended region and repoints the
+    pointer at it; a second insert over the extended ROM is a byte-identical noop."""
+    import struct
+    rom = bytearray(b"\0" * 0x7FC800)
+    rom[0x1300:0x1305] = b"OLD!!"
+    struct.pack_into("<I", rom, 0x200, 0x08001300)
+    src = tmp_path / "src.gba"
+    src.write_bytes(bytes(rom))
+    r = subprocess.run([sys.executable, os.path.join(ROOT, "tools", "text2.py"),
+                        "extend", str(src), "0x800200"], capture_output=True, text=True)
+    assert r.returncode == 0, r.stderr
+    tsv = tmp_path / "t.tsv"
+    tsv.write_text("0x001300\t8\tOLD!!\t" + "Y" * 40 + "\t0x200\n", encoding="utf-8")
+    out = tmp_path / "o.gba"
+    cmd = [sys.executable, os.path.join(ROOT, "tools", "text2.py"), "insert",
+           str(src), str(tsv), str(out), "--pool=0x800000"]
+    assert subprocess.run(cmd, capture_output=True, text=True).returncode == 0
+    rom = out.read_bytes()
+    assert rom[0x800000:0x800029] == b"Y" * 40 + b"\0"
+    assert struct.unpack_from("<I", rom, 0x200)[0] == 0x08800000
+    assert subprocess.run(cmd, capture_output=True, text=True).returncode == 0
+    assert out.read_bytes() == rom, "insert over an extended ROM is not idempotent"
+    tsv.write_text("0x001300\t8\tOLD!!\t" + "Z" * 40 + "\t0x200\n", encoding="utf-8")
+    out2 = tmp_path / "o2.gba"
+    cmd2 = [sys.executable, os.path.join(ROOT, "tools", "text2.py"), "insert",
+            str(out), str(tsv), str(out2), "--pool=0x800000"]
+    assert subprocess.run(cmd2, capture_output=True, text=True).returncode == 0
+    rom2 = out2.read_bytes()
+    p2 = struct.unpack_from("<I", rom2, 0x200)[0] - 0x08000000
+    assert p2 != 0x800000 and rom2[p2:p2 + 41] == b"Z" * 40 + b"\0"
+    assert subprocess.run(cmd2, capture_output=True, text=True).returncode == 0
+    assert out2.read_bytes() == rom2, "re-repoint over an already-repointed ROM is not idempotent"

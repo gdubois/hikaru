@@ -61,7 +61,7 @@ def main():
         rows = [ln.rstrip("\n").split("\t") for ln in f if ln.strip()]
     row = rows[a.line - 1]
     text = a.text if a.text is not None else (row[3] or row[2])
-    payload = text.encode("shift_jis") + b"\0"
+    payload = text.encode("cp932") + b"\0"
 
     off = find_free(rom, a.start, len(payload))
     if off is None:

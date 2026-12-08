@@ -19,9 +19,12 @@ Exit 0 with no findings, 1 with findings (tests/test_audit.py gates this).
 """
 import ast
 import os
+import re
 import subprocess
 import sys
 import tempfile
+
+import numpy as np
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, ROOT)
@@ -35,16 +38,13 @@ TEXT_TSVS = ("text/untranslated.tsv", "text/script.tsv", "text/compliance.tsv")
 
 def ranges_of(a, b):
     """[start, end) ranges where a and b differ (same length inputs)."""
-    out, start = [], None
-    for i, (x, y) in enumerate(zip(a, b)):
-        if x != y and start is None:
-            start = i
-        elif x == y and start is not None:
-            out.append((start, i))
-            start = None
-    if start is not None:
-        out.append((start, len(a)))
-    return out
+    d = np.flatnonzero(np.frombuffer(a, np.uint8) != np.frombuffer(b, np.uint8))
+    if not d.size:
+        return []
+    brk = np.flatnonzero(np.diff(d) > 1)
+    starts = np.concatenate(([d[0]], d[brk + 1]))
+    ends = np.concatenate((d[brk] + 1, [d[-1] + 1]))
+    return list(zip(starts.tolist(), ends.tolist()))
 
 
 def text_rows():
@@ -80,6 +80,22 @@ def gfx_runs():
     return runs
 
 
+def stage_pools():
+    """build.py's insert lines: tsv basename -> pool address (0 = chain in the
+    free area). The audit mirrors insert(), so it has to mirror the stage args."""
+    src = open(os.path.join(ROOT, "..", "build.py"), encoding="utf-8").read()
+    pools = {}
+    for line in src.splitlines():
+        if "text2.py" not in line or "insert" not in line:
+            continue
+        m = re.search(r'"text/(\w+)\.tsv"', line)
+        if not m:
+            continue
+        p = re.search(r'--pool=([0-9a-fA-FxX]+)', line)
+        pools[m.group(1) + ".tsv"] = int(p.group(1), 0) if p else 0
+    return pools
+
+
 def main(verbose=False):
     for p in (BASE, BUILT):
         if not os.path.exists(p):
@@ -97,6 +113,9 @@ def main(verbose=False):
     built = open(BUILT, "rb").read()
     rows, runs = text_rows(), gfx_runs()
     free_start = text2.free_at(v03)
+    # the cart grew past the v0.3 image: diff over the whole built image, the
+    # extension as v0.3's NULs would have been
+    changed = ranges_of(v03 + b"\0" * (len(built) - len(v03)), built)
     problems = []
 
     # 1. every changed byte sits in a declared write: a record span, an overflow row's
@@ -120,7 +139,7 @@ def main(verbose=False):
     declared[free_start:] = b"\1" * (len(built) - free_start)
     for _stage, _n, a, b in runs:
         declared[a:b] = b"\1" * (b - a)
-    for a, b in ranges_of(v03, built):
+    for a, b in changed:
         if not any(declared[i] for i in range(a, b)):
             problems.append("undeclared write 0x%X-0x%X (%d B)" % (a, b, b - a))
 
@@ -141,14 +160,17 @@ def main(verbose=False):
 
     # 3. free area: chain position, terminators, pointers decode
     # mirror insert() exactly: one pass per tsv in build order over a simulated
-    # rom, cursor = free_at() of the sim at each overflow row (the trailing NUL
-    # run), in-place writes applied, chain skipping the reserved rekeyed spans
+    # rom, one frontier per stage (max(free_at, that stage's pool), build.py's
+    # --pool= args), in-place writes applied, chain skipping every reserved
+    # rekeyed span of every tsv (insert()'s reserved list is all rows)
     sim = bytearray(v03)
     sim += b"\0" * max(0, len(built) - len(sim))  # build.py pads the cart before insert
+    resv = sorted((off, off + max_len) for _t, off, max_len, _e, _p, _i in rows
+                  if off >= text2.RELOC_FLOOR)
+    pools = stage_pools()
     placed = []
     for tsv in TEXT_TSVS:
-        resv = sorted((off, off + max_len) for _t, off, max_len, _e, _p, _i in rows
-                      if _t == tsv and off >= text2.RELOC_FLOOR)
+        free = max(text2.free_at(sim), pools.get(os.path.basename(tsv), 0))
         for tsv2, off, max_len, en, ptrs, ip in rows:
             if tsv2 != tsv:
                 continue
@@ -157,15 +179,18 @@ def main(verbose=False):
                 sim[off:off + max_len] = data + b"\0" * (max_len - len(data))
                 continue
             data += b"\0"
-            new = text2.free_at(sim)
-            for a, b in resv:
-                while new < b and a < new + len(data):
-                    new = b
+            new, moved = free, True
+            while moved:
+                moved = False
+                for a, b in resv:
+                    if new < b and a < new + len(data):
+                        new, moved = b, True
             if new + len(data) > len(sim):
                 problems.append("free area exhausted past 0x%X" % len(sim))
                 continue
             sim[new:new + len(data)] = data
             sim[off:off + max_len] = b"\0" * max_len
+            free = new + len(data)
             placed.append((tsv, off, en, new, data, ptrs))
     for tsv, off, en, at, data, ptrs in placed:
         if built[at:at + len(data)] != data:
@@ -214,11 +239,11 @@ def main(verbose=False):
                                 % (stage, n, a, b, tsv, off, en))
 
     print("audit: %d text rows, %d gfx runs, %d changed ranges, free area from 0x%X"
-          % (len(rows), len(runs), len(ranges_of(v03, built)), free_start))
+          % (len(rows), len(runs), len(changed), free_start))
     if verbose:
         for stage in GFX_STAGES:
             print("  %-34s %d runs" % (stage, sum(1 for s, _n, _a, _b in runs if s == stage)))
-        print("  free-area strings: %d, used to 0x%X" % (len(placed), cur))
+        print("  free-area strings: %d, used to 0x%X" % (len(placed), chain_end))
     for p in problems:
         print("  " + p)
     print("findings: %d" % len(problems))

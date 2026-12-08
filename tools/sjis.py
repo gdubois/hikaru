@@ -25,7 +25,7 @@ def strings(data, lo=0, hi=None, jp_only=True):
         raw = data[i:j]
         if len(raw) >= 2:
             try:
-                t = raw.decode("shift_jis")
+                t = raw.decode("cp932")
             except UnicodeDecodeError:
                 t = None
             # Kana is the reliable signal: code bytes fake single kanji (0x82xx pairs)

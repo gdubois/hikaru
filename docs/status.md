@@ -1,16 +1,27 @@
 # Status
 
-## Resume here (2026-12-08, after pass 114: yellow trial + resign-dialog family fix)
-- **Pass 114 (2026-12-08, this commit)**: yellow speaker-name trial answered - the engine
-  consumes color tokens natively (base JP ROM ships 16 token spans incl. the resign-dialog
-  choice markers), but only 8 of 912 speaker lines fit in place and the ~715 B pool allows
-  ~12 relocations => 2% coverage, accent-only; user decision pending (trial script in
-  /tmp/yellow_trial.py, not promoted). The token survey found four broken system-message
-  rows (0x67104/0x67130 wrong max + dropped choices / bare markers; 0x670e4/0x67070
-  untranslated): all fixed with tokens preserved, byte-verified. Tool bug: scriptmap /
-  tbl_validate / test_scriptmap / textreview measured in shift_jis while insert writes
-  cp932 - all cp932-first now. Check 345/6, smoke ok, build `38337a39…`. Entry:
-  `docs/passes/pass-114-2026-12-08-yellow-speaker-names-fit-in-two-percent-and-the-resign-dialog-family-was-broken.md`.
+## Resume here (2026-12-08, after pass 115: 16 MB cart, yellow names, White/Black reword)
+- **Pass 115 (2026-12-08, this commit)**: the cart grew to 16 MB. `text2.py extend` pads the
+  image with NULs to `0x1000000` (idempotent); `insert --pool=0x800000` packs overflow copies
+  there and repoints the row's pointers; `build.py` extends before the insert stages (the gfx
+  write gate is numpy `flatnonzero`, not a 16 M-iteration loop). Insert's pointer guard is
+  bounds-only: slot, relocation, region-gap and pool copies are all this row's own history;
+  an out-of-ROM pointer is still rejected. On the pool: 913 speaker-name rows carry the
+  engine's own colour tokens (Ⅲ `87 56` yellow open, Ⅰ `87 54` close - the base ROM ships 16
+  token spans, so the dialog renderer consumes them by design), and `wbreword.py --pool`
+  rewords 761 rows across 333/333 templates to White/Black (the 16 semantic skips - record-
+  header W = wins, fullwidth diagram labels - stay skipped). Byte-verify 3522/3522 script
+  rows; pool frontier 0x811975. Five `shift_jis` measurement sites moved to cp932 plus a
+  pytest ban on `"shift_jis"` literals in `tools/` (the codec cannot encode the cp932
+  extension characters the pools carry - pass 114's crash class). Check 348/6, smoke ok on
+  the 16 MB cart, battery 21 rows: name_entry/name_warn SAME vs the pass-109 record, the
+  text-screen deltas are the reword itself; crt_record and freeplay_panel pairs read clean.
+  Build sha1 `c9130218…`. Entry:
+  `docs/passes/pass-115-2026-12-08-the-cart-grew-to-16-mb-yellow-speaker-names-and-the-white-black-reword-both-landed-on-it.md`.
+- **Known limit**: no on-screen shot of a named dialogue line yet - no key route reaches a
+  dialogue scene and the archive warp stays in the room hub (pass 114/115). The tokens are
+  engine-native (the resign dialog ships them today), so the user's playtest of the next
+  test BPS is the on-screen proof.
 - **Pass 113 (shipped, 2026-12-08, this commit)**: the free zone had 11 contiguous bytes
   left (351 dead 1-3 B gaps between the 413 rekeyed records), so the one 49 B overflow
   script string could not be placed; `text2.py repack` reassigns the rekeyed rows
@@ -129,9 +140,9 @@
   `docs/re/upstream.md`. Never `git add -f` them; a working tree can be restored from
   `work/purge-files/`. Every gate that reads one skips when it is absent, so a bare clone still runs
   the whole check.
-- Latest build `build/Hikaru no Go (English).gba` sha1 `fe9ff9fb2983cf2744de1c006c5c5bad3c46267c`
-  (passes 91-103: art, sentence case, tone review, proven relocation). `tools/check.py` 331 passed
-  / 6 skipped.
+- Latest build `build/Hikaru no Go (English).gba` sha1 `c913021868dc9949be6a7986cd1c7c5a4101b053`
+  (16 MB cart; passes 91-115: art, sentence case, tone review, proven relocation, yellow
+  speaker names, White/Black reword). `tools/check.py` 348 passed / 6 skipped.
 - **Released 2026-12-07** as GitHub `v0.6-gfx-addendum` on the tag of the commit that records it:
   `dist/hikago_en_gfx_addendum_v0.6.bps` (76,424 bytes, cut on the v0.3 base `8EC93109`, self-
   verifying, result sha1 `4269b7e1…` = the build above), body `dist/notes-v0.6.md` (gitignored,
@@ -775,3 +786,4 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-112-2026-12-08-the-options-strays-are-a-cross-outline-in-the-bg2-plate-and-69-tiles-retouch-it-out.md
 - docs/passes/pass-113-2026-12-08-the-free-zone-had-no-contiguous-block-left-repack-it-and-the-options-bars-go-uniform.md
 - docs/passes/pass-114-2026-12-08-yellow-speaker-names-fit-in-two-percent-and-the-resign-dialog-family-was-broken.md
+- docs/passes/pass-115-2026-12-08-the-cart-grew-to-16-mb-yellow-speaker-names-and-the-white-black-reword-both-landed-on-it.md

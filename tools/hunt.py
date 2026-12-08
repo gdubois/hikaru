@@ -84,12 +84,12 @@ def patch(subset):
     rom = bytearray(build)
     for s, e in subset:
         if a.text:
-            rom[s:s + len(a.text)] = a.text.encode("shift_jis")
+            rom[s:s + len(a.text)] = a.text.encode("cp932")
             rom[s + len(a.text)] = 0
         elif jpbase is not None:
             rom[s:e] = jpbase[s:e]
         else:
-            rom[s:e] = a.marker.encode("shift_jis") * (e - s)
+            rom[s:e] = a.marker.encode("cp932") * (e - s)
     path = os.path.join(a.out, "hunt_scratch.gba")
     open(path, "wb").write(bytes(rom))
     return path

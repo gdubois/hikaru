@@ -37,7 +37,7 @@ def magics(rom):
 
 
 def sjis(rom, minlen=4):
-    """Count decoded shift_jis runs (kana/kanji present) and where they live."""
+    """Count SJIS-family runs (kana/kanji lead bytes present) and where they live."""
     runs, i, n, first, last = 0, 0, len(rom), None, None
     while i < n:
         start, chars = i, 0

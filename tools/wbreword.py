@@ -64,6 +64,9 @@ def load():
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--apply", action="store_true", help="rewrite text/script.tsv")
+    ap.add_argument("--pool", action="store_true",
+                    help="reword every queued row without rekeying: text2 insert "
+                         "repoints the overflow copies into the extended region")
     a = ap.parse_args()
     rows = load()
     frontier = align4(max(off + blen(en) + 1 for _i, off, _ml, _jp, en, _p in rows))
@@ -79,33 +82,37 @@ def main():
         else:
             pool.append(r)
 
-    surface = [r for r in pool if r[1] < SURFACE_ZONE]
     templates = {}
     for r in pool:
         if r[1] >= SURFACE_ZONE:
             templates.setdefault(r[4], []).append(r)
-    order = sorted(templates.values(), key=lambda g: (-len(g), sum(blen(reword(x[4])) for x in g)))
-
-    selected, cur, tpl_ok = [], frontier, 0
-    for r in surface:
-        selected.append(r)
-        cur = align4(cur + blen(reword(r[4])) + 1)
-    for g in order:
-        c = cur
-        for r in g:
-            c = align4(c + blen(reword(r[4])) + 1)
-        if c <= ROM_END:
-            tpl_ok += 1
+    if a.pool:
+        selected, tpl_ok, queued = list(pool), len(templates), 0
+    else:
+        surface = [r for r in pool if r[1] < SURFACE_ZONE]
+        order = sorted(templates.values(), key=lambda g: (-len(g), sum(blen(reword(x[4])) for x in g)))
+        selected, cur, tpl_ok = [], frontier, 0
+        for r in surface:
+            cur = align4(cur + blen(reword(r[4])) + 1)
+        for g in order:
+            c = cur
             for r in g:
-                selected.append(r)
-                cur = align4(cur + blen(reword(r[4])) + 1)
-    queued = len(pool) - len(selected)
+                c = align4(c + blen(reword(r[4])) + 1)
+            if c <= ROM_END:
+                tpl_ok += 1
+                for r in g:
+                    selected.append(r)
+                    cur = align4(cur + blen(reword(r[4])) + 1)
+        queued = len(pool) - len(selected)
 
     cur = frontier
     newoff = {}
     for r in selected:
         new = reword(r[4])
         newoff[r[0]] = (r[1], cur)
+        if a.pool:
+            r[4] = new
+            continue
         r[1] = cur
         r[2] = blen(new) + 1
         r[4] = new
@@ -113,9 +120,10 @@ def main():
     assert cur <= ROM_END, "free zone overflowed"
 
     print("frontier %#x  budget %dB  used %dB" % (frontier, ROM_END - frontier, cur - frontier))
-    print("reworded %d rows: %d surface + %d in %d/%d templates; queued %d; skipped %d"
-          % (len(selected), len(surface), len(selected) - len(surface), tpl_ok, len(templates),
-             queued, len(skipped)))
+    nsurf = 0 if a.pool else len(surface)
+    print("reworded %d rows: %d surface + %d in %d/%d templates; queued %d; skipped %d%s"
+          % (len(selected), nsurf, len(selected) - nsurf, tpl_ok, len(templates),
+             queued, len(skipped), "  [pool mode: insert repoints]" if a.pool else ""))
     for i, why in skipped:
         print("  skip line %d: %s" % (i + 1, why))
     if not a.apply:

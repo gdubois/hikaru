@@ -24,6 +24,8 @@ import re
 import struct
 import sys
 
+import numpy as np
+
 TSV_COLS = 5
 FREE = 0x7FC748  # floor: 0x7FC730 + 24 = the last used record (岸本薫); ROM end is NUL from here
 RELOC_FLOOR = 0x7FC78C  # first rekeyed record (pass 103). A row at or above it lives in the
@@ -36,10 +38,9 @@ def free_at(rom):
     run, so the string already there keeps its terminator, never below FREE. build.py runs
     two insert stages over the same ROM, so the second chains past the first's overflow
     strings - with a fixed FREE the second wrote on top of the first."""
-    i = len(rom)
-    while i and rom[i - 1] == 0:
-        i -= 1
-    return max(i + 1, FREE)
+    a = np.frombuffer(rom, dtype=np.uint8)
+    nz = np.flatnonzero(a)
+    return max(int(nz[-1]) + 2, FREE) if nz.size else FREE
 
 
 def load_ptrs(path):
@@ -87,10 +88,10 @@ def read_tsv(tsv):
     return rows
 
 
-def insert(built, tsv, out):
+def insert(built, tsv, out, pool=0):
     rom = bytearray(open(built, "rb").read())
     limit = len(rom)  # the cart as handed in: a write past it grows the image silently
-    free = free_at(rom)
+    free = max(free_at(rom), pool)
     rows = read_tsv(tsv)
     # Rekeyed records live in the free zone with live pointers into them: the
     # overflow chain skips past their spans instead of chaining onto them
@@ -122,9 +123,12 @@ def insert(built, tsv, out):
                 break
         if done:
             continue
-        want = struct.pack("<I", 0x08000000 + off)
+        # pointers carry this row's whole history: the original slot, a relocation
+        # copy at a free-area frontier, a region-gap copy, or an earlier pool copy.
+        # Only an out-of-ROM pointer means the TSV column is wrong.
         for p in ptrs:
-            if rom[p:p + 4] != want:
+            c = int.from_bytes(rom[p:p + 4], "little") - 0x08000000
+            if not (0 <= c < limit):
                 raise SystemExit(f"0x{off:06X}: pointer at {hex(p)} does not reference the string")
         new = free
         moved = True
@@ -142,6 +146,20 @@ def insert(built, tsv, out):
             struct.pack_into("<I", rom, p, 0x08000000 + new)
     open(out, "wb").write(bytes(rom))
     print(f"wrote {out} (free now {hex(free)})")
+
+
+def extend(path, size):
+    """Pad the image with NULs up to size; idempotent. The 8 MB cart has no free
+    region left for relocations (pass 110: free zone FULL at 0x7FFFF8), but the GBA
+    address space runs to 0x0DFFFFFF and the game never reads past 0x7FADD7, so a
+    16 MB image is inert space the relocated text pool can use."""
+    n = len(open(path, "rb").read())
+    if n >= size:
+        print("already 0x%X bytes" % n)
+        return
+    with open(path, "ab") as f:
+        f.write(b"\0" * (size - n))
+    print("extended to 0x%X bytes" % size)
 
 
 def repack(tsv):
@@ -186,10 +204,16 @@ if __name__ == "__main__":
     if cmd == "extract":
         extract(sys.argv[2], sys.argv[3], sys.argv[4])
     elif cmd == "insert":
-        insert(sys.argv[2], sys.argv[3], sys.argv[4])
-    elif cmd == "repack":
-        repack(sys.argv[2])
+        pool, args = 0, []
+        for a in sys.argv[2:]:
+            if a.startswith("--pool="):
+                pool = int(a.split("=", 1)[1], 0)
+            else:
+                args.append(a)
+        insert(args[0], args[1], args[2], pool)
+    elif cmd == "extend":
+        extend(sys.argv[2], int(sys.argv[3], 0))
     elif cmd == "selftest":
         selftest()
     else:
-        raise SystemExit("usage: text2.py extract|insert|repack|selftest")
+        raise SystemExit("usage: text2.py extract|insert|repack|selftest|extend ROM SIZE [--pool=HEX]")

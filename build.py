@@ -2,6 +2,7 @@
 """Build the English patch: base JP ROM + upstream v0.3 text patch (+ graphics stages later).
 Usage: python -X utf8 build.py"""
 import hashlib, os, subprocess, sys
+import numpy as np
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 os.chdir(ROOT)
@@ -16,8 +17,9 @@ if os.path.exists(OUT):
     os.remove(OUT)
 subprocess.run([sys.executable, "tools/shared/tools/bps.py", "apply", BASE, TEXT_PATCH, OUT], check=True)
 
+subprocess.run([sys.executable, "tools/text2.py", "extend", OUT, "0x1000000"], check=True)
 subprocess.run([sys.executable, "tools/text2.py", "insert", OUT, "text/untranslated.tsv", OUT], check=True)
-subprocess.run([sys.executable, "tools/text2.py", "insert", OUT, "text/script.tsv", OUT], check=True)
+subprocess.run([sys.executable, "tools/text2.py", "insert", OUT, "text/script.tsv", OUT, "--pool=0x800000"], check=True)
 subprocess.run([sys.executable, "tools/text2.py", "insert", OUT, "text/compliance.tsv", OUT], check=True)
 
 # Drawn-label stages: tile-byte swaps in the post-text ROM.
@@ -63,8 +65,9 @@ for stage in GFX_STAGES:
     apply_tsv(stage)
 # Every byte the gfx stages changed must sit inside a declared run: this catches a
 # row whose offset is wrong but whose old bytes happen to match somewhere else.
-for off, (a, b) in enumerate(zip(text_only, rom)):
-    assert a == b or allowed[off], "gfx write outside declared runs at 0x%X" % off
+diff = np.flatnonzero((np.frombuffer(text_only, np.uint8) != np.frombuffer(rom, np.uint8))
+                      & (np.frombuffer(allowed, np.uint8) == 0))
+assert not diff.size, "gfx write outside declared runs at 0x%X" % diff[0]
 open(OUT, "wb").write(rom)
 
 sha = hashlib.sha1(open(OUT, "rb").read()).hexdigest()
