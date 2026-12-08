@@ -1,6 +1,23 @@
 # Status
 
-## Resume here (2026-12-08, after the v0.7.3 cut: board ticks shipped, tsumego hunt closed negative)
+## Resume here (2026-12-08, after pass 111: person demonstratives resolved, options/tutorial slices in flight)
+- **Pass 111 (shipped, 2026-12-08, `5ea328b`)**: the playtest's five "this person" shots are
+  classroom first-sighting dialogue plus two graphics defects. The screenshots (PNGs in
+  `build/`, not savestates) show Sai alone on screen with 125 opening on the vocative Hikaru,
+  so the referent is the addressee or the speaker - never a third party - and `@NAME@`
+  (docs/re/text.md:12) is unused by every corpus row. Rules 20/21 landed in gba-re-tools
+  (renumbered over a parallel session's 18/19; merge kept both sets, tier 8-21), `tools/
+  textreview.py` grew the `person` check, and rows 125/130/185/225/296 were rewritten in
+  place, all fitting `max_len`. Rebuild `5f7c2bf1…`, check 342 passed / 6 skipped.
+  Entry: `docs/passes/pass-111-2026-12-08-person-demonstratives-and-the-name-token-are-not-the-same-question.md`.
+- **Kifu engine: deferred (decision 2026-12-08)**. FreeRegion's survey (`485408980b`) names
+  both hooks (font swap via row +0x1A bit2; origin shift/widen via the per-frame builder at
+  0x005EE2) and a hook cave at `0x087F1F04` (652 B, 0 pointer words), but the printer call
+  site is hook-dead and the engine would be a relocated program, not a patch: it stays out of
+  this release cycle. Re-measure the cave if the trailing zone is ever re-packed.
+- **In flight**: OptionsPage (messy_options.ss0: unequal underlines, stray fragments, grid
+  seams) and TutorialPanel (remaining_jap_1/2.ss0: ルール band + tiny © line) - both proving
+  on scratch ROMs, diffs handed to the coordinator for the commit gate.
 - **Pass 109 (shipped, 2026-12-08, `48dfbbe`)**: the white ticks on the board grid were 10
   rows of `gfx_plategrid.tsv` (127->117) where pass 88's "stray ink becomes tile face" recipe
   painted face bytes over the line tiles; tick px traced to char block `0x2B80` / JP `0x5EB440`,
@@ -741,3 +758,4 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-108-2026-12-08-the-grid-strays-interpolate-onto-their-line-ramp-and-the-face-stripes-become-the-tile-face.md
 - docs/passes/pass-109-2026-12-08-the-white-ticks-are-ten-plategrid-rows-that-painted-face-over-the-line-tiles.md
 - docs/passes/pass-110-2026-12-08-the-w-b-field-cap-is-the-packer-s-packing-539-rows-can-widen-in-place-but-no-tsumego-route-ships-nothing.md
+- docs/passes/pass-111-2026-12-08-person-demonstratives-and-the-name-token-are-not-the-same-question.md
