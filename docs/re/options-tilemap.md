@@ -99,3 +99,26 @@ conditional is unmet and it is left as-is.
    base 0xE800. Done.
 4. BG1's map ROM-matched against the base JP ROM: not verbatim → runtime-written. Done.
    Case 4b: documented negative, layer named.
+
+## Addendum — pass 106 (2026-12-08): the grid PALETTE is stage-reachable
+
+Slice B probed the grid-line colors. The verdict above is about tilemap *cells*; the
+palette is a separate matter:
+
+- The options background grid is driven by **palette block 3** (a dark-gray gradient).
+  Test patch: rewriting blk3 entries 2-13 to rainbow turns the whole grid rainbow
+  (`work/gfx/p106/shots/blk3test.png`), so blk3 is the grid's palette.
+- blk3 lives at ROM `0x0853EF1C` (32 B, 16 colors), **single copy and text-independent**
+  (base==posttext) — stage-reachable. A lighter gray block 4 sits contiguously at
+  `0x0853EF3C` (also single-copy + text-independent).
+- This refines the "grid ... unreachable from a stage TSV" note above: the grid's
+  *tilemap* is unreachable, but its *palette* is.
+
+**No palette fix ships anyway.** blk3 is a smooth monotonic gradient (luminance
+106->175, every step positive); blk4 likewise (180->255). There is no "too dark / too
+light" outlier entry to swap — the reported unclean edges are not palette entries. The
+known too-dark grid-line defect was tile-data strays fixed by pass 88
+(`patches/gfx_plategrid.tsv`, 131 rows, applies cleanly to the base ROM, 0 mismatches).
+Any remaining unclean edges are most likely tile-data strays that pass 88's majority-face
+heuristic missed; a follow-up with a specific report (which lines, at what position)
+should scan the plate sheet, not the palette.

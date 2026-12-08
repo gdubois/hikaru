@@ -1,6 +1,7 @@
 # Status
 
-## Resume here (2026-12-08, after the v0.7 release: options decode closed negative, addendum cut and shipped)
+## Resume here (2026-12-08, after the v0.7 release and pass 106: both options-screen slices closed negative, no rebuild)
+- **Pass 106 (both options-screen slices closed negative, 2026-12-08)**: Slice A (equal-length underlines) - the trampoline's cave `0x087FC790` is **consumed by the v0.3 text** (posttext holds "Akari" strings there; the trailing free run now starts at `0x7FADD8`), on top of pass 102's falsified premise (DMA+PPU, no CPU blit) and pass 105's runtime-written BG1 tilemap - so the hook-only route is cave-blocked as well. Slice B (grid edges) - the grid **is** palette-driven (blk3 @ `0x0853EF1C`; a rainbow test-patch turns the whole grid rainbow) and that palette **is** stage-reachable (single copy, text-independent), refining pass 105's "grid unreachable"; but blk3 is a clean monotonic gradient (lum 106->175, no outlier entry), so the too-dark/too-light edges are not palette entries - they are tile-data strays in pass 88's domain (`gfx_plategrid.tsv`, re-verified 131 rows / 0 mismatches). No TSV, no rebuild; the build stays v0.7. Verdicts: `docs/re/underline-blit.md`, `docs/re/options-tilemap.md`. Entry: `docs/passes/pass-106-*.md`.
 - **Released 2026-12-08** as GitHub `v0.7-gfx-addendum` on the tag of the commit that records it:
   `dist/hikago_en_gfx_addendum_v0.7.bps` (79,430 bytes, cut on the v0.3 base `8EC93109`, self-
   verifying, result sha1 `fe9ff9fb…` = the build below), body `dist/notes-v0.7.md` (gitignored,
@@ -699,3 +700,4 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-102-2026-12-07-the-underline-span-is-runtime-bounded-so-equal-lengths-need-a-hook-not-a-patch.md
 - docs/passes/pass-103-2026-12-07-the-tone-review-lands-and-the-opponent-select-keeps-its-honorifics.md
 - docs/passes/pass-105-2026-12-08-the-options-underline-is-bg1-and-bg1-s-tilemap-is-runtime-written-so-equal-lengths-stay-hook-only.md
+- docs/passes/pass-106-2026-12-08-the-underline-hook-s-cave-is-consumed-by-text-and-the-grid-palette-is-a-clean-gradient-so-both-slices-close-negative.md

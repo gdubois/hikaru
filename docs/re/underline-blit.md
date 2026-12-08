@@ -185,3 +185,29 @@ One candidate direction, unproven: ERASE DATA's bar already reaches x207. If its
 cells + sheet tiles hold a generic full-width bar, the fix is to give RENAME/END's
 tilemap row the same cells (pointing at ERASE DATA's bar tiles) - a pure stage TSV, no
 code. That needs the options tilemap decoded first.
+
+## Close-out — pass 106 (2026-12-08): hook infeasible, cave consumed by text
+
+Slice A (equal-length underlines) was attempted with this doc's trampoline design.
+Three verified blockers close it negative:
+
+1. **The cave is gone.** `0x087FC790` (the repo cave, pass 68/98) is consumed by the
+   v0.3 text: posttext's trailing free run starts at `0x7FADD8`, so `0x7FC790` holds
+   text bytes (`65 73 2E 00 52 65 73 2E 00 41 6B 61 72 69` = "es.Res.Akari", 62 of the
+   first 64 bytes nonzero). A hook stage written there would clobber character strings.
+   The hook site `0x3802` is itself text-independent (base==posttext), but the
+   trampoline has no room. Posttext does hold other zero runs (e.g. file offset
+   `0x09FE81`, ~8 KB), but the repo cave was chosen deliberately and the others'
+   overlay-safety is unverified — and no design exists to place there (point 2).
+2. **The premise is already falsified (pass 102, above).** There is no CPU blit to
+   intercept: record->sheet is a hardware DMA (pc=0x1C), sheet->screen a PPU fetch.
+3. **The fix target is runtime-written (pass 105).** Bar length = the BG1 tilemap cell
+   run (map base 0xE800), not a verbatim ROM blob — no stage TSV reaches it. Its writer
+   is unidentified; a write-watchpoint probe of BG1 map cells plus a verified free cave
+   are the preconditions for any hook.
+
+**Not shipped; no `patches/gfx_options_underline.tsv`.** The "candidate direction" above
+(give RENAME/END the ERASE DATA cells) edits runtime-written cells, so a stage TSV cannot
+do it; pass 104/105's decode (BG1, map 0xE800, runtime-written) supersedes the "tilemap
+not decoded" note above. `tools/gfx_underline_hook.py` stays as a design artifact, still
+targeting the consumed cave — it does not apply until re-pointed at a verified free space.
