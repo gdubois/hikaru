@@ -373,13 +373,13 @@
   `tools/compliance.py` + `tests/test_compliance.py`, 0 violations.
 
 ## In progress
-- **Slices in flight (2026-12-08)**: TilemapDecode - decode the options-screen tilemap to answer
-  whether the equal-length underline bar is stage-editable (bar tiles are DMA-uploaded verbatim
-  and PPU-read; the record has no bar tiles past x143; the earlier map decode came back garbage).
-  Closed this wave: KifuName (printer-path hook falsified on-screen, ruling 39 stands),
-  UnderlineHook (no CPU blit to intercept; ship gate not met, blocker documented), ToneReview +
-  TextFix (pass 103, `docs/re/tone-review.md`). Queued: wb bulk reword through the proven
-  relocation path; release v0.7 after the close-out build.
+- **Slices in flight (2026-12-08)**: OptionsClean - equal-length underlines via the free-space
+  trampoline hook (pass 106, design `docs/re/underline-blit.md`) plus a grid-line edge palette
+  probe; WbReword - W/B notation/tutorial reword through the proven relocation path (pass 107).
+  Closed this wave: TilemapDecode + TilemapClose (pass 105: bar = BG1, tilemap runtime-written,
+  no stage reaches it; bgmap clamp + map base fixed), KifuName (printer-path hook falsified
+  on-screen, ruling 39 stands), UnderlineHook (no CPU blit to intercept), ToneReview + TextFix
+  (pass 103), and the v0.7 cut - verified and published same day.
 - **Closed (pass 84, 2026-11-29)**: the rule-16 audit is finished - every redrawn surface is either a green
   row in `docs/qa/pillboxes.tsv` or a documented exception, and the last offender (the link dialogs' READY
   caption, 3 px left) is fixed and measures 7/8.
@@ -440,22 +440,22 @@
   flow reaches it; (2) end-to-end long custom name through the 5-cell Name/Rank row (pass 92 in
   flight);
   (3) adopt the shared `gfx_canvas` preview in the repaint loop - landed as `tools/gfx_preview.py`
-  this session; (4) tone review of the shipped dialog against `glossary.md` and TRANSLATION-RULES
-  (compliance.py gates spelling and name order, not awkwardness) - not started; (5) the in-match
+  this session; (4) tone review of shipped dialog against `glossary.md` and TRANSLATION-RULES -
+  **done, pass 103** (25 finding groups, 85 rows);
   W/B chip and turn strings: **measured 2026-12-07, closed no-action** - `match_start` shots at
   f15000/30000/45000 (`work/qa/chips/`) show the in-match panel as drawn stone chips plus
   name/PRISONERS/MOVES rows and no W/B glyph anywhere, so the chip rows (script.tsv 10/11, 36/37,
-  58/59, 87-90) are not drawn in-match; the "B's turn" templates are tutorial/diagram screens and
-  stay in the relocation-gated wb queue. The in-match name row shows the same single token
+  stay in the wb queue - reword **in flight as the WbReword slice (pass 107)** now that
+  relocation is proven (pass 101). The in-match name row shows the same single token
   ("Akari") - a second field of the ruling-39 family the KifuName slice does not cover.
-  (6) equal-length option underlines: the blit-table RE landed as pass 102 with a **hook-only**
-  verdict - the 0x53F184 u16 run is referenced by no ROM pointer and does not index the record's
-  bar tiles (the old "record tile-offset table" attribution was wrong); the live source is the
-  record at `0x083C2044` and the span is a runtime constant, so equal lengths need the
-  free-space trampoline hook (design in `docs/re/underline-blit.md`), built as a follow-up slice;
-  per-row alignment ships in the meantime (OptionsArt);
-  (7) stone-count notation rows (`1W cannot escape...`) and the `at B` diagram row: reword inside the field or
-  prove a relocation render first (pass 95 queue).
+  (6) equal-length option underlines: **in flight as the OptionsClean slice (pass 106)** - the
+  blit-table RE (pass 102) and the tilemap decode (pass 105) both closed negative for stage
+  edits, so the design on the table is the free-space trampoline hook
+  (`docs/re/underline-blit.md`); the same slice probes the grid-line edges for palette-stage
+  reachability; per-row alignment ships in the meantime (OptionsArt);
+  (7) stone-count notation rows (`1W cannot escape...`) and the `at B` diagram row: **in flight
+  as the WbReword slice (pass 107)** through the proven relocation path; what remains stays
+  documented with its reason (free-area overflow vs field geometry).
 - (8) the kifu summary name row field: widen the band or shrink the row font so full western-order
   names fit - `Akari Fujisaki` is 14 chars against the measured ~12.6-char field (pass 98, ruling 39) -
   engine slice **closed negative**: pass 100 proved no ROM byte carries the clip or a scale flag
