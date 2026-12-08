@@ -1,4 +1,4 @@
-# Pass 111 (2026-12-08): person demonstratives - the referent decides the pronoun, not the Japanese
+## Pass 111 (2026-12-08): person demonstratives and the @NAME@ token are not the same question
 
 ## What the user reported
 

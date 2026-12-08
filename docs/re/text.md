@@ -17,7 +17,7 @@ Upstream revisions: `patches/hikago_v0.3_text.bps` is the applied base (matches 
 
 ## Script review + corrections (user-facing)
 `text/script.tsv` (generated): one row per string in play —
-`en_offset<TAB>max_len<TAB>jp<TAB>en<TAB>ptr locations`. 3519 rows; the 193
+`en_offset<TAB>max_len<TAB>jp<TAB>en<TAB>ptr locations`. 3520 rows; the 193
 unmapped XML pointers are RAM (0x082D…) runtime-composed strings.
 To correct text: edit the `en` column and run `python3 -X utf8 build.py` —
 `text2.py insert` applies edits (repoints to free space if too long; hard-fails

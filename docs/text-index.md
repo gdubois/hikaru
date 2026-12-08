@@ -99,6 +99,14 @@ gfx.linkmsg.dialog | link-cable dialog message | chunky 4bpp tile atlas | chunky
 gfx.banners.v03 | mode/location banners (23 labels) | BG tile art shipped by the upstream patch | 4bpp | - | English already in the v0.3 BPS | - | 0x7E8948-0x7EE988 | patches/hikago_v0.3_text.bps | file:docs/re/hikago/graphics/ | shipped
 nameentry.keys | name-entry screen | keypad cursor handlers | THUMB instructions | - | dead kana cells unselectable | - | - | patches/nameentry_keys.tsv | * | shipped
 
+## open (3)
+
+ID | SCREEN | KIND | ENCODING | JP | EN | PALETTE | BOX | STAGE | RANGES | STATUS
+--- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
+gfx.tutorial.rulesband | story lesson panel (build/remaining_jap_1.ss0, remaining_jap_2.ss0) | drawn header band | tile art, not text | ルール | RULES | - | - | - | - | open
+text.tutorial.nameline | story lesson panel, line under portrait thumb | engine text (name table 0x67990) | shift_jis, 4-byte GBA pointers | 藤原佐為 | Sai | - | - | text/script.tsv | 0x67990+0xC | open
+text.book.tocleftover | book TOC block at 0x2D5429 | engine text leftover | shift_jis | ール | - | - | - | - | 0x2d5431+0x4 | open
+
 ## dead (2)
 
 ID | SCREEN | KIND | ENCODING | JP | EN | PALETTE | BOX | STAGE | RANGES | STATUS
