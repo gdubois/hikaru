@@ -1831,3 +1831,39 @@ route: `tools/routes/match_ring.txt` sampled f12160/f14020/f15880/f17960/f20000/
   snapshots f013660-f017540) never moves the value canvas off `0x4F122C` 無. Registered as
   `gfx.match.beghint3choice`, status **dead**; the centre word 選択 (`gfx.match.begchoice`) is
   confirmed dead again by the same sweep.
+
+## Rules band (lesson header, `gfx.tutorial.rulesband`) - closed negative (2026-12-08, RulesBand)
+
+The story-lesson panel (user shots `build/remaining_jap_1.ss0` / `_2.ss0`) carries a JP header
+band ルール over the portrait thumb. Pixel-verified geometry from `_2.ss0`: left ル x189-199
+y2-12, bar x202-213 y6-7, right ル x214-227 - an 11 px face, while the dialog font measures 8 px
+(rows 129-136) and the name line 7 px. The free-play title タイキョク of the same panel is static
+plate art (`0x3AA780-0x3AA84F`, 8bpp, pool geometry), so the lesson band is a different source.
+
+Every encoding probe came back zero:
+1. raw 4bpp tile match, 8/16 tiles at (192,0,48,16), all 24 palette assignments, both nibble
+   orders (`tools/shot_tilefind.py`; the negative is also in `docs/status.md`).
+2. LZ: none - the full-ROM LZ77/LZSS scan of the options-label pass (164k candidates, decoder
+   validated, §Options labels) covers the ROM; nothing decompresses to band-shaped tiles.
+3. 8bpp 16x16 verbatim: bar-run signature (two v*12 runs at stride 16) produced 18,107 run
+   candidates; the full 16x16 mask split test (strict and AA-tolerant) left a best mismatch of
+   27/256 at `0x45F74B` - a text-pool coincidence, not art.
+4. 4bpp chunky 16x16 (bar-run 5-8 B): 29,170 candidates, zero hits.
+5. pool-geometry stride-0x20 window scan (e0 0/0x200, T 50-80, tol 60, whole ROM): zero - the
+   band is not a second copy of the free-play pool window.
+6. text: no standalone ルール row; the 11 raw cp932 occurrences are all embedded in dialog
+   sentences or the book TOC (`0x2D542F`, patched to `2.Rules`; remnant registered
+   `text.book.tocleftover`, never observed drawn).
+
+Reachability (precedent: `gfx.linkmsg.friend`): no key route reaches the board-lesson panel.
+`tools/routes/hub_book.txt` and the pB book probes never open the hub book (hub shots f3000-f8990);
+a 21,000-frame A-march from `user.sav` and `bh2.sav` (dense 1,000-frame shots, auto-scanned for
+the band+dialog signature) never leaves the hub / post-classroom state. The lesson is a late-story
+beat, same class as the tsumego negative (`docs/re/wb-overflow.md` §Route hunt); the user's PNGs
+come from a manual playthrough.
+
+Verdict: the band is supplied at runtime (scene-load composition) or through the undecoded HG
+pixel containers (type-01/04/05 - the same gate that blocks the remaining graphics text; HG-04
+records are verbatim and the band is not, so it is not an HG-04 record). A redraw needs either the
+HG pixel codec decoded or a causal hook on the lesson scene; neither exists, so nothing ships.
+Probes and sheets: `work/gfx/rb/` (notes.md, march shots).

@@ -1,4 +1,4 @@
-# Pass 112 (2026-12-08): the options strays are a cross outline in the BG2 plate - 69 tiles retouch it out
+## Pass 112 (2026-12-08): the options strays are a cross outline in the BG2 plate and 69 tiles retouch it out
 
 ## What the user reported
 

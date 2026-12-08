@@ -19,12 +19,17 @@
   102/105/106 settled that painting cannot reach, the bar length is the blit span) and
   PlateRetouch (the BG2 cross decoration at 0x5E90C0+ / tilemap 0xF000 that the short EN
   labels expose, per work/gfx/pA) - both proving on scratch ROMs, diffs to the coordinator.
-  In flight now: RulesBand (the ルール lesson-header band, text-index `gfx.tutorial.rulesband`).
-  Eliminated before it runs: text tables, plate copies 1/3, location slots, free-play pool
-  (TutorialPanel); raw 4bpp tile-match of the band from build/remaining_jap_2.ss0 at
-  (192,0,48,16) for tile 8 and 16, all 24 palette assignments and both nibble orders,
-  via tools/shot_tilefind.py - no >=2-cell ROM hit, so the art is compressed or not raw
-  4bpp tile art (codecfind.py / LZ route is the untraced branch).
+  RulesBand (the ルール lesson-header band, text-index `gfx.tutorial.rulesband`) closed
+  **negative** (2026-12-08): no verbatim ROM source in any tested encoding. Eliminated: text
+  tables (no standalone ルール row; 11 raw occurrences all embedded / TOC), plate copies 1/3,
+  location slots, free-play pool, raw 4bpp tile-match (`tools/shot_tilefind.py`, 8/16 tiles,
+  24 palettes, both nibble orders), full-ROM LZ77/LZSS (prior options-label pass, 164k
+  candidates), 8bpp 16x16 verbatim (18,107 bar-run candidates; best mask mismatch 27/256),
+  4bpp chunky 16x16 (29,170 candidates), pool-geometry stride-0x20 window scan. No route/save
+  reaches the board-lesson panel (hub book never opens; 21k-frame A-march from user/bh2 saves
+  stays hub). Remaining untraced branch: HG pixel containers (type-01/04/05 codec undecoded) or
+  runtime scene-load composition - neither stageable today. Geometry + numbers:
+  `docs/re/graphics.md` §Rules band. No stage row, no build impact.
 - **Pass 109 (shipped, 2026-12-08, `48dfbbe`)**: the white ticks on the board grid were 10
   rows of `gfx_plategrid.tsv` (127->117) where pass 88's "stray ink becomes tile face" recipe
   painted face bytes over the line tiles; tick px traced to char block `0x2B80` / JP `0x5EB440`,
