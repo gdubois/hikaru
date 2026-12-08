@@ -305,6 +305,23 @@ runs stay word-width like the JP original; frame-identical to the full five-row 
 smoke ok, audit 0. Palette dumps of the options screen do not contain the on-screen teal
 (74,231,206) - do not trust them for tile-index hunts; bisect rows by smoke instead.
 
+**Underline completion + hook design (UnderlineHook2 slice, 2026-12-08, finishing pass 113).**
+Pass 113's two blue-row windows stopped at col24 (x56-199), 8 px short of the ERASE DATA span
+(x56-207), so the three bars were not yet equal. This slice extends both windows by one cell
+(col25, 38 B each, extended with each row's own bar cell - 0x5082 / 0x5011) so all
+three underlines span x56-207 identically; cold-boot f5300 confirms. The hook is a **data patch into
+the tile source the display reads**, not a code trampoline: the three green underlines are BG1
+tilemap rows the runtime DMAs from a ROM blob at draw time (no CPU blit to intercept), so the
+stage rewrites the two row blobs the options page composes from - cols 7-25 set to the bar tile,
+RENAME/END glyph cells (cols 8-14) preserved - and the DMA carries the patched cells to screen.
+**Cave 0x087F1F04** (652 B zero run, pass 100's old trampoline home) stays free and unwritten:
+the code-trampoline route was falsified (a trampoline row at 0x08003802 leaves the final frame
+flat, and band slot 140 is a grid tile so its fill never renders - pass 113), so the shipped
+stage is pure data. `tools/gfx_underline_hook.py` regenerates that abandoned tile-140+trampoline
+six-row variant, **not** the shipped stage: it is a design record only - do not run it against
+`patches/` (it would overwrite the hand-trimmed TSV with the boot-breaking file). `build.py`
+applies the hand-trimmed `gfx_options_underline_hook.tsv` through GFX_STAGES and never runs it.
+
 ## Name-entry screen (pass 9, 2026-11-22): blocked on the atlas codec
 
 Route `tools/routes/name_entry.txt` (title -> A, START, then A twice; screenshot

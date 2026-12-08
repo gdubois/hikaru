@@ -38,12 +38,16 @@ Shipped stage = the two blue-row windows only (tsv offsets 3397562, 3398102): th
 blue/violet bar is uniform at the ERASE DATA length under all three labels, the teal
 under-word runs stay word-width like the JP original. The blue-only variant is
 frame-identical to the five-row variant (cmp on the f6000 options shot), so the teal
-windows and cave blob were dropped as dead weight.
+windows and cave blob were dropped as dead weight. The first cut stopped at col24
+(x56-199), 8 px short of the ERASE DATA span; the UnderlineHook2 slice extends both
+windows one cell to col25 (38 B each, each row's own bar cell 0x5082/0x5011), so all
+three bars span x56-207 identically - cold-boot f5300 proof, byte-matched on scratch.
 
 ## Verification
 
 - `python3 -X utf8 tools/check.py`: 345 passed, 6 skipped.
-- `python3 -X utf8 tools/audit.py`: findings 0 on the rebuilt ROM (`c4b19bbc…`).
+- `python3 -X utf8 tools/audit.py`: findings 0 on the rebuilt ROM (`1cf38a62…`).
 - `python3 -X utf8 tools/smoke.py`: ok on the final build.
-- Options shot f6000 (route `tools/routes/options.txt`): three uniform bars, labels clean.
+- Options shot f5300, cold boot via `tools/routes/options.txt`: RENAME/ERASE DATA/END
+  bars all span x56-207, labels clean.
 - Per-row boot bisect artifacts under `work/bisect/` (v0-v5, vnohook, vblue, vteal).
