@@ -3,7 +3,7 @@
 Every piece of text in the patch in one place. Source of truth: `docs/text-index.tsv`, cross-checked against the shipped patch stages by `tools/textindex.py` (run from `tools/check.py`'s pytest suite).
 `RANGES` are ROM offsets in the post-text image; `*` means the whole write-set of `STAGE`. Notes are in the TSV only (`tools/textindex.py --dump ID`).
 
-## painted (78)
+## painted (79)
 
 ID | SCREEN | KIND | ENCODING | JP | EN | PALETTE | BOX | STAGE | RANGES | STATUS
 --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
@@ -83,7 +83,8 @@ gfx.linkmsg.startable | link dialog, both sides ready | HG-04 dialog record (BG 
 gfx.linkmsg.saved1 | link dialog, saved link game exists | HG-04 dialog record (BG plate atlas) | 4bpp HG-04 record tiles placed by an HG-01 24x8 BG map (tools/hgmap.py); map cell (col,row) -> (24+8c,40+8r) | 中断データがあります / 初めからを選択すると / 中断データは消去されます | SAVED GAME DATA EXISTS. / CHOOSING START OVER / ERASES THE SAVED DATA. | HG-03 0x325280 | live cells (32,40)-(208,104) | patches/gfx_linksaved1.tsv | 0x3CB874+0x1300 | painted
 gfx.linkmsg.saved2 | link dialog, saved game but other partner | HG-04 dialog record (BG plate atlas) | 4bpp HG-04 record tiles placed by an HG-01 24x8 BG map (tools/hgmap.py); map cell (col,row) -> (24+8c,40+8r) | 中断データがありますが / 相手が異なります | SAVED GAME DATA / EXISTS BUT THE OPPONENT / IS DIFFERENT | HG-03 0x325280 | live cells (40,48)-(200,96) | patches/gfx_linksaved2.tsv | 0x3CCB84+0xD40 | painted
 gfx.linkmsg.saved3 | link dialog, confirm deleting a saved link game | HG-04 dialog record (BG plate atlas) | 4bpp HG-04 record tiles placed by an HG-01 24x8 BG map (tools/hgmap.py); map cell (col,row) -> (24+8c,40+8r) | 中断データを消去します / 前回の対局は引き分けと / なりますがよろしいですか？ | IF YOU DELETE THE SAVED / GAME, IT WILL COUNT AS A / DRAW. ARE YOU SURE? | HG-03 0x325280 | live cells (32,40)-(208,104) | patches/gfx_linksaved3.tsv | 0x3CD8D4+0x1380 | painted
-gfx.plate.gridstray | options background plate (every screen reusing the plate sheet) | BG art, 8bpp | plain 8bpp tile bytes, one byte per pixel | - | - | ink byte 52 (grid lines and right-edge strays); face = each tile majority face byte | options plate grid, full sheet | patches/gfx_plategrid.tsv | 0x5E90C0+0x2FC0 | painted
+gfx.plate.gridstray | options background plate (every screen reusing the plate sheet) | BG art, 8bpp | plain 8bpp tile bytes, one byte per pixel | - | - | ink byte 52 (grid lines and right-edge strays); face = each tile majority face byte | options plate grid, full sheet | patches/gfx_plategrid.tsv | * | painted
+gfx.gridlines.stray | options background BG2 grid: 4 row-0 tiles plus the rows 6-19 pass 88 left behind | BG art, 8bpp | plain 8bpp tile bytes, one byte per pixel | - | - | off-ramp ink bytes 49/52 on the 2px line grid (49 never on the face); dark face stripes at cols 2/6 of scattered blocks | options grid lines, full sheet | patches/gfx_gridlines.tsv | * | painted
 gfx.kifu.buttons | post-game kifu archive | OBJ tile art | 4bpp run, 8x8 tiles | 棋譜 / 棋譜保存 / 終了 | GAMES / SAVE / END | grey-ramp palette, not the +0x200 OBJ half: hdr ink 15 (66,66,66) on plate 0; sv/end white ink 7 (255,255,255) embossed on plate 0 | hdr (195,11)-(226,26); sv (186,112)-(233,125); end (198,141)-(229,154) | patches/gfx_kifu.tsv | * | painted
 
 ## shipped (7)
