@@ -1,0 +1,11 @@
+# rom_offset	old_hex	new_hex - equal-length options underlines
+# Shipped stage is the two BLUE-row windows only: RENAME/END bars extended to the
+# ERASE DATA length (uniform blue/violet bar under all three labels). The teal
+# under-word runs stay word-width, matching the JP original's design.
+# tools/gfx_underline_hook.py still generates six rows (teal windows, band-slot
+# cells, and a tilemap-writer trampoline at 0x08003802 + cave copy at 0x7F1F04):
+# the trampoline breaks boot (smoke final frame flat) and the band slot 140 is a
+# grid tile, so the teal fill never rendered - do not wire a regenerated file.
+# Proof: vblue == vnohook frame-identical; smoke ok; options shot f6000.
+3397562	8750885089508a5086508550845083508250005081500050005000500050005000500050	8250885089508a5086508550845083508250825082508250825082508250825082508250
+3398102	875014501350125011500050005025500050005000500050105000500050005000500050	115014501350125011501150115011501150115011501150115011501150115011501150

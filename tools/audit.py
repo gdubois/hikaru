@@ -140,15 +140,33 @@ def main(verbose=False):
                             % (t0, a0, a1 - a0, free_start))
 
     # 3. free area: chain position, terminators, pointers decode
-    cur, placed = free_start, []
-    for tsv, off, max_len, en, ptrs, ip in rows:
-        if ip:
-            continue
-        data = en.encode("cp932") + b"\0"
-        placed.append((tsv, off, en, cur, data, ptrs))
-        cur += len(data)
-    if cur > len(built):
-        problems.append("free area exhausted: %d B past 0x%X" % (cur - len(built), free_start))
+    # mirror insert() exactly: one pass per tsv in build order over a simulated
+    # rom, cursor = free_at() of the sim at each overflow row (the trailing NUL
+    # run), in-place writes applied, chain skipping the reserved rekeyed spans
+    sim = bytearray(v03)
+    sim += b"\0" * max(0, len(built) - len(sim))  # build.py pads the cart before insert
+    placed = []
+    for tsv in TEXT_TSVS:
+        resv = sorted((off, off + max_len) for _t, off, max_len, _e, _p, _i in rows
+                      if _t == tsv and off >= text2.RELOC_FLOOR)
+        for tsv2, off, max_len, en, ptrs, ip in rows:
+            if tsv2 != tsv:
+                continue
+            data = en.encode("cp932")
+            if ip or len(data) + 1 <= max_len:
+                sim[off:off + max_len] = data + b"\0" * (max_len - len(data))
+                continue
+            data += b"\0"
+            new = text2.free_at(sim)
+            for a, b in resv:
+                while new < b and a < new + len(data):
+                    new = b
+            if new + len(data) > len(sim):
+                problems.append("free area exhausted past 0x%X" % len(sim))
+                continue
+            sim[new:new + len(data)] = data
+            sim[off:off + max_len] = b"\0" * max_len
+            placed.append((tsv, off, en, new, data, ptrs))
     for tsv, off, en, at, data, ptrs in placed:
         if built[at:at + len(data)] != data:
             problems.append("free string not where the chain says: %s %06X at 0x%X: %r"
@@ -174,10 +192,17 @@ def main(verbose=False):
 
     # 4. gfx runs must not land on a text record or on the insert chain; zero space
     #    above the chain is consumption territory (code hooks): report, do not fail
-    chain_end = cur
+    chain_end = max((at + len(data) for _t, _o, _e, at, data, _p in placed), default=free_start)
+    resv_all = [(off, off + max_len) for _t, off, max_len, _e, _p, _i in rows
+                if off >= text2.RELOC_FLOOR]
     for stage, n, a, b in runs:
         if b > free_start:
-            if a < chain_end:
+            hit = [r for r, (ra, rb) in enumerate(resv_all) if a < rb and ra < b]
+            if hit:
+                ra, rb = resv_all[hit[0]]
+                problems.append("gfx run %s:%d 0x%X-%06X lands on rekeyed record 0x%X"
+                                % (stage, n, a, b, ra))
+            elif a < chain_end:
                 problems.append("gfx run %s:%d 0x%X-%06X reaches into the insert chain"
                                 % (stage, n, a, b))
             else:

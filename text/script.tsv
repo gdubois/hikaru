@@ -7,11 +7,11 @@
 0x670c0	17	そこには打てません	Cannot play here	0x14316c
 0x67130	21		End game?/ГYes/ДNo	0x143158
 0x67198	18	棋譜を保存しますか？	Record this game?	0xa4e0
-0x7fcecc	7	黒	 Black	0xd34c
-0x7fced4	7	白	 White	0xd348
+0x7fc78c	7	黒	 Black	0xd34c
+0x7fc793	7	白	 White	0xd348
 0x671f4	8	パス	pass	0xcdc4
 0x671fc	16	の思考中です	 is thinking	0xcde8
-0x7fcedc	21	黒%s%d目・白%s%d目・	Black%s%d/White%s%d/	0xcec8
+0x7fc79a	21	黒%s%d目・白%s%d目・	Black%s%d/White%s%d/	0xcec8
 0x67244	2	マイナス	-	0xcecc
 0x67250	3	%d目	%d	0xced4 0xd1b8
 0x67258	3	半目	.5	0xced8 0xd1d4
@@ -33,8 +33,8 @@
 0x67328	8	-半目	-0.5	0xd1bc
 0x67330	8	白----	White	0xd248
 0x67338	8	黒----	Black	0xd24c
-0x7fcef4	9	白%s	White %s	0xd27c
-0x7fcf00	9	黒%d目	Black %d	0xd280
+0x7fc7af	9	白%s	White %s	0xd27c
+0x7fc7b8	9	黒%d目	Black %d	0xd280
 0x6736c	2	勝ち	+	0xd3ec
 0x67374	8	持碁	Draw	0xd41c
 0x673dc	23	好きな場所に打ってください	Play anywhere you like	0x14424c
@@ -55,8 +55,8 @@
 0x67a10	11	地合分析中です	Analyzing	0x15f44
 0x67a2c	24	〇一二三四五六七八九十	 0 1 2 3 4 5 6 7 8 9 0	0x16264
 0x67a44	8	互先	Even	0x1637c
-0x7fcf0c	7	黒	 Black	0x163f8
-0x7fcf14	7	白	 White	0x163f4
+0x7fc7c1	7	黒	 Black	0x163f8
+0x7fc7c8	7	白	 White	0x163f4
 0x67a5c	8	%dの%s	%d-%s	0x1643c
 0x67a64	12	パス	Pass	0x1648c
 0x67a74	3	%d目	%d	0x164ec
@@ -81,12 +81,12 @@
 0x67b7c	8	半目	0.5	0x16e8c
 0x67b84	5	%d目半	%d.5	0x16ee4
 0x67b94	8	%s中押し勝ち	%s +Res	0x16ef0
-0x7fcf1c	6	黒	Black	0x16ef8
-0x7fcf24	6	白	White	0x16ef4
-0x7fcf2c	18	黒%d目/白%d目	Black %d/White %d	0x16f44
-0x7fcf40	20	黒%d目/白-半目	Black %d/White -0.5	0x16f68
-0x7fcf54	19	黒%d目/白半目	Black %d/White 0.5	0x16f84
-0x7fcf68	20	黒%d目/白%d目半	Black %d/White %d.5	0x16fc4
+0x7fc7cf	6	黒	Black	0x16ef8
+0x7fc7d5	6	白	White	0x16ef4
+0x7fc7db	18	黒%d目/白%d目	Black %d/White %d	0x16f44
+0x7fc7ed	20	黒%d目/白-半目	Black %d/White -0.5	0x16f68
+0x7fc801	19	黒%d目/白半目	Black %d/White 0.5	0x16f84
+0x7fc814	20	黒%d目/白%d目半	Black %d/White %d.5	0x16fc4
 0x67bf0	8	持碁	Draw	0x16fc8
 0x67bf8	7	%s%d目勝ち	%s +%d	0x17010
 0x67c04	8	%s半目勝ち	%s +0.5	0x17044
@@ -108,8 +108,8 @@
 0x684d8	5	通信対局	Link	0x1c494
 0x684f0	16	%s勝%s敗%s分	%sW %sL %sD	0x1c560
 0x68500	8	未登録	Empty	0x1c758
-0x7fcf7c	6	黒番	Black	0x1c764
-0x7fcf84	6	白番	White	0x1c760
+0x7fc828	6	黒番	Black	0x1c764
+0x7fc82e	6	白番	White	0x1c760
 0x68d5c	19		ВSelect/ГConfirm	0x14539c
 0x68d80	37		↓Reviewing/ГPlay/ДUndo/ЙКReturn	0x145394
 0x68db4	19	次の一手を打ってください	Play the next move	0x145390
@@ -123,12 +123,12 @@
 0x270660	38	先生「みなさん、今日は転校生を紹介します。	Teacher "We have a transfer↓student.	0x270bb0
 0x2706ff	46	何かわからないことがあったらなんでも聞いてくれよ。	Feel free to ask me anything↓you wanna know.	0x270c24
 0x270769	70	ヒカル「えっ！・・・隣の変なカッコしたヤツは誰かって！？おまえ、見えんのかよ！	Hikaru "Huh? This weird↓looking person besides me?↓You can see him?	0x270c68
-0x2707b8	42	佐為「ヒカル！この人・・・↓私が見えるのですか！？	Sai "Hikaru! You...↓can see me?!	0x270cd0
+0x2707b8	42	佐為「ヒカル！この人・・・↓私が見えるのですか！？	Sai "Hikaru! The new student...↓can he see me?!	0x270cd0
 0x2707eb	45	ヒカル「こいつは佐為。↓幽霊みたいなモンさ。	Hikaru "This is Sai. He's↓sort of a spirit.	0x270d38
 0x270818	39	でも大丈夫、囲碁が好きってだけで、悪いヤツじゃないんだ。	But he loves go and is not a↓bad guy.	0x270d5c
 0x270851	29	それにしてもまいったな・・・	Still, this is troubling...	0x270d98
 0x27086e	41	佐為「まいることはありませんよ、ヒカル。	Sai "It's not troubling at↓all, Hikaru.	0x270e00
-0x270897	59	もしかしたら、この人はヒカルのように、特別な力を持っているのかもしれません。	Maybe I have special powers↓just like↓you.	0x270e24
+0x270897	59	もしかしたら、この人はヒカルのように、特別な力を持っているのかもしれません。	Maybe he has special powers↓just like you.	0x270e24
 0x270909	26	佐為「・・・やったことない↓・・・ですって・・・	Sai "... what? You don't?	0x270e8c
 0x27093a	23	ヒカルー、どうしよう？	Hikaru, what do we do?	0x270eb0
 0x270951	53	ヒカル「どーするったって、↓やらないって言うんだから、↓しょーがねーだろ。	Hikaru "Well not much we can↓do if they don't play.	0x270f28
@@ -424,18 +424,18 @@
 0x2873c8	33	白にこう打たれると、先に黒二子が取られてしまいます。	By playing here, W captures↓2B.	0x2875a0
 0x2873fd	36	白にこう打たれると、白石を取りそこないます。	By playing here, W avoids↓capture.	0x287548
 0x287620	29	黒番です。↓どう打てば黒一子は逃げられますか？	B's turn. How can 1B escape?	0x287734
-0x7fff94	26	正解です。↓黒一子は逃げられます。	Correct. 1 Black escapes.	0x28776c
+0x7fc834	26	正解です。↓黒一子は逃げられます。	Correct. 1 Black escapes.	0x28776c
 0x287672	36	白石を取りにいくと、白に先に黒石を取られてしまいます。	W not being captured,↓captures 1B.	0x2877c8
 0x2876a9	33	白にこう打たれると黒一子を取られてしまいます。	By playing here, W captures↓1B.	0x287820
 0x2878a0	29	黒番です。↓どう打てば黒一子は逃げられますか？	B's turn. How can 1B escape?	0x2879bc
-0x7fffb0	26	正解です。↓黒一子は逃げられます。	Correct. 1 Black escapes.	0x2879f4
+0x7fc84e	26	正解です。↓黒一子は逃げられます。	Correct. 1 Black escapes.	0x2879f4
 0x2878f2	36	白一子を取りにいくと、白に黒一子を先に取られてしまいます。	W not being captured,↓captures 1B.	0x287a50
 0x28792d	33	白にこう打たれると黒一子を取られてしまいます。	By playing here, W captures↓1B.	0x287aa8
 0x287b30	29	黒番です。↓どう打てば黒二子は逃げられますか？	B's turn. How can 2B escape?	0x287c24
 0x287b5f	21	正解です。↓黒二子は逃げられます。	Correct. 2B escapes.	0x287c5c
 0x287b82	33	白にこう打たれると黒二子を取られてしまいます。	By playing here, W captures↓2B.	0x287cb8
 0x287d40	59	黒番です。↓黒一子を取られないように、どう打てば良いですか？	B's turn. For 1B to avoid↓capture, what's the best↓move?	0x287e38
-0x7fffcc	26	正解です。↓黒一子は逃げられます。	Correct. 1 Black escapes.	0x287e70
+0x7fc868	26	正解です。↓黒一子は逃げられます。	Correct. 1 Black escapes.	0x287e70
 0x287da0	33	白にこう打たれると黒一子を取られてしまいます。	By playing here, W captures↓1B.	0x287ecc
 0x287f50	29	黒番です。↓どう打てば黒三子は逃げられますか？	B's turn. How can 3B escape?	0x28804c
 0x287f7f	21	正解です。↓黒三子は逃げられます。	Correct. 3B escapes.	0x288084
@@ -485,22 +485,22 @@
 0x28a0f6	33	白にこう打たれると黒一子取られてしまいます。	By playing here, W captures↓1B.	0x28a22c 0x28a284
 0x28a339	28	正解です。↓黒一子を取られないように逃げるところです。	Correct. 1B avoids capture.	0x28a4d8
 0x28a370	33	白にこう打たれると黒一子を取られてしまいます。	By playing here, W captures↓1B.	0x28a534
-0x7fffe8	13	白が打ちます。	White plays.	0x28a440
+0x7fc882	13	白が打ちます。	White plays.	0x28a440
 0x28a5d0	35	黒番です。↓黒石が助かるにはどのように打つのが良いですか？	B's turn. How to help↓existing B?	0x28a718
 0x28a60b	26	正解です。↓コウを取る一手です。	Correct. Captures in kou.	0x28a750
 0x28a62c	47	白にこう打たれると黒二子は逃げられない形となります。	By playing here, W prevents↓2B from escaping.	0x28a7ac
 0x28a661	33	白にこう打たれると黒二子を取られてしまいます。	By playing here, W captures↓2B.	0x28a8e8
 0x28a970	58	黒番です。↓黒石を取られないように打つにはどう打てば良いですか？	B's turn. For B to avoid↓capture, what's the best↓move?	0x28aa88
 0x28a9b1	47	正解です。↓白にコウを取られないように防ぐ手です。	Correct. It prevents W from↓capturing in kou.	0x28aac0
-0x7fcf8c	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x28acd0
+0x7fc88f	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x28acd0
 0x28abc7	33	正解です。↓二眼できて黒は生きます。	Correct. B lives due to 2↓eyes.	0x28ad08
 0x28abec	41	白にこう打たれると、オイオトシで黒は死にます。	By playing here, W kills B↓by oiotoshi.	0x28ad64
-0x7ff584	47	白にこう打たれると、黒は二眼作れず、死にます。	If White plays here, Black can't↓make 2 eyes.	0x28ae64
-0x7fe240	33	黒番です。↓どう打てば白は死にますか？	Black's turn. How to kill White?	0x28b02c
+0x7fc8b1	47	白にこう打たれると、黒は二眼作れず、死にます。	If White plays here, Black can't↓make 2 eyes.	0x28ae64
+0x7fc8e0	33	黒番です。↓どう打てば白は死にますか？	Black's turn. How to kill White?	0x28b02c
 0x28af47	34	正解です。↓白は欠け眼になり、死にます。	Correct. W dies due to fade↓eye.	0x28b064
-0x7fcfb0	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x28b268
+0x7fc901	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x28b268
 0x28b167	33	正解です。↓二眼できて黒は生きます。	Correct. B lives due to 2↓eyes.	0x28b2a0
-0x7ff5b4	47	白にこう打たれると、二眼作れず黒は死にます。	If White plays here, Black can't↓make 2 eyes.	0x28b2fc
+0x7fc923	47	白にこう打たれると、二眼作れず黒は死にます。	If White plays here, Black can't↓make 2 eyes.	0x28b2fc
 0x28b3a0	28	黒番です。↓どう打てば白石を取れますか？	B's turn. How to capture W?	0x28b4a0
 0x28b3c9	22	正解です。↓白一子が取れます。	Correct. 1W captured.	0x28b4d8
 0x28b3e8	24	ここでは白石を取れません。	This doesn't capture W.	0x28b550
@@ -587,34 +587,34 @@
 0x28eca2	38	白にこう打たれると全体の白が連絡してしまいます。	By playing here, W is all↓connected.	0x28ef4c
 0x28ecd3	38	白にこう打たれると全体の白が連絡してしまいます。	By playing here, W is all↓connected.	0x28efa4
 0x28ed04	47	白はどう打っても逃げられません。	White cannot escape no matter↓what.	0x28ee10
-0x7fcfd4	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x28f11c
+0x7fc952	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x28f11c
 0x28f047	37	正解です。↓二眼作って黒は生きます。	Correct. B makes 2 eyes and↓lives.	0x28f154
 0x28f06c	55	白が先にここへ打つと、黒は二眼作れず死にます。	If White plays here Black can't make↓2 eyes and dies.	0x28f220 0x28f278
-0x7fcff8	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x28f47c
+0x7fc974	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x28f47c
 0x28f357	33	正解です。↓二眼できて黒は生きます。	Correct. B lives due to 2↓eyes.	0x28f4b4
 0x28f37c	45	白がここに打つと欠け眼になり、黒は死にます。	By playing here, W kills B↓due to fake eye.	0x28f510
-0x7fd01c	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x28f6e0
+0x7fc996	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x28f6e0
 0x28f5d7	33	正解です。↓二眼できて黒は生きます。	Correct. B lives due to 2↓eyes.	0x28f718
 0x28f5fc	45	白にこう打たれると、欠け眼になり黒は死にます。	By playing here, W kills B↓due to fake eye.	0x28f774
-0x7fe264	33	黒番です。↓どう打てば白は死にますか？	Black's turn. How to kill White?	0x28f92c
+0x7fc9b8	33	黒番です。↓どう打てば白は死にますか？	Black's turn. How to kill White?	0x28f92c
 0x28f837	34	正解です。↓欠け眼になり白は死にます。	Correct. W dies due to fake↓eye.	0x28f964
 0x28f85e	44	白にこう打たれると、白は二眼作って生きてしまいます。	By playing here, W makes 2↓eyes and lives.	0x28f9c0 0x28fa88
-0x7fe288	33	黒番です。↓どう打てば白は死にますか？	Black's turn. How to kill White?	0x28fcd4
+0x7fc9d9	33	黒番です。↓どう打てば白は死にますか？	Black's turn. How to kill White?	0x28fcd4
 0x28fba7	34	正解です。↓欠け眼になり、白は死にます。	Correct. W dies due to fake↓eye.	0x28fd0c
 0x28fbd0	44	白にこう打たれると二眼できて白は生きてしまいます。	By playing here, W makes 2↓eyes and lives.	0x28fd68
 0x28fc03	44	白にこう打たれると、白は二眼できて生きてしまいます。	By playing here, W makes 2↓eyes and lives.	0x28fdc0
-0x7fd040	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x28ff80
+0x7fc9fa	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x28ff80
 0x28fe67	55	正解です。↓白が二子を取れば、黒はすぐに一子を取りかえして生きます。	Correct. B sacrifices 2B,↓then captures 1W and lives.	0x28ffb8
-0x7ff5e4	47	白にこう打たれると、二眼作れず黒は死にます。	If White plays here, Black can't↓make 2 eyes.	0x290084 0x2900dc
-0x7fd064	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x2902a4
+0x7fca1c	47	白にこう打たれると、二眼作れず黒は死にます。	If White plays here, Black can't↓make 2 eyes.	0x290084 0x2900dc
+0x7fca4b	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x2902a4
 0x290187	33	正解です。↓二眼できて黒は生きます。	Correct. B lives due to 2↓eyes.	0x2902dc
 0x2901ac	45	白にこう打たれると、欠け眼になり黒は死にます。	By playing here, W kills B↓due to fake eye.	0x290338
-0x7fd088	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x290500
+0x7fca6d	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x290500
 0x2903f7	36	正解です。↓黒は完全な眼が２つでき、生きます。	Correct. B makes 2 eyes and↓lives.	0x290538
-0x7ff614	47	白にこう打たれると二眼作れず黒は死にます。	If White plays here, Black can't↓make 2 eyes.	0x290604 0x290620
-0x7fd0ac	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x29079c
+0x7fca8f	47	白にこう打たれると二眼作れず黒は死にます。	If White plays here, Black can't↓make 2 eyes.	0x290604 0x290620
+0x7fcabe	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x29079c
 0x2906c7	37	正解です。↓黒は二眼作って生きます。	Correct. B makes 2 eyes and↓lives.	0x2907d4
-0x7ff644	47	白にこう打たれると、二眼作れず黒は死にます。	If White plays here, Black can't↓make 2 eyes.	0x290948 0x290af4
+0x7fcae0	47	白にこう打たれると、二眼作れず黒は死にます。	If White plays here, Black can't↓make 2 eyes.	0x290948 0x290af4
 0x290c60	35	黒番です。↓黒石が助かるにはどのように打てば良いですか？	B's turn. How to help↓existing B?	0x290de8
 0x290c99	50	正解です。こちらのコウを取るのが正解で、黒に対するアタリも消えます。	Correct. B solves the kou↓and gets out of atari.	0x290e20
 0x290cde	57	こちらのコウを取ると白にこう打たれて黒六子を取られてしまいます。	Though the kou is solved, W↓plays here and captures 6B.	0x290e7c
@@ -709,156 +709,156 @@
 0x2954a3	53	正解です。↓白二子の取りが約束され、黒は連絡できます。	Correct. 2W is guaranteed↓captured, B is connected.	0x2955fc
 0x2954da	36	白にこう打たれると白石を取れなくなります。	By playing here, W avoids↓capture.	0x295750
 0x295505	46	白はどう打っても逃げられません。	White cannot escape no matter↓what.	0x295614
-0x7fd0d0	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x29590c
+0x7fcb0f	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x29590c
 0x2957f7	37	正解です。↓黒は二眼作って生きます。	Correct. B makes 2 eyes and↓lives.	0x295944
-0x7ff674	47	白にこう打たれると、二眼作れず黒は死んでしまいます。	If White plays here, Black can't↓make 2 eyes.	0x295a10
-0x7ff6a4	47	白にこう打たれると、二眼作れず黒は死んでしまいます。	If White plays here, Black can't↓make 2 eyes.	0x295a68
-0x7fd0f4	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x295bf0
+0x7fcb31	47	白にこう打たれると、二眼作れず黒は死んでしまいます。	If White plays here, Black can't↓make 2 eyes.	0x295a10
+0x7fcb60	47	白にこう打たれると、二眼作れず黒は死んでしまいます。	If White plays here, Black can't↓make 2 eyes.	0x295a68
+0x7fcb8f	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x295bf0
 0x295b17	37	正解です。↓黒は二眼できて生きです。	Correct. B makes 2 eyes and↓lives.	0x295c28
-0x7ff6d4	47	白にこう打たれると二眼作れず黒は死にです。	If White plays here, Black can't↓make 2 eyes.	0x295cf4 0x295d4c
-0x7fe2ac	33	黒番です。↓どう打てば白は死にますか？	Black's turn. How to kill White?	0x295efc
+0x7fcbb1	47	白にこう打たれると二眼作れず黒は死にです。	If White plays here, Black can't↓make 2 eyes.	0x295cf4 0x295d4c
+0x7fcbe0	33	黒番です。↓どう打てば白は死にますか？	Black's turn. How to kill White?	0x295efc
 0x295df7	35	正解です。↓白はそこに一眼できず、白死にです。	Correct. With only 1 eye, W↓dies.	0x295f34
 0x295e26	44	白にこう打たれると白は二眼作って生きてしまいます。	By playing here, W makes 2↓eyes and lives.	0x296000 0x2960cc
-0x7fd118	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x2962ec
+0x7fcc01	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x2962ec
 0x2961e7	43	正解です。↓黒は完全な眼が２つ以上あるので生きます。	Correct. B makes multiple↓eyes and lives.	0x296324
-0x7ff704	47	白にこう打たれると、黒は二眼できず死にます。	If White plays here, Black can't↓make 2 eyes.	0x296380
-0x7fe2d0	33	黒番です。↓どう打てば白は死にますか？	Black's turn. How to kill White?	0x29651c
+0x7fcc23	47	白にこう打たれると、黒は二眼できず死にます。	If White plays here, Black can't↓make 2 eyes.	0x296380
+0x7fcc52	33	黒番です。↓どう打てば白は死にますか？	Black's turn. How to kill White?	0x29651c
 0x296427	35	正解です。↓白は一眼だけとなって死にます。	Correct. With only 1 eye, W↓dies.	0x296554
 0x296452	44	こう打たれると白が二眼でき、白は生きてしまいます。	By playing here, W makes 2↓eyes and lives.	0x2965b0
-0x7fd13c	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x29674c
+0x7fcc73	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x29674c
 0x296657	43	正解です。↓黒は完全な眼が２つ以上できて生きます。	Correct. B makes multiple↓eyes and lives.	0x296784
-0x7ff734	47	白がここに打つと、二眼作れず黒は死にます。	If White plays here, Black can't↓make 2 eyes.	0x2967e0
+0x7fcc95	47	白がここに打つと、二眼作れず黒は死にます。	If White plays here, Black can't↓make 2 eyes.	0x2967e0
 0x296860	41	黒番です。↓黒がどこへ打てば完全な黒地になりますか？	B's turn. How to occupy most↓territory?	0x296994
 0x296895	29	正解です。↓完全な黒地です。	Correct. Entirely occupied.	0x2969cc
 0x296ab0	41	黒番です。↓どう打てば完全な黒地になりますか？	B's turn. How to occupy most↓territory?	0x296c0c
 0x296adf	29	正解です。↓完全な黒地です。	Correct. Entirely occupied.	0x296c44
 0x296afc	60	白にここに打たれると、黒三子の取りが決まり、黒地を破られます。	By playing here, W captures↓3B and invades B's↓territory.	0x296ca0
-0x7fd160	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x296e38
+0x7fccc4	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x296e38
 0x296d47	37	正解です。↓黒は二眼できて生きます。	Correct. B makes 2 eyes and↓lives.	0x296e70
 0x296d6c	25	黒は二眼できず死にます。	Without 2 eyes, B dies.	0x296e90
 0x296d85	28	白にここに打たれると黒は死にます。	By playing here, W kills B.	0x296ee8
-0x7fd184	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x297090
+0x7fcce6	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x297090
 0x296f97	37	正解です。↓黒は二眼作って生きます。	Correct. B makes 2 eyes and↓lives.	0x2970c8
 0x296fbc	45	白にここに打たれると黒は一眼だけとなり、死にます。	If W plays here, B has only↓1 eye and dies.	0x297194
-0x7fd1a8	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x29733c
+0x7fcd08	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x29733c
 0x297237	53	正解です。↓白が二子取れば、一子取り返して生きます。	Correct. Though 2B is lost B↓captures 1W and lives.	0x297374
 0x29726c	49	白にここに打たれると下方が欠け眼となり、黒は死にます。	If W plays here, B dies due↓to bottom fake eye.	0x297440
-0x7fd1cc	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x2975fc
+0x7fcd2a	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x2975fc
 0x2974e7	37	正解です。↓黒は二眼作って生きます。	Correct. B makes 2 eyes and↓lives.	0x297634
 0x29750c	59	白にここに打たれると左右の黒が欠け眼となり、黒は死にます。	If W plays here, B dies due↓to left and right fake eyes.	0x297700
-0x7ff764	47	白がこう打つと黒は二眼作れず死にます。	If White plays here, Black can't↓make 2 eyes.	0x297758
-0x7fd1f0	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x29793c
+0x7fcd4c	47	白がこう打つと黒は二眼作れず死にます。	If White plays here, Black can't↓make 2 eyes.	0x297758
+0x7fcd7b	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x29793c
 0x297807	41	正解です。↓黒は二眼確保できて生きます。	Correct. B guarantees 2 eyes↓and lives.	0x297974
 0x297830	63	白にこう打たれると、そこが欠け眼となり、黒は一眼だけで死にます。	If W plays here, due to fake↓eye, B has only 1 eye and↓dies.	0x297a98
-0x7ff794	47	白にこう打たれると、黒は二眼作れず死にます。	If White plays here, Black can't↓make 2 eyes.	0x297a40
-0x7fd214	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x297c90
+0x7fcd9d	47	白にこう打たれると、黒は二眼作れず死にます。	If White plays here, Black can't↓make 2 eyes.	0x297a40
+0x7fcdcc	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x297c90
 0x297b47	41	正解です。↓黒は二眼確保できて生きます。	Correct. B guarantees 2 eyes↓and lives.	0x297cc8
 0x297b70	36	白にここに打たれると黒は一眼だけとなって死にます。	If W plays here, B has only↓1 eye.	0x297d24
-0x7ff7c4	47	白にここに打たれるとここが欠け眼となり、二眼作れず死にます。	If White plays here, Black can't↓make 2 eyes.	0x297d7c
-0x7fd238	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x297f34
+0x7fcdee	47	白にここに打たれるとここが欠け眼となり、二眼作れず死にます。	If White plays here, Black can't↓make 2 eyes.	0x297d7c
+0x7fce1d	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x297f34
 0x297e27	41	正解です。↓左右に黒が二眼確保できて黒は生きます。	Correct. B guarantees 2 eyes↓and lives.	0x297f6c
-0x7ff7f4	47	白にこう打たれると黒は二眼作れず死にます。	If White plays here, Black can't↓make 2 eyes.	0x297fc8
+0x7fce3f	47	白にこう打たれると黒は二眼作れず死にます。	If White plays here, Black can't↓make 2 eyes.	0x297fc8
 0x297e85	30	ここは着手禁止点です。	This play is illegal.	0x297fe4
-0x7fd25c	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x29816c
+0x7fce6e	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x29816c
 0x298087	37	正解です。↓黒は二眼できて生きます。	Correct. B makes 2 eyes and↓lives.	0x2981a4
-0x7ff824	47	白にこう打たれると黒は二眼できず死にます。	If White plays here, Black can't↓make 2 eyes.	0x2982e0
-0x7fd280	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x2984c4
+0x7fce90	47	白にこう打たれると黒は二眼できず死にます。	If White plays here, Black can't↓make 2 eyes.	0x2982e0
+0x7fcebf	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x2984c4
 0x298387	41	正解です。↓黒は二眼確保できて生きます。	Correct. B guarantees 2 eyes↓and lives.	0x2984fc
-0x7ff854	47	白にこう打たれると黒は二眼作れず死にます。	If White plays here, Black can't↓make 2 eyes.	0x298558
+0x7fcee1	47	白にこう打たれると黒は二眼作れず死にます。	If White plays here, Black can't↓make 2 eyes.	0x298558
 0x2983db	45	白にこう打たれると黒は欠け眼になり、一眼しかできず死にます。	If W plays here, B has only↓1 eye and dies.	0x298624
 0x2986a0	41	黒番です。↓黒は三子を捨てて生きる手です。	B's turn. How to sacrifice↓3B and live?	0x298808
 0x2986cb	54	正解です。↓白が三子取れば、黒が一子取り返して黒は生きます。	Correct. Though 3B is lost,↓B captures 1W and lives.	0x298840
-0x7ff884	47	白にこう打たれると黒は二眼作れず死にます。	If White plays here, Black can't↓make 2 eyes.	0x29890c
+0x7fcf10	47	白にこう打たれると黒は二眼作れず死にます。	If White plays here, Black can't↓make 2 eyes.	0x29890c
 0x298733	18	黒は一眼になり死にます。	B has only 1 eye.	0x298928
-0x7fd2a4	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x298ab4
+0x7fcf3f	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x298ab4
 0x2989d7	41	正解です。↓黒は二眼確保できて生きます。	Correct. B guarantees 2 eyes↓and lives.	0x298af0
 0x298a00	28	白にこう打たれると黒は死にます。	By playing here, W kills B.	0x298bc0
 0x298a21	18	ここには打てません。	Cannot play here.	0x298bdc
-0x7fd2c8	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x298d88
+0x7fcf61	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x298d88
 0x298c87	41	正解です。↓黒は二眼確保できて生きます。	Correct. B guarantees 2 eyes↓and lives.	0x298dc4
-0x7ff8b4	47	白にこう打たれると二眼作れず黒は死にます。	If White plays here, Black can't↓make 2 eyes.	0x298e24
+0x7fcf83	47	白にこう打たれると二眼作れず黒は死にます。	If White plays here, Black can't↓make 2 eyes.	0x298e24
 0x298cdb	18	ここには打てません。	Cannot play here.	0x298e40
-0x7fd2ec	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x299018
+0x7fcfb2	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x299018
 0x298ee7	41	正解です。↓黒は二眼確保できて生きます。	Correct. B guarantees 2 eyes↓and lives.	0x299054
-0x7ff8e4	47	白にこう打たれると黒は二眼作れず死にます。	If White plays here, Black can't↓make 2 eyes.	0x2990bc
+0x7fcfd4	47	白にこう打たれると黒は二眼作れず死にます。	If White plays here, Black can't↓make 2 eyes.	0x2990bc
 0x298f3b	42	白にこう打たれると欠け眼になり黒は死にます。	If W plays here, B dies due↓to fake eye.	0x299110
 0x298f68	18	ここには打てません。	Cannot play here.	0x29912c
-0x7fd310	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x2992c8
+0x7fd003	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x2992c8
 0x2991d7	48	正解です。↓白二子をウッテガエシの形で取れ、黒は生きます。	Correct. B captures W with↓snapback and lives.	0x299300
 0x299212	49	白にこう打たれると黒は一眼だけで死にます。	If White plays here, Black dies with↓1 eye.	0x2993cc
-0x7fd334	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x2995b0
+0x7fd025	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x2995b0
 0x299477	41	正解です。↓黒は二眼確保できて生きます。	Correct. B guarantees 2 eyes↓and lives.	0x2995e8
-0x7ff914	47	白にこう打たれると二眼作れず黒は死にます。	If White plays here, Black can't↓make 2 eyes.	0x299644
+0x7fd047	47	白にこう打たれると二眼作れず黒は死にます。	If White plays here, Black can't↓make 2 eyes.	0x299644
 0x2994cb	56	白にこう打たれると欠け眼で黒は死にます。	If White plays here Black dies due↓to fake eye.	0x29969c
-0x7fd358	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x2998b8
+0x7fd076	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x2998b8
 0x299747	42	正解です。↓白二子と二子の取りを同時に決めて、生きます。	Correct. B captures 2W and↓2W and lives.	0x2998f0
 0x299780	42	白にこう打たれると、黒は一眼しかできず死にます。	If W plays here, B dies with↓only 1 eye.	0x2999bc
 0x2997b1	42	白にこう打たれると、黒は一眼しかできず死にます。	If W plays here, B dies with↓only 1 eye.	0x299a14
-0x7fd37c	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x299bd0
+0x7fd098	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x299bd0
 0x299ab7	37	正解です。↓黒が二眼できて生きです。	Correct. B makes 2 eyes and↓lives.	0x299c08
 0x299adc	42	白にこう打たれると欠け眼となり、黒は死にます。	If W plays here, B dies due↓to fake eye.	0x299c64 0x299d2c
-0x7fd3a0	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x299f54
+0x7fd0ba	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x299f54
 0x299dd7	49	正解です。↓白二子をウッテガエシで取り、二眼できて生きます。	Correct. B captures 2W with↓snapback and lives.	0x299f8c
 0x299e14	49	白にこう打たれると五子を取られ、全体の黒も死にます。	By playing here, W captures↓5B and kills all B.	0x29a058
-0x7ff944	47	白にこう打たれると黒は二眼作れず死にます。	If White plays here, Black can't↓make 2 eyes.	0x29a0b0
-0x7fd3c4	34	黒番です。↓どう打てば黒の生きが決まりますか？	Black's turn. How can Black live?	0x29a294
+0x7fd0dc	47	白にこう打たれると黒は二眼作れず死にます。	If White plays here, Black can't↓make 2 eyes.	0x29a0b0
+0x7fd10b	34	黒番です。↓どう打てば黒の生きが決まりますか？	Black's turn. How can Black live?	0x29a294
 0x29a15f	35	正解です。↓白二子を取り、二眼できて生きます。	Correct. B captures 2W and↓lives.	0x29a2cc
-0x7ff974	47	白にこう打たれると黒は二眼作れず死にます。	If White plays here, Black can't↓make 2 eyes.	0x29a398
+0x7fd12d	47	白にこう打たれると黒は二眼作れず死にます。	If White plays here, Black can't↓make 2 eyes.	0x29a398
 0x29a1b9	42	白にこう打たれると黒は欠け眼になり、死にます。	If W plays here, B dies due↓to fake eye.	0x29a3f0
-0x7fd3e8	34	黒番です。↓どう打てば黒の生きが決まりますか？	Black's turn. How can Black live?	0x29a5d4
+0x7fd15c	34	黒番です。↓どう打てば黒の生きが決まりますか？	Black's turn. How can Black live?	0x29a5d4
 0x29a49f	35	正解です。↓白二子を取り、二眼できて生きます。	Correct. B captures 2W and↓lives.	0x29a60c
 0x29a4ce	42	白にこう打たれるとそこが欠け眼になり黒は死にます。	If W plays here, B dies due↓to fake eye.	0x29a6d8
-0x7ff9a4	47	白にこう打たれると黒は二眼作れず死にます。	If White plays here, Black can't↓make 2 eyes.	0x29a730
-0x7fe2f4	33	黒番です。↓どう打てば白は死にますか？	Black's turn. How to kill White?	0x29a8fc
+0x7fd17e	47	白にこう打たれると黒は二眼作れず死にます。	If White plays here, Black can't↓make 2 eyes.	0x29a730
+0x7fd1ad	33	黒番です。↓どう打てば白は死にますか？	Black's turn. How to kill White?	0x29a8fc
 0x29a7d7	34	正解です。↓欠け眼となり、白は一眼だけで死にます。	Correct. W dies due to fake↓eye.	0x29a934
 0x29a80a	44	白にこう打たれると白の完全な眼が二眼できて生きてしまいます。	By playing here, W makes 2↓eyes and lives.	0x29a990
 0x29a847	18	ここには打てません。	Cannot play here.	0x29a9ac
-0x7fe318	33	黒番です。↓どう打てば白は死にますか？	Black's turn. How to kill White?	0x29ab74
+0x7fd1ce	33	黒番です。↓どう打てば白は死にますか？	Black's turn. How to kill White?	0x29ab74
 0x29aa57	47	正解です。↓左下が欠け眼となり、白は死にます。	Correct. W dies due to↓bottom-left fake eye.	0x29abac
 0x29aa86	44	白にこう打たれると、白の完全な眼が二眼できて生きてしまいます。	By playing here, W makes 2↓eyes and lives.	0x29ac08
-0x7fe33c	33	黒番です。↓どうすれば白は死にますか？	Black's turn. How to kill White?	0x29adf0
+0x7fd1ef	33	黒番です。↓どうすれば白は死にますか？	Black's turn. How to kill White?	0x29adf0
 0x29acb7	39	正解です。↓白の完全な眼は右方の一眼だけで、白は死にます。	Correct. W dies with only 1↓real eye.	0x29ae28
 0x29acf2	59	白にこう打たれると下方２つが完全な眼となり、白は生きてしまいます。	By playing here, W makes 2↓eyes at the bottom and↓lives.	0x29ae84
-0x7fe360	33	黒番です。↓どう打てば白は死にますか？	Black's turn. How to kill White?	0x29b050
+0x7fd210	33	黒番です。↓どう打てば白は死にますか？	Black's turn. How to kill White?	0x29b050
 0x29af27	39	正解です。↓白の完全な眼は下方だけで、白は死にます。	Correct. W dies with only 1↓real eye.	0x29b088
 0x29af5c	59	白にこう打たれると下方２つが完全な眼になり、白は生きてしまいます。	By playing here, W makes 2↓eyes at the bottom and↓lives.	0x29b0e4
-0x7fe384	33	黒番です。↓どう打てば白は死にますか？	Black's turn. How to kill White?	0x29b294
+0x7fd231	33	黒番です。↓どう打てば白は死にますか？	Black's turn. How to kill White?	0x29b294
 0x29b187	34	正解です。↓白は欠け眼となり、白は死にます。	Correct. W dies due to fake↓eye.	0x29b2cc
 0x29b1b4	44	白にこう打たれると白は二眼できて生きてしまいます。	By playing here, W makes 2↓eyes and lives.	0x29b328
-0x7fe3a8	33	黒番です。↓どう打てば白は死にますか？	Black's turn. How to kill White?	0x29b4f0
+0x7fd252	33	黒番です。↓どう打てば白は死にますか？	Black's turn. How to kill White?	0x29b4f0
 0x29b3d7	54	正解です。↓黒を一子捨ててそこをカケ眼にし、白は死にます。	Correct. B sacrifices 1B but↓makes a fake eye for W.	0x29b528
 0x29b412	44	白にこう打たれると完全な眼になり、二眼できて白は生きてしまいます。	By playing here, W makes 2↓eyes and lives.	0x29b5f4
-0x7fe3cc	33	黒番です。↓どう打てば白は死にますか？	Black's turn. How to kill White?	0x29b7a4
+0x7fd273	33	黒番です。↓どう打てば白は死にますか？	Black's turn. How to kill White?	0x29b7a4
 0x29b697	39	正解です。↓白は下方の一眼だけとなり、白は死にます。	Correct. W dies with only 1↓real eye.	0x29b7dc
 0x29b6cc	44	白にこう打たれると白は二眼でき、生きてしまいます。	By playing here, W makes 2↓eyes and lives.	0x29b838
 0x29b8c0	33	黒番です。↓どう打てば全ての白石を取ることができますか？	B's turn. How to capture all↓W?	0x29ba5c
 0x29b8f9	41	正解です。↓下方の白石は欠け眼となり、白は死にます。	Correct. W dies due to↓bottom fake eye.	0x29ba94
-0x7fefe4	30	白にこう打たれると白は生きます。	By playing here, White lives.	0x29bb80
+0x7fd294	30	白にこう打たれると白は生きます。	By playing here, White lives.	0x29bb80
 0x29bc00	33	黒番です。↓どう打てば全ての白石を取ることができますか？	B's turn. How to capture all↓W?	0x29bd7c
 0x29bc39	40	正解です。↓白は二眼作れず、全ての白石が死にます。	Correct. W can't make 2 eyes↓and dies.	0x29bdb4
 0x29bc6c	56	白二子を取っても、白がこう打つと二眼でき、白は生きてしまいます。	Though 2W is captured, W can↓play here to make 2 eyes.	0x29be10
 0x29bcad	44	白にこう打たれると白は二眼できて生きてしまいます。	By playing here, W makes 2↓eyes and lives.	0x29be68
-0x7fe3f0	33	黒番です。↓どう打てば白は死にますか？	Black's turn. How to kill White?	0x29c074
+0x7fd2b2	33	黒番です。↓どう打てば白は死にますか？	Black's turn. How to kill White?	0x29c074
 0x29bf17	40	正解です。↓白はどうしても二眼作れず、白死にです。	Correct. W can't make 2 eyes↓and dies.	0x29c0ac
 0x29bf4a	43	白にこう打たれると、白は一子取り、そこに一眼できて生きてしまいます。	By playing here, W captures↓1B and lives.	0x29c178
 0x29bf8f	44	白にこう打たれると白は二眼できて生きてしまいます。	By playing here, W makes 2↓eyes and lives.	0x29c240
-0x7fe414	33	黒番です。↓どう打てば白は死にますか？	Black's turn. How to kill White?	0x29c3cc
+0x7fd2d3	33	黒番です。↓どう打てば白は死にますか？	Black's turn. How to kill White?	0x29c3cc
 0x29c2e7	44	正解です。↓白四子だけでなく、全ての白石を取れます。	Correct. B captures not just↓4W but all W.	0x29c404
 0x29c31c	55	白にこう打たれると白石を取れません。	By playing here, White avoids↓capture.	0x29c460 0x29c52c
-0x7fe438	33	黒番です。↓どう打てば白は死にますか？	Black's turn. How to kill White?	0x29c720
+0x7fd2f4	33	黒番です。↓どう打てば白は死にますか？	Black's turn. How to kill White?	0x29c720
 0x29c5d7	58	正解です。↓白二子が両アタリで白二子を取れ、全体の白が死にます。	Correct. B captures 2W with↓double atari and all W dies.	0x29c758
-0x7ff004	30	白にこう打たれると、白は生きてしまいます。	By playing here, White lives.	0x29c7b4
+0x7fd315	30	白にこう打たれると、白は生きてしまいます。	By playing here, White lives.	0x29c7b4
 0x29c643	18	ここには打てません。	Cannot play here.	0x29c7d0
-0x7fe45c	33	黒番です。↓どう打てば白は死にますか？	Black's turn. How to kill White?	0x29c940
+0x7fd333	33	黒番です。↓どう打てば白は死にますか？	Black's turn. How to kill White?	0x29c940
 0x29c877	40	正解です。↓白は二眼作ることができず、死にます。	Correct. W can't make 2 eyes↓and dies.	0x29c978
-0x7ff024	30	白にこう打たれると白は生きます。	By playing here, White lives.	0x29c9d4
-0x7fe480	33	黒番です。↓どう打てば白は死にますか？	Black's turn. How to kill White?	0x29cb90
+0x7fd354	30	白にこう打たれると白は生きます。	By playing here, White lives.	0x29c9d4
+0x7fd372	33	黒番です。↓どう打てば白は死にますか？	Black's turn. How to kill White?	0x29cb90
 0x29ca77	38	正解です。↓上方の白は欠け眼となり、白は死にます。	Correct. Top W dies due to↓fake eye.	0x29cbc8
 0x29caaa	49	白にこう打たれると、完全な眼が二眼でき、白は生きます。	By playing here, W makes 2↓real eyes and lives.	0x29cc24
-0x7fe4a4	33	黒番です。↓どう打てば白は死にますか？	Black's turn. How to kill White?	0x29cdc4
+0x7fd393	33	黒番です。↓どう打てば白は死にますか？	Black's turn. How to kill White?	0x29cdc4
 0x29ccc7	44	正解です。↓白二子だけでなく、全体の白が死にます。	Correct. B captures not just↓2W but all W.	0x29cdfc
 0x29ccfa	44	白にこう打たれると白は二眼できて生きてしまいます。	By playing here, W makes 2↓eyes and lives.	0x29cec8 0x29cf90
-0x7fe4c8	33	黒番です。↓どう打てば白は死にますか？	Black's turn. How to kill White?	0x29d148
+0x7fd3b4	33	黒番です。↓どう打てば白は死にますか？	Black's turn. How to kill White?	0x29d148
 0x29d037	31	正解です。↓白は二眼作れず死にます。	Correct. W can't make 2↓eyes.	0x29d180
 0x29d05c	49	白にこう打たれると白の完全な眼が二眼でき、白は生きです。	By playing here, W makes 2↓real eyes and lives.	0x29d1dc
 0x29d260	46	黒番です。↓どう打てば黒四子と白五子がセキになりますか？	B's turn. How to form a seki↓with 4B and 5W?	0x29d390
@@ -873,210 +873,210 @@
 0x29dc0d	49	正解です。↓このコウで取るか取られるかが決まります。	Correct. It's critical W↓can't counter capture.	0x29dd64
 0x29dc42	33	白にこう打たれると、黒四子を取られてしまいます。	By playing here, W captures↓4B.	0x29ddc0
 0x29dc73	33	白にこう打たれると、黒三子を取られてしまいます。	By playing here, W captures↓3B.	0x29de18
-0x7fd40c	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x29dfd8
+0x7fd3d5	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x29dfd8
 0x29dec7	37	正解です。↓黒は二眼できて生きます。	Correct. B makes 2 eyes and↓lives.	0x29e010
-0x7ff9d4	47	白にこう打たれると黒は二眼作れず死にます。	If White plays here, Black can't↓make 2 eyes.	0x29e06c
+0x7fd3f7	47	白にこう打たれると黒は二眼作れず死にます。	If White plays here, Black can't↓make 2 eyes.	0x29e06c
 0x29df17	45	白にこう打たれると欠け眼になり、黒は死にます。	By playing here, W kills B↓due to fake eye.	0x29e0c4
-0x7fd430	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x29e294
+0x7fd426	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x29e294
 0x29e167	40	正解です。↓ここに一眼確保されて黒は生きます。	Correct. B guarantees 1 eye↓and lives.	0x29e2cc
 0x29e196	45	白にこう打たれると欠け眼になり、黒は死にます。	By playing here, W kills B↓due to fake eye.	0x29e398
-0x7ffa04	47	白にこう打たれると二眼作れず黒は死にます。	If White plays here, Black can't↓make 2 eyes.	0x29e3f0
-0x7fd454	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x29e56c
+0x7fd448	47	白にこう打たれると二眼作れず黒は死にます。	If White plays here, Black can't↓make 2 eyes.	0x29e3f0
+0x7fd477	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x29e56c
 0x29e497	37	正解です。↓黒は二眼作って生きます。	Correct. B makes 2 eyes and↓lives.	0x29e5a8
 0x29e4bc	18	ここには打てません。	Cannot play here.	0x29e694
-0x7ffa34	47	白にこう打たれると黒は二眼作れず死にます。	If White plays here, Black can't↓make 2 eyes.	0x29e678
-0x7fd478	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x29e83c
+0x7fd499	47	白にこう打たれると黒は二眼作れず死にます。	If White plays here, Black can't↓make 2 eyes.	0x29e678
+0x7fd4c8	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x29e83c
 0x29e747	37	正解です。↓黒は二眼作って生きます。	Correct. B makes 2 eyes and↓lives.	0x29e878
-0x7ffa64	47	白にこう打たれると黒は二眼できず死にます。	If White plays here, Black can't↓make 2 eyes.	0x29e950 0x29e9c8
+0x7fd4ea	47	白にこう打たれると黒は二眼できず死にます。	If White plays here, Black can't↓make 2 eyes.	0x29e950 0x29e9c8
 0x29e797	18	ここには打てません。	Cannot play here.	0x29e96c
-0x7fd49c	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x29eb68
+0x7fd519	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x29eb68
 0x29ea77	49	正解です。↓左右に一眼ずつできて、黒は生きます。	Correct. B makes 1 eye on↓each side and lives.	0x29eba4
-0x7ffa94	47	白にこう打たれると黒は二眼できず死にます。	If White plays here, Black can't↓make 2 eyes.	0x29ec04
+0x7fd53b	47	白にこう打たれると黒は二眼できず死にます。	If White plays here, Black can't↓make 2 eyes.	0x29ec04
 0x29ead3	18	ここには打てません。	Cannot play here.	0x29ec20
-0x7fd4c0	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x29ede4
+0x7fd56a	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x29ede4
 0x29ecc7	41	正解です。↓上方と中央に一眼ずつ確保され、黒は生きます。	Correct. B guarantees 2 eyes↓and lives.	0x29ee20
 0x29ed00	48	白にこう打たれると黒は二眼作れなくなり、死にます。	If W plays here, B can't↓make 2 eyes and dies.	0x29ee80
 0x29ed33	18	ここには打てません。	Cannot play here.	0x29ee9c
-0x7fd4e4	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x29f06c
+0x7fd58c	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x29f06c
 0x29ef47	35	正解です。↓白三子を取って、黒は生きます。	Correct. B captures 3W and↓lives.	0x29f0a8
 0x29ef72	37	白にこう打たれると結局黒は死にます。	If W plays here, B↓eventually dies.	0x29f188
 0x29ef97	18	ここには打てません。	Cannot play here.	0x29f1a4
 0x29efac	33	白にこう打たれると黒一子取られてしまいます。	By playing here, W captures↓1B.	0x29f200 0x29f258
-0x7fd508	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x29f424
+0x7fd5ae	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x29f424
 0x29f307	48	正解です。↓一眼作りながら白二子の取りを決めて生きます。	Correct. B makes 1 eye,↓captures 2W and lives.	0x29f460
-0x7ffac4	47	白にこう打たれると黒は二眼作れず死にます。	If White plays here, Black can't↓make 2 eyes.	0x29f530
+0x7fd5d0	47	白にこう打たれると黒は二眼作れず死にます。	If White plays here, Black can't↓make 2 eyes.	0x29f530
 0x29f36b	18	ここには打てません。	Cannot play here.	0x29f54c
-0x7fd52c	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x29f764
+0x7fd5ff	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x29f764
 0x29f5f7	59	正解です。↓白一子は逃げられず、そこに一眼できて黒は生きます。	Correct. 1W cannot escape, B↓makes 1 eye there and lives.	0x29f79c
 0x29f636	66	すぐに一子取ると、白がここに打つとコウになり、黒は損をしてしまいます。	Though 1W is captured, W can↓play here and invade B due↓to kou.	0x29f868
-0x7ffaf4	47	白にこう打たれると、二眼作れず黒は死にます。	If White plays here, Black can't↓make 2 eyes.	0x29f8c0
-0x7fd550	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x29fa74
+0x7fd621	47	白にこう打たれると、二眼作れず黒は死にます。	If White plays here, Black can't↓make 2 eyes.	0x29f8c0
+0x7fd650	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x29fa74
 0x29f967	42	正解です。↓白二子と一子の取りを同時に決めて黒は生きます。	Correct. B captures 2W and↓1W and lives.	0x29faac
 0x29f9a2	48	白にこう打たれると黒は二眼できず、全体の黒が死にます。	If W plays here, B can't↓make 2 eyes and dies.	0x29fb78 0x29fc40
-0x7fd574	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x29fe44
+0x7fd672	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x29fe44
 0x29fce7	56	正解です。↓オイオトシで白一子と二子の取りを決めて、黒は生きます。	Correct. B captures 1W and↓2W with oiotoshi and lives.	0x29fe80
 0x29fd2a	18	ここには打てません。	Cannot play here.	0x29ff10
-0x7ffb24	47	白にこう打たれると黒は二眼作れず死にます。	If White plays here, Black can't↓make 2 eyes.	0x29ff80 0x2a002c
+0x7fd694	47	白にこう打たれると黒は二眼作れず死にます。	If White plays here, Black can't↓make 2 eyes.	0x29ff80 0x2a002c
 0x29fd6a	45	白にこう打たれると、白に一子取り返され、黒は死にます。	By playing here, W captures↓1B and kills B.	0x29ffd8
-0x7fd598	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x2a020c
+0x7fd6c3	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x2a020c
 0x2a00d7	38	正解です。↓二子をいったん捨てて生きます。	Correct. By sacrificing 2B,↓B lives.	0x2a0248
 0x2a0102	18	ここには打てません。	Cannot play here.	0x2a02d8
-0x7ffb54	47	白にこう打たれると黒は二眼作れず死にます。	If White plays here, Black can't↓make 2 eyes.	0x2a0340
+0x7fd6e5	47	白にこう打たれると黒は二眼作れず死にます。	If White plays here, Black can't↓make 2 eyes.	0x2a0340
 0x2a0142	32	白にこう打たれると黒は取られてしまいます。	By playing here, W captures↓B.	0x2a0398
-0x7fd5bc	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x2a057c
+0x7fd714	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x2a057c
 0x2a0447	35	正解です。↓白四子の取りが約束され、黒は生きます。	Correct. B captures 4W and↓lives.	0x2a05b8
 0x2a047a	18	ここには打てません。	Cannot play here.	0x2a05d8
 0x2a048f	33	白にこう打たれると黒八子取られてしまいます。	By playing here, W captures↓8B.	0x2a0640
 0x2a04bc	42	白にこう打たれると黒は結局一眼になり死にます。	If W plays here, B dies with↓only 1 eye.	0x2a0698
-0x7fd5e0	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x2a0948
+0x7fd736	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x2a0948
 0x2a0857	44	正解です。↓眼形の急所で、二眼できて黒は生きます。	Correct. It's a key point. B↓makes 2 eyes.	0x2a0984
 0x2a088a	18	ここには打てません。	Cannot play here.	0x2a0a14
-0x7ffb84	47	白にこう打たれると黒は二眼作れず結局死にます。	If White plays here, Black can't↓make 2 eyes.	0x2a0a74
-0x7fd604	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x2a0bf4
+0x7fd758	47	白にこう打たれると黒は二眼作れず結局死にます。	If White plays here, Black can't↓make 2 eyes.	0x2a0a74
+0x7fd787	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x2a0bf4
 0x2a0b17	37	正解です。↓黒は二眼できて生きます。	Correct. B makes 2 eyes and↓lives.	0x2a0c30
 0x2a0b3c	18	ここには打てません。	Cannot play here.	0x2a0cc0
 0x2a0b51	38	ここを取られると黒は二眼できず死にます。	B is captured and can't make↓2 eyes.	0x2a0d20
-0x7fd628	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x2a0ea0
+0x7fd7a9	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x2a0ea0
 0x2a0dc7	37	正解です。↓黒は二眼できて生きです。	Correct. B makes 2 eyes and↓lives.	0x2a0edc
 0x2a0dec	18	ここには打てません。	Cannot play here.	0x2a0fdc
-0x7ffbb4	47	白にこう打たれると黒は二眼作れず死にます。	If White plays here, Black can't↓make 2 eyes.	0x2a103c
-0x7fd64c	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x2a1224
+0x7fd7cb	47	白にこう打たれると黒は二眼作れず死にます。	If White plays here, Black can't↓make 2 eyes.	0x2a103c
+0x7fd7fa	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x2a1224
 0x2a10e7	35	正解です。↓ここで白一子の取りを決めて、生きます。	Correct. B captures 1W and↓lives.	0x2a1260
 0x2a111a	18	ここには打てません。	Cannot play here.	0x2a1280
-0x7ffbe4	47	白にこう打たれると黒は結局二眼作れず死にます。	If White plays here, Black can't↓make 2 eyes.	0x2a12f8 0x2a13a8 0x2a14e0
+0x7fd81c	47	白にこう打たれると黒は結局二眼作れず死にます。	If White plays here, Black can't↓make 2 eyes.	0x2a12f8 0x2a13a8 0x2a14e0
 0x2a115e	69	白にこう打たれると、黒三子を取られ、二眼作れず黒死にです。	If W plays here, B loses 3B,↓can't make 2 eyes and dies.	0x2a1350
-0x7fd670	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x2a1714
+0x7fd84b	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x2a1714
 0x2a15f7	48	正解です。↓白一子の取りと一眼作りを決めて黒は生きます。	Correct. B captures 1W,↓makes 1 eye and lives.	0x2a1750
 0x2a1630	18	ここには打てません。	Cannot play here.	0x2a17e0
-0x7ffc14	47	白にこう打たれると、黒は二眼作れず死にます。	If White plays here, Black can't↓make 2 eyes.	0x2a1840
-0x7fd694	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x2a1a5c
+0x7fd86d	47	白にこう打たれると、黒は二眼作れず死にます。	If White plays here, Black can't↓make 2 eyes.	0x2a1840
+0x7fd89c	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x2a1a5c
 0x2a18e7	35	正解です。↓白一子の取りを決めて黒は生きます。	Correct. B captures 1W and↓lives.	0x2a1a98
 0x2a1916	18	ここには打てません。	Cannot play here.	0x2a1b98
-0x7ffc44	47	白がここに打つと黒は二眼作れず死にます。	If White plays here, Black can't↓make 2 eyes.	0x2a1c08
+0x7fd8be	47	白がここに打つと黒は二眼作れず死にます。	If White plays here, Black can't↓make 2 eyes.	0x2a1c08
 0x2a1954	52	白がこう打つと、黒四子を取られ、二眼できずに黒死にです。	If W plays here, B loses 4B↓and can't make 2 eyes.	0x2a1c60
 0x2a198d	39	ここでも生きられますが、やや損をしてしまいます。	B lives but with an↓unnecessary loss.	0x2a1d60
-0x7fe4ec	33	黒番です。↓どう打てば白は死にますか？	Black's turn. How to kill White?	0x2a1f08
+0x7fd8ed	33	黒番です。↓どう打てば白は死にますか？	Black's turn. How to kill White?	0x2a1f08
 0x2a1e40	18	ここには打てません。	Cannot play here.	0x2a1fd4
 0x2a1e55	44	白にこう打たれると白は二眼作って生きてしまいます。	By playing here, W makes 2↓eyes and lives.	0x2a2034
-0x7fe510	33	黒番です。↓どう打てば白は死にますか？	Black's turn. How to kill White?	0x2a21d0
+0x7fd90e	33	黒番です。↓どう打てば白は死にますか？	Black's turn. How to kill White?	0x2a21d0
 0x2a20d7	49	正解です。↓ここが眼形の急所で、白は二眼作れず死にます。	Correct. It's a key point. W↓can't make 2 eyes.	0x2a220c
 0x2a2110	18	ここには打てません。	Cannot play here.	0x2a222c
 0x2a2125	46	白にこう打たれると白は死にません。	By playing here, White avoids↓death.	0x2a228c
-0x7fe534	33	黒番です。↓どう打てば白は死にますか？	Black's turn. How to kill White?	0x2a2440
+0x7fd92f	33	黒番です。↓どう打てば白は死にますか？	Black's turn. How to kill White?	0x2a2440
 0x2a2337	31	正解です。↓二眼作れず白は死にます。	Correct. W can't make 2↓eyes.	0x2a247c
 0x2a235c	18	ここには打てません。	Cannot play here.	0x2a257c
 0x2a2371	44	白にこう打たれると白は二眼できて生きてしまいます。	By playing here, W makes 2↓eyes and lives.	0x2a25ec 0x2a2644 0x2a270c
-0x7fe558	33	黒番です。↓どう打てば白は死にますか？	Black's turn. How to kill White?	0x2a2930
+0x7fd950	33	黒番です。↓どう打てば白は死にますか？	Black's turn. How to kill White?	0x2a2930
 0x2a2827	47	正解です。↓黒二子を取られる事はなく、全体の白が死にます。	Correct. 2B avoids capture↓and all W is dead.	0x2a296c
 0x2a2862	18	ここには打てません。	Cannot play here.	0x2a2adc
-0x7ff044	30	白にこう打たれると白は生きてしまいます。	By playing here, White lives.	0x2a2b3c
-0x7fe57c	33	黒番です。↓どう打てば白は死にますか？	Black's turn. How to kill White?	0x2a2d1c
+0x7fd971	30	白にこう打たれると白は生きてしまいます。	By playing here, White lives.	0x2a2b3c
+0x7fd98f	33	黒番です。↓どう打てば白は死にますか？	Black's turn. How to kill White?	0x2a2d1c
 0x2a2be7	52	正解です。↓ここが急所で、白は上方の一眼以外欠け眼となり死にます。	Correct. It's a key point. W↓dies due to fake eye.	0x2a2d58
 0x2a2c2a	18	ここには打てません。	Cannot play here.	0x2a2e58
 0x2a2c3f	44	白にこう打たれると白は二眼作って生きてしまいます。	By playing here, W makes 2↓eyes and lives.	0x2a2ed8 0x2a2f30 0x2a3068 0x2a31a0 0x2a32d8
-0x7fe5a0	33	黒番です。↓どう打てば白は死にますか？	Black's turn. How to kill White?	0x2a3594
+0x7fd9b0	33	黒番です。↓どう打てば白は死にますか？	Black's turn. How to kill White?	0x2a3594
 0x2a3467	31	正解です。↓白は二眼作れず死にます。	Correct. W can't make 2↓eyes.	0x2a35d0
 0x2a348c	18	ここには打てません。	Cannot play here.	0x2a3660
 0x2a34a1	42	白にこう打たれると白は眼を作って生きてしまいます。	By playing here, W makes↓eyes and lives.	0x2a36c8
-0x7ff064	30	白にこう打たれると白は生きてしまいます。	By playing here, White lives.	0x2a3720
-0x7fe5c4	33	黒番です。↓どう打てば白は死にますか？	Black's turn. How to kill White?	0x2a3910
+0x7fd9d1	30	白にこう打たれると白は生きてしまいます。	By playing here, White lives.	0x2a3720
+0x7fd9ef	33	黒番です。↓どう打てば白は死にますか？	Black's turn. How to kill White?	0x2a3910
 0x2a3837	40	正解です。↓白はどうしても二眼できず死にます。	Correct. W can't make 2 eyes↓and dies.	0x2a394c
 0x2a3866	18	ここには打てません。	Cannot play here.	0x2a396c
 0x2a387b	44	白にこう打たれると白は二眼作って生きてしまいます。	By playing here, W makes 2↓eyes and lives.	0x2a39cc
-0x7fe5e8	33	黒番です。↓どう打てば白は死にますか？	Black's turn. How to kill White?	0x2a3b70
+0x7fda10	33	黒番です。↓どう打てば白は死にますか？	Black's turn. How to kill White?	0x2a3b70
 0x2a3a77	35	正解です。↓両ウッテガエシで白は死にます。	Correct. B kills W with↓snapback.	0x2a3bac
 0x2a3aa2	18	ここには打てません。	Cannot play here.	0x2a3c3c
 0x2a3ab7	44	白にこう打たれると白は二眼できて生きてしまいます。	By playing here, W makes 2↓eyes and lives.	0x2a3c9c
-0x7fe60c	33	黒番です。↓どう打てば白は死にますか？	Black's turn. How to kill White?	0x2a3e60
+0x7fda31	33	黒番です。↓どう打てば白は死にますか？	Black's turn. How to kill White?	0x2a3e60
 0x2a3d47	40	正解です。↓白はどうしても二眼できず死にます。	Correct. W can't make 2 eyes↓and dies.	0x2a3e9c
 0x2a3d76	18	ここには打てません。	Cannot play here.	0x2a3f9c
 0x2a3d8b	44	白にここに打たれると、白は二眼作って生きてしまいます。	By playing here, W makes 2↓eyes and lives.	0x2a3ffc
-0x7fe630	33	黒番です。↓どう打てば白は死にますか？	Black's turn. How to kill White?	0x2a41b0
+0x7fda52	33	黒番です。↓どう打てば白は死にますか？	Black's turn. How to kill White?	0x2a41b0
 0x2a40a7	34	正解です。↓ここが欠け眼となり白は死にます。	Correct. W dies due to fake↓eye.	0x2a41ec
 0x2a40d4	18	ここには打てません。	Cannot play here.	0x2a42ec
-0x7ff084	30	白にこう打たれると白は生きてしまいます。	By playing here, White lives.	0x2a434c
+0x7fda73	30	白にこう打たれると白は生きてしまいます。	By playing here, White lives.	0x2a434c
 0x2a43d0	31	黒番です。↓セキの形にしてください。	B's turn. How to form a↓seki?	0x2a44f4
 0x2a43f5	33	正解です。↓黒四子と白五子はセキの状態です。	Correct. 4B and 5W form a↓seki.	0x2a4530
 0x2a4422	18	ここには打てません。	Cannot play here.	0x2a4550
 0x2a4437	32	白にこう打たれると黒を取られてしまいます。	By playing here, W captures↓B.	0x2a45b0
-0x7fe654	33	黒番です。↓どう打てば白は死にますか？	Black's turn. How to kill White?	0x2a4760
+0x7fda91	33	黒番です。↓どう打てば白は死にますか？	Black's turn. How to kill White?	0x2a4760
 0x2a4657	34	正解です。↓欠け眼になり、白は死にます。	Correct. W dies due to fake↓eye.	0x2a479c
 0x2a4680	18	ここには打てません。	Cannot play here.	0x2a489c
-0x7ff0a4	30	白にこう打たれると白は生きてしまいます。	By playing here, White lives.	0x2a48fc
-0x7fe678	33	黒番です。↓どう打てば白は死にますか？	Black's turn. How to kill White?	0x2a4ae8
+0x7fdab2	30	白にこう打たれると白は生きてしまいます。	By playing here, White lives.	0x2a48fc
+0x7fdad0	33	黒番です。↓どう打てば白は死にますか？	Black's turn. How to kill White?	0x2a4ae8
 0x2a49a7	55	正解です。↓ここが急所で、いずれかの白二子を必ず取れ白は死にます。	Correct. It's a key point. B↓captures 2W and kills W.	0x2a4b20
 0x2a49ff	46	白にこう打たれると白二子を取れず、白は生きてしまいます。	If W plays here, 2W avoids↓capture, W lives.	0x2a4c5c 0x2a4cb4
-0x7fd6b8	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x2a4e5c
+0x7fdaf1	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x2a4e5c
 0x2a4d57	44	正解です。↓ここが急所で、黒は二眼作って生きます。	Correct. It's a key point. B↓makes 2 eyes.	0x2a4e98
 0x2a4d8a	18	ここには打てません。	Cannot play here.	0x2a4f98
 0x2a4d9f	48	白にこう打たれると黒は二眼作ることができず、死にます。	If W plays here, B can't↓make 2 eyes and dies.	0x2a4ff8
-0x7fd6dc	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x2a51b0
+0x7fdb13	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x2a51b0
 0x2a50a7	44	正解です。↓ここが急所で、二眼できて生きます。	Correct. It's a key point. B↓makes 2 eyes.	0x2a51ec
 0x2a50d6	18	ここには打てません。	Cannot play here.	0x2a535c
 0x2a50eb	25	白にこう打たれると黒は死にます。	If W plays here, B dies.	0x2a53bc
 0x2a510c	32	白にこう打たれると黒は取られてしまいます。	By playing here, W captures↓B.	0x2a5414
-0x7fd700	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x2a55e0
+0x7fdb35	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x2a55e0
 0x2a54b7	44	正解です。↓ここが急所で黒は二眼作って生きます。	Correct. It's a key point. B↓makes 2 eyes.	0x2a5618
 0x2a54e8	47	白にこう打たれると黒は二眼作れず結局死にます。	If W plays here B can't make↓2 eyes and dies.	0x2a5754
 0x2a5517	60	白にこう打たれると黒は結局二眼作れず死にます。	If White plays here Black can't make↓2 eyes and dies.	0x2a581c
-0x7fe69c	33	黒番です。↓どう打てば白は死にますか？	Black's turn. How to kill White?	0x2a5afc
+0x7fdb57	33	黒番です。↓どう打てば白は死にますか？	Black's turn. How to kill White?	0x2a5afc
 0x2a59d7	35	正解です。↓ウッテガエシで白は死にます。	Correct. B kills W with↓snapback.	0x2a5b38
 0x2a5a00	18	ここには打てません。	Cannot play here.	0x2a5c38
 0x2a5a15	44	白にこう打たれると白は二眼作って生きてしまいます。	By playing here, W makes 2↓eyes and lives.	0x2a5ca8
 0x2a5a48	44	白にこう打たれると白は二眼作って生きてしまいます。	By playing here, W makes 2↓eyes and lives.	0x2a5d00 0x2a5dc8
-0x7fd724	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x2a5fd8
+0x7fdb78	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x2a5fd8
 0x2a5f18	18	ここには打てません。	Cannot play here.	0x2a6114
-0x7ffc74	47	白にこう打たれると結局二眼作れず黒は死にます。	If White plays here, Black can't↓make 2 eyes.	0x2a6184 0x2a62bc 0x2a63f4
-0x7fe6c0	33	黒番です。↓どう打てば白は死にますか？	Black's turn. How to kill White?	0x2a6578
+0x7fdb9a	47	白にこう打たれると結局二眼作れず黒は死にます。	If White plays here, Black can't↓make 2 eyes.	0x2a6184 0x2a62bc 0x2a63f4
+0x7fdbc9	33	黒番です。↓どう打てば白は死にますか？	Black's turn. How to kill White?	0x2a6578
 0x2a6497	36	正解です。↓ここが急所で、白は死にます。	Correct. It's a key point. W↓dies.	0x2a65b4
 0x2a64c0	18	ここには打てません。	Cannot play here.	0x2a6724
-0x7ff0c4	30	白にこう打たれると、白は生きてしまいます。	By playing here, White lives.	0x2a6784
-0x7fd748	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x2a6908
+0x7fdbea	30	白にこう打たれると、白は生きてしまいます。	By playing here, White lives.	0x2a6784
+0x7fdc08	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x2a6908
 0x2a6827	35	正解です。↓黒の生きが決まります。	Correct. B is guaranteed to↓live.	0x2a6944
 0x2a684a	18	ここには打てません。	Cannot play here.	0x2a6b24
 0x2a685f	37	白にここを取られると、結局黒は死にます。	If W plays here, B↓eventually dies.	0x2a6ba4 0x2a6c70 0x2a6d3c 0x2a6e08
-0x7fd76c	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x2a7038
+0x7fdc2a	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x2a7038
 0x2a6f58	49	白にこう打たれると、結局二眼作れず黒は死にます。	If W plays here eventually B↓can't make 2 eyes.	0x2a721c
 0x2a6f89	58	白にこう打たれると、結局二眼作れず黒は死にます。	If White plays here eventually Black↓can't make 2 eyes.	0x2a72e4
-0x7fe6e4	33	黒番です。↓どう打てば白は死にますか？	Black's turn. How to kill White?	0x2a74f0
+0x7fdc4c	33	黒番です。↓どう打てば白は死にますか？	Black's turn. How to kill White?	0x2a74f0
 0x2a73f7	48	正解です。↓白が二子取っても一子取り返して白死にです。	Correct. B loses 2B,↓captures 1W, and kills W.	0x2a752c
 0x2a742e	18	ここには打てません。	Cannot play here.	0x2a75bc
-0x7ff0e4	30	白にこう打たれると白は生きてしまいます。	By playing here, White lives.	0x2a761c
-0x7fd790	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x2a77c0
+0x7fdc6d	30	白にこう打たれると白は生きてしまいます。	By playing here, White lives.	0x2a761c
+0x7fdc8b	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x2a77c0
 0x2a76c7	44	正解です。↓ここが急所で、二眼が約束されて生きます。	Correct. It's a key point. B↓makes 2 eyes.	0x2a77fc
 0x2a76fc	18	ここには打てません。	Cannot play here.	0x2a78fc
 0x2a7711	66	白にこう打たれると、結局二眼作れず黒は死にます。	If White plays here eventually Black↓can't make 2 eyes.	0x2a795c
-0x7fd7b4	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x2a7b10
+0x7fdcad	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x2a7b10
 0x2a7a07	46	正解です。↓白に眼形を取る手はなく、黒の生きが決まります。	Correct. W can't prevent B↓from making eyes.	0x2a7b4c
 0x2a7a42	18	ここには打てません。	Cannot play here.	0x2a7d2c
 0x2a7a57	60	白にこう打たれると、結局二眼作れず黒は死にます。	If White plays here eventually Black↓can't make 2 eyes.	0x2a7d9c 0x2a7df4 0x2a7ebc
-0x7fd7d8	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x2a8100
+0x7fdccf	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x2a8100
 0x2a8007	44	正解です。↓ここが急所で、二眼確保して黒は生きます。	Correct. It's a key point. B↓makes 2 eyes.	0x2a813c
 0x2a803c	18	ここには打てません。	Cannot play here.	0x2a823c
 0x2a8051	25	白にこう打たれると黒は死にます。	If W plays here, B dies.	0x2a82ac 0x2a83ac 0x2a8474
-0x7fd7fc	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x2a862c
+0x7fdcf1	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x2a862c
 0x2a8548	18	ここには打てません。	Cannot play here.	0x2a87d8
-0x7ffca4	47	白にこう打たれると結局二眼作れず黒は死にます。	If White plays here, Black can't↓make 2 eyes.	0x2a8860 0x2a8960 0x2a8a60 0x2a8b98 0x2a8c98 0x2a8dd0
-0x7fd820	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x2a8fdc
+0x7fdd13	47	白にこう打たれると結局二眼作れず黒は死にます。	If White plays here, Black can't↓make 2 eyes.	0x2a8860 0x2a8960 0x2a8a60 0x2a8b98 0x2a8c98 0x2a8dd0
+0x7fdd42	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x2a8fdc
 0x2a8ee7	46	正解です。↓左右いずれかに一眼できて黒の生きが決まります。	Correct. With 1 eye on↓either side, B lives.	0x2a9018
 0x2a8f22	18	ここには打てません。	Cannot play here.	0x2a91f8
-0x7ffcd4	47	白にこう打たれると、黒は二眼作れず死にます。	If White plays here, Black can't↓make 2 eyes.	0x2a9258
-0x7fe708	33	黒番です。↓どう打てば白は死にますか？	Black's turn. How to kill White?	0x2a9408
+0x7fdd64	47	白にこう打たれると、黒は二眼作れず死にます。	If White plays here, Black can't↓make 2 eyes.	0x2a9258
+0x7fdd93	33	黒番です。↓どう打てば白は死にますか？	Black's turn. How to kill White?	0x2a9408
 0x2a9307	49	正解です。↓ここが急所で、白は二眼作れず死にます。	Correct. It's a key point. W↓can't make 2 eyes.	0x2a9444
 0x2a933a	18	ここには打てません。	Cannot play here.	0x2a9544
 0x2a934f	44	白にこう打たれると、白は二眼作って生きてしまいます。	If W plays here, W makes 2↓eyes and lives.	0x2a95c4 0x2a976c 0x2a98a4 0x2a99dc 0x2a9b14
-0x7fd844	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x2a9dac
+0x7fddb4	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x2a9dac
 0x2a9c97	35	正解です。↓白二子を取ってそこに一眼作って黒は生きます。	Correct. B captures 2W and↓lives.	0x2a9de8
 0x2a9cd0	18	ここには打てません。	Cannot play here.	0x2a9ee8
 0x2a9ce5	37	白にこう打たれると、結局黒は死にます。	If W plays here, B↓eventually dies.	0x2a9f58 0x2a9fb0 0x2aa120
-0x7fd868	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x2aa3f0
+0x7fddd6	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x2aa3f0
 0x2aa2e7	35	正解です。↓一眼確保して生きます。	Correct. B makes 1 eye and↓lives.	0x2aa42c
 0x2aa30a	18	ここには打てません。	Cannot play here.	0x2aa4bc
 0x2aa31f	49	白にこう打たれると、結局二眼作れず黒は死にます。	If W plays here eventually B↓can't make 2 eyes.	0x2aa524 0x2aa57c
-0x7fe72c	33	黒番です。↓どう打てば白は死にますか？	Black's turn. How to kill White?	0x2aa820
+0x7fddf8	33	黒番です。↓どう打てば白は死にますか？	Black's turn. How to kill White?	0x2aa820
 0x2aa707	35	正解です。↓セキをくずし、白は死にます。	Correct. Instead of seki, W↓dies.	0x2aa85c
 0x2aa730	18	ここには打てません。	Cannot play here.	0x2aa9cc
-0x7ff104	30	白にこう打たれると白は生きてしまいます。	By playing here, White lives.	0x2aaa2c
+0x7fde19	30	白にこう打たれると白は生きてしまいます。	By playing here, White lives.	0x2aaa2c
 0x2aaab0	26	黒番です。↓どう打てば黒四子を助けられますか？	B's turn. How to help 4B?	0x2aac1c
 0x2aaadf	43	正解です。↓黒はオイオトシの筋を防ぎ、取られません。	Correct. B won't be captured↓by oiotoshi.	0x2aac58
 0x2aab14	18	ここには打てません。	Cannot play here.	0x2aac78
@@ -1099,24 +1099,24 @@
 0x2abc93	31	正解です。↓ここが好手で、黒を取られません。	Correct. B can't be↓captured.	0x2abde8
 0x2abcc0	18	ここには打てません。	Cannot play here.	0x2abe78
 0x2abcd5	32	白にこう打たれると、黒は取られてしまいます。	By playing here, W captures↓B.	0x2abed8
-0x7fd88c	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x2ac070
+0x7fde37	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x2ac070
 0x2abf87	37	正解です。↓ここが急所で、黒は生きます。	Correct. It's a key point. B↓lives.	0x2ac0ac
 0x2abfb0	18	ここには打てません。	Cannot play here.	0x2ac1ac
 0x2abfc5	62	白にこう打たれると、結局二眼作れず黒は死にます。	If White plays here eventually Black↓can't make 2 eyes.	0x2ac244 0x2ac29c 0x2ac364 0x2ac42c 0x2ac564 0x2ac69c 0x2ac764 0x2ac82c
-0x7fd8b0	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x2acae0
+0x7fde59	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x2acae0
 0x2ac9b7	45	正解です。↓白が二子取っても一子取り返して生きます。	Correct. B loses 2B,↓captures 1W and lives.	0x2acb1c
 0x2ac9ec	18	ここには打てません。	Cannot play here.	0x2acbac
 0x2aca01	49	白にこう打たれると、結局二眼作れず黒は死にます。	If W plays here eventually B↓can't make 2 eyes.	0x2acc0c
 0x2aca32	32	白にこう打たれると、黒は取られます。	By playing here, W captures↓B.	0x2acc64 0x2accbc
-0x7fd8d4	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x2ace40
+0x7fde7b	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x2ace40
 0x2acd67	37	正解です。↓ここが急所で黒は生きます。	Correct. It's a key point. B↓lives.	0x2ace7c
 0x2acd8e	18	ここには打てません。	Cannot play here.	0x2ace9c
 0x2acda3	37	白にこう打たれると、結局黒は死にます。	If W plays here, B↓eventually dies.	0x2acefc
-0x7fe750	33	黒番です。↓どう打てば白は死にますか？	Black's turn. How to kill White?	0x2ad098
+0x7fde9d	33	黒番です。↓どう打てば白は死にますか？	Black's turn. How to kill White?	0x2ad098
 0x2acfa7	36	正解です。↓ここが急所の攻め手で、白は死にます。	Correct. It's a key point. W↓dies.	0x2ad0d4
 0x2acfd8	18	ここには打てません。	Cannot play here.	0x2ad1d4
 0x2acfed	44	白にこう打たれると、白は二眼作って生きてしまいます。	By playing here, W makes 2↓eyes and lives.	0x2ad234
-0x7fd8f8	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x2ad3b0
+0x7fdebe	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x2ad3b0
 0x2ad2d7	37	正解です。↓ここが急所で、黒は生きます。	Correct. It's a key point. B↓lives.	0x2ad3ec
 0x2ad300	18	ここには打てません。	Cannot play here.	0x2ad55c
 0x2ad315	37	白にこう打たれると、結局黒は死にます。	If W plays here, B↓eventually dies.	0x2ad5bc
@@ -1131,20 +1131,20 @@
 0x2adc79	22	正解です。↓白五子の取りが決まります。	Correct. 5W captured.	0x2adddc
 0x2adca0	33	白にこう打たれると、黒二子を取られてしまいます。	By playing here, W captures↓2B.	0x2adea8
 0x2adcd1	33	白にこう打たれると、黒五子を取られてしまいます。	By playing here, W captures↓5B.	0x2adf00
-0x7fe774	33	黒番です。↓どう打てば白は死にますか？	Black's turn. How to kill White?	0x2ae0c8
+0x7fdee0	33	黒番です。↓どう打てば白は死にますか？	Black's turn. How to kill White?	0x2ae0c8
 0x2adfa7	49	正解です。↓ここが急所で、白は二眼作れず死にます。	Correct. It's a key point. W↓can't make 2 eyes.	0x2ae104
 0x2adfda	18	ここには打てません。	Cannot play here.	0x2ae204
 0x2adfef	44	白にこう打たれると、白は二眼作って生きてしまいます。	By playing here, W makes 2↓eyes and lives.	0x2ae264
-0x7fe798	33	黒番です。↓どう打てば白は死にますか？	Black's turn. How to kill White?	0x2ae3ec
+0x7fdf01	33	黒番です。↓どう打てば白は死にますか？	Black's turn. How to kill White?	0x2ae3ec
 0x2ae307	9	正解です。	Correct.	0x2ae428
 0x2ae312	18	ここには打てません。	Cannot play here.	0x2ae4cc
-0x7ff124	30	白にこう打たれると、白は生きてしまいます。	By playing here, White lives.	0x2ae52c
+0x7fdf22	30	白にこう打たれると、白は生きてしまいます。	By playing here, White lives.	0x2ae52c
 0x2ae352	21	白は二眼作れず死にます。	W can't make 2 eyes.	0x2ae4b0
-0x7fd91c	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x2ae6f4
+0x7fdf40	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x2ae6f4
 0x2ae5d7	35	正解です。↓白二子の取りを決めて生きます。	Correct. B captures 2W and↓lives.	0x2ae730
 0x2ae602	18	ここには打てません。	Cannot play here.	0x2ae7c0
 0x2ae617	37	白にこう打たれると、黒は結局死にます。	If W plays here, eventually↓B dies.	0x2ae820
-0x7fe7bc	33	黒番です。↓どう打てば白は死にますか？	Black's turn. How to kill White?	0x2ae9e0
+0x7fdf62	33	黒番です。↓どう打てば白は死にますか？	Black's turn. How to kill White?	0x2ae9e0
 0x2ae8c7	49	正解です。↓ここが急所で、白は二眼作れず死にます。	Correct. It's a key point. W↓can't make 2 eyes.	0x2aea1c
 0x2ae8fa	18	ここには打てません。	Cannot play here.	0x2aea3c
 0x2ae90f	44	白にこう打たれると、白は二眼作って生きてしまいます。	By playing here, W makes 2↓eyes and lives.	0x2aea9c
@@ -1159,424 +1159,424 @@
 0x2af219	9	正解です。	Correct.	0x2af368
 0x2af224	18	ここには打てません。	Cannot play here.	0x2af40c
 0x2af239	39	白にこう打たれると、白の勝ちに逆転します。	By playing here, W wins in↓turnabout.	0x2af46c
-0x7fd940	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x2af64c
-0x7ffd94	30	正解です。↓ここが急所で、白がこう打つと	Correct. If White plays here,	0x2af688
+0x7fdf83	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x2af64c
+0x7fdfa5	30	正解です。↓ここが急所で、白がこう打つと	Correct. If White plays here,	0x2af688
 0x2af540	18	ここには打てません。	Cannot play here.	0x2af728
 0x2af555	37	白にこう打たれると、結局黒は死にます。	If W plays here, B↓eventually dies.	0x2af788
 0x2af57c	39	黒をこう打って生きです。	Black can play here to live.	0x2af70c
-0x7fe7e0	33	黒番です。↓どう打てば白は死にますか？	Black's turn. How to kill White?	0x2af948
-0x7ffdb4	30	正解です。↓ここが急所で、白がこう打てば	Correct. If White plays here,	0x2af984
+0x7fdfc3	33	黒番です。↓どう打てば白は死にますか？	Black's turn. How to kill White?	0x2af948
+0x7fdfe4	30	正解です。↓ここが急所で、白がこう打てば	Correct. If White plays here,	0x2af984
 0x2af860	18	ここには打てません。	Cannot play here.	0x2afa28
 0x2af875	34	白にこう打たれると、白は死にません。	By playing here, W avoids↓death.	0x2afa88
 0x2af89a	41	黒がこう打って白死にです。	Black can play here to kill White.	0x2afa08
-0x7fe804	33	黒番です。↓どう打てば白は死にますか？	Black's turn. How to kill White?	0x2afc6c
-0x7ffdd4	30	正解です。↓ここが急所で、白がこう打てば	Correct. If White plays here,	0x2afca8
+0x7fe002	33	黒番です。↓どう打てば白は死にますか？	Black's turn. How to kill White?	0x2afc6c
+0x7fe023	30	正解です。↓ここが急所で、白がこう打てば	Correct. If White plays here,	0x2afca8
 0x2afb60	18	ここには打てません。	Cannot play here.	0x2afd4c
 0x2afb75	50	白にこう打たれると、ここに一眼できて白は死にません。	By playing here, W makes 1↓eye and avoids death.	0x2afdac
 0x2afbaa	41	黒がこう打ち、白死にです。	Black can play here to kill White.	0x2afd2c
-0x7fd964	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x2aff80
+0x7fe041	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x2aff80
 0x2afe57	9	正解です。	Correct.	0x2affbc
 0x2afe62	18	ここには打てません。	Cannot play here.	0x2b005c
 0x2afe77	47	白にこう打たれると、黒が三子取っても生きません。	If W plays here, B dies↓despite capturing 3W.	0x2b00bc
 0x2afea8	36	白が一子取れば、黒は三子取りかえして生きです。	B loses 1B, captures 3W and↓lives.	0x2b0008
-0x7fd988	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x2b0288
-0x7ffdf4	30	正解です。↓ここが急所で、白がこう打てば	Correct. If White plays here,	0x2b02c4
+0x7fe063	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x2b0288
+0x7fe085	30	正解です。↓ここが急所で、白がこう打てば	Correct. If White plays here,	0x2b02c4
 0x2b0190	18	ここには打てません。	Cannot play here.	0x2b0364
 0x2b01a5	33	白にこう打たれると、黒は生きることはできません。	If W plays here, B cannot↓live.	0x2b03c4
 0x2b01d6	25	黒をこう打ち、黒は生きます。	B can play here to live.	0x2b0348
-0x7fe828	33	黒番です。↓どう打てば白は死にますか？	Black's turn. How to kill White?	0x2b05ac
+0x7fe0a3	33	黒番です。↓どう打てば白は死にますか？	Black's turn. How to kill White?	0x2b05ac
 0x2b0467	34	正解です。↓欠け眼となり、白は死にます。	Correct. W dies due to fake↓eye.	0x2b05e8
 0x2b0490	18	ここには打てません。	Cannot play here.	0x2b0608
 0x2b04a5	47	白にこう打たれると、白はコウになってしまい黒は損をします。	By playing here, W makes a↓kou and damages B.	0x2b06c8
-0x7ff144	30	白にこう打たれると、白は生きてしまいます。	By playing here, White lives.	0x2b0670
-0x7fe84c	33	黒番です。↓どう打てば白は死にますか？	Black's turn. How to kill White?	0x2b08b8
+0x7fe0c4	30	白にこう打たれると、白は生きてしまいます。	By playing here, White lives.	0x2b0670
+0x7fe0e2	33	黒番です。↓どう打てば白は死にますか？	Black's turn. How to kill White?	0x2b08b8
 0x2b0790	18	ここには打てません。	Cannot play here.	0x2b09b4
-0x7ff164	30	白にこう打たれると、白は生きます。	By playing here, White lives.	0x2b0a14
+0x7fe103	30	白にこう打たれると、白は生きます。	By playing here, White lives.	0x2b0a14
 0x2b07c8	17	白がこう打っても	If W plays here,	0x2b0944
 0x2b07d9	58	黒がこう打ってセキにはならず、白は死にます。	Black can play here to kill White↓instead of seki.	0x2b0994
-0x7fd9ac	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x2b0c10
-0x7ffe14	30	正解です。↓ここが急所で、白がこう打てば	Correct. If White plays here,	0x2b0c4c
+0x7fe121	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x2b0c10
+0x7fe143	30	正解です。↓ここが急所で、白がこう打てば	Correct. If White plays here,	0x2b0c4c
 0x2b0ae0	18	ここには打てません。	Cannot play here.	0x2b0cec
 0x2b0af5	42	白がこう打つと、黒は欠け眼になり生きられません。	If W plays here, B dies due↓to fake eye.	0x2b0d54 0x2b0dac
-0x7fe870	33	黒番です。↓どう打てば白は死にますか？	Black's turn. How to kill White?	0x2b0f7c
-0x7ffe34	30	正解です。↓ここが急所で、白がこう打つと	Correct. If White plays here,	0x2b0fb8
+0x7fe161	33	黒番です。↓どう打てば白は死にますか？	Black's turn. How to kill White?	0x2b0f7c
+0x7fe182	30	正解です。↓ここが急所で、白がこう打つと	Correct. If White plays here,	0x2b0fb8
 0x2b0e80	18	ここには打てません。	Cannot play here.	0x2b1058
-0x7ff184	30	白にこう打たれると、白は生きてしまいます。	By playing here, White lives.	0x2b10b8
+0x7fe1a0	30	白にこう打たれると、白は生きてしまいます。	By playing here, White lives.	0x2b10b8
 0x2b0ec0	27	黒がこう打ち、白は死にます。	B can play here to kill W.	0x2b103c
-0x7fd9d0	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x2b12a0
+0x7fe1be	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x2b12a0
 0x2b1167	35	正解です。↓白一子の取りが決まり、黒生きです。	Correct. B captures 1W and↓lives.	0x2b12dc
 0x2b1196	18	ここには打てません。	Cannot play here.	0x2b12fc
 0x2b11ab	25	白にこう打たれると、黒は死にます。	If W plays here, B dies.	0x2b1364
 0x2b11ce	32	白にこう打たれると、黒は取られてしまいます。	By playing here, W captures↓B.	0x2b13bc
-0x7fd9f4	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x2b1598
+0x7fe1e0	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x2b1598
 0x2b1467	45	正解です。↓ここが眼形を作る急所で、白がこう打つと	Correct. It's a key point.↓If W plays here,	0x2b15d4
 0x2b149a	18	ここには打てません。	Cannot play here.	0x2b1674
 0x2b14af	47	白にこう打たれると、ここに一眼できず黒は死にます。	If W plays here, B makes↓only 1 eye and dies.	0x2b16d4
 0x2b14e2	25	黒がこう打ち、黒は生きます。	B can play here to live.	0x2b1658
-0x7fe894	33	黒番です。↓どう打てば白は死にますか？	Black's turn. How to kill White?	0x2b18d0
+0x7fe202	33	黒番です。↓どう打てば白は死にますか？	Black's turn. How to kill White?	0x2b18d0
 0x2b17a0	18	ここには打てません。	Cannot play here.	0x2b19ac
-0x7ff1a4	30	白にこう打たれると、白は生きてしまいます。	By playing here, White lives.	0x2b1a14 0x2b1a6c
+0x7fe223	30	白にこう打たれると、白は生きてしまいます。	By playing here, White lives.	0x2b1a14 0x2b1a6c
 0x2b17e0	41	黒がこう打てば、白四子の取りが決まり白は死にます。	B can play here, capture 4W↓and kill W.	0x2b1990
-0x7fda18	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x2b1c68
+0x7fe241	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x2b1c68
 0x2b1b40	18	ここには打てません。	Cannot play here.	0x2b1d44
 0x2b1b55	25	白にこう打たれると、黒は死にます。	If W plays here, B dies.	0x2b1db4 0x2b1e0c
 0x2b1b78	25	黒がこう打てば、黒は生きます。	B can play here to live.	0x2b1d28
-0x7fe8b8	33	黒番です。↓どう打てば白は死にますか？	Black's turn. How to kill White?	0x2b2008
-0x7ffe54	30	正解です。↓白がこう打っても	Correct. If White plays here,	0x2b2044
+0x7fe263	33	黒番です。↓どう打てば白は死にますか？	Black's turn. How to kill White?	0x2b2008
+0x7fe284	30	正解です。↓白がこう打っても	Correct. If White plays here,	0x2b2044
 0x2b1ed4	18	ここには打てません。	Cannot play here.	0x2b20e4
-0x7ff1c4	30	白にこう打たれると、白は生きてしまいます。	By playing here, White lives.	0x2b214c
+0x7fe2a2	30	白にこう打たれると、白は生きてしまいます。	By playing here, White lives.	0x2b214c
 0x2b1f14	36	黒がこう打てば、白は黒二子をアタリにできず死にます。	B can play here, atari and↓kill W.	0x2b20c8
 0x2b1f49	32	白がこう打てば、黒を取られてしまいます。	By playing here, W captures↓B.	0x2b21a4
-0x7fe8dc	33	黒番です。↓どう打てば白は死にますか？	Black's turn. How to kill White?	0x2b2370
+0x7fe2c0	33	黒番です。↓どう打てば白は死にますか？	Black's turn. How to kill White?	0x2b2370
 0x2b2272	18	ここには打てません。	Cannot play here.	0x2b244c
-0x7ff1e4	30	白にこう打たれると、白は生きてしまいます。	By playing here, White lives.	0x2b24ac
+0x7fe2e1	30	白にこう打たれると、白は生きてしまいます。	By playing here, White lives.	0x2b24ac
 0x2b22b2	27	黒がこう打ち、欠け眼になって白は死にます。	B can play here to kill W.	0x2b2430
-0x7fda3c	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x2b266c
+0x7fe2ff	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x2b266c
 0x2b2557	45	正解です。↓ここが眼形の急所で、白がこう打つと	Correct. It's a key point.↓If W plays here,	0x2b26a8
 0x2b2586	18	ここには打てません。	Cannot play here.	0x2b2748
 0x2b259b	25	白にこう打たれると、黒は死んでしまいます。	If W plays here, B dies.	0x2b27a8
 0x2b25c6	25	黒がこう打ち、黒は生きです。	B can play here to live.	0x2b272c
-0x7fe900	33	黒番です。↓どう打てば白は死にますか？	Black's turn. How to kill White?	0x2b2994
+0x7fe321	33	黒番です。↓どう打てば白は死にますか？	Black's turn. How to kill White?	0x2b2994
 0x2b2857	45	正解です。↓ここが急所で、白がこう打ったなら	Correct. It's a key point.↓If W plays here,	0x2b29d0
 0x2b2884	18	ここには打てません。	Cannot play here.	0x2b2a70
-0x7ff204	30	白にこう打たれると、白は生きてしまいます。	By playing here, White lives.	0x2b2ad0
+0x7fe342	30	白にこう打たれると、白は生きてしまいます。	By playing here, White lives.	0x2b2ad0
 0x2b28c4	27	黒がこう打ち、白は死にます。	B can play here to kill W.	0x2b2a54
-0x7fda60	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x2b2cc4
+0x7fe360	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x2b2cc4
 0x2b2b77	35	正解です。↓白一子の取りが決まり、黒は生きです。	Correct. B captures 1W and↓lives.	0x2b2d00
 0x2b2ba8	18	ここには打てません。	Cannot play here.	0x2b2d20
 0x2b2bbd	25	白にこう打たれると、黒は死んでしまいます。	If W plays here, B dies.	0x2b2d88 0x2b2de0
-0x7fe924	33	黒番です。↓どう打てば白は死にますか？	Black's turn. How to kill White?	0x2b2fe4
+0x7fe382	33	黒番です。↓どう打てば白は死にますか？	Black's turn. How to kill White?	0x2b2fe4
 0x2b2eb2	18	ここには打てません。	Cannot play here.	0x2b30c0
 0x2b2ec7	44	白にこう打たれると、ここに一眼できて白は生きてしまいます。	By playing here, W makes an↓eye and lives.	0x2b3128 0x2b3180
 0x2b2f02	27	黒がこう打ち、白は死にます。	B can play here to kill W.	0x2b30a4
-0x7fe948	33	黒番です。↓どう打てば白は死にますか？	Black's turn. How to kill White?	0x2b3358
+0x7fe3a3	33	黒番です。↓どう打てば白は死にますか？	Black's turn. How to kill White?	0x2b3358
 0x2b3252	18	ここには打てません。	Cannot play here.	0x2b3434
 0x2b3267	44	白にこう打たれると、二眼できて白は生きてしまいます。	By playing here, W makes 2↓eyes and lives.	0x2b3494
 0x2b329c	27	黒がこう打ち、白は死にます。	B can play here to kill W.	0x2b3418
-0x7fda84	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x2b3690
+0x7fe3c4	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x2b3690
 0x2b3537	53	正解です。↓ここが急所で、白三子の取りが決まって生きです。	Correct. It's a key point. B↓captures 3W and lives.	0x2b36cc
 0x2b3572	18	ここには打てません。	Cannot play here.	0x2b376c
 0x2b3587	47	白にこう打たれると白石を取れず、黒は死にです。	If W plays here, B cannot↓capture W and dies.	0x2b37cc
 0x2b35b6	45	白がこう打てば、黒をこう打ちます。	If White plays here, Black can play↓here.	0x2b3718
-0x7fe96c	33	黒番です。↓どう打てば白は死にますか？	Black's turn. How to kill White?	0x2b3988
+0x7fe3e6	33	黒番です。↓どう打てば白は死にますか？	Black's turn. How to kill White?	0x2b3988
 0x2b3877	34	正解です。↓黒二子は助かり、白は死にです。	Correct. B helps 2B and↓kills W.	0x2b39c4
 0x2b38a2	18	ここには打てません。	Cannot play here.	0x2b39e0
-0x7ff224	30	白にこう打たれると、白は生きてしまいます。	By playing here, White lives.	0x2b3a3c
-0x7fdaa8	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x2b3c3c
+0x7fe407	30	白にこう打たれると、白は生きてしまいます。	By playing here, White lives.	0x2b3a3c
+0x7fe425	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x2b3c3c
 0x2b3b10	18	ここには打てません。	Cannot play here.	0x2b3d18
 0x2b3b25	37	白にこう打たれると、黒は結局死んでしまいます。	If W plays here, B↓eventually dies.	0x2b3d88 0x2b3de0
 0x2b3b54	25	黒がこう打ち、黒生きです。	B can play here to live.	0x2b3cfc
-0x7fdacc	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x2b3f78
+0x7fe447	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x2b3f78
 0x2b3e87	36	正解です。↓黒は二眼確保して生きることができます。	Correct. B makes 2 eyes and↓lives.	0x2b3fb4
 0x2b3eba	18	ここには打てません。	Cannot play here.	0x2b3fd0
 0x2b3ecf	25	白にこう打たれると、黒は死んでしまいます。	If W plays here, B dies.	0x2b4030
-0x7fdaf0	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x2b41e4
+0x7fe469	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x2b41e4
 0x2b40d7	44	正解です。↓ここが急所で、二眼確保して黒生きです。	Correct. It's a key point. B↓makes 2 eyes.	0x2b4220
 0x2b410a	18	ここには打てません。	Cannot play here.	0x2b423c
 0x2b411f	37	白にこう打たれると、結局黒は死にます。	If W plays here, B↓eventually dies.	0x2b429c
-0x7fe990	33	黒番です。↓どう打てば白は死にますか？	Black's turn. How to kill White?	0x2b4464
-0x7ffe74	30	正解です。↓白がこう打てば	Correct. If White plays here,	0x2b44a0
+0x7fe48b	33	黒番です。↓どう打てば白は死にますか？	Black's turn. How to kill White?	0x2b4464
+0x7fe4ac	30	正解です。↓白がこう打てば	Correct. If White plays here,	0x2b44a0
 0x2b4362	18	ここには打てません。	Cannot play here.	0x2b4540
 0x2b4377	47	白にこう打たれると、セキまたはコウで黒失敗です。	If W plays here, B fails due↓to seki and kou.	0x2b45a0
-0x7fdb14	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x2b4750
+0x7fe4ca	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x2b4750
 0x2b4670	18	ここには打てません。	Cannot play here.	0x2b482c
 0x2b4685	25	白にこう打たれると、黒は死にます。	If W plays here, B dies.	0x2b488c
 0x2b46a8	24	黒はこう打ち、黒は生きます。	B plays here and lives.	0x2b4810
-0x7fe9b4	33	黒番です。↓どう打てば白は死にますか？	Black's turn. How to kill White?	0x2b4a84
+0x7fe4ec	33	黒番です。↓どう打てば白は死にますか？	Black's turn. How to kill White?	0x2b4a84
 0x2b4937	41	正解です。↓白が打った後、黒をこう打つと	Correct. After W's turn, B↓plays here,	0x2b4ac0
 0x2b4960	18	ここには打てません。	Cannot play here.	0x2b4b60
 0x2b4975	43	白にこう打たれると、黒二子が取られ、白は生きてしまいます。	By playing here, W captures↓2B and lives.	0x2b4bc0
 0x2b49b0	22	黒三子が助かり、白は死にます。	Helps 3B and kills W.	0x2b4b40
-0x7fe9d8	33	黒番です。↓どう打てば白は死にますか？	Black's turn. How to kill White?	0x2b4dc0
+0x7fe50d	33	黒番です。↓どう打てば白は死にますか？	Black's turn. How to kill White?	0x2b4dc0
 0x2b4c67	9	正解です。	Correct.	0x2b4dfc
 0x2b4c72	18	ここには打てません。	Cannot play here.	0x2b4e9c
 0x2b4c87	44	白にこう打たれると、二眼できて白は生きてしまいます。	By playing here, W makes 2↓eyes and lives.	0x2b4efc
 0x2b4cbc	45	黒がこう打てば白は黒二子をアタリにできず、白死にです。	By playing here B avoids↓atari and kills W.	0x2b4e80
-0x7fe9fc	33	黒番です。↓どう打てば白は死にますか？	Black's turn. How to kill White?	0x2b50f4
+0x7fe52e	33	黒番です。↓どう打てば白は死にますか？	Black's turn. How to kill White?	0x2b50f4
 0x2b4fd0	18	ここには打てません。	Cannot play here.	0x2b51d0
 0x2b4fe5	44	白にこう打たれると、白は二眼作って生きてしまいます。	By playing here, W makes 2↓eyes and lives.	0x2b5230
 0x2b501a	27	黒がこう打ち、白は二眼作れず死にます。	B can play here to kill W.	0x2b51b4
-0x7fdb38	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x2b53f8
+0x7fe54f	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x2b53f8
 0x2b52d7	9	正解です。	Correct.	0x2b5434
 0x2b52e2	18	ここには打てません。	Cannot play here.	0x2b54d4
 0x2b52f7	48	白にこう打たれると、黒は二眼作れず死んでしまいます。	If W plays here, B can't↓make 2 eyes and dies.	0x2b5534
 0x2b532c	25	白一子の取りを決めて黒生きです。	B captures 1W and lives.	0x2b5480
-0x7fea20	33	黒番です。↓どう打てば白は死にますか？	Black's turn. How to kill White?	0x2b56e8
-0x7ffe94	30	正解です。↓白がこう打てば	Correct. If White plays here,	0x2b5724
+0x7fe571	33	黒番です。↓どう打てば白は死にますか？	Black's turn. How to kill White?	0x2b56e8
+0x7fe592	30	正解です。↓白がこう打てば	Correct. If White plays here,	0x2b5724
 0x2b55f2	18	ここには打てません。	Cannot play here.	0x2b57c4
 0x2b5607	26	白にこう打たれると、黒失敗です。	If W plays here, B fails.	0x2b5824
 0x2b5628	32	黒がこう打ち、一子捨てて白死にです。	B can sacrifice 1B and kill↓W.	0x2b57a8
-0x7fdb5c	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x2b59ec
+0x7fe5b0	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x2b59ec
 0x2b58f0	18	ここには打てません。	Cannot play here.	0x2b5ac8
 0x2b5905	25	白にこう打たれると、黒は死んでしまいます。	If W plays here, B dies.	0x2b5b28
 0x2b5930	26	黒がこう打ち、黒は生きます。	B can play here and live.	0x2b5aac
-0x7fea44	33	黒番です。↓どう打てば白は死にますか？	Black's turn. How to kill White?	0x2b5ce8
+0x7fe5d2	33	黒番です。↓どう打てば白は死にますか？	Black's turn. How to kill White?	0x2b5ce8
 0x2b5bd7	9	正解です。	Correct.	0x2b5d24
 0x2b5be2	18	ここには打てません。	Cannot play here.	0x2b5dc4
 0x2b5bf7	42	白にこう打たれると、黒石を取られ、白生きです。	By playing here, W captures↓B and lives.	0x2b5e24
-0x7fdb80	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x2b5ff0
+0x7fe5f3	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x2b5ff0
 0x2b5ef2	18	ここには打てません。	Cannot play here.	0x2b6048
-0x7ffd04	47	白にこう打たれると、二眼作れず黒死にです。	If White plays here, Black can't↓make 2 eyes.	0x2b60a8
-0x7fea68	33	黒番です。↓どう打てば白は死にますか？	Black's turn. How to kill White?	0x2b6278
+0x7fe615	47	白にこう打たれると、二眼作れず黒死にです。	If White plays here, Black can't↓make 2 eyes.	0x2b60a8
+0x7fe644	33	黒番です。↓どう打てば白は死にますか？	Black's turn. How to kill White?	0x2b6278
 0x2b6170	18	ここには打てません。	Cannot play here.	0x2b6354
-0x7ff244	30	白にこう打たれると、白は生きてしまいます。	By playing here, White lives.	0x2b63b4
+0x7fe665	30	白にこう打たれると、白は生きてしまいます。	By playing here, White lives.	0x2b63b4
 0x2b61b0	29	黒がこう打ち、二子捨てて白死にです。	B sacrifices 2B and kills W.	0x2b6338
-0x7fea8c	33	黒番です。↓どう打てば白は死にますか？	Black's turn. How to kill White?	0x2b6588
+0x7fe683	33	黒番です。↓どう打てば白は死にますか？	Black's turn. How to kill White?	0x2b6588
 0x2b6470	18	ここには打てません。	Cannot play here.	0x2b6664
-0x7ff264	30	白にこう打たれると、欠け眼にならず白は生きてしまいます。	By playing here, White lives.	0x2b66cc 0x2b6794
+0x7fe6a4	30	白にこう打たれると、欠け眼にならず白は生きてしまいます。	By playing here, White lives.	0x2b66cc 0x2b6794
 0x2b64be	53	黒がこう打ち、白は欠け眼になって死にます。	If Black plays here, White dies due↓to fake eye.	0x2b6648
-0x7feab0	33	黒番です。↓どう打てば白は死にますか？	Black's turn. How to kill White?	0x2b6960
+0x7fe6c2	33	黒番です。↓どう打てば白は死にますか？	Black's turn. How to kill White?	0x2b6960
 0x2b6837	26	正解です。↓二子に捨てるのが好手で	Correct. B sacrifices 2B,	0x2b699c
 0x2b685a	18	ここには打てません。	Cannot play here.	0x2b6a3c
-0x7ff284	30	白にこう打たれると、白は生きてしまいます。	By playing here, White lives.	0x2b6aac 0x2b6b04 0x2b6b5c
+0x7fe6e3	30	白にこう打たれると、白は生きてしまいます。	By playing here, White lives.	0x2b6aac 0x2b6b04 0x2b6b5c
 0x2b689a	13	黒がこう打ち、白は死にます。	And kills W.	0x2b6a20
-0x7fead4	33	黒番です。↓どう打てば白は死にますか？	Black's turn. How to kill White?	0x2b6d34
+0x7fe701	33	黒番です。↓どう打てば白は死にますか？	Black's turn. How to kill White?	0x2b6d34
 0x2b6c07	34	正解です。↓黒二子を助けて、白死にです。	Correct. B helps 2B and↓kills W.	0x2b6d70
 0x2b6c30	18	ここには打てません。	Cannot play here.	0x2b6d8c
 0x2b6c45	38	白にこう打たれると、結局白は生きてしまいます。	By playing here, W↓eventually lives.	0x2b6dec
-0x7fdba4	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x2b6fa4
+0x7fe722	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x2b6fa4
 0x2b6e97	37	正解です。↓ここが急所で、黒生きです。	Correct. It's a key point. B↓lives.	0x2b6fe0
 0x2b6ebe	18	ここには打てません。	Cannot play here.	0x2b6ffc
 0x2b6ed3	48	白にこう打たれると、黒は二眼作れず死んでしまいます。	If W plays here, B can't↓make 2 eyes and dies.	0x2b705c
-0x7feaf8	33	黒番です。↓どう打てば白は死にますか？	Black's turn. How to kill White?	0x2b7210
+0x7fe744	33	黒番です。↓どう打てば白は死にますか？	Black's turn. How to kill White?	0x2b7210
 0x2b7120	18	ここには打てません。	Cannot play here.	0x2b72ec
-0x7ff2a4	30	白にこう打たれると、白は生きてしまいます。	By playing here, White lives.	0x2b734c
+0x7fe765	30	白にこう打たれると、白は生きてしまいます。	By playing here, White lives.	0x2b734c
 0x2b7160	27	黒がこう打ち、白は死にます。	B can play here to kill W.	0x2b72d0
-0x7feb1c	33	黒番です。↓どう打てば白は死にますか？	Black's turn. How to kill White?	0x2b7508
+0x7fe783	33	黒番です。↓どう打てば白は死にますか？	Black's turn. How to kill White?	0x2b7508
 0x2b7410	18	ここには打てません。	Cannot play here.	0x2b75e4
-0x7ff2c4	30	白にこう打たれると、白は生きてしまいます。	By playing here, White lives.	0x2b7644
+0x7fe7a4	30	白にこう打たれると、白は生きてしまいます。	By playing here, White lives.	0x2b7644
 0x2b7450	51	黒がこう打ち、黒二子は取られず白死にです。	Black can play here, avoid↓capture & kill White.	0x2b75c8
-0x7feb40	33	黒番です。↓どう打てば白は死にますか？	Black's turn. How to kill White?	0x2b7824
+0x7fe7c2	33	黒番です。↓どう打てば白は死にますか？	Black's turn. How to kill White?	0x2b7824
 0x2b7700	18	ここには打てません。	Cannot play here.	0x2b7900
-0x7ff2e4	30	白にこう打たれると、白は生きてしまいます。	By playing here, White lives.	0x2b7978 0x2b79d0 0x2b7b08 0x2b7bd0
-0x7fdbc8	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x2b7da8
+0x7fe7e3	30	白にこう打たれると、白は生きてしまいます。	By playing here, White lives.	0x2b7978 0x2b79d0 0x2b7b08 0x2b7bd0
+0x7fe801	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x2b7da8
 0x2b7ca0	18	ここには打てません。	Cannot play here.	0x2b7e84
 0x2b7cb5	25	白にこう打たれると、黒は死んでしまいます。	If W plays here, B dies.	0x2b7ee4
 0x2b7ce0	26	黒をこう打ち、黒は生きです。	B can play here and live.	0x2b7e68
-0x7feb64	33	黒番です。↓どう打てば白は死にますか？	Black's turn. How to kill White?	0x2b80b4
+0x7fe823	33	黒番です。↓どう打てば白は死にますか？	Black's turn. How to kill White?	0x2b80b4
 0x2b7fb0	18	ここには打てません。	Cannot play here.	0x2b8190
-0x7ff304	30	白にこう打たれると、白は生きてしまいます。	By playing here, White lives.	0x2b81f0
+0x7fe844	30	白にこう打たれると、白は生きてしまいます。	By playing here, White lives.	0x2b81f0
 0x2b7ff0	27	黒をこう打ち、白は欠け眼になり死にます。	B can play here to kill W.	0x2b8174
-0x7fdbec	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x2b83e8
+0x7fe862	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x2b83e8
 0x2b82c0	18	ここには打てません。	Cannot play here.	0x2b84c4
 0x2b82d5	48	白にこう打たれると、黒は二眼作れず死んでしまいます。	If W plays here, B can't↓make 2 eyes and dies.	0x2b8524
 0x2b830a	57	黒がこう打ち、二眼確保して黒生きです。	Black can play here, make 2 eyes↓& live.	0x2b84a8
-0x7feb88	33	黒番です。↓どう打てば白は死にますか？	Black's turn. How to kill White?	0x2b86d0
+0x7fe884	33	黒番です。↓どう打てば白は死にますか？	Black's turn. How to kill White?	0x2b86d0
 0x2b85c7	9	正解です。	Correct.	0x2b870c
 0x2b85d2	18	ここには打てません。	Cannot play here.	0x2b87ac
-0x7ff324	30	白にこう打たれると、白は生きてしまいます。	By playing here, White lives.	0x2b880c
+0x7fe8a5	30	白にこう打たれると、白は生きてしまいます。	By playing here, White lives.	0x2b880c
 0x2b8612	49	黒がこう打ち、黒一子は取られず白死にです。	Black plays here, avoids↓capture & kills White.	0x2b8790
-0x7fdc10	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x2b89d0
+0x7fe8c3	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x2b89d0
 0x2b88b7	9	正解です。	Correct.	0x2b8a0c
 0x2b88c2	18	ここには打てません。	Cannot play here.	0x2b8aac
 0x2b88d7	26	白にこう打たれると、黒失敗です。	If W plays here, B fails.	0x2b8b24 0x2b8b7c 0x2b8bd4 0x2b8c2c
 0x2b88f8	39	黒がこう打ち、白二子の取りを決めて黒生きです。	B can play here, capture 2W↓and live.	0x2b8a90
-0x7febac	33	黒番です。↓どう打てば白は死にますか？	Black's turn. How to kill White?	0x2b8e10
+0x7fe8e5	33	黒番です。↓どう打てば白は死にますか？	Black's turn. How to kill White?	0x2b8e10
 0x2b8d00	18	ここには打てません。	Cannot play here.	0x2b8eec
 0x2b8d15	44	白にこう打たれると、白は二眼作って生きてしまいます。	By playing here, W makes 2↓eyes and lives.	0x2b8f4c
 0x2b8d4a	27	黒がこう打ち、白は死にます。	B can play here to kill W.	0x2b8ed0
-0x7fdc34	34	黒番です。↓どう打てば黒は生きますか?	Black's turn. How can Black live?	0x2b9104
+0x7fe906	34	黒番です。↓どう打てば黒は生きますか?	Black's turn. How can Black live?	0x2b9104
 0x2b901f	18	ここには打てません。	Cannot play here.	0x2b91e0
 0x2b9034	25	白にこう打たれると、黒は死んでしまいます。	If W plays here, B dies.	0x2b9240
 0x2b905f	36	黒をこう打ち、黒生きです。	Black can play here and live.	0x2b91c4
-0x7fdc58	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x2b9418
+0x7fe928	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x2b9418
 0x2b9300	18	ここには打てません。	Cannot play here.	0x2b94f4
 0x2b9315	33	白にこう打たれると、黒は生きることができません。	If W plays here, B cannot↓live.	0x2b9554
 0x2b9346	45	黒をこう打ち、黒生きです。	By playing here, Black lives.	0x2b94d8
-0x7fdc7c	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x2b9724
+0x7fe94a	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x2b9724
 0x2b95f7	9	正解です。	Correct.	0x2b9760
 0x2b9602	18	ここには打てません。	Cannot play here.	0x2b9874
 0x2b9617	33	白にこう打たれると、黒は生きられません。	If W plays here, B cannot↓live.	0x2b98d4
 0x2b9640	39	黒がこう打ち、白三子の取りが約束されて黒は生きます。	B can play here, capture 3W↓and live.	0x2b97e4
-0x7febd0	33	黒番です。↓どう打てば白は死にますか？	Black's turn. How to kill White?	0x2b9aa0
+0x7fe96c	33	黒番です。↓どう打てば白は死にますか？	Black's turn. How to kill White?	0x2b9aa0
 0x2b9977	9	正解です。	Correct.	0x2b9adc
 0x2b9982	18	ここには打てません。	Cannot play here.	0x2b9b7c
-0x7ff344	30	白にこう打たれると、白は生きてしまいます。	By playing here, White lives.	0x2b9bdc
+0x7fe98d	30	白にこう打たれると、白は生きてしまいます。	By playing here, White lives.	0x2b9bdc
 0x2b99c2	29	黒を五子にして捨てるのが急所で、白死にです。	B sacrifices 5B and kills W.	0x2b9b28
-0x7fdca0	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x2b9dd0
+0x7fe9ab	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x2b9dd0
 0x2b9cb0	18	ここには打てません。	Cannot play here.	0x2b9eac
-0x7ffd34	47	白にこう打たれると、二眼作れず黒は死にます。	If White plays here, Black can't↓make 2 eyes.	0x2b9f0c
+0x7fe9cd	47	白にこう打たれると、二眼作れず黒は死にます。	If White plays here, Black can't↓make 2 eyes.	0x2b9f0c
 0x2b9cf2	39	黒がこう打ち、白二子の取りも決まって黒生きです。	B can play here, capture 2W↓and live.	0x2b9e90
-0x7fdcc4	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x2ba108
+0x7fe9fc	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x2ba108
 0x2b9fe0	18	ここには打てません。	Cannot play here.	0x2ba1e4
 0x2b9ff5	48	白にこう打たれると、黒は二眼作れず死んでしまいます。	If W plays here, B can't↓make 2 eyes and dies.	0x2ba244
 0x2ba02a	40	黒がこう打ち、二眼作って黒の生きが決まります。	B can play here, make 2 eyes↓and live.	0x2ba1c8
-0x7fdce8	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x2ba3f8
+0x7fea1e	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x2ba3f8
 0x2ba310	18	ここには打てません。	Cannot play here.	0x2ba4d4
 0x2ba325	25	白にこう打たれると、黒は死んでしまいます。	If W plays here, B dies.	0x2ba534
 0x2ba350	25	黒がこう打ち、黒は生きます。	B can play here to live.	0x2ba4b8
-0x7febf4	33	黒番です。↓どう打てば白は死にますか？	Black's turn. How to kill White?	0x2ba6e8
+0x7fea40	33	黒番です。↓どう打てば白は死にますか？	Black's turn. How to kill White?	0x2ba6e8
 0x2ba5d7	9	正解です。	Correct.	0x2ba724
 0x2ba5e2	18	ここには打てません。	Cannot play here.	0x2ba7c4
 0x2ba5f7	44	白にこう打たれると、白は二眼作って生きてしまいます。	By playing here, W makes 2↓eyes and lives.	0x2ba824
 0x2ba62c	55	黒がこう打ち、欠け眼となり白は死にます。	If Black plays here White dies due↓to fake eye.	0x2ba7a8
-0x7fdd0c	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x2baa14
+0x7fea61	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x2baa14
 0x2ba8f0	18	ここには打てません。	Cannot play here.	0x2baaf0
 0x2ba905	48	白にこう打たれると、黒は二眼作れず死んでしまいます。	If W plays here, B can't↓make 2 eyes and dies.	0x2bab58 0x2babb0
 0x2ba93a	25	黒がこう打ち、黒生きです。	B can play here to live.	0x2baad4
-0x7fdd30	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x2bad9c
+0x7fea83	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x2bad9c
 0x2bac57	59	正解です。↓ここが急所で、白三子は逃げられず、黒生きです。	Correct. It's a key point.↓3W cannot escape and B↓lives.	0x2badd8
 0x2bac92	18	ここには打てません。	Cannot play here.	0x2badf4
 0x2baca7	25	白にこう打たれると、黒は死んでしまいます。	If W plays here, B dies.	0x2bae54
-0x7fdd54	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x2bb008
+0x7feaa5	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x2bb008
 0x2baf20	18	ここには打てません。	Cannot play here.	0x2bb0e4
 0x2baf35	25	白にこう打たれると、黒は死んでしまいます。	If W plays here, B dies.	0x2bb144
 0x2baf60	25	黒がこう打ち、黒は生きます。	B can play here to live.	0x2bb0c8
-0x7fdd78	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x2bb310
+0x7feac7	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x2bb310
 0x2bb210	18	ここには打てません。	Cannot play here.	0x2bb3ec
 0x2bb225	25	白にこう打たれると、黒は死んでしまいます。	If W plays here, B dies.	0x2bb44c
 0x2bb250	25	黒がこう打ち、黒生きです。	B can play here to live.	0x2bb3d0
-0x7fec18	33	黒番です。↓どう打てば白は死にますか？	Black's turn. How to kill White?	0x2bb610
+0x7feae9	33	黒番です。↓どう打てば白は死にますか？	Black's turn. How to kill White?	0x2bb610
 0x2bb510	18	ここには打てません。	Cannot play here.	0x2bb6ec
-0x7ff364	30	白にこう打たれると、白は生きてしまいます。	By playing here, White lives.	0x2bb74c
+0x7feb0a	30	白にこう打たれると、白は生きてしまいます。	By playing here, White lives.	0x2bb74c
 0x2bb550	27	こう打つとセキではなく、白死にです。	Instead of a seki, W dies.	0x2bb6d0
-0x7fdd9c	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x2bb8e4
+0x7feb28	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x2bb8e4
 0x2bb7f7	9	正解です。	Correct.	0x2bb920
 0x2bb802	18	ここには打てません。	Cannot play here.	0x2bb9c0
 0x2bb817	25	白にこう打たれると、黒は死んでしまいます。	If W plays here, B dies.	0x2bba20
 0x2bb842	37	こう広くするのが正解で、あと白がどう攻めても生きです。	B can live no matter how W↓attacks.	0x2bb9a4
-0x7fddc0	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x2bbba8
+0x7feb4a	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x2bbba8
 0x2bbaf0	18	ここには打てません。	Cannot play here.	0x2bbc84
 0x2bbb05	25	白にこう打たれると、黒は死んでしまいます。	If W plays here, B dies.	0x2bbce4
 0x2bbb30	25	黒がこう打ち、黒生きです。	B can play here to live.	0x2bbc68
-0x7fdde4	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x2bbeb0
+0x7feb6c	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x2bbeb0
 0x2bbd9e	18	ここには打てません。	Cannot play here.	0x2bbf8c
 0x2bbdb3	45	白にこう打たれると、コウになる手があり、黒は損をしてしまいます。	If W plays here, B is↓damaged from the kou.	0x2bbffc
 0x2bbdf4	25	黒がこう打つと、黒は生きます。	B can play here to live.	0x2bbf70
 0x2bbe13	25	白にこう打たれると、黒は死にます。	If W plays here, B dies.	0x2bc054
-0x7fde08	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x2bc1e0
+0x7feb8e	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x2bc1e0
 0x2bc120	18	ここには打てません。	Cannot play here.	0x2bc2bc
 0x2bc135	25	白にこう打たれると、黒は死んでしまいます。	If W plays here, B dies.	0x2bc32c 0x2bc384 0x2bc3dc
 0x2bc160	25	黒はこう打ち、黒生きです。	B can play here to live.	0x2bc2a0
-0x7fde2c	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x2bc58c
+0x7febb0	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x2bc58c
 0x2bc487	27	正解です。↓ここが眼形の急所で	Correct. It's a key point.	0x2bc5c8
 0x2bc4a6	18	ここには打てません。	Cannot play here.	0x2bc668
 0x2bc4bb	42	白にこう打たれると、白に攻める手があり黒は死んでしまいます。	If W plays here, B dies from↓the attack.	0x2bc6d0 0x2bc728
 0x2bc4f8	43	黒をこう打ち、黒生きです。	By playing here, Black lives.	0x2bc64c
-0x7fde50	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x2bc8e8
-0x7ffeb4	30	正解です。↓白がこう打てば	Correct. If White plays here,	0x2bc924
+0x7febd2	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x2bc8e8
+0x7febf4	30	正解です。↓白がこう打てば	Correct. If White plays here,	0x2bc924
 0x2bc7f2	18	ここには打てません。	Cannot play here.	0x2bc9c4
 0x2bc807	33	白にこう打たれると、黒は生きることができません。	If W plays here, B cannot↓live.	0x2bca24
 0x2bc838	25	黒をこう打ち、黒生きです。	B can play here to live.	0x2bc9a8
-0x7fde74	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x2bcbd8
+0x7fec12	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x2bcbd8
 0x2bcaf0	18	ここには打てません。	Cannot play here.	0x2bccb4
 0x2bcb05	25	白にこう打たれると、黒は死んでしまいます。	If W plays here, B dies.	0x2bcd14
-0x7fde98	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x2bceac
-0x7ffed4	30	正解です。白がこう打っても	Correct. If White plays here,	0x2bcee8
+0x7fec34	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x2bceac
+0x7fec56	30	正解です。白がこう打っても	Correct. If White plays here,	0x2bcee8
 0x2bcdd2	18	ここには打てません。	Cannot play here.	0x2bcf88
 0x2bcde7	25	白にこう打たれると、黒は死んでしまいます。	If W plays here, B dies.	0x2bd000 0x2bd05c 0x2bd0b4 0x2bd10c
 0x2bce12	25	黒をこう打ち、黒は生きます。	B can play here to live.	0x2bcf6c
-0x7fdebc	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x2bd324
+0x7fec74	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x2bd324
 0x2bd250	18	ここには打てません。	Cannot play here.	0x2bd400
 0x2bd265	25	白にこう打たれると、黒は死んでしまいます。	If W plays here, B dies.	0x2bd460
 0x2bd290	25	黒はこう打ち、黒生きです。	B can play here to live.	0x2bd3e4
-0x7fdee0	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x2bd5d4
+0x7fec96	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x2bd5d4
 0x2bd507	54	正解です。↓ここが急所で、あとどう攻められても黒生きです。	Correct. It's a key point. B↓can survive any attack.	0x2bd610
 0x2bd542	18	ここには打てません。	Cannot play here.	0x2bd62c
 0x2bd557	28	白に攻める手があり、黒失敗です。	W can attack here. B fails.	0x2bd650
-0x7fdf04	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x2bd820
+0x7fecb8	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x2bd820
 0x2bd760	18	ここには打てません。	Cannot play here.	0x2bd8fc
 0x2bd775	25	白にこう打たれると、黒は死んでしまいます。	If W plays here, B dies.	0x2bd964 0x2bd9bc
 0x2bd7a0	25	黒はこう打ち、黒生きです。	B can play here to live.	0x2bd8e0
-0x7fdf28	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x2bdb6c
-0x7ffef4	30	正解です。↓白がこう打つと	Correct. If White plays here,	0x2bdba8
+0x7fecda	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x2bdb6c
+0x7fecfc	30	正解です。↓白がこう打つと	Correct. If White plays here,	0x2bdba8
 0x2bda82	18	ここには打てません。	Cannot play here.	0x2bdc48
 0x2bda97	25	白にこう打たれると、黒は死んでしまいます。	If W plays here, B dies.	0x2bdca8
 0x2bdac2	25	黒はこう打ち、黒生きです。	B can play here to live.	0x2bdc2c
-0x7fdf4c	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x2bde90
+0x7fed1a	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x2bde90
 0x2bdd80	18	ここには打てません。	Cannot play here.	0x2bdf6c
 0x2bdd95	25	白にこう打たれると、黒は死んでしまいます。	If W plays here, B dies.	0x2bdfcc
 0x2bddc0	39	黒はこう打ち、白三子を取って黒生きです。	B can play here, capture 3W↓and live.	0x2bdf50
-0x7fdf70	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x2be18c
+0x7fed3c	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x2be18c
 0x2be0a0	18	ここには打てません。	Cannot play here.	0x2be268
 0x2be0b5	25	白にこう打たれると、黒は死んでしまいます。	If W plays here, B dies.	0x2be2c8
 0x2be0e0	25	黒はこう打ち、黒生きです。	B can play here to live.	0x2be24c
-0x7fdf94	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x2be448
+0x7fed5e	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x2be448
 0x2be377	37	正解です。↓ここが急所で、黒生きです。	Correct. It's a key point. B↓lives.	0x2be484
 0x2be39e	18	ここには打てません。	Cannot play here.	0x2be4a0
 0x2be3b3	25	白にこう打たれると、黒は死んでしまいます。	If W plays here, B dies.	0x2be510 0x2be568 0x2be5c0
-0x7fdfb8	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x2be764
-0x7fff14	30	正解です。↓白がこう打てば	Correct. If White plays here,	0x2be7a0
+0x7fed80	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x2be764
+0x7feda2	30	正解です。↓白がこう打てば	Correct. If White plays here,	0x2be7a0
 0x2be682	18	ここには打てません。	Cannot play here.	0x2be840
 0x2be697	33	白にこう打たれると、白に攻める手があり黒は死にます。	W can attack like this. B↓dies.	0x2be8a0
 0x2be6cc	25	黒はこう打ち、黒生きです。	B can play here to live.	0x2be824
-0x7fdfdc	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x2bea74
+0x7fedc0	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x2bea74
 0x2be947	34	正解です。↓白一子の動きを封じて、黒生きです。	Correct. 1W is trapped. B↓lives.	0x2beab0
 0x2be976	18	ここには打てません。	Cannot play here.	0x2beacc
 0x2be98b	45	白にこう打たれると、コウになる手があり黒は損をしてしまいます。	If W plays here, B is↓damaged from the kou.	0x2beb8c
 0x2be9ca	25	白にこう打たれると、黒は死んでしまいます。	If W plays here, B dies.	0x2beb34
-0x7fe000	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x2bed3c
+0x7fede2	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x2bed3c
 0x2bec60	18	ここには打てません。	Cannot play here.	0x2bee18
 0x2bec75	25	白にこう打たれると、黒は死んでしまいます。	If W plays here, B dies.	0x2bee78
 0x2beca0	25	黒はこう打ち、黒生きです。	B can play here to live.	0x2bedfc
-0x7fec3c	33	黒番です。↓どう打てば白は死にますか？	Black's turn. How to kill White?	0x2bf02c
+0x7fee04	33	黒番です。↓どう打てば白は死にますか？	Black's turn. How to kill White?	0x2bf02c
 0x2bef27	34	正解です。↓このハネが正解の攻め手で	Correct. By attacking with↓hane,	0x2bf068
 0x2bef4c	18	ここには打てません。	Cannot play here.	0x2bf108
 0x2bef61	37	白にはセキになる手があり、白は生きてしまいます。	W can turn this into seki. W↓lives.	0x2bf168
 0x2bef92	11	黒はこう打ち、白死にです。	B kills W.	0x2bf0ec
-0x7fec60	33	黒番です。↓どう打てば白は死にますか？	Black's turn. How to kill White?	0x2bf348
-0x7fff34	30	正解です。↓白がこう打てば	Correct. If White plays here,	0x2bf384
+0x7fee25	33	黒番です。↓どう打てば白は死にますか？	Black's turn. How to kill White?	0x2bf348
+0x7fee46	30	正解です。↓白がこう打てば	Correct. If White plays here,	0x2bf384
 0x2bf232	18	ここには打てません。	Cannot play here.	0x2bf424
 0x2bf247	29	白にこう打たれると、白には生きる手があります。	By playing here, W can live.	0x2bf484
 0x2bf276	27	黒がこう打ち、白は死にます。	B can play here to kill W.	0x2bf408
-0x7fec84	33	黒番です。↓どう打てば白は死にますか？	Black's turn. How to kill White?	0x2bf60c
+0x7fee64	33	黒番です。↓どう打てば白は死にますか？	Black's turn. How to kill White?	0x2bf60c
 0x2bf540	18	ここには打てません。	Cannot play here.	0x2bf6e8
 0x2bf555	29	白にこう打たれると、白は生きる手があります。	By playing here, W can live.	0x2bf748
 0x2bf582	25	黒はこう打ち、白死にです。	If B plays here, W dies.	0x2bf6cc
-0x7feca8	33	黒番です。↓どう打てば白は死にますか？	Black's turn. How to kill White?	0x2bf8f4
-0x7fff54	30	正解です。↓白がこう打てば	Correct. If White plays here,	0x2bf930
+0x7fee85	33	黒番です。↓どう打てば白は死にますか？	Black's turn. How to kill White?	0x2bf8f4
+0x7feea6	30	正解です。↓白がこう打てば	Correct. If White plays here,	0x2bf930
 0x2bf812	18	ここには打てません。	Cannot play here.	0x2bf9d0
-0x7ff384	30	白にこう打たれると、白は生きてしまいます。	By playing here, White lives.	0x2bfa40 0x2bfa98 0x2bfaf0
+0x7feec4	30	白にこう打たれると、白は生きてしまいます。	By playing here, White lives.	0x2bfa40 0x2bfa98 0x2bfaf0
 0x2bf852	33	黒はこう打ち、白死にです。	B can play here to kill W.	0x2bf9b4
-0x7feccc	33	黒番です。↓どう打てば白は死にますか？	Black's turn. How to kill White?	0x2bfcc8
+0x7feee2	33	黒番です。↓どう打てば白は死にますか？	Black's turn. How to kill White?	0x2bfcc8
 0x2bfb97	9	正解です。	Correct.	0x2bfd04
 0x2bfba2	18	ここには打てません。	Cannot play here.	0x2bfda4
-0x7ff3a4	30	白にこう打たれると、白には生きる手があります。	By playing here, White lives.	0x2bfe14 0x2bfec4
+0x7fef03	30	白にこう打たれると、白には生きる手があります。	By playing here, White lives.	0x2bfe14 0x2bfec4
 0x2bfbe6	29	黒四子を捨てても白は死にです。	B sacrifices 4B and kills W.	0x2bfd50
 0x2bfc05	45	白にこう打たれると、コウになり黒は損をしてしまいます。	If W plays here, B is↓damaged from the kou.	0x2bfe6c
-0x7fecf0	33	黒番です。↓どう打てば白は死にますか？	Black's turn. How to kill White?	0x2c0060
+0x7fef21	33	黒番です。↓どう打てば白は死にますか？	Black's turn. How to kill White?	0x2c0060
 0x2bff67	36	正解です。↓ここが急所で、白は死にです。	Correct. It's a key point. W↓dies.	0x2c009c
 0x2bff90	18	ここには打てません。	Cannot play here.	0x2c00b8
 0x2bffa5	23	不正解。白には生きる手があります。	Incorrect. W can live.	0x2c00e4
 0x2bffc8	45	白がこのように打てばコウになり、黒は損をしてしまいます。	If W plays here, B is↓damaged from the kou.	0x2c013c
-0x7fed14	33	黒番です。↓どう打てば白は死にますか？	Black's turn. How to kill White?	0x2c02e8
+0x7fef42	33	黒番です。↓どう打てば白は死にますか？	Black's turn. How to kill White?	0x2c02e8
 0x2c01e7	45	正解です。↓ここが急所の攻め手で、白がこう打つと	Correct. It's a key point.↓If W plays here,	0x2c0324
 0x2c0218	18	ここには打てません。	Cannot play here.	0x2c03c4
-0x7ff3c4	30	白にこう打たれると、白は生きてしまいます。	By playing here, White lives.	0x2c0424
+0x7fef63	30	白にこう打たれると、白は生きてしまいます。	By playing here, White lives.	0x2c0424
 0x2c0258	43	黒はこう打ち、白死にです。	Black can play here to kill White.	0x2c03a8
-0x7fed38	33	黒番です。↓どう打てば白は死にますか？	Black's turn. How to kill White?	0x2c05a8
+0x7fef81	33	黒番です。↓どう打てば白は死にますか？	Black's turn. How to kill White?	0x2c05a8
 0x2c04f0	18	ここには打てません。	Cannot play here.	0x2c0684
-0x7ff3e4	30	白にこう打たれると、白は生きてしまいます。	By playing here, White lives.	0x2c06e4
+0x7fefa2	30	白にこう打たれると、白は生きてしまいます。	By playing here, White lives.	0x2c06e4
 0x2c0530	35	黒はこう打ち、白死にです。	Black can play here to kill White.	0x2c0668
-0x7fed5c	33	黒番です。↓どう打てば白は死にますか？	Black's turn. How to kill White?	0x2c0888
+0x7fefc0	33	黒番です。↓どう打てば白は死にますか？	Black's turn. How to kill White?	0x2c0888
 0x2c0787	45	正解です。↓ここの切りが急所で、白がこう打てば	Correct. It's a key point.↓If W plays here,	0x2c08c4
 0x2c07b6	18	ここには打てません。	Cannot play here.	0x2c0964
 0x2c07cb	44	白にこう打たれると、白は二眼作って生きてしまいます。	By playing here, W makes 2↓eyes and lives.	0x2c09c4
 0x2c0800	35	黒はこう打ち、白死にです。	Black can play here to kill White.	0x2c0948
-0x7fed80	33	黒番です。↓どう打てば白は死にますか？	Black's turn. How to kill White?	0x2c0b6c
+0x7fefe1	33	黒番です。↓どう打てば白は死にますか？	Black's turn. How to kill White?	0x2c0b6c
 0x2c0a90	18	ここには打てません。	Cannot play here.	0x2c0c48
-0x7ff404	30	白にこう打たれると、白は生きてしまいます。	By playing here, White lives.	0x2c0ca8
+0x7ff002	30	白にこう打たれると、白は生きてしまいます。	By playing here, White lives.	0x2c0ca8
 0x2c0ad0	35	黒はこう打ち、白死にです。	Black can play here to kill White.	0x2c0c2c
-0x7feda4	33	黒番です。↓どう打てば白は死にますか。	Black's turn. How to kill White?	0x2c0e68
+0x7ff020	33	黒番です。↓どう打てば白は死にますか。	Black's turn. How to kill White?	0x2c0e68
 0x2c0d57	31	正解です。↓ここのハネが急所で	Correct. Hane is a key↓point.	0x2c0ea4
 0x2c0d76	18	ここには打てません。	Cannot play here.	0x2c0fb8
-0x7ff424	30	白にこう打たれると、白は生きてしまいます。	By playing here, White lives.	0x2c1018
+0x7ff041	30	白にこう打たれると、白は生きてしまいます。	By playing here, White lives.	0x2c1018
 0x2c0db6	45	黒はこう打ち、白死にです。	Black can play here to kill White.	0x2c0f98
-0x7fe024	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x2c11c0
+0x7ff05f	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x2c11c0
 0x2c10c7	9	正解です。	Correct.	0x2c11fc
 0x2c10d2	18	ここには打てません。	Cannot play here.	0x2c1310
 0x2c10e7	33	白にこう打たれると、黒は生きられません。	If W plays here, B cannot↓live.	0x2c1370
 0x2c1110	41	黒一子の捨石が好手で、黒の生きが決まります。	Sacrificing 1B is a good↓move. B lives.	0x2c12f0
-0x7fedc8	33	黒番です。↓どう打てば白は死にますか？	Black's turn. How to kill White?	0x2c1520
+0x7ff081	33	黒番です。↓どう打てば白は死にますか？	Black's turn. How to kill White?	0x2c1520
 0x2c1417	26	正解です。↓ここの黒石を二子捨て	Correct. B sacrifices 2B,	0x2c155c
 0x2c1438	18	ここには打てません。	Cannot play here.	0x2c1670
-0x7ff444	30	白にこう打たれると、白は生きてしまいます。	By playing here, White lives.	0x2c16d0
+0x7ff0a2	30	白にこう打たれると、白は生きてしまいます。	By playing here, White lives.	0x2c16d0
 0x2c1478	20	さらに黒一子捨てて白死にです。	And 1B, and W dies.	0x2c1650
-0x7fe048	34	黒番です。↓どう打てば黒は生きますか。	Black's turn. How can Black live?	0x2c1888
+0x7ff0c0	34	黒番です。↓どう打てば黒は生きますか。	Black's turn. How can Black live?	0x2c1888
 0x2c1777	27	正解です。↓ここが眼形の急所で	Correct. It's a key point.	0x2c18c4
 0x2c1796	18	ここには打てません。	Cannot play here.	0x2c1968
 0x2c17ab	33	白にこう打たれると、黒は生きられません。	If W plays here, B cannot↓live.	0x2c19c8
-0x7fe06c	34	黒番です。↓どう打てば黒は生きることができますか？。	Black's turn. How can Black live?	0x2c1b74
+0x7ff0e2	34	黒番です。↓どう打てば黒は生きることができますか？。	Black's turn. How can Black live?	0x2c1b74
 0x2c1a85	27	正解です。↓ここが眼形の急所で	Correct. It's a key point.	0x2c1bb0
 0x2c1aa4	18	ここには打てません。	Cannot play here.	0x2c1cc4
 0x2c1ab9	25	白にこう打たれると、黒は死んでしまいます。	If W plays here, B dies.	0x2c1d24
@@ -1586,49 +1586,49 @@
 0x2c1df4	18	ここには打てません。	Cannot play here.	0x2c1f8c
 0x2c1e09	35	白にこう打たれると、コウにならず、黒は死んでしまいます。	If W plays here, B dies from↓kou.	0x2c1fec
 0x2c1e42	19	黒の生死はコウで決まります。	The kou is solved.	0x2c1f6c
-0x7fedec	33	黒番です。↓どう打てば白は死にますか。	Black's turn. How to kill White?	0x2c218c
+0x7ff104	33	黒番です。↓どう打てば白は死にますか。	Black's turn. How to kill White?	0x2c218c
 0x2c2097	9	正解です。	Correct.	0x2c21c8
 0x2c20a2	18	ここには打てません。	Cannot play here.	0x2c226c
-0x7ff464	30	白にこう打たれると、白は生きてしまいます。	By playing here, White lives.	0x2c22cc
+0x7ff125	30	白にこう打たれると、白は生きてしまいます。	By playing here, White lives.	0x2c22cc
 0x2c20e2	33	黒はこう打ち、白死にです。	B can play here to kill W.	0x2c224c
-0x7fee10	33	黒番です。↓どう打てば白は死にますか。	Black's turn. How to kill White?	0x2c245c
+0x7ff143	33	黒番です。↓どう打てば白は死にますか。	Black's turn. How to kill White?	0x2c245c
 0x2c2377	9	正解です。	Correct.	0x2c2498
 0x2c2382	18	ここには打てません。	Cannot play here.	0x2c25ac
-0x7ff484	30	白にこう打たれると、白は生きてしまいます。	By playing here, White lives.	0x2c260c
+0x7ff164	30	白にこう打たれると、白は生きてしまいます。	By playing here, White lives.	0x2c260c
 0x2c23c2	33	黒はこう打ち、白死にです。	B can play here to kill W.	0x2c258c
-0x7fe090	34	黒番です。↓どう打てば黒は生きますか。	Black's turn. How can Black live?	0x2c27e8
+0x7ff182	34	黒番です。↓どう打てば黒は生きますか。	Black's turn. How can Black live?	0x2c27e8
 0x2c26b7	27	正解です。↓ここが眼形の急所で	Correct. It's a key point.	0x2c2824
 0x2c26d6	18	ここには打てません。	Cannot play here.	0x2c28c8
 0x2c26eb	25	白にこう打たれると、黒は死んでしまいます。	If W plays here, B dies.	0x2c2928
 0x2c2716	25	黒はこう打ち、黒生きです。	B can play here to live.	0x2c28a8
-0x7fee34	33	黒番です。↓どう打てば白は死にますか。	Black's turn. How to kill White?	0x2c2ad8
+0x7ff1a4	33	黒番です。↓どう打てば白は死にますか。	Black's turn. How to kill White?	0x2c2ad8
 0x2c29d7	20	正解です。↓ここが好手で	Correct. Good move.	0x2c2b14
 0x2c29f0	18	ここには打てません。	Cannot play here.	0x2c2c28
-0x7ff4a4	30	白にこう打たれると、白は生きてしまいます。	By playing here, White lives.	0x2c2c88
+0x7ff1c5	30	白にこう打たれると、白は生きてしまいます。	By playing here, White lives.	0x2c2c88
 0x2c2a30	35	黒はこう打ち、白死にです。	Black can play here to kill White.	0x2c2c08
-0x7fee58	33	黒番です。↓どう打てば白は死にますか？	Black's turn. How to kill White?	0x2c2e3c
+0x7ff1e3	33	黒番です。↓どう打てば白は死にますか？	Black's turn. How to kill White?	0x2c2e3c
 0x2c2d50	18	ここには打てません。	Cannot play here.	0x2c2eec
-0x7ff4c4	30	白にこう打たれると、白は生きてしまいます。	By playing here, White lives.	0x2c2f2c 0x2c2f5c
+0x7ff204	30	白にこう打たれると、白は生きてしまいます。	By playing here, White lives.	0x2c2f2c 0x2c2f5c
 0x2c2d90	35	黒はこう打ち、白死にです。	Black can play here to kill White.	0x2c2ecc
-0x7fee7c	33	黒番です。↓どう打てば白は死にますか？	Black's turn. How to kill White?	0x2c3118
+0x7ff222	33	黒番です。↓どう打てば白は死にますか？	Black's turn. How to kill White?	0x2c3118
 0x2c3020	18	ここには打てません。	Cannot play here.	0x2c31c8
-0x7ff4e4	30	白にこう打たれると、白は生きてしまいます。	By playing here, White lives.	0x2c3200
+0x7ff243	30	白にこう打たれると、白は生きてしまいます。	By playing here, White lives.	0x2c3200
 0x2c3060	35	黒はこう打ち、白死にです。	Black can play here to kill White.	0x2c31a8
-0x7feea0	33	黒番です。↓どう打てば白は死にますか？	Black's turn. How to kill White?	0x2c33b4
+0x7ff261	33	黒番です。↓どう打てば白は死にますか？	Black's turn. How to kill White?	0x2c33b4
 0x2c32a7	9	正解です。	Correct.	0x2c33f0
 0x2c32b2	18	ここには打てません。	Cannot play here.	0x2c3484
 0x2c32c7	44	白にこう打たれると、白は二眼作って生きてしまいます。	By playing here, W makes 2↓eyes and lives.	0x2c34bc
 0x2c32fc	39	黒はこう打ち、白は二眼作れずに死にます。	If B plays here, W can't↓make 2 eyes.	0x2c3464
-0x7feec4	33	黒番です。↓どう打てば白は死にますか？	Black's turn. How to kill White?	0x2c3664
+0x7ff282	33	黒番です。↓どう打てば白は死にますか？	Black's turn. How to kill White?	0x2c3664
 0x2c3580	18	ここには打てません。	Cannot play here.	0x2c3714
 0x2c3595	40	白にここの急所をゆずると、白は生きてしまいます。	By playing at this key↓point, W lives.	0x2c374c
 0x2c35c6	45	黒はこう打ち、白死にです。	Black can play here to kill White.	0x2c36f4
-0x7feee8	33	黒番です。↓どう打てば白は死にますか？	Black's turn. How to kill White?	0x2c3910
+0x7ff2a3	33	黒番です。↓どう打てば白は死にますか？	Black's turn. How to kill White?	0x2c3910
 0x2c37f7	20	正解です。↓ここに打つのが好手で	Correct. Good move.	0x2c394c
 0x2c3818	18	ここには打てません。	Cannot play here.	0x2c39c0
-0x7ff504	30	白にこう打たれると、白は生きてしまいます。	By playing here, White lives.	0x2c39f8
+0x7ff2c4	30	白にこう打たれると、白は生きてしまいます。	By playing here, White lives.	0x2c39f8
 0x2c3858	43	黒はこう打ち、白死にです。	Black can play here to kill White.	0x2c39a0
-0x7fef0c	33	黒番です。↓どう打てば白は死にますか？	Black's turn. How to kill White?	0x2c3ba8
+0x7ff2e2	33	黒番です。↓どう打てば白は死にますか？	Black's turn. How to kill White?	0x2c3ba8
 0x2c3aa7	9	正解です。	Correct.	0x2c3be4
 0x2c3ab2	18	ここには打てません。	Cannot play here.	0x2c3c38
 0x2c3ac7	33	白がここに打つと白は死にません。	By playing here W avoids↓death.	0x2c3c70
@@ -1638,76 +1638,76 @@
 0x2c3d42	18	ここには打てません。	Cannot play here.	0x2c3eb8
 0x2c3d57	33	白にこう打たれると、黒は生きられません。	If W plays here, B cannot↓live.	0x2c3ef0
 0x2c3d80	25	黒はこう打ち、黒生きです。	B can play here to live.	0x2c3e98
-0x7fe0b4	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x2c4088
+0x7ff303	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x2c4088
 0x2c3f97	9	正解です。	Correct.	0x2c40c4
 0x2c3fa2	18	ここには打てません。	Cannot play here.	0x2c4158
 0x2c3fb7	40	白にこう打たれると、黒はどう打っても死んでしまいます。	If W plays here, B dies no↓matter how.	0x2c4190
 0x2c3fee	25	黒はこう打ち、黒生きです。	B can play here to live.	0x2c4138
-0x7fef30	33	黒番です。↓どう打てば白は死にますか？	Black's turn. How to kill White?	0x2c4328
+0x7ff325	33	黒番です。↓どう打てば白は死にますか？	Black's turn. How to kill White?	0x2c4328
 0x2c4250	18	ここには打てません。	Cannot play here.	0x2c43d8
-0x7ff524	30	白にこう打たれると、白は生きてしまいます。	By playing here, White lives.	0x2c4410
+0x7ff346	30	白にこう打たれると、白は生きてしまいます。	By playing here, White lives.	0x2c4410
 0x2c4290	35	黒はこう打ち、白死にです。	Black can play here to kill White.	0x2c43b8
-0x7fef54	33	黒番です。↓どう打てば白は死にますか？	Black's turn. How to kill White?	0x2c45a0
+0x7ff364	33	黒番です。↓どう打てば白は死にますか？	Black's turn. How to kill White?	0x2c45a0
 0x2c44b7	27	正解です。↓黒をここに打ち	Correct. By playing here,	0x2c45dc
 0x2c44d2	18	ここには打てません。	Cannot play here.	0x2c4690
 0x2c44e7	40	白に急所に打たれると、どう打っても白は生きてしまいます。	By playing at this key↓point, W lives.	0x2c46c8
 0x2c4520	11	黒はこう打ち、白死にです。	B kills W.	0x2c4670
-0x7fe0d8	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x2c4874
+0x7ff385	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x2c4874
 0x2c47a0	18	ここには打てません。	Cannot play here.	0x2c4904
 0x2c47b5	33	白にこう打たれると、黒は生きられません。	If W plays here, B cannot↓live.	0x2c493c
 0x2c47de	25	黒はこう打ち、黒生きです。	B can play here to live.	0x2c48e4
-0x7fe0fc	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x2c4aec
+0x7ff3a7	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x2c4aec
 0x2c4a00	18	ここには打てません。	Cannot play here.	0x2c4b9c
 0x2c4a15	33	白がここに打つと、黒は生きられません。	If W plays here, B cannot↓live.	0x2c4bd4
 0x2c4a3c	27	黒はどう打たれても生きることができます。	B can live no matter what.	0x2c4b7c
-0x7fe120	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x2c4d8c
+0x7ff3c9	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x2c4d8c
 0x2c4c77	27	正解です。↓ここが眼形の急所で	Correct. It's a key point.	0x2c4dc8
 0x2c4c96	18	ここには打てません。	Cannot play here.	0x2c4e3c
 0x2c4cab	33	白にこう打たれると黒は生きられません。	If W plays here, B cannot↓live.	0x2c4e74
 0x2c4cd2	27	黒はこう打ち、二子捨てて生きます。	B sacrifices 2B and lives.	0x2c4e1c
-0x7fe144	34	黒番です。↓どう打てば黒は生きることができますか？	Black's turn. How can Black live?	0x2c5040
+0x7ff3eb	34	黒番です。↓どう打てば黒は生きることができますか？	Black's turn. How can Black live?	0x2c5040
 0x2c4f23	27	正解です。↓ここが眼形の急所で	Correct. It's a key point.	0x2c507c
 0x2c4f42	18	ここには打てません。	Cannot play here.	0x2c50f0
 0x2c4f57	46	白に急所に打たれると、黒は生きることができません。	If W plays at this key↓point, B cannot live.	0x2c5128
 0x2c4f8a	25	黒はこう打ち、黒生きです。	B can play here to live.	0x2c50d0
-0x7fe168	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x2c52dc
+0x7ff40d	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x2c52dc
 0x2c51d7	27	正解です。↓ここが眼形の急所で	Correct. It's a key point.	0x2c5318
 0x2c51f6	18	ここには打てません。	Cannot play here.	0x2c53ac
 0x2c520b	33	白石をここに打たれると黒は生きられません。	If W plays here, B cannot↓live.	0x2c53e4
 0x2c5236	25	黒はこう打ち、黒生きです。	B can play here to live.	0x2c538c
-0x7fe18c	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x2c55bc
+0x7ff42f	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x2c55bc
 0x2c54a6	18	ここには打てません。	Cannot play here.	0x2c566c
-0x7ffd64	47	白にこう打たれると二眼作れず黒は死にます。	If White plays here, Black can't↓make 2 eyes.	0x2c56a4
+0x7ff451	47	白にこう打たれると二眼作れず黒は死にます。	If White plays here, Black can't↓make 2 eyes.	0x2c56a4
 0x2c54e6	25	黒はこう打ち、黒生きです。	B can play here to live.	0x2c564c
-0x7fef78	33	黒番です。↓どう打てば白は死にますか？	Black's turn. How to kill White?	0x2c5868
+0x7ff480	33	黒番です。↓どう打てば白は死にますか？	Black's turn. How to kill White?	0x2c5868
 0x2c5747	9	正解です。	Correct.	0x2c58a4
 0x2c5752	18	ここには打てません。	Cannot play here.	0x2c58f8
 0x2c5767	42	白にこう打たれると、白は眼を作って生きてしまいます。	By playing here, W makes↓eyes and lives.	0x2c5930
 0x2c579c	33	黒をこう打てば、全体の白が死にです。	By playing here, B kills all↓W.	0x2c58d8
-0x7fe1b0	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x2c5ac0
+0x7ff4a1	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x2c5ac0
 0x2c59d7	9	正解です。	Correct.	0x2c5afc
 0x2c59e2	18	ここには打てません。	Cannot play here.	0x2c5b90
 0x2c59f7	33	白にこう打たれると、黒は生きられません。	If W plays here, B cannot↓live.	0x2c5bc8
-0x7fe1d4	34	黒番です。↓どう打てば黒は生きることができますか？	Black's turn. How can Black live?	0x2c5d58
+0x7ff4c3	34	黒番です。↓どう打てば黒は生きることができますか？	Black's turn. How can Black live?	0x2c5d58
 0x2c5c83	9	正解です。	Correct.	0x2c5d94
 0x2c5c8e	18	ここには打てません。	Cannot play here.	0x2c5e28
 0x2c5ca3	33	白にこう打たれると、黒は生きることができません。	If W plays here, B cannot↓live.	0x2c5e60
-0x7fe1f8	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x2c6018
+0x7ff4e5	34	黒番です。↓どう打てば黒は生きますか？	Black's turn. How can Black live?	0x2c6018
 0x2c5f07	9	正解です。	Correct.	0x2c6054
 0x2c5f12	18	ここには打てません。	Cannot play here.	0x2c60e8
 0x2c5f27	33	白にこう打たれると、黒は生きられません。	If W plays here, B cannot↓live.	0x2c6120
-0x7fef9c	33	黒番です。↓どう打てば白は死にますか？	Black's turn. How to kill White?	0x2c6304
+0x7ff507	33	黒番です。↓どう打てば白は死にますか？	Black's turn. How to kill White?	0x2c6304
 0x2c61ea	18	ここには打てません。	Cannot play here.	0x2c6390
-0x7ff544	30	白にこう打たれると、白は生きてしまいます。	By playing here, White lives.	0x2c63c8
+0x7ff528	30	白にこう打たれると、白は生きてしまいます。	By playing here, White lives.	0x2c63c8
 0x2c622a	41	黒はこう打ち、白死にです。	Black can play here to kill White.	0x2c6364
-0x7fefc0	33	黒番です。↓どう打てば白は死にますか？	Black's turn. How to kill White?	0x2c6594
+0x7ff546	33	黒番です。↓どう打てば白は死にますか？	Black's turn. How to kill White?	0x2c6594
 0x2c64a6	18	ここには打てません。	Cannot play here.	0x2c6620
 0x2c64bb	39	白にこう打たれると、白に生きる手があり、黒失敗です。	By playing here, W can live.↓B fails.	0x2c6660 0x2c6690
 0x2c64f0	35	黒はこう打ち、白死にです。	Black can play here to kill White.	0x2c65f4
 0x2c6710	29	黒番です。↓どう打てばコウになりますか？	B's turn. How to form a kou?	0x2c6828
 0x2c6739	9	正解です。	Correct.	0x2c6864
 0x2c6744	18	ここには打てません。	Cannot play here.	0x2c68b8
-0x7ff564	30	白にこう打たれると、白は生きてしまいます。	By playing here, White lives.	0x2c68f0
+0x7ff567	30	白にこう打たれると、白は生きてしまいます。	By playing here, White lives.	0x2c68f0
 0x2c6784	31	黒はこのように打ち、次の手でコウになります。	B forms a kou with next↓move.	0x2c6888
 0x2c6970	38	黒番です。↓黒はどう打てば有利な展開になりますか？	B's turn. What's the best↓next move?	0x2c6ab0
 0x2c69c8	18	ここには打てません。	Cannot play here.	0x2c6b3c
@@ -1728,7 +1728,7 @@
 0x2c7184	18	ここには打てません。	Cannot play here.	0x2c7350
 0x2c7199	26	白にこう打たれると、黒は負けます。	If W plays here, B fails.	0x2c7388
 0x2c71bc	31	このように打つのが正解の好手で、白石を取れます。	B can play here to capture↓W.	0x2c7330
-0x7fe21c	34	黒番です。↓黒はどのように打てば生きますか？	Black's turn. How can Black live?	0x2c7558
+0x7ff585	34	黒番です。↓黒はどのように打てば生きますか？	Black's turn. How can Black live?	0x2c7558
 0x2c743d	35	このようにアタリをかけるのが正解で	Atari is correct. By playing↓here	0x2c7594
 0x2c7460	18	ここには打てません。	Cannot play here.	0x2c75e8
 0x2c7475	26	白にこう打たれると、黒失敗です。	If W plays here, B fails.	0x2c7620
@@ -3433,7 +3433,7 @@
 0x7fc36e	45	正解です。↓ここが急所で、白がこう打てば	Correct. It's a key point.↓If W plays here,	0x2bb044
 0x7fc39b	45	正解です。↓ここが急所で、白がこう打つと	Correct. It's a key point.↓If W plays here,	0x2bb34c
 0x7fc3c8	45	正解です。↓ここが急所で、白がこう打つと	Correct. It's a key point.↓If W plays here,	0x2bbbe4
-0x7fff74	30	正解です。白がこう打ち	Correct. If White plays here,	0x2bbeec
+0x7ff5a7	30	正解です。白がこう打ち	Correct. If White plays here,	0x2bbeec
 0x7fc40f	45	正解です。↓ここが急所で、白がこう打つと	Correct. It's a key point.↓If W plays here,	0x2bc21c
 0x7fc43c	45	正解です。↓ここが急所で、白がこう打てば	Correct. It's a key point.↓If W plays here,	0x2bcc14
 0x7fc469	34	黒をこう打ち、セキの生きです。	B can play here to live in↓seki.	0x2bcc98
@@ -3458,63 +3458,63 @@
 0x7fc71d	10	%s子置	%s Handi.	0x163a0
 0x7fc727	9	%d手完	%d moves	0x16ee8
 0x7fc730	24	岸本薫	Kishimoto	0x678ec
-0x7fc78c	8	%s中押し勝ち	%s+Res.	0xd344
-0x7fc794	5	中押し	Res.	0x164a0
-0x7fc799	84	あかり「えっ？ポスターの問題を解いた人？知ってるわよ。↓３組の三谷くんでしょう。	Akari "The one who solved↓the poster problem? I know,↓it's Mitani-kun in class 3.	0x272b3c
-0x7fc7ed	35	あかり「あら？あなたは確か↓・・・塔矢くん！？	Akari "Huh? Aren't you↓Touya-kun?	0x2730b0
-0x7fc810	56	ヒカル「フッフッフッ。惜しかったな。でもどんどんうまくなってるぜ。	Hikaru "Heh heh. Close one.↓But you're getting better.	0x274650
-0x7fc848	38	三谷姉「いらっしゃいませ。↓あら、祐輝の友達なの？	Sister "Welcome. Oh, Yuuki's↓friend?	0x277f78
-0x7fc86e	24	三谷姉「祐輝がどこにいるかって？	Sister "Where Yuuki is?	0x277fbc
-0x7fc886	48	三谷姉「大人を相手に毎日対局してるみたいなの。	Sister "He seems to play with↓adults everyday.	0x27809c
-0x7fc8b6	48	三谷姉「そう、祐輝を囲碁部に入部させたいのね。	Sister "So you want Yuuki to↓join the Go club.	0x278148
-0x7fc8e6	50	三谷姉「じゃあ、ちょっとこのコンピュータ詰碁を解いてみて。	Sister "Then, try some↓tsumego on this computer.	0x278308
-0x7fc918	70	三谷姉「いらっしゃい。↓また詰碁に挑戦するのね？↓５問中４問正解で合格よ。	Sister "Welcome. Wanna↓challenge tsumego again? 4↓out of 5 to pass.	0x278588
-0x7fc95e	35	三谷姉「すごいじゃなーーい！キミ、強いんだね。	Sister "Wow! You are really↓good.	0x278838
-0x7fc981	54	三谷姉「やるわね。もうここにあるソフトじゃ簡単すぎるかしら？	Sister "Good job. Is this↓software too easy for you?	0x278ac4
-0x7fc9b7	17	三谷姉「あら、駄目だったみたいね。	Sister "Too bad.	0x279054
-0x7fc9c8	27	正解です。↓ここが急所で	Correct. It's a key point.	0x2b62b4
-0x7fc9e3	27	正解です。↓ここが急所で	Correct. It's a key point.	0x2b65c4
-0x7fc9fe	27	正解です。↓ここが急所で	Correct. It's a key point.	0x2b724c
-0x7fca19	27	正解です。↓ここが急所で	Correct. It's a key point.	0x2b7544
-0x7fca34	27	正解です。↓ここが急所で	Correct. It's a key point.	0x2b7860
-0x7fca4f	27	正解です。↓ここが急所で	Correct. It's a key point.	0x2b9454
-0x7fca6a	27	正解です。↓ここが急所で	Correct. It's a key point.	0x2bb64c
-0x7fca85	27	正解です。↓ここが急所で	Correct. It's a key point.	0x2bf648
-0x7fcaa0	27	正解です。↓ここが急所で	Correct. It's a key point.	0x2c2e78
-0x7fcabb	27	正解です。↓ここが急所で	Correct. It's a key point.	0x2c3154
-0x7fcad6	27	正解です。↓ここが急所で	Correct. It's a key point.	0x2c36a0
-0x7fcaf1	27	正解です。↓ここが急所で	Correct. It's a key point.	0x2c4364
-0x7fcb0c	45	正解です。↓ここのカケツギが眼形の急所で	Correct. This tiger's mouth is↓a key point.	0x2c48b0
-0x7fcb39	27	正解です。↓ここが急所で	Correct. It's a key point.	0x2c4b28
-0x7fcb54	12	ヒカル君ね？	Hikaru-kun?	0x2cd380
-0x7fcb60	13	筒井君ね？	Tsutsui-kun?	0x2cd3a0
-0x7fcb6d	12	三谷君ね？	Mitani-kun?	0x2cd3b0
-0x7fcb79	10	加賀君ね？	Kaga-kun?	0x2cd3c0
-0x7fcb83	11	アキラ君ね？	Akira-kun?	0x2cd3d0
-0x7fcb8e	15	岸本君ね？	Kishimoto-kun?	0x2cd3e0
-0x7fcb9d	14	平八さんね？	Heihachi-san?	0x2cd3f0
-0x7fcbab	12	金子さんね？	Kaneko-san?	0x2cd400
-0x7fcbb7	14	塔矢名人ね？	Meijin Touya?	0x2cd410
-0x7fcbc5	70	地は石に囲まれた交点の数を数えます。石の数は地には含まれません。	To count territory, count↓surrounded intersections,↓not the stones.	0x2d6908
-0x7fcc0b	40	次に、碁盤の辺に置いた場合の地の数え方を説明します。	Next, counting territory↓on the edges.	0x2d6bc0
-0x7fcc33	42	次に、碁盤のスミに置いた場合の地の数え方を説明します。	Next, counting territory↓on the corners.	0x2d6e6c
-0x7fcc5d	8	１５目	15 moku	0x2d7a7c
-0x7fcc65	8	１６目	16 moku	0x2d7958
-0x7fcc6d	8	２０目	20 moku	0x2d795c
-0x7fcc75	69	佐為「囲碁では自分の石で相手の石を囲むと、相手の石を取ることができます。	Sai "Capture opponent stones↓by surrounding them with your↓stones.	0x2d8694
-0x7fccba	29	囲碁では打つ順番のことを手番といい	The order is called↓a turn.	0x2da0b8
-0x7fccd7	14	黒の地２５目	Black 25 moku	0x2dcaf0
-0x7fcce5	14	白の地１６目	White 16 moku	0x2dcb04
-0x7fccf3	32	着手禁止点には例外もあります。	Exceptions exist to this↓rule.	0x2ddca0
-0x7fcd13	47	セキになっているのにうっかり打ってしまわないように、気を付けましょう。	Pay attention to not↓accidentally make sekis.	0x2e5698
-0x7fcd42	39	そして黒石はここに打ち、白石２つにアタリをかけます。	Then black ataris the 2↓white stones.	0x2e6b64
-0x7fcd69	42	ここで、黒は逃げてはいけません。黒石をここに打つのです。	Black must not escape.↓Black plays here.	0x2ed3a4
-0x7fcd93	49	実は白三子は逃げることができません。では、なぜ逃げられないのか考えてみましょう。	White's 3 stones can't↓escape. Let's think why.	0x2ed1f8
-0x7fcdc4	48	しかし次に白石は、白石を守らずに白石をここに打ちました。	However White plays here↓instead of defending.	0x2eec38
-0x7fcdf4	9	Ёを押してください	Press Ё	0x2fc18c
-0x7fcdfd	38	黒３２目・白１９目・コミ５目半・７目半敗勢です	B 32m-W 19m-Komi↓5.5m-Losing By 7.5m	0x2fc2e8
-0x7fce23	9	Жを押してください	Press Ж	0x2fc324
-0x7fce2c	66	佐為「う〜ん、残念。攻め込みすぎるとこの黒石が孤立してしまいます。	Sai "Hmm, too bad. Being too↓aggressive, the stone is↓isolated.	0x2fd904
-0x7fce6e	43	三谷姉「そうだ、キミ囲碁は強いの？	Sister "I know. You're good↓at Go, right?	0x2781c8
-0x7fce99	35	名人「・・・気迫が伝わってくる。	Meijin "An energy is↓transferred.	0x32016c
-0x7fcebc	15	地合表示	Show Territory	0x161d0
+0x7ff5c5	8	%s中押し勝ち	%s+Res.	0xd344
+0x7ff5cd	5	中押し	Res.	0x164a0
+0x7ff5d2	84	あかり「えっ？ポスターの問題を解いた人？知ってるわよ。↓３組の三谷くんでしょう。	Akari "The one who solved↓the poster problem? I know,↓it's Mitani-kun in class 3.	0x272b3c
+0x7ff626	35	あかり「あら？あなたは確か↓・・・塔矢くん！？	Akari "Huh? Aren't you↓Touya-kun?	0x2730b0
+0x7ff649	56	ヒカル「フッフッフッ。惜しかったな。でもどんどんうまくなってるぜ。	Hikaru "Heh heh. Close one.↓But you're getting better.	0x274650
+0x7ff681	38	三谷姉「いらっしゃいませ。↓あら、祐輝の友達なの？	Sister "Welcome. Oh, Yuuki's↓friend?	0x277f78
+0x7ff6a7	24	三谷姉「祐輝がどこにいるかって？	Sister "Where Yuuki is?	0x277fbc
+0x7ff6bf	48	三谷姉「大人を相手に毎日対局してるみたいなの。	Sister "He seems to play with↓adults everyday.	0x27809c
+0x7ff6ef	48	三谷姉「そう、祐輝を囲碁部に入部させたいのね。	Sister "So you want Yuuki to↓join the Go club.	0x278148
+0x7ff71f	50	三谷姉「じゃあ、ちょっとこのコンピュータ詰碁を解いてみて。	Sister "Then, try some↓tsumego on this computer.	0x278308
+0x7ff751	70	三谷姉「いらっしゃい。↓また詰碁に挑戦するのね？↓５問中４問正解で合格よ。	Sister "Welcome. Wanna↓challenge tsumego again? 4↓out of 5 to pass.	0x278588
+0x7ff797	35	三谷姉「すごいじゃなーーい！キミ、強いんだね。	Sister "Wow! You are really↓good.	0x278838
+0x7ff7ba	54	三谷姉「やるわね。もうここにあるソフトじゃ簡単すぎるかしら？	Sister "Good job. Is this↓software too easy for you?	0x278ac4
+0x7ff7f0	17	三谷姉「あら、駄目だったみたいね。	Sister "Too bad.	0x279054
+0x7ff801	27	正解です。↓ここが急所で	Correct. It's a key point.	0x2b62b4
+0x7ff81c	27	正解です。↓ここが急所で	Correct. It's a key point.	0x2b65c4
+0x7ff837	27	正解です。↓ここが急所で	Correct. It's a key point.	0x2b724c
+0x7ff852	27	正解です。↓ここが急所で	Correct. It's a key point.	0x2b7544
+0x7ff86d	27	正解です。↓ここが急所で	Correct. It's a key point.	0x2b7860
+0x7ff888	27	正解です。↓ここが急所で	Correct. It's a key point.	0x2b9454
+0x7ff8a3	27	正解です。↓ここが急所で	Correct. It's a key point.	0x2bb64c
+0x7ff8be	27	正解です。↓ここが急所で	Correct. It's a key point.	0x2bf648
+0x7ff8d9	27	正解です。↓ここが急所で	Correct. It's a key point.	0x2c2e78
+0x7ff8f4	27	正解です。↓ここが急所で	Correct. It's a key point.	0x2c3154
+0x7ff90f	27	正解です。↓ここが急所で	Correct. It's a key point.	0x2c36a0
+0x7ff92a	27	正解です。↓ここが急所で	Correct. It's a key point.	0x2c4364
+0x7ff945	45	正解です。↓ここのカケツギが眼形の急所で	Correct. This tiger's mouth is↓a key point.	0x2c48b0
+0x7ff972	27	正解です。↓ここが急所で	Correct. It's a key point.	0x2c4b28
+0x7ff98d	12	ヒカル君ね？	Hikaru-kun?	0x2cd380
+0x7ff999	13	筒井君ね？	Tsutsui-kun?	0x2cd3a0
+0x7ff9a6	12	三谷君ね？	Mitani-kun?	0x2cd3b0
+0x7ff9b2	10	加賀君ね？	Kaga-kun?	0x2cd3c0
+0x7ff9bc	11	アキラ君ね？	Akira-kun?	0x2cd3d0
+0x7ff9c7	15	岸本君ね？	Kishimoto-kun?	0x2cd3e0
+0x7ff9d6	14	平八さんね？	Heihachi-san?	0x2cd3f0
+0x7ff9e4	12	金子さんね？	Kaneko-san?	0x2cd400
+0x7ff9f0	14	塔矢名人ね？	Meijin Touya?	0x2cd410
+0x7ff9fe	70	地は石に囲まれた交点の数を数えます。石の数は地には含まれません。	To count territory, count↓surrounded intersections,↓not the stones.	0x2d6908
+0x7ffa44	40	次に、碁盤の辺に置いた場合の地の数え方を説明します。	Next, counting territory↓on the edges.	0x2d6bc0
+0x7ffa6c	42	次に、碁盤のスミに置いた場合の地の数え方を説明します。	Next, counting territory↓on the corners.	0x2d6e6c
+0x7ffa96	8	１５目	15 moku	0x2d7a7c
+0x7ffa9e	8	１６目	16 moku	0x2d7958
+0x7ffaa6	8	２０目	20 moku	0x2d795c
+0x7ffaae	69	佐為「囲碁では自分の石で相手の石を囲むと、相手の石を取ることができます。	Sai "Capture opponent stones↓by surrounding them with your↓stones.	0x2d8694
+0x7ffaf3	29	囲碁では打つ順番のことを手番といい	The order is called↓a turn.	0x2da0b8
+0x7ffb10	14	黒の地２５目	Black 25 moku	0x2dcaf0
+0x7ffb1e	14	白の地１６目	White 16 moku	0x2dcb04
+0x7ffb2c	32	着手禁止点には例外もあります。	Exceptions exist to this↓rule.	0x2ddca0
+0x7ffb4c	47	セキになっているのにうっかり打ってしまわないように、気を付けましょう。	Pay attention to not↓accidentally make sekis.	0x2e5698
+0x7ffb7b	39	そして黒石はここに打ち、白石２つにアタリをかけます。	Then black ataris the 2↓white stones.	0x2e6b64
+0x7ffba2	42	ここで、黒は逃げてはいけません。黒石をここに打つのです。	Black must not escape.↓Black plays here.	0x2ed3a4
+0x7ffbcc	49	実は白三子は逃げることができません。では、なぜ逃げられないのか考えてみましょう。	White's 3 stones can't↓escape. Let's think why.	0x2ed1f8
+0x7ffbfd	48	しかし次に白石は、白石を守らずに白石をここに打ちました。	However White plays here↓instead of defending.	0x2eec38
+0x7ffc2d	9	Ёを押してください	Press Ё	0x2fc18c
+0x7ffc36	38	黒３２目・白１９目・コミ５目半・７目半敗勢です	B 32m-W 19m-Komi↓5.5m-Losing By 7.5m	0x2fc2e8
+0x7ffc5c	9	Жを押してください	Press Ж	0x2fc324
+0x7ffc65	66	佐為「う〜ん、残念。攻め込みすぎるとこの黒石が孤立してしまいます。	Sai "Hmm, too bad. Being too↓aggressive, the stone is↓isolated.	0x2fd904
+0x7ffca7	43	三谷姉「そうだ、キミ囲碁は強いの？	Sister "I know. You're good↓at Go, right?	0x2781c8
+0x7ffcd2	35	名人「・・・気迫が伝わってくる。	Meijin "An energy is↓transferred.	0x32016c
+0x7ffcf5	15	地合表示	Show Territory	0x161d0

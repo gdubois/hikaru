@@ -2,11 +2,15 @@
 """Match a screenshot region's BG tiles against the raw ROM.
 
 Usage: python3 tools/shot_tilefind.py SHOT.png X Y W H [--tile 8|16] [--rom ROM]
+       [--flip none|h|v|hv] [--rotate 0|90|180|270]
 
 The emulator shot is truecolor; a GBA BG tile is 4bpp. Quantize the region to its
 four dominant colors, try every injective color->palette-index assignment (24) and
 both nibble orders, pack each tile cell (8x8 sub-blocks, row-major) and search the
 ROM for the bytes. An assignment with >=2 distinct-cell hits names the art's home.
+--flip/--rotate apply a dihedral transform to each cell before packing (a tilemap
+cell carries mirror/rotation flags, so the ROM copy can be flipped vs the screen);
+sweeping all 8 combinations covers the whole dihedral group.
 """
 import argparse
 import sys
@@ -14,7 +18,19 @@ from collections import Counter
 from itertools import permutations
 
 from PIL import Image
+from itertools import permutations
 
+
+def transform(rows, flip, rot):
+    """Dihedral transform of a square pixel grid (list of lists) before packing."""
+    ts = len(rows)
+    for _ in range((rot // 90) % 4):
+        rows = [[rows[ts - 1 - x][y] for x in range(ts)] for y in range(ts)]
+    if flip in ("h", "hv"):
+        rows = [row[::-1] for row in rows]
+    if flip in ("v", "hv"):
+        rows = rows[::-1]
+    return rows
 
 def pack_tile(rows, assign, low_left):
     """rows: list of per-pixel color class 0..3; assign: class->palette index."""
@@ -40,6 +56,8 @@ def main():
     ap.add_argument("h", type=int)
     ap.add_argument("--tile", type=int, default=16)
     ap.add_argument("--rom", default="rom/Hikaru no Go (Japan).gba")
+    ap.add_argument("--flip", default="none", choices=("none", "h", "v", "hv"))
+    ap.add_argument("--rotate", type=int, default=0, choices=(0, 90, 180, 270))
     args = ap.parse_args()
 
     img = Image.open(args.shot).convert("RGB").crop(
@@ -63,7 +81,7 @@ def main():
         for low_left in (True, False):
             hits = []
             for gi, rows in enumerate(cells):
-                blob = pack_tile(rows, perm, low_left)
+                blob = pack_tile(transform(rows, args.flip, args.rotate), perm, low_left)
                 off = rom.find(blob)
                 if off >= 0:
                     hits.append((gi, off))

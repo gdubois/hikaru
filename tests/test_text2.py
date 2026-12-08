@@ -91,3 +91,30 @@ def test_text2_rekeys_relocated_row(tmp_path):
     rom = out.read_bytes()
     assert rom[0x7FC78C:0x7FC78C + 4] == b"NEW\0"
     assert struct.unpack_from("<I", rom, 0x200)[0] == 0x087FC78C
+
+
+def test_text2_repoint_skips_rekeyed_rows(tmp_path):
+    """A repoint must not land on an address a rekeyed row owns: that row's in-place
+    repair then clobbers the new string (pass 113: row 0x2707b8's overflow landed on
+    the 0x7fc78c '%s+Res.' record and the classroom line shipped as garbage)."""
+    import struct
+
+    rom = bytearray(b"\0" * 0x7FC800)
+    rom[0x1300:0x1305] = b"OLD!!"
+    rom[0x7FC780:0x7FC78B] = b"XXXXXXXXXXX"   # pins free_at() at 0x7FC78C
+    struct.pack_into("<I", rom, 0x200, 0x08001300)
+    struct.pack_into("<I", rom, 0x204, 0x08001300)
+    src = tmp_path / "src.gba"
+    src.write_bytes(bytes(rom))
+    tsv = tmp_path / "t.tsv"
+    tsv.write_text("0x001300\t8\tOLD!!\t" + "Y" * 40 + "\t0x204\n"
+                   "0x07FC78C\t8\tXXXXXXXXXXX\tNEW\t0x200\n", encoding="utf-8")
+    out = tmp_path / "o.gba"
+    r = subprocess.run([sys.executable, os.path.join(ROOT, "tools", "text2.py"),
+                        "insert", str(src), str(tsv), str(out)],
+                       capture_output=True, text=True)
+    assert r.returncode == 0, r.stderr
+    rom = out.read_bytes()
+    assert rom[0x7FC78C:0x7FC790] == b"NEW\0", "rekeyed row clobbered"
+    tgt = struct.unpack_from("<I", rom, 0x204)[0] - 0x08000000
+    assert rom[tgt:tgt + 40] == b"Y" * 40, "repointed string clobbered at %s" % hex(tgt)

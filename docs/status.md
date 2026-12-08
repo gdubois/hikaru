@@ -1,35 +1,26 @@
 # Status
 
-## Resume here (2026-12-08, after pass 111: person demonstratives resolved, options/tutorial slices in flight)
-- **Pass 111 (shipped, 2026-12-08, `5ea328b`)**: the playtest's five "this person" shots are
-  classroom first-sighting dialogue plus two graphics defects. The screenshots (PNGs in
-  `build/`, not savestates) show Sai alone on screen with 125 opening on the vocative Hikaru,
-  so the referent is the addressee or the speaker - never a third party - and `@NAME@`
-  (docs/re/text.md:12) is unused by every corpus row. Rules 20/21 landed in gba-re-tools
-  (renumbered over a parallel session's 18/19; merge kept both sets, tier 8-21), `tools/
-  textreview.py` grew the `person` check, and rows 125/130/185/225/296 were rewritten in
-  place, all fitting `max_len`. Rebuild `5f7c2bf1…`, check 342 passed / 6 skipped.
-  Entry: `docs/passes/pass-111-2026-12-08-person-demonstratives-and-the-name-token-are-not-the-same-question.md`.
+## Resume here (2026-12-08, after pass 113: free-zone repack + uniform options bars; v0.7.4)
+- **Pass 113 (shipped, 2026-12-08, this commit)**: the free zone had 11 contiguous bytes
+  left (351 dead 1-3 B gaps between the 413 rekeyed records), so the one 49 B overflow
+  script string could not be placed; `text2.py repack` reassigns the rekeyed rows
+  edge-to-edge from RELOC_FLOOR (`max_len = len(en)+1`, insert repoints the pointers, so
+  only the TSV references the old offsets) and the string lands at 0x7FFD04. `audit.py`
+  rule 3 now mirrors `insert()` over a simulated ROM and rule 4 reports gfx runs on
+  reserved spans; `insert()` is idempotent over an already-built ROM. The options
+  underlines ship as the two blue-row windows of `gfx_options_underline_hook.tsv`: the
+  generated trampoline row (0x08003802) breaks boot (per-row smoke bisect) and band slot
+  140 is a grid tile, so the teal fill never rendered; blue/violet bar is now uniform at
+  the ERASE DATA length, teal under-word runs stay word-width like JP. Check 345 passed /
+  6 skipped, audit 0, smoke ok, options shot f6000 clean.
+  Entry: `docs/passes/pass-113-2026-12-08-the-free-zone-had-no-contiguous-block-left-repack-it-and-the-options-bars-go-uniform.md`.
 - **Kifu engine: deferred (decision 2026-12-08)**. FreeRegion's survey (`485408980b`) names
   both hooks (font swap via row +0x1A bit2; origin shift/widen via the per-frame builder at
   0x005EE2) and a hook cave at `0x087F1F04` (652 B, 0 pointer words), but the printer call
   site is hook-dead and the engine would be a relocated program, not a patch: it stays out of
-  this release cycle. Re-measure the cave if the trailing zone is ever re-packed.
-- **In flight**: UnderlineHook (options underlines equal-length via a runtime hook - passes
-  102/105/106 settled that painting cannot reach, the bar length is the blit span) and
-  PlateRetouch (the BG2 cross decoration at 0x5E90C0+ / tilemap 0xF000 that the short EN
-  labels expose, per work/gfx/pA) - both proving on scratch ROMs, diffs to the coordinator.
-  RulesBand (the ルール lesson-header band, text-index `gfx.tutorial.rulesband`) closed
-  **negative** (2026-12-08): no verbatim ROM source in any tested encoding. Eliminated: text
-  tables (no standalone ルール row; 11 raw occurrences all embedded / TOC), plate copies 1/3,
-  location slots, free-play pool, raw 4bpp tile-match (`tools/shot_tilefind.py`, 8/16 tiles,
-  24 palettes, both nibble orders), full-ROM LZ77/LZSS (prior options-label pass, 164k
-  candidates), 8bpp 16x16 verbatim (18,107 bar-run candidates; best mask mismatch 27/256),
-  4bpp chunky 16x16 (29,170 candidates), pool-geometry stride-0x20 window scan. No route/save
-  reaches the board-lesson panel (hub book never opens; 21k-frame A-march from user/bh2 saves
-  stays hub). Remaining untraced branch: HG pixel containers (type-01/04/05 codec undecoded) or
-  runtime scene-load composition - neither stageable today. Geometry + numbers:
-  `docs/re/graphics.md` §Rules band. No stage row, no build impact.
+  this release cycle. Pass 113's repack started at RELOC_FLOOR 0x7FC78C, above the cave, so
+  the cave is still free.
+- **In flight**: none. Next gate = user playtest; the improvement backlog sits under Next.
 - **Pass 109 (shipped, 2026-12-08, `48dfbbe`)**: the white ticks on the board grid were 10
   rows of `gfx_plategrid.tsv` (127->117) where pass 88's "stray ink becomes tile face" recipe
   painted face bytes over the line tiles; tick px traced to char block `0x2B80` / JP `0x5EB440`,
@@ -772,3 +763,4 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-110-2026-12-08-the-w-b-field-cap-is-the-packer-s-packing-539-rows-can-widen-in-place-but-no-tsumego-route-ships-nothing.md
 - docs/passes/pass-111-2026-12-08-person-demonstratives-and-the-name-token-are-not-the-same-question.md
 - docs/passes/pass-112-2026-12-08-the-options-strays-are-a-cross-outline-in-the-bg2-plate-and-69-tiles-retouch-it-out.md
+- docs/passes/pass-113-2026-12-08-the-free-zone-had-no-contiguous-block-left-repack-it-and-the-options-bars-go-uniform.md

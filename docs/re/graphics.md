@@ -293,6 +293,18 @@ live VRAM dump) reads all-zero cells here - dead end, don't retry. The small blu
 under the RENAME/END bars is a separate JP accent tile, untouched.
 Entry: `docs/passes/pass-86-2026-12-05-the-three-options-underlines-are-rectangularised-and-the-zero-ink-diff-proved-the-record.md`.
 
+**Pass 113 (2026-12-08): uniform bar length, trampoline dropped.** The playtest asked for
+all three bars at the ERASE DATA length. `tools/gfx_underline_hook.py` generated a six-row
+stage (teal windows + band cells + a tilemap-writer trampoline at 0x08003802 with a cave
+copy at 0x7F1F04); a per-row smoke bisect showed the trampoline row alone leaves the final
+frame flat, and band slot 140 is a grid tile, so the teal fill never rendered (filling the
+teal windows with an existing mid-teal tile dashed the bar). Shipped stage = the two
+blue-row windows only (tsv offsets 3397562 and 3398102):
+blue/violet bar uniform at the ERASE DATA length on all three labels, teal under-word
+runs stay word-width like the JP original; frame-identical to the full five-row variant,
+smoke ok, audit 0. Palette dumps of the options screen do not contain the on-screen teal
+(74,231,206) - do not trust them for tile-index hunts; bisect rows by smoke instead.
+
 ## Name-entry screen (pass 9, 2026-11-22): blocked on the atlas codec
 
 Route `tools/routes/name_entry.txt` (title -> A, START, then A twice; screenshot
@@ -1867,3 +1879,47 @@ pixel containers (type-01/04/05 - the same gate that blocks the remaining graphi
 records are verbatim and the band is not, so it is not an HG-04 record). A redraw needs either the
 HG pixel codec decoded or a causal hook on the lesson scene; neither exists, so nothing ships.
 Probes and sheets: `work/gfx/rb/` (notes.md, march shots).
+
+### Sweep 2 (2026-12-08, BandSweep): transforms, packing, scaled atlas, mirrored copies - zero again
+
+The four untraced branches of the close above, swept with `tools/maskvec.py` (new, ROM-wide:
+palette-invariant mask of the shot box vs every ROM tile decoded 4/8bpp, hypotheses raw /
+containment (glyph window inside tile) / nn-sample (tile resampled to the box, floor + round
+maps), dihedral-8 target variants - rotating or mirroring the ROM tile against the box is the
+same comparison as the rotated box against the tile - and `--start` for byte alignment because
+sheets do not all sit at offset 0 mod 32: the dialog font's own sheet is at 0x37F004). The
+box is the left ル, (189,2,11,11), ink threshold 130, from `build/remaining_jap_2.ss0`.
+Why a new tool instead of `--flip/--rotate` on shot_tilefind: shot_tilefind is a byte-exact
+search that first needs a four-class palette assignment, and the lesson panel's dithered plate
+breaks that quantization (rb notes). maskvec is palette-invariant and strictly subsumes the
+byte-level transform: an exact byte copy of a transformed tile decodes to a dihedral variant of
+the same mask, so a mask-level sweep cannot miss what a byte-level one would catch.
+
+| branch | sweep | candidates | best mismatch | verdict |
+|---|---|---|---|---|
+| 1 transforms | 4bpp 8x8 raw+cont+nn x dihedral x 32 alignments, tol 0 | 262,144 tiles x 32 | 19/121 px (0x0DF8AC) | zero |
+| 1 transforms | 4bpp 16x16 cont x dihedral x 32 alignments, tol 0 | 65,536 tiles x 32 | 19/121 px (0x1C5796) | zero |
+| 1/4 mirrored copies | 8bpp 16x16 cont x dihedral x 32 alignments, tol 0 | 32,768 tiles x 32 | 19/121 px (0x55A71D) | zero |
+| 1/4 mirrored copies | 8bpp 8x8 nn x dihedral x 32 alignments, tol 0 | 131,072 tiles x 32 | 17/121 px (0x1818CD) | zero |
+| 2 packing | vramfind verbatim mapping + shot_tilefind control on this panel's dialog font | 2,404 chunks | 0 (verbatim) | closed: chunky 4bpp low-nibble-left, no planar variant, no load transform |
+| 3 scaled atlas | nn/cont rows above ARE the scale test (16->11, 8->11, both phases) | - | - | zero; and the two ル raster differently - one atlas tile drawn twice cannot |
+
+Branch 2 (packing) needed no sweep: the vramfind mapping already showed every mapped 32-byte VRAM
+chunk byte-identical to its ROM home (no planar re-packing anywhere), and shot_tilefind hits the
+lesson panel's own dialog font with the tool's packing, so the packing assumption is verified on
+this very panel. Branch 4 (mirrored ROM copies) is the transform sweep: a mirrored or rotated
+copy anywhere in the ROM decodes to a dihedral variant of the design and would have hit.
+Branch 3 (scaled font atlas): the containment and nn hypotheses are exactly "atlas tile scaled
+to 11 px" (window / resample match with AA tolerance), at both sample phases; zero. Independently,
+the left and right ル are different rasters of the same design - a single atlas tile drawn twice
+under one affine rasterizes identically, so only subpixel-phase splitting could separate them and
+the nn maps already cover both phases. The band is hand-set 11 px bitmap art, not engine font.
+
+Nibble order note: the transform rows run at the order every examined sheet family verifies as
+(low-nibble-left, vramfind 2404/2404); a hi-first packer has no witness in this ROM, and the
+byte-level raw forms at both orders were already covered by the first close's shot_tilefind runs.
+
+Sweep 2 verdict: the negative stands, now permanent against transforms, packing, scaling and
+mirrored copies. What would still be needed to ever fix the band: the HG pixel codec decoded
+(type-01/04/05 containers) or a causal hook on the unreachable lesson scene - unchanged from the
+close above. Probes and sheets: `work/gfx/rb2/` (notes.md, sweep48.txt, sweep_rest.txt).

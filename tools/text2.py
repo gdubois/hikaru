@@ -89,8 +89,14 @@ def read_tsv(tsv):
 
 def insert(built, tsv, out):
     rom = bytearray(open(built, "rb").read())
+    limit = len(rom)  # the cart as handed in: a write past it grows the image silently
     free = free_at(rom)
-    for off_s, max_s, jp, en, ptrs_s in read_tsv(tsv):
+    rows = read_tsv(tsv)
+    # Rekeyed records live in the free zone with live pointers into them: the
+    # overflow chain skips past their spans instead of chaining onto them
+    reserved = sorted((int(o, 16), int(o, 16) + int(m))
+                      for o, m, *_ in rows if int(o, 16) >= RELOC_FLOOR)
+    for off_s, max_s, jp, en, ptrs_s in rows:
         off, max_len = int(off_s, 16), int(max_s)
         if not en.strip():
             continue
@@ -105,20 +111,58 @@ def insert(built, tsv, out):
         ptrs = [int(x, 16) for x in ptrs_s.split()]
         if not ptrs:
             raise SystemExit(f"0x{off:06X}: en needs {len(data)+1}B, only {max_len}B, no pointers to repoint")
+        span = len(data) + 1
+        # idempotence: every pointer already lands on this exact string, so the row
+        # was repointed by an earlier build - inserting into a built ROM is a noop
+        done = True
+        for p in ptrs:
+            c = int.from_bytes(rom[p:p + 4], "little") - 0x08000000
+            if not (0 <= c < limit) or rom[c:c + span] != data + b"\0":
+                done = False
+                break
+        if done:
+            continue
         want = struct.pack("<I", 0x08000000 + off)
         for p in ptrs:
             if rom[p:p + 4] != want:
                 raise SystemExit(f"0x{off:06X}: pointer at {hex(p)} does not reference the string")
         new = free
-        rom[new:new + len(data) + 1] = data + b"\0"
-        free += len(data) + 1
-        if free > len(rom):
+        moved = True
+        while moved:
+            moved = False
+            for a, b in reserved:
+                if new < b and a < new + span:
+                    new, moved = b, True
+        rom[new:new + span] = data + b"\0"
+        free = new + span
+        if free > limit:
             raise SystemExit("free area exhausted")
         rom[off:off + max_len] = b"\0" * max_len
         for p in ptrs:
             struct.pack_into("<I", rom, p, 0x08000000 + new)
     open(out, "wb").write(bytes(rom))
     print(f"wrote {out} (free now {hex(free)})")
+
+
+def repack(tsv):
+    """Repack the rekeyed rows (off >= RELOC_FLOOR) edge-to-edge from RELOC_FLOOR.
+    The free zone holds them with 1-3 B dead gaps between the old placements, so
+    the overflow chain has no contiguous block left anywhere; repacking frees the
+    zone tail as one piece. insert() repoints each row's pointers, so nothing but
+    the TSV references the old offsets."""
+    rows = read_tsv(tsv)
+    assert all(len(r) == TSV_COLS for r in rows), "ragged tsv"
+    cur, moved, out = RELOC_FLOOR, 0, []
+    for off_s, max_s, jp, en, ptrs_s in rows:
+        if en.strip() and int(off_s, 16) >= RELOC_FLOOR:
+            n = len(en.encode("cp932")) + 1
+            off_s, max_s = "0x%x" % cur, str(n)
+            cur += n
+            moved += 1
+        out.append((off_s, max_s, jp, en, ptrs_s))
+    with open(tsv, "w", encoding="utf-8", newline="") as f:
+        f.write("\n".join("\t".join(r) for r in out) + "\n")
+    print("repacked %d rows, zone now 0x%X-0x%X" % (moved, RELOC_FLOOR, cur))
 
 
 def selftest(built="build/Hikaru no Go (English).gba"):
@@ -143,7 +187,9 @@ if __name__ == "__main__":
         extract(sys.argv[2], sys.argv[3], sys.argv[4])
     elif cmd == "insert":
         insert(sys.argv[2], sys.argv[3], sys.argv[4])
+    elif cmd == "repack":
+        repack(sys.argv[2])
     elif cmd == "selftest":
         selftest()
     else:
-        raise SystemExit("usage: text2.py extract|insert|selftest")
+        raise SystemExit("usage: text2.py extract|insert|repack|selftest")
