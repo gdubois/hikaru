@@ -1,18 +1,28 @@
 # Status
 
-## Resume here (2026-12-08, after the v0.7.2 cut: pass 108 grid stray fix shipped, board ticks open observation)
-- **Pass 108 (shipped, 2026-12-08)**: the options-grid too-dark/too-light edges were tile-data
- strays (pass 106 had closed the palette route); new stage `patches/gfx_gridlines.tsv` (144
- rows, 4 handed over from `gfx_plategrid.tsv`) interpolates the stray bytes onto each tile's
- own line ramp and turns face stripes into face. Coordinator rebuild `0450f2bf…`, battery 21
- screens (kana gate matches; options pair clean; board screens' stray cleanup verified by a
- v0.7.1-vs-v0.7.2 shot diff: 716 px, all grid) and smoke green; released as `v0.7.2` with
- `dist/hikago_en_gfx_addendum_v0.7.2.bps`.
-- **Open observation (not a regression)**: white ticks sit on some board-grid line segments
- (match setup / komi / hcap screens) in the EN build but not JP. Pixel-identical between the
- v0.7.1 and v0.7.2 renders (proven by apply+route+diff on the v0.7.1 BPS), so they predate
- pass 108; origin (plate-sheet row vs palette) untraced, not user-flagged. Revisit only if a
- user flags them.
+## Resume here (2026-12-08, after pass 109 landed: board ticks fixed; v0.7.3 cut pending)
+- **Pass 109 (shipped, 2026-12-08, `48dfbbe`)**: the white ticks on the board grid were 10
+  rows of `gfx_plategrid.tsv` (127->117) where pass 88's "stray ink becomes tile face" recipe
+  painted face bytes over the line tiles; tick px traced to char block `0x2B80` / JP `0x5EB440`,
+  palettes byte-identical JP-vs-EN so tile data, not palette. Rows deleted, not rewritten to a
+  no-op (the stage-invariant test fails a no-op row); gate `tools/gfx_rowscan.py` exits non-zero
+  while any row drops the line signature. Scratch proof: match_setup/komi/hcap each fix exactly
+  167 tick px with 0 broken; the options grid takes the same tiles so its corrupted white
+  segments return to JP's dark lines (grid diff vs JP 796->685 px); pass-108's gridlines stage
+  untouched. Coordinator rebuild `e00fcbaf…`, battery 21 screens, smoke green.
+- **Pass 110 (documented negative, 2026-12-08, `62c2629`)**: the W/B field cap is the packer's
+  packing (`max_len` = string+NUL to the next non-NUL), not a runtime or record cap - a row's
+  real capacity is its region, and the orphaned JP tail after the EN NUL is dead slack. Of the
+  759 overflow rows: 539 widen in place (538 tsumego + 1 v0.3), 198 packed against the next row,
+  22 pointer-targeted, 16 semantic skips. Nothing ships: the 538 tsumego rows render on screens
+  no key route reaches and a reword ships only scratch-proven on-screen. Analysis
+  `docs/re/wb-overflow.md`, classifier `tools/wbfield.py`.
+- **Open thread**: route hunt for a tsumego (詰碁) screen in flight; if a cold-boot route
+  lands, the 538 widen rewords become a shippable slice, else the negative gets recorded in
+  `docs/re/wb-overflow.md`. v0.7.3 cuts after this thread settles.
+- **Released**: v0.7.2 (`dist/hikago_en_gfx_addendum_v0.7.2.bps`, build `0450f2bf…`); v0.7.1
+  (`dist/hikago_en_wb_addendum_v0.7.1.bps`, build `9f0a3131…`); free zone FULL (relocation
+  frontier `0x7FFFF8`) - any future relocation needs a new free region first.
 - **Pass 107 (shipped, 2026-12-08)**: 353 W/B notation/tutorial rows relocated to White/Black
  (wb family 1,130 -> 777; zero regressions on the textreview baseline); the 777 remain are
  761 free-area overflow + 16 deliberate semantic skips (wins headers, fullwidth diagram labels),
@@ -214,14 +224,12 @@
   `gfx.link.komi` (dark body, no edge). Every record of the `0x2CF250` link-dialog table is
   lettered (pass 64 painted the last, `gfx.linkmsg.friend`); the two `dead` rows are tile runs
   the engine never draws (`match.deadtwins`, `match.beghint3choice`), not dialogs.
-- Battery (`tools/qa_shots.py`, 19 screens, full run on `89851f89` after pass 88): SAME `boot`
-  `archive` `title` `modes` `hub`; `name_entry` 11312 and `name_warn` 10790 px - unchanged from
-  the pass-76 run; `options` 3271 (was 2661: the pass-88 plate strays, +610 px), `komi_values`
-  9775, `hcap_values` 9765, `match_setup` 10673 (+326/+304/+332: the dark-body KOMI label on the
-  three screens that show it). Rows outside those four byte-equal to the earlier runs.
-  The header names each image's sha1. Since pass 77 the battery
-  also pins per-shot kana-ink counts in `tools/qa_kana.tsv` (19 shots: 0 hits except `name_entry`
-  and `name_warn` at 6 each, the EN keycaps matching kana-fragment templates).
+- Battery (`tools/qa_shots.py`, 21 screens, full run on `e00fcbaf` after pass 109): SAME `boot`
+  `archive` `title` `modes` `hub` - the same kept-JP/route-less set as the pass-88 record;
+  `name_entry` 11308 and `name_warn` 10802 px; `options` 4187, `komi_values` 10307,
+  `hcap_values` 10312, `match_setup` 11203 (the deltas over the pass-88 record are the pass-108
+  gridline cleaning and the pass-109 tick removal on exactly those screens); kana gate matches on
+  all 21 shots. The header names each image's sha1.
 - **Rule 16 geometry is measured, not eyeballed**: the box table is `docs/qa/pillboxes.tsv`
   (`tools/shared/tools/pillalign.py`). Pass 80 measured the Options panel - three labels were sitting on
   three different indents (x61 / x81 / x61) with JP-era ink left under ERASE DATA - retypeset them on one
@@ -725,3 +733,5 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-106-2026-12-08-the-underline-hook-s-cave-is-consumed-by-text-and-the-grid-palette-is-a-clean-gradient-so-both-slices-close-negative.md
 - docs/passes/pass-107-2026-12-08-353-w-b-rows-relocated-to-white-black-and-the-free-zone-is-now-full.md
 - docs/passes/pass-108-2026-12-08-the-grid-strays-interpolate-onto-their-line-ramp-and-the-face-stripes-become-the-tile-face.md
+- docs/passes/pass-109-2026-12-08-the-white-ticks-are-ten-plategrid-rows-that-painted-face-over-the-line-tiles.md
+- docs/passes/pass-110-2026-12-08-the-w-b-field-cap-is-the-packer-s-packing-539-rows-can-widen-in-place-but-no-tsumego-route-ships-nothing.md
