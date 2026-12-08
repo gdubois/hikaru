@@ -15,9 +15,14 @@
   0x005EE2) and a hook cave at `0x087F1F04` (652 B, 0 pointer words), but the printer call
   site is hook-dead and the engine would be a relocated program, not a patch: it stays out of
   this release cycle. Re-measure the cave if the trailing zone is ever re-packed.
-- **In flight**: OptionsPage (messy_options.ss0: unequal underlines, stray fragments, grid
-  seams) and TutorialPanel (remaining_jap_1/2.ss0: ルール band + tiny © line) - both proving
-  on scratch ROMs, diffs handed to the coordinator for the commit gate.
+- **In flight**: UnderlineHook (options underlines equal-length via a runtime hook - passes
+  102/105/106 settled that painting cannot reach, the bar length is the blit span) and
+  PlateRetouch (the BG2 cross decoration at 0x5E90C0+ / tilemap 0xF000 that the short EN
+  labels expose, per work/gfx/pA) - both proving on scratch ROMs, diffs to the coordinator.
+  Queued next slot: the ルール lesson-header band (text-index `gfx.tutorial.rulesband`;
+  text tables and plate copies eliminated by the TutorialPanel slice, remaining candidates
+  scene-art canvas or kana tiles in an LZ-packed lesson BG). "DATA not fully rendered" is
+  not reproducible on the current build (f5300 zoom, work/qa/zoom_data_now.png).
 - **Pass 109 (shipped, 2026-12-08, `48dfbbe`)**: the white ticks on the board grid were 10
   rows of `gfx_plategrid.tsv` (127->117) where pass 88's "stray ink becomes tile face" recipe
   painted face bytes over the line tiles; tick px traced to char block `0x2B80` / JP `0x5EB440`,
