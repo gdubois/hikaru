@@ -69,3 +69,25 @@ def test_text2_stages_chain(tmp_path):
         tgt = int.from_bytes(rom[slot:slot + 4], "little") - 0x08000000
         got = rom[tgt:rom.index(b"\0", tgt)].decode("ascii")
         assert got == en, "%s -> %s: %r != %r" % (hex(slot), hex(tgt), got, en)
+
+
+def test_text2_rekeys_relocated_row(tmp_path):
+    """A row rekeyed into the free zone (col-0 >= RELOC_FLOOR) must have its pointers
+    repaired on insert: the base ROM's pointer still references the pre-rekey slot, so
+    without the repair a fresh build renders the old string on that row's screens."""
+    import struct
+
+    rom = bytearray(b"\0" * 0x7FC800)
+    rom[0x1200:0x1205] = b"OLD!!"
+    struct.pack_into("<I", rom, 0x200, 0x08001200)
+    src = tmp_path / "src.gba"
+    src.write_bytes(bytes(rom))
+    tsv = tmp_path / "t.tsv"
+    tsv.write_text("0x07FC78C\t8\tOLD!!\tNEW\t0x200\n", encoding="utf-8")
+    out = tmp_path / "o.gba"
+    r = subprocess.run([sys.executable, os.path.join(ROOT, "tools", "text2.py"),
+                        "insert", str(src), str(tsv), str(out)], capture_output=True, text=True)
+    assert r.returncode == 0, r.stderr
+    rom = out.read_bytes()
+    assert rom[0x7FC78C:0x7FC78C + 4] == b"NEW\0"
+    assert struct.unpack_from("<I", rom, 0x200)[0] == 0x087FC78C

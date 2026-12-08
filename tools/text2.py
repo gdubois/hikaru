@@ -16,6 +16,8 @@ insert: writes `en` as cp932 + NUL at each offset, NUL-pads to max_len.
 If en doesn't fit in place, it goes to the free area at the end of the ROM (chained past
 whatever the previous insert stage put there) and every
 pointer in the row is repointed (values verified to reference the old string).
+Rows already rekeyed into the free zone (TSV offset >= RELOC_FLOOR) are repaired in
+place: a fresh build still points them at the pre-rekey string.
 Byte-for-byte round trip with en=jp is asserted by selftest.
 """
 import re
@@ -24,6 +26,9 @@ import sys
 
 TSV_COLS = 5
 FREE = 0x7FC748  # floor: 0x7FC730 + 24 = the last used record (岸本薫); ROM end is NUL from here
+RELOC_FLOOR = 0x7FC78C  # first rekeyed record (pass 103). A row at or above it lives in the
+                        # free zone; a fresh build's pointers still reference the pre-rekey
+                        # slot, so the in-place write must repair them (see insert()).
 
 
 def free_at(rom):
@@ -92,6 +97,9 @@ def insert(built, tsv, out):
         data = en.encode("cp932")
         if len(data) + 1 <= max_len:
             rom[off:off + max_len] = data + b"\0" * (max_len - len(data))
+            if off >= RELOC_FLOOR:
+                for p in [int(x, 16) for x in ptrs_s.split()]:
+                    struct.pack_into("<I", rom, p, 0x08000000 + off)
             continue
         # repoint: place in free area, fix every verified pointer
         ptrs = [int(x, 16) for x in ptrs_s.split()]
