@@ -85,8 +85,10 @@ runtime-written tilemap cells, which no stage can extend. **Equal-length underli
 hook-only** (pass 102's trampoline at `0x087FC790`), now with the layer named.
 
 No `patches/gfx_options_tilemap.tsv` ships and there is no equal-bar scratch shot. The
-grid-line edge defect is not on a layer this decode can stage — BG1 is runtime-written and
-the grid is not on BG1 — so the task's conditional is unmet and it is left as-is.
+grid-line edge defect is not on a layer this decode can stage: bgmap reports "verbatim in
+ROM: no" for every BG layer's tilemap at the options frame (BG0-BG3), so the grid, on
+whichever layer it sits, is runtime-written and unreachable from a stage TSV. The task's
+conditional is unmet and it is left as-is.
 
 ## Close-out — completed (pass 105)
 
