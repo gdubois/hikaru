@@ -1,6 +1,6 @@
 # Status
 
-## Resume here (2026-12-08, after pass 109 landed: board ticks fixed; v0.7.3 cut pending)
+## Resume here (2026-12-08, after the v0.7.3 cut: board ticks shipped, tsumego hunt closed negative)
 - **Pass 109 (shipped, 2026-12-08, `48dfbbe`)**: the white ticks on the board grid were 10
   rows of `gfx_plategrid.tsv` (127->117) where pass 88's "stray ink becomes tile face" recipe
   painted face bytes over the line tiles; tick px traced to char block `0x2B80` / JP `0x5EB440`,
@@ -17,12 +17,18 @@
   22 pointer-targeted, 16 semantic skips. Nothing ships: the 538 tsumego rows render on screens
   no key route reaches and a reword ships only scratch-proven on-screen. Analysis
   `docs/re/wb-overflow.md`, classifier `tools/wbfield.py`.
-- **Open thread**: route hunt for a tsumego (詰碁) screen in flight; if a cold-boot route
-  lands, the 538 widen rewords become a shippable slice, else the negative gets recorded in
-  `docs/re/wb-overflow.md`. v0.7.3 cuts after this thread settles.
-- **Released**: v0.7.2 (`dist/hikago_en_gfx_addendum_v0.7.2.bps`, build `0450f2bf…`); v0.7.1
-  (`dist/hikago_en_wb_addendum_v0.7.1.bps`, build `9f0a3131…`); free zone FULL (relocation
-  frontier `0x7FFFF8`) - any future relocation needs a new free region first.
+- **Route hunt closed negative (2026-12-08)**: no key route reaches a tsumego screen (hub
+  objects inert past the four bubbles/door; the town map has no 詰碁 location; every 詰碁
+  string is late-story dialogue). The first-ever town-map route is promoted to
+  `tools/routes/townmap.txt` (seeded win9 save required); the widen class stays unshipped for
+  lack of a proof path - `docs/re/wb-overflow.md` §Route hunt negative.
+- **Released 2026-12-08** as GitHub `v0.7.3` on tag `v0.7.3` (`8d8bb46`):
+  `dist/hikago_en_gfx_addendum_v0.7.3.bps` (240,875 bytes, cumulative from the JP base,
+  self-verifying, result crc32 `6023BDAA`), body `dist/notes-v0.7.3.md`. Build sha1
+  `e00fcbaf…`; battery 21 screens and smoke green on it; check 336 passed / 6 skipped.
+  Supersedes v0.7.2 (`dist/hikago_en_gfx_addendum_v0.7.2.bps`, build `0450f2bf…`);
+  free zone FULL (relocation frontier `0x7FFFF8`) - any future relocation needs a new free
+  region first.
 - **Pass 107 (shipped, 2026-12-08)**: 353 W/B notation/tutorial rows relocated to White/Black
  (wb family 1,130 -> 777; zero regressions on the textreview baseline); the 777 remain are
  761 free-area overflow + 16 deliberate semantic skips (wins headers, fullwidth diagram labels),
