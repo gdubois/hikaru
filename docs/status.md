@@ -19,10 +19,12 @@
   102/105/106 settled that painting cannot reach, the bar length is the blit span) and
   PlateRetouch (the BG2 cross decoration at 0x5E90C0+ / tilemap 0xF000 that the short EN
   labels expose, per work/gfx/pA) - both proving on scratch ROMs, diffs to the coordinator.
-  Queued next slot: the ルール lesson-header band (text-index `gfx.tutorial.rulesband`;
-  text tables and plate copies eliminated by the TutorialPanel slice, remaining candidates
-  scene-art canvas or kana tiles in an LZ-packed lesson BG). "DATA not fully rendered" is
-  not reproducible on the current build (f5300 zoom, work/qa/zoom_data_now.png).
+  Queued next slot: the ルール lesson-header band (text-index `gfx.tutorial.rulesband`).
+  Eliminated before it runs: text tables, plate copies 1/3, location slots, free-play pool
+  (TutorialPanel); raw 4bpp tile-match of the band from build/remaining_jap_2.ss0 at
+  (192,0,48,16) for tile 8 and 16, all 24 palette assignments and both nibble orders,
+  via tools/shot_tilefind.py - no >=2-cell ROM hit, so the art is compressed or not raw
+  4bpp tile art (codecfind.py / LZ route is the untraced branch).
 - **Pass 109 (shipped, 2026-12-08, `48dfbbe`)**: the white ticks on the board grid were 10
   rows of `gfx_plategrid.tsv` (127->117) where pass 88's "stray ink becomes tile face" recipe
   painted face bytes over the line tiles; tick px traced to char block `0x2B80` / JP `0x5EB440`,
