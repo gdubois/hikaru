@@ -123,3 +123,65 @@ a full-screen scan for the three bar colours in runs >=15 px finds only those th
 (y30-34, y66-70, y102-106). The task's "all four" appears to be a miscount. The
 verdict and the hook are unchanged either way: every underline on the screen is
 record-tile-bounded the same way.
+
+## Follow-up (pass 102, hook build 2026-12-08): the record is DMA-uploaded to a VRAM tile sheet
+
+The hook build set out to find "the blit" to intercept. It is not a CPU blit: the
+record's RENAME bar tiles are uploaded verbatim by **DMA** to a tile sheet in VRAM.
+
+Evidence, cold on `work/gfx/p102/scratch_hook.gba`, options route:
+
+- **Read watchpoints** on record tiles 87-121 (`0x083C2B24`+,
+  `tools/gfx_underline_blit.py`, output `work/gfx/p102/blit_out.txt`): 35 hits, all
+  f=4830 (the options draw), `pc=0x1C` (RAM/BIOS - not a ROM blit loop),
+  `lr=0x080042C0`, addresses stepping by exactly 0x20 (one tile each), with
+  `r2=r5=0x040000D4` (the DMA3 source-address register) and DMA3 CNT=`0x80000000`
+  (enabled). A DMA upload, not a CPU blit.
+- **Block search** (re-run 2026-12-08): the 35-tile record block (`0x460` B) is found
+  **contiguous at VRAM `0x0600CCE0`** in every dump at/after the DMA (tl4831, tl4850,
+  tl5300, vramfull, fresh5300, vf5300, vramfull_opt) and in **none** before it
+  (tl4700-tl4830). ROM->VRAM, verbatim, no transform.
+
+So the chain is: **record (ROM `0x3C2044`) --DMA--> tile sheet (VRAM `0xCCE0`)
+--[display stage]--> screen.**
+
+### What this changes about the hook
+
+The design's step 1 ("intercept the routine that copies the record's band/lower row
+windows") is the **display stage**, not the DMA:
+
+- The DMA copies **whole tiles**; the record has no bar tiles past x143 to widen into,
+  so widening the DMA cannot reach x207.
+- The bar's row pattern is fetched from the sheet by the **PPU** (measured below), not
+  by a CPU routine, so there is no code window to widen.
+
+The display stage was **located by probe** (`tools/gfx_underline_display.py`,
+2026-12-08): 140 read watchpoints across the sheet (every 8 bytes - fine enough for the
+band's offset-24 row reads) plus a WRITE control at `0xCCE0`, armed at frame 4700 and
+run to 4950 on the options route. Result: the write control fired **once** (the DMA's
+destination write at f=4830, `access=1`, `pc=0x1C`, `r2=r5=0x040000D4`) and **no read
+watchpoint fired across 250 frames**. The record probe's read watchpoints print
+`access=2` against this write's `access=1` (access bitmask 1=write, 2=read), so the lone
+hit is the DMA write, not a read. Conclusion: **no CPU or DMA ever reads the sheet** -
+the bar reaches the screen through the PPU (tilemap/char-base fetch), not a CPU
+compositor. (mGBA watchpoints do not trap PPU fetches, so zero read hits is the expected
+signature of a PPU-driven BG; the write control firing proves the VRAM watchpoints
+themselves work, so the absence of reads is real, not a false negative.)
+
+This falsifies the hook's premise: there is **no CPU blit to intercept**. Record -> sheet
+is a hardware DMA and sheet -> screen is a hardware PPU fetch; a widen-to-19-cells fix
+would have to edit the **tilemap cells** that reference the bar tiles (a stage TSV), not
+divert code. But the options-screen tilemap decode is still unresolved
+(`work/gfx/p102/bgmap_out.txt`: every cell garbage, 0/1 ROM match, and the sheet at
+`0xCCE0` sits above the range that decode expects), so those cells are not yet located or
+editable, and how the PPU's whole-tile fetch produces the bar's row pattern is open.
+
+**No hook / no `patches/gfx_underline.tsv` shipped.** Main's ship gate (2026-12-08)
+requires a stage-editable fix proven by an equal-un-clipped-bar scratch shot; the tilemap
+is not decoded, so that bar is not met, and a guessed display-path hook is the same risk
+class that blacked out name entry. No pytest gate (there are no shipped rows to assert).
+
+One candidate direction, unproven: ERASE DATA's bar already reaches x207. If its tilemap
+cells + sheet tiles hold a generic full-width bar, the fix is to give RENAME/END's
+tilemap row the same cells (pointing at ERASE DATA's bar tiles) - a pure stage TSV, no
+code. That needs the options tilemap decoded first.

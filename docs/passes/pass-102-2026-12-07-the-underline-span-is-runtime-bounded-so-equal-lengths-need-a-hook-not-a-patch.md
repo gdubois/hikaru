@@ -62,3 +62,23 @@ No speculative patch is shipped: the record has no cells to extend.
 - No pytest gate: the verdict is "not patchable," so there is no shipped-row invariant
   to assert. No `build.py` change and no stage TSV are needed.
 - Nothing outside `tools/`, `docs/re/`, `docs/passes/`, `work/gfx/p102/` was touched.
+
+## Hook follow-up (2026-12-08): the blit is a DMA tile-sheet upload; the hook needs the display stage
+
+The follow-up to build this pass's hook located the mechanism: the record's RENAME bar
+tiles (87-121) are uploaded verbatim by **DMA** to a **VRAM tile sheet at
+`0x0600CCE0`** - read watchpoints (35 hits f=4830, pc=0x1C, r2=r5=0x040000D4=DMA3 SAD,
+addr stride 0x20, `work/gfx/p102/blit_out.txt`) plus a block search (the 0x460-B record
+block contiguous at 0xCCE0 in every dump at/after the DMA, none before). Full evidence
+in `docs/re/underline-blit.md` §Follow-up.
+
+**No hook shipped, no `patches/gfx_underline.tsv`, and `build.py` needs no GFX_STAGES
+add** (there is no stage TSV). The display stage was then probed
+(`tools/gfx_underline_display.py`): 140 read watchpoints across the sheet + a write
+control at `0xCCE0`. The write control fired once (the DMA's write at f=4830,
+`access=1`); **no read watchpoint fired across 250 frames** (the record probe's reads
+print `access=2`, so this access=1 is a write). So **no CPU/DMA ever reads the sheet** -
+the bar is PPU/tilemap-driven, not a CPU compositor, and there is **no CPU blit to
+intercept**. A fix would be tilemap cells (a stage TSV), but the options tilemap decode
+is unresolved, so nothing ships (Main's ship gate: a stage-editable fix proven by an
+equal-un-clipped-bar scratch shot). No pytest gate (no shipped rows).

@@ -104,7 +104,17 @@ def main(verbose=False):
     declared = bytearray(len(built))
     for _tsv, off, max_len, _en, ptrs, ip in rows:
         declared[off:off + max_len] = b"\1" * max_len
-        if not ip:
+        if off >= free_start:
+            # relocated row: the build zeroes the pre-fix record at its original
+            # offset, which is what the v0.3 pointer image pointed at - derive the
+            # cleared span from there, and declare the repointed pointer slots
+            for p in ptrs:
+                declared[p:p + 4] = b"\1" * 4
+                o = int.from_bytes(v03[p:p + 4], "little") - 0x08000000
+                if 0 <= o < free_start:
+                    e = v03.index(b"\0", o) + 1
+                    declared[o:e] = b"\1" * (e - o)
+        elif not ip:
             for p in ptrs:
                 declared[p:p + 4] = b"\1" * 4
     declared[free_start:] = b"\1" * (len(built) - free_start)
@@ -114,8 +124,11 @@ def main(verbose=False):
         if not any(declared[i] for i in range(a, b)):
             problems.append("undeclared write 0x%X-0x%X (%d B)" % (a, b, b - a))
 
-    # 2. text record spans: declared once, never overlapping, never past the free area
-    by_off = sorted((off, off + max_len, tsv, en) for tsv, off, max_len, en, _p, _i in rows)
+    # 2. in-place record spans (off below the free area): declared once, never
+    # overlapping, never past the free area; relocated rows live in the free area
+    # by design and rule 3's chain checks them
+    by_off = sorted((off, off + max_len, tsv, en)
+                    for tsv, off, max_len, en, _p, _i in rows if off < free_start)
     for (a0, a1, t0, e0), (b0, b1, t1, e1) in zip(by_off, by_off[1:]):
         if b0 == a0:
             problems.append("record %06X declared twice: %s and %s" % (a0, t0, t1))

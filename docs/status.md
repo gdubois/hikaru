@@ -1,6 +1,11 @@
 # Status
 
 ## Resume here (2026-12-07, after pass 99: the 17-rule audit classifies every finding, 22 rows capitalized)
+- **Pass 103 (tone review landed, 2026-12-07)**: every finding group in `docs/re/tone-review.md`
+  applied - 85 rows (83 script + 2 untranslated), 62 relocated through the proven rel path,
+  scratch pointer sweep 65/65, A8/A14 shots read clean. KifuName and UnderlineHook both closed
+  negative with documented blockers (`docs/re/kifu-name.md`, `docs/re/underline-blit.md`); the
+  options tilemap decode runs next. Coordinator rebuild + battery + smoke, then release v0.7.
 - **Pass 99 (17-rule audit, measured)**: `tools/textreview.py` over the merged 3,620-string corpus
   (submodule pinned, no rule drift): 1,280 findings. Fixed: 21 true lowercase sentence starts after
   a terminated predecessor (the other 104 sentence flags are genuine JP split-sentence continuations,
@@ -358,15 +363,13 @@
   `tools/compliance.py` + `tests/test_compliance.py`, 0 violations.
 
 ## In progress
-- **Slices in flight (2026-12-07, user: "I want all of that done")**: wave 1 = PtrProver
-  (`tools/tbl_validate.py` pointer-table validator + relocation render prover, explains pass 91's
-  GARBLED render; gates the wb queue) and KifuName (kifu name-row engine slice so full
-  western-order names fit, `patches/gfx_kifuname.tsv`, pass-100 entry). Queued wave 2 = routes +
-  battery rows for credits / ending / save-present kifu list; in-match W/B chip measurement;
-  equal-length underline RE pass on the blit table at `0x53F184`. Wave 3 = bulk wb reword through
-  the proven relocation path (gated on wave 1's verdict) and the tone review of shipped dialog
-  against glossary + TRANSLATION-RULES. The freeplay softlock stays blocked on the user's repro
-  steps; nothing in this queue touches it.
+- **Slices in flight (2026-12-08)**: TilemapDecode - decode the options-screen tilemap to answer
+  whether the equal-length underline bar is stage-editable (bar tiles are DMA-uploaded verbatim
+  and PPU-read; the record has no bar tiles past x143; the earlier map decode came back garbage).
+  Closed this wave: KifuName (printer-path hook falsified on-screen, ruling 39 stands),
+  UnderlineHook (no CPU blit to intercept; ship gate not met, blocker documented), ToneReview +
+  TextFix (pass 103, `docs/re/tone-review.md`). Queued: wb bulk reword through the proven
+  relocation path; release v0.7 after the close-out build.
 - **Closed (pass 84, 2026-11-29)**: the rule-16 audit is finished - every redrawn surface is either a green
   row in `docs/qa/pillboxes.tsv` or a documented exception, and the last offender (the link dialogs' READY
   caption, 3 px left) is fixed and measures 7/8.
@@ -684,3 +687,4 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-100-2026-12-07-the-name-clip-is-the-runtime-row-geometry-and-no-rom-byte-carries-a-scale-flag.md
 - docs/passes/pass-101-2026-12-07-the-pointer-encoding-is-proven-for-every-row-and-bulk-relocation-is-safe-at-4-byte-aligned-destinations.md
 - docs/passes/pass-102-2026-12-07-the-underline-span-is-runtime-bounded-so-equal-lengths-need-a-hook-not-a-patch.md
+- docs/passes/pass-103-2026-12-07-the-tone-review-lands-and-the-opponent-select-keeps-its-honorifics.md
