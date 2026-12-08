@@ -21,6 +21,11 @@ Fix, per stray pixel:
    interp lands on the ramp; crossing pixels get the mean of both interps);
  - 52 on the face: the tile's majority non-stray byte (the pass-88 rule).
 
+NOTE (pass 109): the shipped TSV is TRIMMED to the 4 row-0 tiles. The 140 rows
+6-19 rewrite the bytes the board preview (match setup / komi / hcap) reads as
+4bpp line ink, so they turn board line segments into white ticks; do not ship
+them again (tests/test_gfx_gridlines.py pins the boundary). docs/re/board-ticks.md.
+
     python3 tools/gfx_gridlines.py ROM VRAM out.tsv
 
 ROM must be the post-`gfx_plategrid` image (the stage applies after it in build.py);

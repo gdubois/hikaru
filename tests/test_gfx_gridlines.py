@@ -49,3 +49,13 @@ def test_shipped_stage_keeps_the_tile_row_contract():
         int(off, 10)
         bytes.fromhex(old)
         bytes.fromhex(new)
+
+
+def test_shipped_stage_stays_off_the_board_sheet():
+ # Pass 109: the match-setup/komi/hcap board preview reads tiles at/above the plate
+ # sheet end as 4bpp line ink; rewriting the 49/52 there turns line segments white.
+ # Only the row-0 tiles below 0x5EC080 ship; regenerating the full 144-row set
+ # would regress the board.
+ for n, row in enumerate(open(TABLE, encoding="utf-8"), 1):
+     off = int(row.split("\t")[0])
+     assert off < 0x5EC080, n
