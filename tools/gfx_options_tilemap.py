@@ -62,7 +62,7 @@ def main():
     core.set_video_buffer(fb)
     core.reset()
 
-    vram = ffi.buffer(core._native.video.vram, 0x20000)
+    vram = core.memory.vram  # bus-backed view: raw ffi.buffer writes do NOT reach mgba's renderer (bitmap cache); bus writes do
 
     def shot():
         return fb.to_pil().convert("RGB")
@@ -107,16 +107,17 @@ def main():
 
     results = []
     for reg in regions:
-        orig = bytes(vram[reg:reg + 0x800])
+        orig = [vram.u16[reg + i] for i in range(0, 0x800, 2)]
         # fill
-        cell = fill.to_bytes(2, "little") * (0x800 // 2)
-        vram[reg:reg + 0x800] = cell
+        for i in range(0, 0x800, 2):
+            vram.u16[reg + i] = fill
         core.set_keys(raw=0)
         core.run_frame()
         frame += 1
         filled = shot()
         # restore
-        vram[reg:reg + 0x800] = orig
+        for i, val in enumerate(orig):
+            vram.u16[reg + 2 * i] = val
         st = _diff_stats(baseline, filled)
         results.append((reg, st))
         tag = "CHANGED" if st["n"] > floor_n(floor) else "."
