@@ -19,7 +19,7 @@
   102/105/106 settled that painting cannot reach, the bar length is the blit span) and
   PlateRetouch (the BG2 cross decoration at 0x5E90C0+ / tilemap 0xF000 that the short EN
   labels expose, per work/gfx/pA) - both proving on scratch ROMs, diffs to the coordinator.
-  Queued next slot: the ルール lesson-header band (text-index `gfx.tutorial.rulesband`).
+  In flight now: RulesBand (the ルール lesson-header band, text-index `gfx.tutorial.rulesband`).
   Eliminated before it runs: text tables, plate copies 1/3, location slots, free-play pool
   (TutorialPanel); raw 4bpp tile-match of the band from build/remaining_jap_2.ss0 at
   (192,0,48,16) for tile 8 and 16, all 24 palette assignments and both nibble orders,
