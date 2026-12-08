@@ -49,18 +49,18 @@ would render pre-reword text.
 - **On-screen:** the win-card route renders "Black +Res" on a scratch build
   (`work/gfx/p107/win/` against the v0.7 base `work/gfx/p107/win_old/`).
 
-## Blocker - not committed yet
+## Blocker (resolved) - committed
 
-`tools/check.py` is **1 failed, 331 passed, 6 skipped**: the only failure is
-`test_the_pass_log_split_is_complete`, whose sole remaining violation is "on disk, not
-listed" - this entry needs its line in `docs/status.md`'s Pass log (coordinator-owned;
-Main adds it). The 4 stale-build failures this entry first recorded (`test_build_audit`,
-`test_build_pointers`, `test_script_tsv_offsets`, `test_unedited_script_insert`) no longer
-fail - the build-side checks pass against the current build, so no `build.py` rerun blocks
-the commit. The commit (my files only: `tools/wbreword.py`, `text/script.tsv`,
-`tools/text2.py`, `tests/test_text2.py`, this entry - not OptionsClean's `docs/re/*.md` /
-`tools/gfx_*.py` / pass-106, not Main's `docs/status.md`) goes the moment that status.md
-line lands and check.py is green, per the commit-point rule.
+At session end `tools/check.py` was **1 failed, 331 passed, 6 skipped**: the only failure
+was `test_the_pass_log_split_is_complete`, whose sole remaining violation was "on disk, not
+listed" - this entry needed its line in `docs/status.md`'s Pass log (coordinator-owned).
+Main added that line; `tools/check.py` went green (**332 passed, 6 skipped**) and the commit
+landed per the commit-point rule - my files only (`tools/wbreword.py`, `text/script.tsv`,
+`tools/text2.py`, `tests/test_text2.py`, this entry; not OptionsClean's `docs/re/*.md` /
+`tools/gfx_*.py` / pass-106, not Main's `docs/status.md`). The 4 stale-build failures this
+entry first recorded (`test_build_audit`, `test_build_pointers`, `test_script_tsv_offsets`,
+`test_unedited_script_insert`) had already cleared - the build-side checks pass against the
+current build, so no `build.py` rerun blocked the commit.
 
 ## Evidence (scratch, `work/gfx/p107/`)
 
