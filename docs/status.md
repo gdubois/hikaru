@@ -1,6 +1,11 @@
 # Status
 
-## Resume here (2026-12-08, after pass 105: the options underline is BG1, runtime-written, so equal lengths stay hook-only)
+## Resume here (2026-12-08, after the v0.7 release: options decode closed negative, addendum cut and shipped)
+- **Released 2026-12-08** as GitHub `v0.7-gfx-addendum` on the tag of the commit that records it:
+  `dist/hikago_en_gfx_addendum_v0.7.bps` (79,430 bytes, cut on the v0.3 base `8EC93109`, self-
+  verifying, result sha1 `fe9ff9fb…` = the build below), body `dist/notes-v0.7.md` (gitignored,
+  attached as the release body). Supersedes v0.6. Coordinator battery (21 screens) and smoke ran
+  green on this build; `tools/check.py` 331 passed / 6 skipped.
 - **Pass 105 (options tilemap decode closed, 2026-12-08)**: `tools/bgmap.py` fixed and pinned (`tests/test_bgmap.py`): VRAM clamped to 0x18000 (the 0x20000 read decoded host heap as a tilemap) and the map base is the 5-bit ScreenBase field `(BGCNT bits 8-12) * 0x800`. DISPCNT at the options frame is 0x1740 (BG0/1/2 + OBJ on; BG3 and the window off). The underline bar is **BG1** (charBase 0xC000, map 0xE800): 36 bar-range cells, idx 103-137, pal 5. BG1's tilemap is **not a verbatim ROM blob** - runtime-written, so no stage TSV can reach a bar; equal-length underlines stay hook-only (pass 102's trampoline `0x087FC790`), and the grid-line edges are left as-is (not on a stageable layer). No TSV, no rebuild. `docs/re/options-tilemap.md` carries the verdict. Entry: `docs/passes/pass-105-2026-12-08-the-options-underline-is-bg1-and-bg1-s-tilemap-is-runtime-written-so-equal-lengths-stay-hook-only.md`.
 - **Pass 103 (tone review landed, 2026-12-07)**: every finding group in `docs/re/tone-review.md`
   applied - 85 rows (83 script + 2 untranslated), 62 relocated through the proven rel path,
@@ -55,12 +60,16 @@
   `docs/re/upstream.md`. Never `git add -f` them; a working tree can be restored from
   `work/purge-files/`. Every gate that reads one skips when it is absent, so a bare clone still runs
   the whole check.
-- Latest build `build/Hikaru no Go (English).gba` sha1 `4269b7e11bc12953cad4d6eb45846dd502bbf929`
-  (passes 91-97 art + pass 99 sentence-case fixes). `tools/check.py` 322 passed / 6 skipped.
+- Latest build `build/Hikaru no Go (English).gba` sha1 `fe9ff9fb2983cf2744de1c006c5c5bad3c46267c`
+  (passes 91-103: art, sentence case, tone review, proven relocation). `tools/check.py` 331 passed
+  / 6 skipped.
 - **Released 2026-12-07** as GitHub `v0.6-gfx-addendum` on the tag of the commit that records it:
   `dist/hikago_en_gfx_addendum_v0.6.bps` (76,424 bytes, cut on the v0.3 base `8EC93109`, self-
   verifying, result sha1 `4269b7e1…` = the build above), body `dist/notes-v0.6.md` (gitignored,
   attached as the release body). Supersedes v0.5.
+- **Released 2026-12-08** as GitHub `v0.7-gfx-addendum`; see the Resume block above for the cut
+  details. The options-screen decode (pass 105) closed negative the same day: equal-length
+  underlines and the grid-line edges are not stage-reachable (BG1 tilemap is runtime-written).
 - **Text audit (pass 95, re-run pass 99): `tools/textreview.py` owns the rule families** (wb/
   variants/case/sentence/punct/stray/nameorder; corpus merged by offset, later stage wins). Shipped:
   zero surname-first names, zero `seperated`, 60 tsumo-explanation strings say White/Black, 21 more
