@@ -1,6 +1,18 @@
 # Status
 
-## Resume here (2026-12-08, after the v0.7.1 cut: pass 107 shipped, options slices negative, free zone full)
+## Resume here (2026-12-08, after the v0.7.2 cut: pass 108 grid stray fix shipped, board ticks open observation)
+- **Pass 108 (shipped, 2026-12-08)**: the options-grid too-dark/too-light edges were tile-data
+ strays (pass 106 had closed the palette route); new stage `patches/gfx_gridlines.tsv` (144
+ rows, 4 handed over from `gfx_plategrid.tsv`) interpolates the stray bytes onto each tile's
+ own line ramp and turns face stripes into face. Coordinator rebuild `0450f2bf…`, battery 21
+ screens (kana gate matches; options pair clean; board screens' stray cleanup verified by a
+ v0.7.1-vs-v0.7.2 shot diff: 716 px, all grid) and smoke green; released as `v0.7.2` with
+ `dist/hikago_en_gfx_addendum_v0.7.2.bps`.
+- **Open observation (not a regression)**: white ticks sit on some board-grid line segments
+ (match setup / komi / hcap screens) in the EN build but not JP. Pixel-identical between the
+ v0.7.1 and v0.7.2 renders (proven by apply+route+diff on the v0.7.1 BPS), so they predate
+ pass 108; origin (plate-sheet row vs palette) untraced, not user-flagged. Revisit only if a
+ user flags them.
 - **Pass 107 (shipped, 2026-12-08)**: 353 W/B notation/tutorial rows relocated to White/Black
  (wb family 1,130 -> 777; zero regressions on the textreview baseline); the 777 remain are
  761 free-area overflow + 16 deliberate semantic skips (wins headers, fullwidth diagram labels),
@@ -712,3 +724,4 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-105-2026-12-08-the-options-underline-is-bg1-and-bg1-s-tilemap-is-runtime-written-so-equal-lengths-stay-hook-only.md
 - docs/passes/pass-106-2026-12-08-the-underline-hook-s-cave-is-consumed-by-text-and-the-grid-palette-is-a-clean-gradient-so-both-slices-close-negative.md
 - docs/passes/pass-107-2026-12-08-353-w-b-rows-relocated-to-white-black-and-the-free-zone-is-now-full.md
+- docs/passes/pass-108-2026-12-08-the-grid-strays-interpolate-onto-their-line-ramp-and-the-face-stripes-become-the-tile-face.md
