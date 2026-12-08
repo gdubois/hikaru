@@ -31,6 +31,8 @@ GLYPHS = {"В": "[ctrl:8442]", "Г": "[ctrl:8443]", "Д": "[ctrl:844d]"}
 # decisions.md 33: given name first; a surname-leading full name is a rule break.
 NAMEORDER = re.compile(r"\b(Shindou|Touya|Fujisaki)\s+(Hikaru|Akira|Akari)\b")
 
+PERSON = re.compile(r"\b(?:this|that)\s+(?:person|guy|man|woman|fellow|individual)\b", re.I)
+
 FAMILIES = {
     "komi": re.compile(r"\bkomi\b", re.I),
     "handicap": re.compile(r"\bhandicap\b", re.I),
@@ -59,7 +61,7 @@ def strip_tokens(s):
 
 def scan(en_rows):
     """Return {check: [(lineno, string, note)]}."""
-    found = {k: [] for k in ("wb", "nameorder", "variants", "case", "sentence",
+    found = {k: [] for k in ("wb", "nameorder", "person", "variants", "case", "sentence",
                              "punct", "stray", "token")}
     for lineno, en, cols in en_rows:
         plain = strip_tokens(en)
@@ -68,6 +70,8 @@ def scan(en_rows):
         split = re.sub(r"\s*↓\s*", " ", plain)
         if NAMEORDER.search(split):
             found["nameorder"].append((lineno, en, "surname-first full name - rules want given name first"))
+        if PERSON.search(plain):
+            found["person"].append((lineno, en, "person demonstrative - rules 18/19 want you/name"))
         if "  " in plain or re.search(r" [,.;:!?]", plain):
             found["stray"].append((lineno, en, "double space or space before punctuation"))
         bad = TOKEN.findall(en)

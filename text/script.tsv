@@ -122,12 +122,12 @@
 0x270660	38	先生「みなさん、今日は転校生を紹介します。	Teacher "We have a transfer↓student.	0x270bb0
 0x2706ff	46	何かわからないことがあったらなんでも聞いてくれよ。	Feel free to ask me anything↓you wanna know.	0x270c24
 0x270769	70	ヒカル「えっ！・・・隣の変なカッコしたヤツは誰かって！？おまえ、見えんのかよ！	Hikaru "Huh? This weird↓looking person besides me?↓You can see him?	0x270c68
-0x2707b8	42	佐為「ヒカル！この人・・・↓私が見えるのですか！？	Sai "Hikaru! This person...↓can see me?!	0x270cd0
+0x2707b8	42	佐為「ヒカル！この人・・・↓私が見えるのですか！？	Sai "Hikaru! You...↓can see me?!	0x270cd0
 0x2707eb	45	ヒカル「こいつは佐為。↓幽霊みたいなモンさ。	Hikaru "This is Sai. He's↓sort of a spirit.	0x270d38
 0x270818	39	でも大丈夫、囲碁が好きってだけで、悪いヤツじゃないんだ。	But he loves go and is not a↓bad guy.	0x270d5c
 0x270851	29	それにしてもまいったな・・・	Still, this is troubling...	0x270d98
 0x27086e	41	佐為「まいることはありませんよ、ヒカル。	Sai "It's not troubling at↓all, Hikaru.	0x270e00
-0x270897	59	もしかしたら、この人はヒカルのように、特別な力を持っているのかもしれません。	Perhaps this person has↓special powers just like↓Hikaru.	0x270e24
+0x270897	59	もしかしたら、この人はヒカルのように、特別な力を持っているのかもしれません。	Maybe I have special powers↓just like↓you.	0x270e24
 0x270909	26	佐為「・・・やったことない↓・・・ですって・・・	Sai "... what? You don't?	0x270e8c
 0x27093a	23	ヒカルー、どうしよう？	Hikaru, what do we do?	0x270eb0
 0x270951	53	ヒカル「どーするったって、↓やらないって言うんだから、↓しょーがねーだろ。	Hikaru "Well not much we can↓do if they don't play.	0x270f28
@@ -182,7 +182,7 @@
 0x273735	30	また今度おねがいね。	See you later then.	0x2738a0
 0x27392b	38	佐為「次は必ずヒカルに勝つと言ってましたよ。	Sai "He will defeat Hikaru,↓he said.	0x273cf0
 0x273958	66	本当は彼の知っているヒカルの実力は私の手助けあってのものなのですけどね。	Well, the Hikaru he knows↓actually played with my↓help, though.	0x273d14
-0x2739a1	31	ヒカル「なあ、あいつ、スゴイだろ。	Hikaru "Isn't that guy↓great.	0x273d8c
+0x2739a1	31	ヒカル「なあ、あいつ、スゴイだろ。	Hikaru "Isn't Touya↓great.	0x273d8c
 0x2739c4	47	あんなに碁にまっすぐなヤツ、めずらしーよなー。	Not many people are as↓focused on go as him.	0x273db0
 0x2739f3	66	あいつはオレの目標なんだ。↓いつか絶対追いついて、追いこしてやるんだ。	He's my target. Someday I↓will catch up and be better↓than him.	0x273dec
 0x273ae7	27	ハンデをあげてくださいね。	Please give some handicap.	0x273f78
@@ -222,7 +222,7 @@
 0x276070	77	三谷「たかが練習試合だろ？↓相手なんて誰でもいいから、↓さっさと決めようぜ。	Mitani "Isn't it just↓practice? I don't care who↓just hurry up and decide.	0x276670
 0x276108	44	そうと決まれば練習あるのみです。↓さあ、対局、対局！	So keep on practicing and↓play more games!	0x27670c
 0x276820	63	ヒカル「よう、調子いいみたいじゃん！これなら試合のほうもいけそーだな。	Hikaru "Yo, you are doing↓good! Now you can enter the↓match.	0x276e5c
-0x276867	48	筒井「え？進藤くん、この人囲碁部に入ってくれるの？	Tsutsui "Huh? Is this person↓joining the club?	0x276ec4
+0x276867	48	筒井「え？進藤くん、この人囲碁部に入ってくれるの？	Tsutsui "Huh? Are they↓joining the club?	0x276ec4
 0x27689a	44	ヒカル「あったりめーじゃん！やってくれるよな。	Hikaru "Of course! You are↓joining, right?	0x276f3c
 0x2768c9	51	いやー、実はさ、今度海王中との練習試合があるんだ。	Well actually we have a↓practice match with Kaio.	0x276f78
 0x2768fc	38	今回は５人ずつ代表を出して団体戦をやるんだけど	It's a 5-on-5 team match,↓however...	0x276f9c
@@ -293,7 +293,7 @@
 0x27abc0	74	加賀「なにっ、海王中との試合に出ろだって？おめー誰に向かってもの言ってるんだ？	Kaga "What, play the match↓againt Kaio? You know who↓you're talking to?	0x27aee0
 0x27ac0f	48	筒井に頼まれた？へえ、↓あの弱虫、元気にしてるのか？	Tsutsui sent you? Is that↓weakling too scared?	0x27af04
 0x27ac5b	74	加賀「オレの碁は強いぜ。↓オレに勝てるなら、試合のこと考えてやってもいいけどよ。	Kaga "I'm pretty good at Go.↓Defeat me and I may think↓about the match.	0x27afd4
-0x27acac	36	佐為「確かに、この者には勝負強さを感じます。	Sai "This person does seem↓strong.	0x27b034
+0x27acac	36	佐為「確かに、この者には勝負強さを感じます。	Sai "Kaga does seem↓strong.	0x27b034
 0x27ad14	39	加賀「なんだ、勝負となったらずいぶん自信なさげだな。	Kaga "I'm confident I'll↓win, though.	0x27b0b8
 0x27ad49	79	なに、十三路盤は初めてだと？しょうがねぇな、今回は特別に二子置きのハンデをやろう。	What, first time on 13x13?↓Fine, just this time I'll↓give 2 handicap stones.	0x27b0f4
 0x27ad9c	58	そのかわり、オレが勝ったら、おめーには冬のプールにでも飛びこんでもらうからな！	In return, if I win, you go↓and jump into a winter pool!	0x27b130

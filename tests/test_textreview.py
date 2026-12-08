@@ -63,3 +63,11 @@ def test_cli_check_exit_and_patterns(tmp_path):
                        capture_output=True, text=True)
     assert r.returncode == 1
     assert "wb patterns" in r.stdout and "x1" in r.stdout
+
+def test_person_demonstrative_fires_on_this_person_not_on_plain_nouns():
+    rows = rows_of([("0x100", "Hikaru! This person... can see me?!"),
+                    ("0x110", "Is that person joining the club?"),
+                    ("0x120", "the person at the door waves."),
+                    ("0x130", "A man enters the room.")])
+    found = TR.scan(rows)
+    assert {n for n, _, _ in found["person"]} == {2, 3}
