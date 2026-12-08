@@ -1,0 +1,94 @@
+# town map: the only known route out of the hub into the town map (pass 110 hunt, 2026-12-08).
+# REQUIRES a seeded save: one ranked win (win9_record route output, work/qa/tsg/w9p.sav kept
+# beside this file's hunt artifacts). Story progress gates everything past this point; a
+# fresh SRAM hub has no book/dresser/bed/monitor object at all (only the four bubbles/door).
+# On the desk monitor, A exactly 21 times reaches the map (20 = still dialogue, 22-23 = walk
+# home); then A on a yellow bracket enters a location. No tsumego (詰碁) location exists on
+# the map: every 詰碁 string is late-story gated dialogue (docs/re/wb-overflow.md).
+# SRAM-checkpoint sensitive: story runs write back, so restore w9p.sav fresh before each run.
+# verify (cold, from repo root, seeded save loaded first):
+#   python3 -X utf8 tools/mgba_run.py ROM --frames 20000 --route tools/routes/townmap.txt --shot 20000 --shot-out DIR
+900 -
+300 -
+20 a
+3600 -
+20 start
+300 -
+20 a
+300 -
+20 a
+900 -
+120 down
+60 -
+200 right
+60 -
+20 a
+700 -
+60 left
+300 -
+20 up
+300 -
+20 a
+20 a
+550 -
+20 a
+550 -
+20 a
+550 -
+20 a
+550 -
+20 a
+550 -
+20 a
+550 -
+20 a
+550 -
+20 a
+550 -
+20 a
+550 -
+20 a
+550 -
+20 a
+550 -
+20 a
+550 -
+20 a
+550 -
+20 a
+550 -
+20 a
+550 -
+20 a
+550 -
+20 a
+550 -
+20 a
+550 -
+20 a
+550 -
+20 a
+60 up
+450 -
+60 up
+450 -
+80 left
+450 -
+80 left
+450 -
+60 down
+450 -
+60 down
+450 -
+80 right
+450 -
+80 right
+450 -
+80 right
+450 -
+60 up
+450 -
+60 up
+450 -
+120 left
+450 -

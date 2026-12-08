@@ -116,3 +116,24 @@ The 198 region rows are genuinely blocked (no tail - packed against the neighbou
 rewording them needs relocation (free zone full) or a new free region. The 22 pointed
 rows are conservatively blocked. Neither is worth effort until the widen class ships and
 is on-screen proven.
+
+## Route hunt negative (2026-12-08, TsumegoRoute slice)
+
+A bounded cold-boot hunt (artifacts `work/qa/tsg/`) found **no key route to a tsumego screen**,
+so the widen class still has no on-screen proof path:
+
+1. **Hub**: only four interactive objects exist on a fresh SRAM (freeplay bubble, link-play
+   bubble, archive panel, exit door); book/dresser/bed/monitor are inert and every hub walk
+   route in `tools/routes/` was re-walked as probes. No tsumego object in the hub frame.
+2. **Town map**: with the seeded win9 save, A on the desk monitor **21 times** (not 20, not 22)
+   reaches the town map - the first route ever to it, now `tools/routes/townmap.txt`. A on a
+   yellow bracket enters a location: school opens a dialogue scene then dumps back to the hub;
+   no difficulty menu, problem board or tsumego UI on any location tested.
+3. **ROM text**: every 詰碁 string is a story-dialogue line (0x68444 table head; packed runs at
+   0x271a4f/0x27509d/0x276cda/0x27e650 incl. grandpa's quiz). No 詰碁 map bubble exists: the
+   widen-able rows belong to late-story gated events.
+
+Consequence: the 538 widen rewords stay unshipped until a proof path exists - either a
+story-progression checkpoint save that reaches a tsumego event, or a user playtest observation
+of the screen. The map route is save-checkpoint sensitive (story runs write back SRAM); restore
+`work/qa/tsg/w9p.sav` fresh before re-running it.
