@@ -3,7 +3,7 @@
 Every piece of text in the patch in one place. Source of truth: `docs/text-index.tsv`, cross-checked against the shipped patch stages by `tools/textindex.py` (run from `tools/check.py`'s pytest suite).
 `RANGES` are ROM offsets in the post-text image; `*` means the whole write-set of `STAGE`. Notes are in the TSV only (`tools/textindex.py --dump ID`).
 
-## painted (79)
+## painted (80)
 
 ID | SCREEN | KIND | ENCODING | JP | EN | PALETTE | BOX | STAGE | RANGES | STATUS
 --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
@@ -86,6 +86,7 @@ gfx.linkmsg.saved3 | link dialog, confirm deleting a saved link game | HG-04 dia
 gfx.plate.gridstray | options background plate (every screen reusing the plate sheet) | BG art, 8bpp | plain 8bpp tile bytes, one byte per pixel | - | - | ink byte 52 (grid lines and right-edge strays); face = each tile majority face byte | options plate grid, full sheet | patches/gfx_plategrid.tsv | * | painted
 gfx.gridlines.stray | options background BG2 grid: the 4 row-0 tiles pass 88 left behind | BG art, 8bpp | plain 8bpp tile bytes, one byte per pixel | - | - | off-ramp ink bytes 49/52 on the 2px line grid (49 never on the face) | options grid lines, full sheet | patches/gfx_gridlines.tsv | * | painted
 gfx.kifu.buttons | post-game kifu archive | OBJ tile art | 4bpp run, 8x8 tiles | 棋譜 / 棋譜保存 / 終了 | GAMES / SAVE / END | grey-ramp palette, not the +0x200 OBJ half: hdr ink 15 (66,66,66) on plate 0; sv/end white ink 7 (255,255,255) embossed on plate 0 | hdr (195,11)-(226,26); sv (186,112)-(233,125); end (198,141)-(229,154) | patches/gfx_kifu.tsv | * | painted
+gfx.options.crossretouch | options page (RENAME/ERASE DATA/END) BG2 plate | BG art retouch (cross outline over label panel) | 4bpp, BG2 sheet 0x5E90C0+, tile-major | - | - | - | - | patches/gfx_crossretouch.tsv | * | painted
 
 ## shipped (7)
 
