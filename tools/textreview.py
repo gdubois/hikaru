@@ -106,9 +106,9 @@ WB = re.compile(r"(?<![A-Za-z/])[BW](?![A-Za-z/])")
 
 
 def blen(s):
-    """ROM byte length of an EN string (SJIS pool; ASCII is the common case)."""
+    """ROM byte length of an EN string (cp932 pool; ASCII is the common case)."""
     try:
-        return len(s.encode("shift_jis"))
+        return len(s.encode("cp932"))
     except UnicodeEncodeError:
         return len(s.encode("utf-8"))
 

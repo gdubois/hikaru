@@ -23,7 +23,7 @@ def test_script_tsv_offsets_match_build():
     assert len(rows) > 3000
     for off, maxlen, jp, en, ptrs in rows:
         bo = int(off, 16)
-        exp = en.encode("shift_jis")
+        exp = en.encode("cp932")
         tgt = bo
         got = rom[bo:bo + len(exp) + 1].split(b"\0")[0]
         if got != exp:

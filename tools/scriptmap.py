@@ -26,7 +26,7 @@ def strings(rom, off):
     while end < len(rom) and rom[end] != 0:
         end += 1
     try:
-        s = rom[off:end].decode("shift_jis")
+        s = rom[off:end].decode("cp932")
     except UnicodeDecodeError:
         return None, None
     nxt = end + 1

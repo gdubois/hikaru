@@ -1,11 +1,13 @@
 0x67024	12	目算中です	Evaluating	0x143190
 0x6703c	15	アタリ分析中です	Checking atari	0x143188
 0x6705c	8	お薦め検討中です	Working	0x143180
+0x67070	12	地合表示	Territory	0x14317c
 0x6707c	10	地合分析中です	Analyzing	0x143178
 0x6708c	19	コウのため打てません	Cannot play: kou	0x143174
 0x670a4	13	着手禁止点のため打てません	Illegal play	0x143170
 0x670c0	17	そこには打てません	Cannot play here	0x14316c
-0x67130	21		End game?/ГYes/ДNo	0x143158
+0x670e4	20	ＣＰＵ思考中です	CPU thinking	0x143164
+0x67130	52	終局に同意しますか？／ⅡГⅠはい／ⅢДⅠいいえ	End game? / ⅡГⅠYes / ⅢДⅠNo	0x143158
 0x67198	18	棋譜を保存しますか？	Record this game?	0xa4e0
 0x7fc78c	7	黒	 Black	0xd34c
 0x7fc793	7	白	 White	0xd348

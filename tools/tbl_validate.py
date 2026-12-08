@@ -32,7 +32,7 @@ def cstr(rom, off):
 
 def expected_bytes(text):
     """The ROM bytes a script.tsv column value must appear as (SJIS first)."""
-    for enc in ("shift_jis", "utf-8"):
+    for enc in ("cp932", "utf-8"):
         try:
             return text.encode(enc), enc
         except UnicodeEncodeError:

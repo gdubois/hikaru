@@ -90,7 +90,7 @@
 0x2dd26b	13	黒の地２４目	Black ２４ moku	0x2dcb2c
 0x2dd278	24	白の地２１目	White ２１ moku	0x2dcb40
 0x2e60bd	35	黒の生き死にを選んで下さい	Black alive or dead?	0x2e5800
-0x67104	12	投了しますか、ゲーム	Resign?	0x14315c
+0x67104	44	投了しますか？／ⅡГⅠはい／ⅢДⅠいいえ	Resign? / ⅡГⅠYes / ⅢДⅠNo	0x14315c
 0x2d4e54	77	セーブデータは未初期化状態なので、初期化します。↓（本当はそのまま先に進む）	Save data is uninitialized. Initializing it now.↓Just keep going.	0x2d5038
 0x2d4ea1	55	セーブデータは壊れています。初期化してよろしいですか？	Save data is damaged. Initialize it now?	0x2d5058
 0x2d4ed8	45	セーブデータの整合性チェックに失敗しました。	Save data integrity check failed.	0x2d50a4

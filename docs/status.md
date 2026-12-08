@@ -1,6 +1,16 @@
 # Status
 
-## Resume here (2026-12-08, after pass 113: free-zone repack + uniform options bars; v0.7.4)
+## Resume here (2026-12-08, after pass 114: yellow trial + resign-dialog family fix)
+- **Pass 114 (2026-12-08, this commit)**: yellow speaker-name trial answered - the engine
+  consumes color tokens natively (base JP ROM ships 16 token spans incl. the resign-dialog
+  choice markers), but only 8 of 912 speaker lines fit in place and the ~715 B pool allows
+  ~12 relocations => 2% coverage, accent-only; user decision pending (trial script in
+  /tmp/yellow_trial.py, not promoted). The token survey found four broken system-message
+  rows (0x67104/0x67130 wrong max + dropped choices / bare markers; 0x670e4/0x67070
+  untranslated): all fixed with tokens preserved, byte-verified. Tool bug: scriptmap /
+  tbl_validate / test_scriptmap / textreview measured in shift_jis while insert writes
+  cp932 - all cp932-first now. Check 345/6, smoke ok, build `38337a39…`. Entry:
+  `docs/passes/pass-114-2026-12-08-yellow-speaker-names-fit-in-two-percent-and-the-resign-dialog-family-was-broken.md`.
 - **Pass 113 (shipped, 2026-12-08, this commit)**: the free zone had 11 contiguous bytes
   left (351 dead 1-3 B gaps between the 413 rekeyed records), so the one 49 B overflow
   script string could not be placed; `text2.py repack` reassigns the rekeyed rows
@@ -764,3 +774,4 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-111-2026-12-08-person-demonstratives-and-the-name-token-are-not-the-same-question.md
 - docs/passes/pass-112-2026-12-08-the-options-strays-are-a-cross-outline-in-the-bg2-plate-and-69-tiles-retouch-it-out.md
 - docs/passes/pass-113-2026-12-08-the-free-zone-had-no-contiguous-block-left-repack-it-and-the-options-bars-go-uniform.md
+- docs/passes/pass-114-2026-12-08-yellow-speaker-names-fit-in-two-percent-and-the-resign-dialog-family-was-broken.md
