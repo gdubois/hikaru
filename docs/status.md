@@ -1,6 +1,7 @@
 # Status
 
-## Resume here (2026-12-07, after pass 99: the 17-rule audit classifies every finding, 22 rows capitalized)
+## Resume here (2026-12-08, after pass 105: the options underline is BG1, runtime-written, so equal lengths stay hook-only)
+- **Pass 105 (options tilemap decode closed, 2026-12-08)**: `tools/bgmap.py` fixed and pinned (`tests/test_bgmap.py`): VRAM clamped to 0x18000 (the 0x20000 read decoded host heap as a tilemap) and the map base is the 5-bit ScreenBase field `(BGCNT bits 8-12) * 0x800`. DISPCNT at the options frame is 0x1740 (BG0/1/2 + OBJ on; BG3 and the window off). The underline bar is **BG1** (charBase 0xC000, map 0xE800): 36 bar-range cells, idx 103-137, pal 5. BG1's tilemap is **not a verbatim ROM blob** - runtime-written, so no stage TSV can reach a bar; equal-length underlines stay hook-only (pass 102's trampoline `0x087FC790`), and the grid-line edges are left as-is (not on a stageable layer). No TSV, no rebuild. `docs/re/options-tilemap.md` carries the verdict. Entry: `docs/passes/pass-105-2026-12-08-the-options-underline-is-bg1-and-bg1-s-tilemap-is-runtime-written-so-equal-lengths-stay-hook-only.md`.
 - **Pass 103 (tone review landed, 2026-12-07)**: every finding group in `docs/re/tone-review.md`
   applied - 85 rows (83 script + 2 untranslated), 62 relocated through the proven rel path,
   scratch pointer sweep 65/65, A8/A14 shots read clean. KifuName and UnderlineHook both closed
@@ -688,3 +689,4 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-101-2026-12-07-the-pointer-encoding-is-proven-for-every-row-and-bulk-relocation-is-safe-at-4-byte-aligned-destinations.md
 - docs/passes/pass-102-2026-12-07-the-underline-span-is-runtime-bounded-so-equal-lengths-need-a-hook-not-a-patch.md
 - docs/passes/pass-103-2026-12-07-the-tone-review-lands-and-the-opponent-select-keeps-its-honorifics.md
+- docs/passes/pass-105-2026-12-08-the-options-underline-is-bg1-and-bg1-s-tilemap-is-runtime-written-so-equal-lengths-stay-hook-only.md

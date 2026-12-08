@@ -47,30 +47,53 @@ These are the only bar-tile-range cells anywhere in the real VRAM.
 
 No candidate tilemap region is a verbatim ROM blob.
 
-## Layer-decode gap — OPEN
-`work/gfx/p102/bgmap_out.txt` (f5300) decoded BG0/BG1/BG3 only: BG0 enabled, BGCNT 0x1C03
-→ charBaseBlock 0 → charBase 0x0000; BG1/BG3 disabled. But the bar sheet lives at
-charBase 0xC000 (block 3), which BG0 does **not** cover. DISPCNT 0x1540 was not fully
-decoded; BG2 and the window layers WIN0/WIN1 were never inspected. The layer actually
-carrying the bar is **unidentified**.
+## Layer decode — RESOLVED (pass 105)
 
-## Verdict: BLOCKED — not stage-editable proven
-The bar's on-screen cells cannot yet be tied to a located tilemap. The prior decode's
-failure is fully explained (host-heap overread), and the real VRAM has been scanned, but:
-1. The only bar-tile-range cells found sit in a sequential lookup table (0F000) or an
-   unconfirmed idx-0-dominated region (0E800) — neither is a proven tilemap.
-2. No candidate region ROM-matches verbatim.
-3. The display layer carrying the bar (beyond BG0) is unidentified.
+The two regions above are now identified. DISPCNT at f5300 is **0x1740**, not 0x1540 —
+the old value came from the pre-fix tool reading the register at a skewed offset (the
+same bug that mis-read every BGCNT, e.g. BG1 as 0x1D80/disabled). Mode 0: **BG0, BG1,
+BG2 enabled; BG3, WIN0, WIN1 disabled; OBJ enabled.** `tools/bgmap.py` is fixed (VRAM
+clamped to 0x18000; map base = `(BGCNT bits 8-12) * 0x800`, mGBA's ScreenBase formula;
+charBase from BGCNT bits 2-3) and decodes all four layers at f5300
+(`work/gfx/p104/bgmap_bg[0-3].out`):
 
-**Not stage-editable proven. No `patches/gfx_options_tilemap.tsv` shipped. No equal-bar
-scratch shot.** Per the ship gate (Main, 2026-12-08), a guessed display-path hook or an
-unproven stage is the same risk class that blacked out name entry, so nothing ships.
+| Layer | BGCNT  | charBase | mapBase | enabled | map verbatim | band content               |
+|-------|--------|----------|---------|---------|--------------|----------------------------|
+| BG0   | 0x1C01 | 0x0000   | 0xE000  | yes     | no           | all idx-0 (blank)          |
+| BG1   | 0x1D0E | **0xC000** | 0xE800 | yes   | **no**       | bar cells 0x67-0x89, pal 5 |
+| BG2   | 0x1E83 | 0x0000   | 0xF000  | yes     | no           | sequential 0x190-0x1DD     |
+| BG3   | 0x1F80 | 0x0000   | 0xF800  | no      | no           | -                          |
 
-## Close-out steps
-1. Decode DISPCNT 0x1540 fully; list which of BG0-BG3 and WIN0/WIN1 are enabled at f5300.
-2. Clamp the VRAM read in `tools/bgmap.py` / `work/gfx/p102/optmap.py` to 0x18000 (the
-   overread is the root bug); for each enabled layer compute the correct map base from its
-   BGCNT.
-3. Dump each enabled layer's tilemap; search for idx 103-137 cells at charBase 0xC000.
-4. ROM-match the located tilemap. Verbatim → stage-editable (extend RENAME/END bar cells to
-   ERASE DATA's 152 px extent). Not verbatim → runtime-written, hook-only.
+**The bar layer is BG1** — the only layer whose charBase (0xC000) covers the bar sheet
+(VRAM 0xCCE0-0xD140, tile idx 103-137). BG0/BG2 sit at charBase 0x0000, so the bar-range
+values the raw scan also saw at 0F08E/0F0C0 live in BG2's map and index tile data at
+0x0000+, never the bar sheet: they cannot be the visible underlines. That resolves both
+open questions — the 0E800-region runs (high byte 0x50) are BG1's map cells, and a fresh
+fixed-tool dump shows the 0x67-0x89 runs in palette 5 at the correct map base 0xE800.
+
+## Verdict: runtime-written (BG1) — not stage-editable
+
+BG1's tilemap (VRAM 0xE800, 0x800 bytes) is **not a verbatim ROM blob** — re-confirmed
+first-hand against the base JP ROM with the fixed tool (`map blob 0E800 verbatim in ROM:
+no`); all four layers' maps fail the same check. The game assembles its BG tilemaps at
+runtime, so no ROM byte range reproduces the bar's cells and a stage TSV (which patches
+ROM bytes) cannot reach them.
+
+The bar tiles' *pixel data* is DMA'd from the record at `0x083C2044` and is stage-editable
+by painting the record (passes 86/97) — but the bar's *length* is set by BG1's
+runtime-written tilemap cells, which no stage can extend. **Equal-length underlines remain
+hook-only** (pass 102's trampoline at `0x087FC790`), now with the layer named.
+
+No `patches/gfx_options_tilemap.tsv` ships and there is no equal-bar scratch shot. The
+grid-line edge defect is not on a layer this decode can stage — BG1 is runtime-written and
+the grid is not on BG1 — so the task's conditional is unmet and it is left as-is.
+
+## Close-out — completed (pass 105)
+
+1. DISPCNT decoded (0x1740); enabled-layer list above. Done.
+2. `tools/bgmap.py` clamp (`VRAM_SIZE = 0x18000`) + map-base formula fixed, with logic
+   tests (`tests/test_bgmap.py`, 4 passed). Done.
+3. Each enabled layer's tilemap dumped; bar cells (idx 103-137) located in BG1 at map
+   base 0xE800. Done.
+4. BG1's map ROM-matched against the base JP ROM: not verbatim → runtime-written. Done.
+   Case 4b: documented negative, layer named.
