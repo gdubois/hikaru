@@ -30,7 +30,7 @@ def test_cold_boot_reaches_the_options_labels():
 
 def test_sentinel_maps_known_tile_windows_to_screen_boxes():
     """Four windows known (tools/sentinel.py on tools/routes/options.txt) to paint
-    the option bars: each must come back as one tight tile box, not a screen smear."""
+    the option bars: each must come back inside the bar band, not a screen smear."""
     windows = [0x3C2060, 0x3C2080, 0x3C20E0, 0x3C2160]
     plan = plan_of("tools/routes/options.txt")
     with open(ROM, "rb") as handle:
@@ -55,7 +55,11 @@ def test_sentinel_maps_known_tile_windows_to_screen_boxes():
     for hit in got.values():
         assert hit.px >= 32, hit
         x0, y0, x1, y1 = hit.box
-        assert 64 <= y0 < y1 <= 120 and x1 - x0 <= 112, hit  # the bar band, one tile row
+        # The bar underline is DMA'd at runtime from the ROM record at 0x3C2044
+        # (docs/re/underline-blit.md), and these windows sit inside it: painting one
+        # colours its static cell AND its underline row, whose documented span is
+        # x56-207. The smear guard is the bar band, not a tight 8 px box.
+        assert 64 <= y0 < y1 <= 120 and x1 <= 208, hit
 
 
 def test_save_state_warps_past_the_boot():

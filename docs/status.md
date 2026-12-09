@@ -49,13 +49,15 @@
   of VRAM sits off-screen, so the word layer is not the BG2 map at those pixels - next probe in
   the entry. Check green, smoke ok. Entry:
   `docs/passes/pass-117-2026-12-09-the-apex-dash-is-a-jp-remnant-and-a-solid-marker-block-hides-which-record-a-cell-uses.md`.
-- **Latent, found 2026-12-09 by un-skipping**: `tests/test_session.py::test_sentinel_maps_known_tile_windows_to_screen_boxes`
-  fails when its LD_PRELOAD gate is satisfied (pre-existing, never gated in this environment -
-  the four shim-gated tests skip without it): the marked sentinel windows smear across the whole
-  bar row (152 px wide vs the 112 px cap) instead of tight boxes. Sentinel palette calibration
-  drift, untouched by pass 117; fix is a sentinel pass, not a build change. The other skips:
-  ramwp tracer body (undefined symbol, needs a live debugger - shared README) and the skill's
-  Lua fixtures (LUA51_DLL).
+- **Latent -> fixed (2026-12-09, sentinel pass)**: `tests/test_session.py::test_sentinel_maps_known_tile_windows_to_screen_boxes`
+  failed under its LD_PRELOAD gate: the 112 px tight-box cap predated the pass-102 finding that
+  the bar underline is DMA'd at runtime from the ROM record at `0x3C2044`
+  (`docs/re/underline-blit.md`), and the test's windows (0x3C2080/0x3C20E0) sit inside it -
+  painting one colours its static cell AND its underline row (measured box x56-208 = the
+  documented span, plus a 7-row static strip). The cap is now the bar band plus the documented
+  span; with the shim, `tests/test_session.py` is 3 passed. Remaining skips: ramwp tracer body
+  (undefined symbol, needs a live debugger - shared README) and the skill's Lua fixtures
+  (LUA51_DLL).
 - **Pass 116 (2026-12-09, this commit)**: user ruling 2026-12-08 drops **all honorifics**
   (supersedes decisions 3's keep). Rules 2/7/18/19/20 reworded in the shared package
   (`tools/shared` @ `deee0a3`), decisions 3 flipped, glossary rows follow; `tools/drophon.py`
