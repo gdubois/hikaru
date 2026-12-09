@@ -506,9 +506,13 @@
   `tools/compliance.py` + `tests/test_compliance.py`, 0 violations.
 
 ## In progress
-- **Slices in flight (2026-12-08)**: OptionsClean - equal-length underlines via the free-space
-  trampoline hook (pass 106, design `docs/re/underline-blit.md`) plus a grid-line edge palette
-  probe; WbReword - W/B notation/tutorial reword through the proven relocation path (pass 107).
+- **Slices in flight (2026-12-09)**: LessonRoute - cold-boot route to the story-lesson panel
+  (the ルール band screen, text-index `gfx.tutorial.rulesband`) plus tile localization of the
+  band glyphs; the panel has no route and pB's savestates are stale, so it is the last Japanese
+  drawn surface without a proof path.
+- **Shipped (2026-12-08)**: OptionsClean - equal-length underlines via the free-space trampoline
+  hook (pass 106, design `docs/re/underline-blit.md`) plus a grid-line edge palette probe;
+  WbReword - W/B notation/tutorial reword through the proven relocation path (pass 107, 353 rows).
   Closed this wave: TilemapDecode + TilemapClose (pass 105: bar = BG1, tilemap runtime-written,
   no stage reaches it; bgmap clamp + map base fixed), KifuName (printer-path hook falsified
   on-screen, ruling 39 stands), UnderlineHook (no CPU blit to intercept), ToneReview + TextFix
