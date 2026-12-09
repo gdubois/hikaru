@@ -1,6 +1,16 @@
 # Status
 
-## Resume here (2026-12-09, after pass 121: the lesson band is unreachable and container-composed; v0.7.7 is the shipped state)
+## Resume here (2026-12-09, after pass 122: BandCodec negative, the band has no stored pixels; v0.7.7 published)
+  - **Pass 122 (2026-12-09, this commit)**: BandCodec closed negative: the four HG containers
+    the ルール band event record names hold no stored band pixels - type-02 is geometry
+    (size == 16 + 8*A), type-06 is 10-11 px metrics, type-05 is a dithered plate texture, and
+    type-03 is the ramp where the band ink (57,65,74) is index 5 read as BGR555 (the earlier
+    "index 1 = ink" note was a channel-order slip). The engine rasterises the band at runtime;
+    remaining levers unchanged: playtest savestate, story-unlock poke, or a causal hook on the
+    F0 loader. `tools/hgcontainer.py` + `tests/test_hgcontainer.py` pin the measured grammar.
+    v0.7.7 GitHub release published (bps + notes): built sha1 14a270ba matches the notes, the
+    bps re-applied to the JP base reproduces it byte-for-byte, smoke boots. Entry:
+    `docs/passes/pass-122-2026-12-09-bandcodec-the-four-hg-containers-hold-no-stored-band-pixels.md`.
   - **Pass 121 (2026-12-09, this commit)**: LessonRoute slice closed negative with a lead: the
     lesson panel is unreachable by key route (story intro-locked; hub objects replay the intro;
     `tools/routes/lesson_panel.txt` is the documented tour) and the ルール band glyphs are not in
