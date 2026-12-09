@@ -1,6 +1,15 @@
 # Status
 
-## Resume here (2026-12-09, after pass 119: D-bar measured, retype rejected on evidence, open bug stands)
+## Resume here (2026-12-09, after pass 120: the A-apex defect was the TSV, fixed and verified)
+  - **Pass 120 (2026-12-09, this commit)**: the options "missing A tops" defect root-caused and
+    fixed: pass 80's manual speck clear had nibble-cleared the apex rows of the two A cells
+    inside `patches/gfx_labels.tsv` (rows 3942660 / 3942820 shipped legs-only and diagonal-
+    garbage bytes; `rom == new_hex` proved the stage wrote them). Both rows' `new_hex` replaced
+    with the correct A block from row 3942628. Cold-boot diff against the pre-fix shot: 73 px,
+    bbox (80,56)-(127,63) - the two A cells only; pillalign options spread 0 ok; check.py
+    361 passed. Closes the apex open bug carried since pass 117 (pass 119's "A apexes intact"
+    reading was wrong - it measured the wrong cells). Entry:
+    `docs/passes/pass-120-2026-12-09-the-a-apex-defect-was-pass-80-s-speck-clear-still-sitting-in-the-tsv.md`.
   - **Pass 119 (2026-12-09, this commit)**: the options "missing tops" defect measured to
     its last survivor - only the **D** top bar of ERASE DATA (frames 5300-6400 identical,
     A apexes/RENAME/END intact at 16x zoom). Word tiles have no verbatim ROM copy
@@ -843,3 +852,4 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-117-2026-12-09-the-apex-dash-is-a-jp-remnant-and-a-solid-marker-block-hides-which-record-a-cell-uses.md
 - docs/passes/pass-118-2026-12-09-the-options-word-layer-is-in-no-map-and-the-apex-cell-is-in-no-probe.md
 - docs/passes/pass-119-2026-12-09-the-erase-data-d-bar-is-container-art-and-a-re-typeset-lands-as-fragments.md
+- docs/passes/pass-120-2026-12-09-the-a-apex-defect-was-pass-80-s-speck-clear-still-sitting-in-the-tsv.md

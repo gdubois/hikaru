@@ -20,9 +20,8 @@ import os
 import sys
 
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-sys.path.insert(0, os.path.join(BASE, "tools", "shared", "tools"))
-from mgba_env import ensure_env, plan_of, KEYS  # noqa: E402  (boot seam, route grammar)
-ensure_env()  # sys.path + the LD_PRELOAD re-exec; must precede the bindings
+sys.path.insert(0, os.path.join(BASE, "tools"))
+from mgba_run import plan_of, run_route  # noqa: E402  (boot seam + route grammar + shared route-run loop)
 from capstone import Cs, CS_ARCH_ARM, CS_MODE_THUMB  # noqa: E402
 from mgba import log as _log  # noqa: E402
 import mgba.core  # noqa: E402
@@ -102,33 +101,22 @@ def main():
     addrs = [REC + 32 * t for t in range(87, 122)]   # tiles 87-121, tile-aligned
     keep = []
     armed = [False]
-    frame = 0
-    for span, keys in plan_of(route):
-        if frame >= frames:
-            break
-        mask = 0
-        for k in keys.split("|"):
-            if k in KEYS:
-                mask |= 1 << getattr(core, KEYS[k])
-        for _ in range(span):
-            if frame >= frames:
-                break
-            if frame == frm and not armed[0]:
-                for ad in addrs:
-                    wp = ffi.new("struct mWatchpoint *")
-                    wp.address = ad
-                    wp.segment = -1
-                    wp.type = lib.WATCHPOINT_READ
-                    wp.condition = ffi.NULL
-                    dbg.platform.setWatchpoint(dbg.platform, wp)
-                    keep.append(wp)
-                armed[0] = True
-                print("armed %d read watchpoint(s) from 0x%08X at frame %d"
-                      % (len(addrs), addrs[0], frame), flush=True)
-            core.set_keys(raw=mask)
-            core.run_frame()
-            frame += 1
-        core.set_keys(raw=0)
+
+    def arm(frame):
+        if frame == frm and not armed[0]:
+            for ad in addrs:
+                wp = ffi.new("struct mWatchpoint *")
+                wp.address = ad
+                wp.segment = -1
+                wp.type = lib.WATCHPOINT_READ
+                wp.condition = ffi.NULL
+                dbg.platform.setWatchpoint(dbg.platform, wp)
+                keep.append(wp)
+            armed[0] = True
+            print("armed %d read watchpoint(s) from 0x%08X at frame %d"
+                  % (len(addrs), addrs[0], frame), flush=True)
+
+    frame = run_route(core, plan_of(route), stop=frames, on_frame=arm)
     print("ran %d frames, %d hits" % (frame, hits[0]))
 
 

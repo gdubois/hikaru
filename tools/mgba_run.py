@@ -15,7 +15,7 @@ from __future__ import annotations
 import argparse
 import os
 import sys
-from collections.abc import Iterator, Sequence
+from collections.abc import Callable, Iterator, Sequence
 from typing import NamedTuple
 
 TOOLS = os.path.dirname(os.path.abspath(__file__))
@@ -148,6 +148,34 @@ class Session:
             if key in KEYS:
                 mask |= 1 << getattr(self.core, KEYS[key])  # KEY_* are bit indices
         return mask
+
+
+def run_route(core, plan: Sequence[tuple[int, str]], *, stop: int | None = None,
+              on_frame: Callable[[int], None] | None = None) -> int:
+    """Run CORE through route PLAN ([(span, keys)], from plan_of), frame by frame.
+
+    ON_FRAME(FRAME), if given, runs before each frame; STOP caps the total frames run.
+    This is the plan loop the gfx watchpoint probes share - their arming hooks and
+    per-frame work hang off ON_FRAME. Returns the number of frames run.
+    """
+    frame = 0
+    for span, keys in plan:
+        if stop is not None and frame >= stop:
+            break
+        mask = 0
+        for k in keys.split("|"):
+            if k in KEYS:
+                mask |= 1 << getattr(core, KEYS[k])
+        for _ in range(span):
+            if stop is not None and frame >= stop:
+                break
+            if on_frame is not None:
+                on_frame(frame)
+            core.set_keys(raw=mask)
+            core.run_frame()
+            frame += 1
+        core.set_keys(raw=0)
+    return frame
 
 
 def region_bytes(core, name: str) -> bytes:

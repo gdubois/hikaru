@@ -25,10 +25,9 @@ import os
 import sys
 
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-sys.path.insert(0, os.path.join(BASE, "tools", "shared", "tools"))
 sys.path.insert(0, BASE)
-from mgba_env import ensure_env, plan_of, KEYS  # noqa: E402
-ensure_env()
+sys.path.insert(0, os.path.join(BASE, "tools"))
+from mgba_run import plan_of, run_route  # noqa: E402  (boot seam + route grammar + shared route-run loop)
 from mgba import log as _log  # noqa: E402
 import mgba.image  # noqa: E402
 import mgba.core  # noqa: E402
@@ -76,21 +75,7 @@ def main():
 
     # Drive the route with its keys up to the frame just before --frame, then hold keys
     # off so the options screen is idle while we fill/shoot.
-    frame = 0
-    for span, keys in plan_of(a.route):
-        if frame >= a.frame:
-            break
-        mask = 0
-        for k in keys.split("|"):
-            if k in KEYS:
-                mask |= 1 << getattr(core, KEYS[k])
-        for _ in range(span):
-            if frame >= a.frame:
-                break
-            core.set_keys(raw=mask)
-            core.run_frame()
-            frame += 1
-        core.set_keys(raw=0)
+    frame = run_route(core, plan_of(a.route), stop=a.frame)
     run_to(a.frame)
 
     baseline = shot()
