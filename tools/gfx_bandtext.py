@@ -126,6 +126,14 @@ def main():
         for im in ims:
             stamp(mask, bw, bh, (bw - im.width) // 2, y, im)
             y += im.height + 1
+        covered = {(x, y0) for off, x, y0 in cells}
+        miss = sorted({(bx + c, by + r) for r in range(bh) for c in range(bw)
+                       if mask[r * bw + c] and
+                       ((bx + c) // 8 * 8, (by + r) // 8 * 8) not in covered})
+        if miss:
+            raise SystemExit("tile map has no cell for ink at %s… (%d px): stamp would "
+                             "silently skip those cells - fix the map first"
+                             % (miss[:4], len(miss)))
         for off, x, y0 in cells:
             old = bytes(rom[off:off + TL])
             src = decode(old, a.bpp)

@@ -1,6 +1,25 @@
 # Status
 
-## Resume here (2026-12-09, after pass 116: honorifics out, speaker accent catalogued, released v0.7.5)
+## Resume here (2026-12-09, after pass 117: options A-top open, live atlas copy found, render tooling landed)
+- **Pass 117 (2026-12-09, this commit)**: options A-top root-caused to the atlas copy, then the
+  fix itself died on measurement: a f5300 VRAM dump matches the **0x5EC** copy of every word tile
+  verbatim and nothing at 0x3C2, and stamped-vs-unstamped shots are pixel-identical - the 0x3C2
+  atlas is a decoy on the options screen, so the 38-byte fold into `patches/gfx_labels.tsv` was
+  reverted and the build is byte-identical to v0.7.5. Durable gains: `tools/gfx_cellmap.py`,
+  `tools/inkcheck.py`, and a `gfx_bandtext` coverage assert that fires when the tile map misses
+  mask ink (it blocked the first live-map attempt cleanly). Traps recorded: marker decode inside
+  a solid range proves range membership only; a bgmap verbatim match must be confirmed against a
+  VRAM dump before writing to it. DATA's A-top stays open: the word tiles' only map entry in all
+  of VRAM sits off-screen, so the word layer is not the BG2 map at those pixels - next probe in
+  the entry. Check green, smoke ok. Entry:
+  `docs/passes/pass-117-2026-12-09-the-apex-dash-is-a-jp-remnant-and-a-solid-marker-block-hides-which-record-a-cell-uses.md`.
+- **Latent, found 2026-12-09 by un-skipping**: `tests/test_session.py::test_sentinel_maps_known_tile_windows_to_screen_boxes`
+  fails when its LD_PRELOAD gate is satisfied (pre-existing, never gated in this environment -
+  the four shim-gated tests skip without it): the marked sentinel windows smear across the whole
+  bar row (152 px wide vs the 112 px cap) instead of tight boxes. Sentinel palette calibration
+  drift, untouched by pass 117; fix is a sentinel pass, not a build change. The other skips:
+  ramwp tracer body (undefined symbol, needs a live debugger - shared README) and the skill's
+  Lua fixtures (LUA51_DLL).
 - **Pass 116 (2026-12-09, this commit)**: user ruling 2026-12-08 drops **all honorifics**
   (supersedes decisions 3's keep). Rules 2/7/18/19/20 reworded in the shared package
   (`tools/shared` @ `deee0a3`), decisions 3 flipped, glossary rows follow; `tools/drophon.py`
@@ -798,3 +817,4 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-114-2026-12-08-yellow-speaker-names-fit-in-two-percent-and-the-resign-dialog-family-was-broken.md
 - docs/passes/pass-115-2026-12-08-the-cart-grew-to-16-mb-yellow-speaker-names-and-the-white-black-reword-both-landed-on-it.md
 - docs/passes/pass-116-2026-12-09-honorifics-come-out-and-the-speaker-accent-gets-its-text-index-row.md
+- docs/passes/pass-117-2026-12-09-the-apex-dash-is-a-jp-remnant-and-a-solid-marker-block-hides-which-record-a-cell-uses.md
