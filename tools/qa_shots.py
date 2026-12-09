@@ -36,13 +36,13 @@ def sha1(path):
     return hashlib.sha1(open(path, "rb").read()).hexdigest()
 
 
-def shot(rom, route, f, out):
+def shot(rom, route, f, out, tmp):
     env = dict(os.environ, LD_PRELOAD=os.path.join(TOOLS, "mgba-build", "mgba-shim.so"))
     subprocess.run([sys.executable, os.path.join(TOOLS, "mgba_run.py"), rom,
                     "--route", route, "--frames", str(f + 1), "--shot", str(f),
-                    "--shot-out", OUT],
+                    "--shot-out", tmp],
                    check=True, env=env, stdout=subprocess.DEVNULL)
-    p = os.path.join(OUT, "%s_f%06d.png" % ("".join(
+    p = os.path.join(tmp, "%s_f%06d.png" % ("".join(
         c if c.isalnum() else "_" for c in os.path.basename(rom)), f))
     os.replace(p, out)
 
@@ -53,9 +53,16 @@ def main():
     print("ROM sha1  jp %s\n          en %s" % (start[JP], start[EN]))
     screens = list(tour(sys.argv[1:] or None))
     # Every shot is an independent cold mgba run; the emulator is the wall clock, so run
-    # them side by side (each writes its own frame file) and diff per screen afterwards.
-    jobs = [(rom, route, shots[-1], os.path.join(OUT, name + ("_jp.png" if rom is JP else "_en.png")))
-            for name, route, shots in screens for rom in (JP, EN)]
+    # them side by side. Each job gets its own temp dir: mgba_run names the frame file from
+    # the ROM and frame only, and two screens can share a frame (record_games/details both
+    # end at 10400), so a shared OUT would have two jobs racing on one path.
+    jobs = []
+    for name, route, shots in screens:
+        for rom in (JP, EN):
+            tmp = os.path.join(OUT, "tmp_%s_%s" % (name, "jp" if rom is JP else "en"))
+            os.makedirs(tmp, exist_ok=True)
+            jobs.append((rom, route, shots[-1],
+                         os.path.join(OUT, name + ("_jp.png" if rom is JP else "_en.png")), tmp))
     with concurrent.futures.ThreadPoolExecutor(min(8, os.cpu_count() or 4)) as ex:
         list(ex.map(lambda j: shot(*j), jobs))
     for name, route, shots in screens:
