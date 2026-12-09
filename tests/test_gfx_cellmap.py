@@ -49,8 +49,31 @@ def test_read_decodes_cells_and_rejects_dead_blocks(tmp_path):
         px[32 + c, 3] = (0, 0, 0)
     rows = CM.read_cells(img, CM.pal_table(pal, 0), 0x100, 0x200, (0, 0, 64, 16))
     assert rows == [(8, 0, 0x100 + 3 * 32), (16, 0, 0x100 + 4 * 32)]  # 200 falls outside hi
-    blk, n = CM.best_block(img, pal, 0x100, 0x200, (0, 0, 64, 16))
-    assert (blk, n) == (0, 2)  # block 1's single grey maps to idx 0 -> no marker cells
+    blk, phase, n = CM.best_block(img, pal, 0x100, 0x200, (0, 0, 64, 16))
+    assert (blk, phase, n) == (0, (0, 0), 2)  # block 1's single grey maps to idx 0 -> no marker cells
+
+
+def test_read_finds_grid_off_by_one_from_band_origin(tmp_path):
+    """The plate's cell grid need not align with the band origin (pass 119: the
+    options record's rows start at y47 while the band said y48); the phase must be
+    searched, not assumed from the band."""
+    five = list(range(16))
+    pal = _pal({0: five})
+    cols = [((i << 3) | (i >> 2),) * 3 for i in range(16)]
+    img = Image.new("RGB", (32, 24), (0, 0, 0))
+    px = img.load()
+    for sx, b in ((8, 3), (16, 4)):  # cell rows start at y3 and y11, band origin y0
+        for c in range(8):
+            px[sx + c, 3] = cols[(b & 15) + 1]
+            px[sx + c, 10] = cols[((b >> 4) & 15) + 1]
+            px[sx + c, 11] = cols[(b & 15) + 1]
+            px[sx + c, 18] = cols[((b >> 4) & 15) + 1]
+    rows = CM.read_cells(img, cols, 0x100, 0x200, (0, 0, 32, 24), phase=(0, 3))
+    assert [(sx, sy, off) for sx, sy, off in rows] == [
+        (8, 3, 0x100 + 3 * 32), (16, 3, 0x100 + 4 * 32),
+        (8, 11, 0x100 + 3 * 32), (16, 11, 0x100 + 4 * 32)]
+    blk, phase, n = CM.best_block(img, pal, 0x100, 0x200, (0, 0, 32, 24))
+    assert (blk, n) == (0, 4) and phase[1] in (3, 4)
 
 
 def test_full_pass_carries_one_index_per_block(tmp_path):

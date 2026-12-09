@@ -322,6 +322,28 @@ six-row variant, **not** the shipped stage: it is a design record only - do not 
 `patches/` (it would overwrite the hand-trimmed TSV with the boot-breaking file). `build.py`
 applies the hand-trimmed `gfx_options_underline_hook.tsv` through GFX_STAGES and never runs it.
 
+## Options screen, ERASE DATA top bar: pass-119 measurements (2026-12-09)
+
+- Defect on the current build (clean options route, frames 5300/5600/6000/6400 byte-identical
+  ink rows -> not an animation artifact): in "ERASE DATA" only the D loses its top bar
+  (word cells x112-127, ink rows y53-61). A apexes intact, RENAME intact, cursor ring intact.
+  The older "top of the A letters" reports match pre-pass-80 shots; on the shipped build the
+  surviving defect is the D bar alone.
+- The on-screen word tiles have no verbatim 32-byte copy anywhere in the ROM (palette-exact
+  extraction at f5300 for three word cells, full-ROM `find`): consistent with the close above -
+  the band art is fed by the undecoded HG type-04/05 container codec, not raw tiles.
+- No shipped stage row writes the blocks the wide marker map attributes to the D cells
+  (`3943648`/`3943552` absent from every `patches/*.tsv`), while the screen shows English D
+  stems: either the wide marker map misattributes the D cells, or the ink reaches them from a
+  container source no stage touched. Unresolved.
+- `tools/atlasmap.py 0x3C2000 0x3C3000`: 95 sources; `atlasgrid --box 40:12:120:72` pins only
+  29 origins (box crosses cell edges). `atlasmap 0x380000 0x3E0000`: 0 sources - no hole
+  source above or below the label range. The pass-118 marker/paint probes over 0x3C0000-
+  0x3C6000 credit 80 word cells; the uncredited holes include (128,48) and the D top-bar row.
+- Fix path, unchanged from the close above: decode the HG pixel codec (type-04/05 containers,
+  Ghidra) or a complete source map including the holes. Until then ERASE DATA ships with the
+  D top bar missing; open bug in `docs/status.md`.
+
 ## Name-entry screen (pass 9, 2026-11-22): blocked on the atlas codec
 
 Route `tools/routes/name_entry.txt` (title -> A, START, then A twice; screenshot
