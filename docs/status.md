@@ -6,8 +6,9 @@
     A apexes/RENAME/END intact at 16x zoom). Word tiles have no verbatim ROM copy
     (palette-exact extraction + full find: zero), zeroing sweeps above/below the label range
     credit nothing for the holes, and a scratch re-typeset with pass-72's own parameters lands
-    as fragments (643 ink px undrawn, shift -7,1) - rejected, shipped word stays. Fix needs
-    the HG type-04/05 codec decoded or a runtime write hook. Entry:
+    as fragments (643 ink px undrawn, shift -7,1) - rejected, shipped word stays. Causal:
+    the layer lands at f4829 as u32 CPU stores (thumb 0x002EC6/0x0037E6); the codec is not
+    in the repo - Ghidra on those two sites is the fix path. Entry:
     `docs/passes/pass-119-2026-12-09-the-erase-data-d-bar-is-container-art-and-a-re-typeset-lands-as-fragments.md`.
   - **Pass 118 (2026-12-09, this commit)**: check.py shards pytest with `-n auto` when xdist
   is installed; qa_shots.py runs the battery's 42 cold mGBA shots side by side (8 workers).

@@ -31,6 +31,17 @@ worse than the shipped pass-72 word, which stays. The atlasmap origins no longer
 the ink draws after the pass-80/113 underline work; sub-tile shift -7,1 is the drift.
 Scratch kept at `work/gfx/p119/scratch.gba`, preview `work/qa/p119/preview.png`.
 
+### Causal probes: the staging is CPU stores, the codec is not in the repo
+`tools/shared/tools/ramwp.py` (the write-watchpoint tracer, previously deferred as "needs a
+live debugger" - it runs here) catches the word layer landing: two CPU stores per tile
+address at **f4829** (VRAM 0x0600E000/0x0600E002, u32 stores from thumb PC 0x002EC6 and
+0x0037E6, two sites of one staging routine). A separate DMA at f4803 copies ROM 0x0844FCEC/
+0x0844FDEC verbatim to VRAM 0x06014100/0x06014200 (type-05 container region) - a different
+layer, not the word. The word tiles themselves have no verbatim or nibble-swapped copy in
+the type-04/05/01 container windows: the staging routine decompresses, and the codec is not
+in the repo. Next step is disassembling the two thumb sites (0x2E00-0x2F00, 0x3700-0x3800)
+in Ghidra to recover the format, then re-encoding the D tile into the payload.
+
 ### Verdict
 The D top bar is container-compressed art no current tool can rewrite: fixing it needs the
 HG pixel codec decoded (type-04/05 containers; Ghidra at C:\Ghidra is the standing offer) or
