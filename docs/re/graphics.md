@@ -2004,3 +2004,46 @@ from" short of decoding the HG pixel codec. Three unblocks, cheapest first: (1) 
 the lesson panel from a playtest (`tools/mgba_warp.py` then proves any staged art on-screen);
 (2) the story-unlock flag poked through `mgba_run --poke` so a route can reach the panel;
 (3) decoding HG type-02/05/06. Probes and sheets: `work/gfx/lesson/`.
+
+### Container decode attempt (2026-12-09, BandCodec): negative - the band is not stored pixels
+
+`tools/hgcontainer.py` parses all four containers the event record names (framing in its
+docstring). Every hypothesis in the brief died on measured structure:
+
+1. **type-02 is not glyph pixel data.** All 256 records of the `0x448CB4-0x44AD14` cluster
+   satisfy `size == 16 + 8*A` exactly (133×A=1, 46×2, 45×3, 20×4, 4×5, 2×6, 1×7/8/9, 1×10):
+   a 16-byte header (`48 47 02 CD`, u16 A,B,C,D,E, `CD CD`) plus A × 8-byte entries. The
+   entries are small-integer geometry - a u32 pair whose second u16 `& 0x3FF` equals B in
+   every record checked - with one byte-field decreasing arithmetically and the other
+   increasing per entry. No 4bpp, 8bpp or RLE payload exists in any record. The target
+   `0x4492CC` is A=1: a single entry `00 20 00 c0 80 e1 00 00` (u32 `C0002000,0000E180`).
+   The `cd cd` bytes are a header terminator (2 bytes in type-02/05, 6 in type-06), not
+   row/glyph boundaries.
+2. **type-06 is metrics only.** Header `48 47 06 00 | u16 0 | u16 cnt | u16 f8 | CD×6`,
+   records = cnt × 8 B `{u16 slot, u16 width, u32 z}`; the f8==2 sibling variant
+   (`0x53647C`) puts (x,y) in z. Target `0x5364BC`: (0,0),(0,11),(1,10),(2,11),(3,10) -
+   widths 10-11 as measured, and nothing else. The 185-container run `0x5355C4-0x538C64`
+   is all type-06: a per-string metrics table, no pixels.
+3. **type-05 is not a glyph canvas.** Target `0x48CD94`: 8 runs of `(k*0x1000, 0x1000)`;
+   the 0x8000 payload is mostly zero with sparse 0xE8-0xFD bytes starting at +0x4BF in
+   every run (nz 1274,1234,1265,1208,1241,1258,645,641). Rendered at 4bpp widths
+   16-256 and 8bpp widths 32-256 (`hgcontainer.py render`) it is horizontal tick/stripe
+   noise - consistent with a dithered *plate* texture, not 11 px glyph faces. No LZ:
+   `gbagfx.lz77_blocks` is empty over `0x48CD94-0x495000`. The second type-05 container
+   `0x494DE4` (6 runs × 0x80 = 16×16 4bpp tiles) renders as sparse random blobs
+   (nz 13,22,39,75,22,6), also not glyphs.
+4. **type-03 is the ramp**, hg03 grammar, 32 colors, 80 B. The band ink (57,65,74) is
+   index 5 read as **BGR555** (`0x1D09`); index 1 is (16,16,16), so the earlier
+   "index 1 = ink" note was a channel-order slip, not a second match.
+
+Closest observed layout: the event record is an opcode-F0 draw command -
+`00 00 00 F0` + the four bus pointers + self-pointer `0x2D5154` + `00 00 01 00` +
+`00 00 00 20` - and a second reference table at `0x539F6C-0x539F9B` splits the same four
+pointers over two scene-asset entries (each ending `01 00 01 00`), i.e. the engine's asset
+loader consumes exactly this set. Set = metrics (06) + stroke/scanline geometry (02) +
+plate texture (05) + palette (03): with the whole-ROM raw-pixel negative (maskvec, all
+palettes/nibble orders/dihedral-8/scaling, best mismatch 1) and the whole-ROM LZ negative
+both standing, the ルール band has no stored bitmap in any form - the engine rasterises it
+at runtime from the geometry + metrics, so the only remaining levers are the savestate /
+story-unlock routes (LessonRoute above) or a causal hook on the F0 loader itself.
+Probes and sheets: `work/gfx/bc/`.
