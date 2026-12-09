@@ -42,12 +42,23 @@ the type-04/05/01 container windows: the staging routine decompresses, and the c
 in the repo. Next step is disassembling the two thumb sites (0x2E00-0x2F00, 0x3700-0x3800)
 in Ghidra to recover the format, then re-encoding the D tile into the payload.
 
+### Correction, late in the pass: the defect is a map entry, not compressed art
+The 74 unmatched VRAM blocks hold u16-pair patterns (e.g. `02000300` = cells idx2/idx3),
+have no copy in the ROM under any byte order (identity, 16- and 32-bit swaps all zero), and
+the glyph tiles themselves are the verbatim hits (vramfind 2005/2122). They are the
+runtime-computed BG map, not tile art. The D top bar is therefore a map-entry /
+tile-selection defect: the cell points at a tile row without the bar, while the same row's
+other glyphs draw fine. The JP-vs-build map comparison at f5300 is not phase-aligned (JP
+rows 46-50 empty, build populated), so the entry-level difference is still unmeasured;
+measuring it needs the options route stopped at the same map phase on both ROMs.
+
 ### Verdict
-The D top bar is container-compressed art no current tool can rewrite: fixing it needs the
-HG pixel codec decoded (type-04/05 containers; Ghidra at C:\Ghidra is the standing offer) or
-a runtime write hook on the band blit. Stays an open bug in `docs/status.md`, measured and
-documented in `docs/re/graphics.md` §"Options screen, ERASE DATA top bar: pass-119
-measurements". No build change: the shipped word is better than any re-typeset on offer.
+The D top bar is a map-entry / tile-selection defect in the runtime-computed BG map (see the
+correction above), not compressed container art - the earlier "compressed art" framing is
+superseded by the byte-order and map-pattern evidence. Fix path: phase-align the options
+route on both ROMs, diff the word-cell map entries, then fix the map builder's source table
+(stageable if the table lives in ROM). No build change: the shipped word is better than any
+re-typeset on offer.
 
 ### Traps added
 - `gfx_labelbands --tiles-from` needs `--only` (selection box) or it asserts; the warning

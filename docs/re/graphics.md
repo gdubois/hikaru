@@ -340,13 +340,14 @@ applies the hand-trimmed `gfx_options_underline_hook.tsv` through GFX_STAGES and
   29 origins (box crosses cell edges). `atlasmap 0x380000 0x3E0000`: 0 sources - no hole
   source above or below the label range. The pass-118 marker/paint probes over 0x3C0000-
   0x3C6000 credit 80 word cells; the uncredited holes include (128,48) and the D top-bar row.
-- Causal (pass 119, `ramwp` watchpoints): the word layer lands at f4829 as u32 CPU stores
-  from thumb PC 0x002EC6/0x0037E6 (VRAM 0x0600E000+); a verbatim DMA from ROM 0x0844FCEC to
-  VRAM 0x06014100 at f4803 is a different layer. The codec between the two is not in the
-  repo; the two thumb sites are the disassembly target.
-- Fix path (pass 119): disassemble the two thumb store sites (0x2E00-0x2F00, 0x3700-0x3800)
-  to recover the staging codec, re-encode the fixed D tile into its source, ship as a stage
-  row. Until then ERASE DATA ships with the D top bar missing; open bug in `docs/status.md`.
+- Causal (pass 119, `ramwp` watchpoints + byte-order sweeps): the 74 unmatched VRAM blocks
+  are the runtime-computed BG map (u16-pair patterns, no ROM copy under identity or 16/32-bit
+  swaps); the glyph tiles are the verbatim hits (2005/2122). The thumb loop at 0x002E40 is a
+  DMA-descriptor builder, not a tile codec. The D top bar is a map-entry / tile-selection
+  defect, not compressed art.
+- Fix path: phase-align the options route on both ROMs, diff the word-cell map entries, then
+  fix the map builder's source table (stageable if it lives in ROM). Until then ERASE DATA
+  ships with the D top bar missing; open bug in `docs/status.md`.
 
 ## Name-entry screen (pass 9, 2026-11-22): blocked on the atlas codec
 
