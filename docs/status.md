@@ -1,6 +1,16 @@
 # Status
 
-## Resume here (2026-12-08, after pass 115: 16 MB cart, yellow names, White/Black reword)
+## Resume here (2026-12-09, after pass 116: honorifics out, speaker accent catalogued, released v0.7.5)
+- **Pass 116 (2026-12-09, this commit)**: user ruling 2026-12-08 drops **all honorifics**
+  (supersedes decisions 3's keep). Rules 2/7/18/19/20 reworded in the shared package
+  (`tools/shared` @ `deee0a3`), decisions 3 flipped, glossary rows follow; `tools/drophon.py`
+  sweeps column 4 only and took 28 rows from `text/script.tsv` (`Kaga-kun?` -> `Kaga?`), 0
+  elsewhere. The yellow speaker accent (`gfx_dlgnames.tsv`, four palette words at
+  `0x323D16/0x323D1E/0x325D86/0x325D8E`) had no catalogue row, so both textindex tests failed;
+  row `gfx.dlgname.palette` added and `text-index.md` regenerated. Stale staged duplicate
+  tests in `test_text2.py` unstaged (HEAD already holds them). Check 348/6, smoke ok, battery
+  21 screens with the kana gate matching (DIFF set = the translated screens). Released **v0.7.5**. Entry:
+  `docs/passes/pass-116-2026-12-09-honorifics-come-out-and-the-speaker-accent-gets-its-text-index-row.md`.
 - **Pass 115 (2026-12-08, this commit)**: the cart grew to 16 MB. `text2.py extend` pads the
   image with NULs to `0x1000000` (idempotent); `insert --pool=0x800000` packs overflow copies
   there and repoints the row's pointers; `build.py` extends before the insert stages (the gfx
@@ -140,9 +150,9 @@
   `docs/re/upstream.md`. Never `git add -f` them; a working tree can be restored from
   `work/purge-files/`. Every gate that reads one skips when it is absent, so a bare clone still runs
   the whole check.
-- Latest build `build/Hikaru no Go (English).gba` sha1 `c913021868dc9949be6a7986cd1c7c5a4101b053`
-  (16 MB cart; passes 91-115: art, sentence case, tone review, proven relocation, yellow
-  speaker names, White/Black reword). `tools/check.py` 348 passed / 6 skipped.
+- Latest build `build/Hikaru no Go (English).gba` sha1 `fe9c0c907594dbd1c53387c9c75ad045ab86b5c4`
+  (16 MB cart; passes 91-116: art, sentence case, tone review, proven relocation, yellow
+  speaker names, White/Black reword, honorifics out). `tools/check.py` 348 passed / 6 skipped.
 - **Released 2026-12-07** as GitHub `v0.6-gfx-addendum` on the tag of the commit that records it:
   `dist/hikago_en_gfx_addendum_v0.6.bps` (76,424 bytes, cut on the v0.3 base `8EC93109`, self-
   verifying, result sha1 `4269b7e1…` = the build above), body `dist/notes-v0.6.md` (gitignored,
@@ -787,3 +797,4 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-113-2026-12-08-the-free-zone-had-no-contiguous-block-left-repack-it-and-the-options-bars-go-uniform.md
 - docs/passes/pass-114-2026-12-08-yellow-speaker-names-fit-in-two-percent-and-the-resign-dialog-family-was-broken.md
 - docs/passes/pass-115-2026-12-08-the-cart-grew-to-16-mb-yellow-speaker-names-and-the-white-black-reword-both-landed-on-it.md
+- docs/passes/pass-116-2026-12-09-honorifics-come-out-and-the-speaker-accent-gets-its-text-index-row.md

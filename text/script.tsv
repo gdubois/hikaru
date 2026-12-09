@@ -1775,7 +1775,7 @@
 0x2cce71	52		Who do you want to play↓next? В select Г confirm	0x2cd2dc
 0x2cceae	26	中断データがあるけど、↓続きから始める？	Continue from saved game?	0x2cd200
 0x2cced7	79	中断データは消えて、↓前回の対局は負けになってしま↓うけどいいかしら？	If you delete the saved↓game, it will count as a↓loss. Are you sure?	0x2cd25c
-0x2ccf2b	12	あかりちゃんね？	Akari-chan?	0x2cd390
+0x2ccf2b	12	あかりちゃんね？	Akari?	0x2cd390
 0x2cd078	11	進藤ヒカル	Hikaru	0x2cd69c
 0x2cd083	11	藤崎あかり	Akari	0x2cd6c4
 0x2cd097	9	三谷祐輝	Yuuki	0x2cd714
@@ -2437,10 +2437,10 @@
 0x2fc91e	41	それでは右上スミから打っていきましょう。	Let's start from the↓top-right corner.	0x2fd518
 0x2fc947	32	佐為「ここは三々という場所でしたね。	ⅢSaiⅠ "This place is called↓3-3.	0x2fd568
 0x2fc96c	33	あかり「そこかぁ。じゃあ私は左辺かな。	ⅢAkariⅠ "OK. I'll take left↓edge.	0x2fd5a0
-0x2fc993	83	佐為「あかりちゃんは左下の星に打ってきました。それでは私たちも下辺に打ちましょう。	ⅢSaiⅠ "Akari-chan played on↓the bottom-left star. Let's↓play on bottom edge, then.	0x2fd5dc
+0x2fc993	83	佐為「あかりちゃんは左下の星に打ってきました。それでは私たちも下辺に打ちましょう。	ⅢSaiⅠ "Akari played on↓the bottom-left star. Let's↓play on bottom edge, then.	0x2fd5dc
 0x2fc9e6	33	あかり「左上が空いてるわ。ここ！	ⅢAkariⅠ "Top-left is vacant.↓Go!	0x2fd62c
 0x2fca07	38	あかり「これで左辺は私の地になるかしら？	ⅢAkariⅠ "Now left side is↓mine, right?	0x2fd668
-0x2fca30	53	佐為「あかりちゃんが今打ったのは左上スミの小目というところ。	ⅢSaiⅠ "Akari-chan just played↓on the top-left komoku.	0x2fd69c
+0x2fca30	53	佐為「あかりちゃんが今打ったのは左上スミの小目というところ。	ⅢSaiⅠ "Akari just played↓on the top-left komoku.	0x2fd69c
 0x2fcaa6	49	それでは地を広げるために左下の白石にツケますよ。	Now we contact the↓bottom-left white to expand.	0x2fd6bc
 0x2fcad7	45	あかり「あ！ツケてきた！じゃあこっちも・・・	ⅢAkariⅠ "Ah! Contact play!↓Then I'll also...	0x2fd70c
 0x2fcb04	55	佐為「今のあかりちゃんの手で下辺の攻防が一段落しました。	ⅢSaiⅠ "With that, the fight on↓the bottom ends for now.	0x2fd76c
@@ -2529,7 +2529,7 @@
 0x2ff504	38	がっちりとツイでおかなければいけません。	We should keep the stones↓connected.	0x3001f8
 0x2ff52d	26	あかり「う〜ん、守られちゃった。	ⅢAkariⅠ "Hmm, gotta defend.	0x300408
 0x2ff54e	36	あかり「あっ、ここアタリになってる・・・危ない危ない。	ⅢAkariⅠ "Ah, atari. Glad I saw↓that.	0x300460
-0x2ff585	41	佐為「あかりちゃんがアタリに気を取られているうちに	ⅢSaiⅠ "While Akari-chan deals↓with atari,	0x30049c
+0x2ff585	41	佐為「あかりちゃんがアタリに気を取られているうちに	ⅢSaiⅠ "While Akari deals↓with atari,	0x30049c
 0x2ff5b8	47	左上スミの黒と連絡させ、更に地を広げましょう！	we connect with top-left and↓expand further!	0x3004ac
 0x2ff5e7	44	あかり「うわっ！上手くつながれちゃった。守らなきゃ！	ⅢAkariⅠ "Wow! Nice connection.↓Gotta defend!	0x3004fc
 0x2ff61c	35	佐為「さぁ、ハネて相手の地を減らしますよ。	ⅢSaiⅠ "Further reduction with↓hane.	0x300538
@@ -2603,7 +2603,7 @@
 0x3038ad	37	それではこちらは右下スミをもう少し固めておきましょう。	Then we fortify bottom-right↓a bit.	0x304434
 0x3038e4	34	あかり「左にも地を広げておかなきゃ。	ⅢAkariⅠ "Gotta expand to the↓left.	0x3044a8
 0x303909	41	あかり「よーし、この手で白地を増やすぞ。	ⅢAkariⅠ "This should expand my↓territory.	0x304548
-0x303932	49	佐為「あかりちゃんは右上の３つの石と直接連絡せずに	ⅢSaiⅠ "Akari-chan instead of↓directly connecting,	0x304584
+0x303932	49	佐為「あかりちゃんは右上の３つの石と直接連絡せずに	ⅢSaiⅠ "Akari instead of↓directly connecting,	0x304584
 0x303965	32	１つ上に間をあけて打ってきました。	jumped upwards 1↓intersection.	0x304594
 0x303988	23	これを一間トビといいます。	That's a 1-point jump.	0x3045a4
 0x3039a3	41	このように上に一間トビで打つことによって	This jump made more↓territory for white	0x3045b4
@@ -2660,7 +2660,7 @@
 0x305b51	43	佐為「それでは上辺の白にツケてみましょう。	ⅢSaiⅠ "Let's contact that top↓white stone.	0x3066a4
 0x305b7c	48	このように自分の石から一路ナナメに打つ形をコスミといいます。	Playing diagonally like this↓is called kosumi.	0x3066b4
 0x305bb9	19	あかり「こうかな？	ⅢAkariⅠ "Like this?	0x306704
-0x305bcc	60	佐為「白は下にノビました。これはあかりちゃんの良い打ち方です。	ⅢSaiⅠ "White extended↓downward. A good move for↓Akari-chan.	0x306740
+0x305bcc	60	佐為「白は下にノビました。これはあかりちゃんの良い打ち方です。	ⅢSaiⅠ "White extended↓downward. A good move for↓Akari.	0x306740
 0x305c0b	61	相手にくっつけられたら自分もくっつけて打つのが良い手ですね。	It's good to stay together↓when close to opponent↓stones.	0x306750
 0x305c48	38	佐為「ハネられたらしっかりツギましょう。	ⅢSaiⅠ "After playing hane, we↓connect.	0x3067a8
 0x305c71	26	佐為「だんだんと境界が見えてきましたね。	ⅢSaiⅠ "Borders are forming.	0x306864
@@ -2673,7 +2673,7 @@
 0x305da2	36	佐為「黒に地を作らせまいとする手です。	ⅢSaiⅠ "That reduces black↓territory.	0x306a48
 0x305dc9	41	これ以上入られないようにするために守りましょう。	To prevent further invasion,↓we defend.	0x306a58
 0x305dfa	23	あかり「う〜ん、ここかな？	ⅢAkariⅠ "How about this?	0x306aa8
-0x305e15	48	佐為「あかりちゃんはとても良い手を打ってきましたよ。	ⅢSaiⅠ "Akari-chan played some↓really good moves.	0x306ae4
+0x305e15	48	佐為「あかりちゃんはとても良い手を打ってきましたよ。	ⅢSaiⅠ "Akari played some↓really good moves.	0x306ae4
 0x305e79	37	佐為「白石一子を取ろうとすると・・・	ⅢSaiⅠ "This captures 1 white↓stone...	0x306bdc
 0x305e9e	48	佐為「黒石一子を取られ、上辺の黒は死んでしまいますよ。	ⅢSaiⅠ "But then black stones↓at top become dead.	0x306c48
 0x305ed5	23	もっとも良い手はここです。	A better move is here.	0x306c58
@@ -2712,10 +2712,10 @@
 0x307f25	17	あかり「よーし。	ⅢAkariⅠ "Alright.	0x308ca8
 0x307f36	51	佐為「白は黒をつなげさせないように打ってきました。	ⅢSaiⅠ "White prevented black↓from forming a group.	0x308ce4
 0x307f69	15	これを切りといいます。	That is a cut.	0x308cf4
-0x307f80	29	あかりちゃんの気迫を感じますね。	Akari-chan sure is fired up.	0x308d04
+0x307f80	29	あかりちゃんの気迫を感じますね。	Akari sure is fired up.	0x308d04
 0x307fa1	22	ですがこう打つとどうでしょう。	Then let's play here.	0x308d14
 0x307fc0	35	あかり「あっ、アタリね。逃げなきゃ・・・	ⅢAkariⅠ "Ah, atari. Gotta↓escape...	0x308d64
-0x307fe9	46	佐為「さあ、あかりちゃんは逃げるために、上のほうにノビ出しました。	ⅢSaiⅠ "Now Akari-chan moved↓upwards to escape.	0x308da0
+0x307fe9	46	佐為「さあ、あかりちゃんは逃げるために、上のほうにノビ出しました。	ⅢSaiⅠ "Now Akari moved↓upwards to escape.	0x308da0
 0x30802c	61	ここでこの二子を取るためにアタリをかけたいのですが、どこに打てば良いですか？	To atari and capture these 2↓stones, where should we↓play?	0x308db0
 0x308079	29	佐為「そこではアタリをかけられませんね・・・	ⅢSaiⅠ "That is not an atari...	0x308f8c
 0x3080a6	55	こう打つと、シチョウになって白の二子を取れるのですよ。	Playing here we can capture↓the stones with a ladder.	0x308f9c
@@ -2728,14 +2728,14 @@
 0x308291	35	これで白の二子は助からないのです。	Now these white stones are↓dead.	0x309034
 0x3082b4	25	あかり「あれ？またアタリ？	ⅢAkariⅠ "Huh? Atari again?	0x30906c
 0x3082cf	29	あかり「あれ？おかしいなぁ？	ⅢAkariⅠ "Huh? This is strange?	0x3090c4
-0x3082ec	51	佐為「あかりちゃんには悪いのですが、追いかけて取ってしまいましょう！	ⅢSaiⅠ "Sorry for Akari-chan↓but we are taking them!	0x309100
+0x3082ec	51	佐為「あかりちゃんには悪いのですが、追いかけて取ってしまいましょう！	ⅢSaiⅠ "Sorry for Akari↓but we are taking them!	0x309100
 0x308331	25	あかり「あれ〜、↓またアタリだ〜。	ⅢAkariⅠ "Huh, another one.	0x309150
 0x308354	43	佐為「シチョウですから、白は逃げきることはできません！	ⅢSaiⅠ "White cannot escape↓from the ladder!	0x30918c
 0x30838b	32	あかり「うわぁ、辺まで来ちゃった。	ⅢAkariⅠ "Uh-oh, on the edge↓now.	0x309208
 0x3083ae	33	あかり「え〜！七子も取られちゃった！	ⅢAkariⅠ "What? 7 stones↓captured!	0x309264
 0x3083d3	57	あっ、これがシチョウか！最初から白は逃げられなかったんだ。	Oh that's a ladder! I↓shouldn't have escaped at↓first.	0x309280
 0x30840e	31	う〜ん、もっと早く気づけばよかった・・・	If only I saw that↓earlier...	0x30929c
-0x308437	57	佐為「あかりちゃんはスミに追いやられるまで打ってしまったために	ⅢSaiⅠ "Akari-chan played all↓the way to the edge and thus	0x3092d4
+0x308437	57	佐為「あかりちゃんはスミに追いやられるまで打ってしまったために	ⅢSaiⅠ "Akari played all↓the way to the edge and thus	0x3092d4
 0x308476	23	七子も取られてしまいましたが	had 7 stones captured.	0x3092e4
 0x308493	43	もっと早くシチョウに気付いて逃げるのをやめれば	If she saw the ladder sooner↓and gave up,	0x3092f4
 0x3084c2	27	七子取られることはありませんでした。	the loss would be smaller.	0x309304
@@ -2815,7 +2815,7 @@
 0x30c8ef	57	私がお手本を示しますから、ただ人形のように打つのではなく	I will show where to play,↓but don't just be a puppet.	0x30d2cc
 0x30c928	36	私の一手一手に石の流れを感じてください。	Please feel the flow of each↓move.	0x30d2dc
 0x30c951	41	あかり「いつも相手してくれてありがとうね。	ⅢAkariⅠ "Thank you for being↓my opponent.	0x30d32c
-0x30c9e6	34	佐為「さて、あかりちゃんはハネてきましたが	ⅢSaiⅠ "Now Akari-chan played↓hane.	0x30d440
+0x30c9e6	34	佐為「さて、あかりちゃんはハネてきましたが	ⅢSaiⅠ "Now Akari played↓hane.	0x30d440
 0x30ca11	37	ここではツガずに、別の手を教えます。	Let's play here instead of↓connect.	0x30d450
 0x30ca36	41	佐為「アタリをかけられました。ここはノビて逃げですね。	ⅢSaiⅠ "We are in atari. We↓should escape.	0x30d4a8
 0x30ca6d	57	あかり「逃げられちゃった。↓せっかくだから左下にも地を広げておこうかな。	ⅢAkariⅠ "Escaped. I'll expand↓lower-left territory, then.	0x30d4f8
@@ -2836,7 +2836,7 @@
 0x30cd17	47	コウに一見似ていますが、見逃さないようにしたい形ですね。	It looks similar to kou so↓don't mix them up.	0x30d8b4
 0x30cd50	36	佐為「ここも忘れずツイでおきましょう。	ⅢSaiⅠ "Don't forget to connect↓here.	0x30d914
 0x30cd77	50	あかり「あ、白二子が死んじゃった。しょうがないな、守りを固めよう。	ⅢAkariⅠ "Ah, 2 stones are↓dead. Fine, I'll defend.	0x30d964
-0x30cdba	49	佐為「ふふふ。ちゃんとあかりちゃんは両アタリを覚えたようですね。	ⅢSaiⅠ "Heh heh. So Akari-chan↓knows double atari.	0x30da50
+0x30cdba	49	佐為「ふふふ。ちゃんとあかりちゃんは両アタリを覚えたようですね。	ⅢSaiⅠ "Heh heh. So Akari↓knows double atari.	0x30da50
 0x30cdfb	20	さあ、もうヨセに入っていますよ。	Now, we start yose.	0x30da60
 0x30ce3f	16	佐為「良い手ですね！	ⅢSaiⅠ "Good move!	0x30dae8
 0x30ce54	22	佐為「ここで切ると・・・	ⅢSaiⅠ "If white cuts...	0x30db3c
@@ -2861,7 +2861,7 @@
 0x30ec38	36	私の一手一手に石の流れを感じてください。	Please feel the flow of each↓move.	0x30f7b8
 0x30ec84	25	あかり「まずは布石よね。	ⅢAkariⅠ "First is layout.	0x30f808
 0x30ec9d	43	あかり「あ、つけてきたな。じゃあ私はハネようっと。	ⅢAkariⅠ "Ah, contact. I'll↓play hane, then.	0x30f884
-0x30ecd0	44	佐為「あかりちゃんは左下の地に広げてきましたよ。	ⅢSaiⅠ "Akari-chan extended↓into bottom-left.	0x30f974
+0x30ecd0	44	佐為「あかりちゃんは左下の地に広げてきましたよ。	ⅢSaiⅠ "Akari extended↓into bottom-left.	0x30f974
 0x30ed01	35	あかり「ここを白地にできないかしら。	ⅢAkariⅠ "Can I make territory↓here?	0x30f9c4
 0x30ed26	43	佐為「さあ、ここではノビて、先手を取っておく必要がありますよ。	ⅢSaiⅠ "Now we need to extend↓and get sente.	0x30fa24
 0x30ed65	43	佐為「さて、今度は右下スミです。白の継ぎ目から攻めます。	ⅢSaiⅠ "Now we attack white in↓bottom-right.	0x30faa0
@@ -2879,7 +2879,7 @@
 0x30efbd	29	では盤上がどうなるか見てみましょう。	Let's see what happens next.	0x30fc8c
 0x30efe2	35	あかり「またアタリだわ。それならここね。	ⅢAkariⅠ "Another atari. Then,↓here.	0x30fe7c
 0x30f038	49	あかり「あ、白が危なくなってきた。私も攻めなくっちゃ。	ⅢAkariⅠ "Ah white is in↓danger. I'll also attack.	0x30ff08
-0x30f06f	56	佐為「あかりちゃんもアタリをかけてきましたが、慌てないでください。	ⅢSaiⅠ "Though Akari-chan also↓played atari, don't worry.	0x30ff44
+0x30f06f	56	佐為「あかりちゃんもアタリをかけてきましたが、慌てないでください。	ⅢSaiⅠ "Though Akari also↓played atari, don't worry.	0x30ff44
 0x30f0b2	40	先にこちらの大石を取ってしまえば大丈夫です。	We can first capture this↓large group.	0x30ff54
 0x30f0df	29	あかり「あっ、九子も取られちゃった！	ⅢAkariⅠ "Woah I lost 9 stones!	0x30ffb0
 0x30f104	27	佐為「流れはつかめましたか？	ⅢSaiⅠ "Did you see the flow?	0x30ffe4
@@ -2920,7 +2920,7 @@
 0x311343	42	佐為「これで黒石はタケフという形になりました。	ⅢSaiⅠ "Black stones formed a↓bamboo joint.	0x311c50
 0x311372	53	竹の筋のように石が並ぶことから、この名前がついたそうです。	The name comes from the↓formation looking like one.	0x311c60
 0x3113ad	54	この形になっていれば白にどのように打たれても連絡できるのです。	It guarantees connection, no↓matter how white plays.	0x311c70
-0x3113ec	61	佐為「さて、あかりちゃんは二分された石をつなごうと打ってきました。	ⅢSaiⅠ "Akari-chan is trying to↓connect her separated↓stones.	0x311cac
+0x3113ec	61	佐為「さて、あかりちゃんは二分された石をつなごうと打ってきました。	ⅢSaiⅠ "Akari is trying to↓connect her separated↓stones.	0x311cac
 0x31142f	52	黒石を連絡させたいのですが、どこに打つ手が良いでしょう。	For black stones to connect,↓where should we play?	0x311cbc
 0x311468	31	佐為「そうですね、ここが好手です。	ⅢSaiⅠ "That's right. Good↓play.	0x311d7c
 0x31148b	19	佐為「う〜ん、残念。	ⅢSaiⅠ "Hmm, too bad.	0x311ddc
@@ -3192,7 +3192,7 @@
 0x31b831	40	岸本「何を言っているんだい？まだわからないぞ。	ⅢKishimotoⅠ "What are you↓talking about?	0x31c40c
 0x31b873	42	岸本「どういうつもりか知らないが・・・まぁいいだろう。	ⅢKishimotoⅠ "I don't get it...↓well, fine.	0x31c46c
 0x31c590	39	平八「そーか、キミも囲碁のおもしろさに目覚めたか。	ⅢHeihachiⅠ "So you also find↓fun in go.	0x31d1d8
-0x31c5c3	63	平八「ワシをだれだと思っている！クツワ町のイノウエさんに勝てたのはワシだけだぞ。	ⅢHeihachiⅠ "Remember! I'm the↓only one who defeated↓Inoue-san!	0x31d1e8
+0x31c5c3	63	平八「ワシをだれだと思っている！クツワ町のイノウエさんに勝てたのはワシだけだぞ。	ⅢHeihachiⅠ "Remember! I'm the↓only one who defeated↓Inoue!	0x31d1e8
 0x31c65f	37	平八「フッフッフッ、ワシは強いぞォ。	ⅢHeihachiⅠ "I'm quite good you↓know?	0x31d214
 0x31c684	35	平八「いやいや、よろしくおねがいします。	ⅢHeihachiⅠ "Well well, let's↓begin.	0x31d230
 0x31c6ad	36	平八「さァ、どれだけウデをあげたか見せてもらおうか。	ⅢHeihachiⅠ "I'll show you my↓skills.	0x31d240
@@ -3201,7 +3201,7 @@
 0x31c771	15	平八「むうう。	ⅢHeihachiⅠ "Hm.	0x31d2f0
 0x31c780	14	うーーーーーーむ。	Hmmmmmmmmmmm.	0x31d338
 0x31c793	35	・・・やるな！このワシが中押し負けか！何年ぶりかの〜！	...Good job forcing me to↓resign!	0x31d394
-0x31c7ca	53	・・・おまえさん、クツワ町のイノウエさんよりも強いかもしれんぞ。	...perhaps you are even↓better than that Inoue-san.	0x31d3a4
+0x31c7ca	53	・・・おまえさん、クツワ町のイノウエさんよりも強いかもしれんぞ。	...perhaps you are even↓better than that Inoue.	0x31d3a4
 0x31c838	48	平八「まだまだワシもイケるじゃないか！カッカッカッ！	ⅢHeihachiⅠ "Looks like I still↓got it! Ha ha ha!	0x31d4b0
 0x31c86d	44	平八「どうじゃ！５０年のキャリアはダテじゃないぞ！	ⅢHeihachiⅠ "How's that for a↓50-year career!	0x31d42c 0x31d4e0
 0x31c8a0	13	がーっはっはっはっは！	Mwahahahaha!	0x31d47c 0x31d530
@@ -3462,8 +3462,8 @@
 0x7fc730	24	岸本薫	Kishimoto	0x678ec
 0x7ff5c5	8	%s中押し勝ち	%s+Res.	0xd344
 0x7ff5cd	5	中押し	Res.	0x164a0
-0x7ff5d2	84	あかり「えっ？ポスターの問題を解いた人？知ってるわよ。↓３組の三谷くんでしょう。	ⅢAkariⅠ "The one who solved↓the poster problem? I know,↓it's Mitani-kun in class 3.	0x272b3c
-0x7ff626	35	あかり「あら？あなたは確か↓・・・塔矢くん！？	ⅢAkariⅠ "Huh? Aren't you↓Touya-kun?	0x2730b0
+0x7ff5d2	84	あかり「えっ？ポスターの問題を解いた人？知ってるわよ。↓３組の三谷くんでしょう。	ⅢAkariⅠ "The one who solved↓the poster problem? I know,↓it's Mitani in class 3.	0x272b3c
+0x7ff626	35	あかり「あら？あなたは確か↓・・・塔矢くん！？	ⅢAkariⅠ "Huh? Aren't you↓Touya?	0x2730b0
 0x7ff649	56	ヒカル「フッフッフッ。惜しかったな。でもどんどんうまくなってるぜ。	ⅢHikaruⅠ "Heh heh. Close one.↓But you're getting better.	0x274650
 0x7ff681	38	三谷姉「いらっしゃいませ。↓あら、祐輝の友達なの？	ⅢSisterⅠ "Welcome. Oh, Yuuki's↓friend?	0x277f78
 0x7ff6a7	24	三谷姉「祐輝がどこにいるかって？	ⅢSisterⅠ "Where Yuuki is?	0x277fbc
@@ -3488,14 +3488,14 @@
 0x7ff92a	27	正解です。↓ここが急所で	Correct. It's a key point.	0x2c4364
 0x7ff945	45	正解です。↓ここのカケツギが眼形の急所で	Correct. This tiger's mouth is↓a key point.	0x2c48b0
 0x7ff972	27	正解です。↓ここが急所で	Correct. It's a key point.	0x2c4b28
-0x7ff98d	12	ヒカル君ね？	Hikaru-kun?	0x2cd380
-0x7ff999	13	筒井君ね？	Tsutsui-kun?	0x2cd3a0
-0x7ff9a6	12	三谷君ね？	Mitani-kun?	0x2cd3b0
-0x7ff9b2	10	加賀君ね？	Kaga-kun?	0x2cd3c0
-0x7ff9bc	11	アキラ君ね？	Akira-kun?	0x2cd3d0
-0x7ff9c7	15	岸本君ね？	Kishimoto-kun?	0x2cd3e0
-0x7ff9d6	14	平八さんね？	Heihachi-san?	0x2cd3f0
-0x7ff9e4	12	金子さんね？	Kaneko-san?	0x2cd400
+0x7ff98d	12	ヒカル君ね？	Hikaru?	0x2cd380
+0x7ff999	13	筒井君ね？	Tsutsui?	0x2cd3a0
+0x7ff9a6	12	三谷君ね？	Mitani?	0x2cd3b0
+0x7ff9b2	10	加賀君ね？	Kaga?	0x2cd3c0
+0x7ff9bc	11	アキラ君ね？	Akira?	0x2cd3d0
+0x7ff9c7	15	岸本君ね？	Kishimoto?	0x2cd3e0
+0x7ff9d6	14	平八さんね？	Heihachi?	0x2cd3f0
+0x7ff9e4	12	金子さんね？	Kaneko?	0x2cd400
 0x7ff9f0	14	塔矢名人ね？	Meijin Touya?	0x2cd410
 0x7ff9fe	70	地は石に囲まれた交点の数を数えます。石の数は地には含まれません。	To count territory, count↓surrounded intersections,↓not the stones.	0x2d6908
 0x7ffa44	40	次に、碁盤の辺に置いた場合の地の数え方を説明します。	Next, counting territory↓on the edges.	0x2d6bc0

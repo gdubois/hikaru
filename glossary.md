@@ -3,7 +3,7 @@
 Binding for every translator and reviewer. Agents propose additions in reports; only the controller edits this file.
 
 ## Rulings (asked of the user once; options and reasons in docs/decisions.md)
-- Honorifics: **kept** (-san, -sensei, -kun). Name order: **Western** (given first) everywhere, per `tools/shared/TRANSLATION-RULES.md` 2; v0.3's shipped Japanese-order strings get a bulk reorder pass (decisions.md #33).
+- Honorifics: **dropped** (-san, -sensei, -kun stripped; user ruling 2026-12-08, decisions.md #3). Name order: **Western** (given first) everywhere, per `tools/shared/TRANSLATION-RULES.md` 2; v0.3's shipped Japanese-order strings get a bulk reorder pass (decisions.md #33).
 - Romanisation source: **the v0.3 text patch** (decisions.md #2).
 - Credits: **stay Japanese** where they are decorative kanji (decisions.md #8).
 - Register / flavour: follow v0.3 wording; it is the source of every term below that v0.3 already translated.
@@ -18,7 +18,7 @@ Binding for every translator and reviewer. Agents propose additions in reports; 
 |---|---|---|---|---|
 | 佐為 | Sai | - | the ghost; 309 dialogue lines, the biggest voice in the game | "Sa-i", "Fujiwara" |
 | ヒカル | Hikaru | - | title character; 進藤ヒカル = Hikaru Shindou (western order, decisions 33) | "Shindou Hikaru" |
-| あかり | Akari | - | 藤崎あかり - Fujisaki Akari; `Akari-chan` keeps the honorific (style ruling) | bare "Fujisaki" in menus (the name field holds the player name) |
+| あかり | Akari | - | 藤崎あかり - Fujisaki Akari; honorific dropped (ruling 2026-12-08): `Akari`, never `Akari-chan` | bare "Fujisaki" in menus (the name field holds the player name) |
 | アキラ | Akira | - | 塔矢アキラ - Touya Akira | |
 | 進藤 | Shindou | - | Hikaru's family name; the title-screen brush kanji stays JP (decisions.md #8) | "Shindo", "Shindoh" |
 | 塔矢 | Touya | - | Touya Akira; his father 塔矢行洋 is the Meijin | "Toya" |
@@ -30,7 +30,7 @@ Binding for every translator and reviewer. Agents propose additions in reports; 
 | 岸本 | Kishimoto | - | Touya's secretary; also the opponent name on record screens | |
 | 平八 | Heihachi | - | 進藤平八 - Hikaru's father | |
 | 市河 | Ishikawa | - | one dialogue line (docs/re/hikago/hikago.xml speaker tag) | |
-| イノウエ | Inoue-san | - | one-off opponent of Heihachi, from Kutsuwa | |
+| イノウエ | Inoue | - | one-off opponent of Heihachi, from Kutsuwa; honorific dropped | |
 
 ## Places
 | JP | EN | max | notes | Avoid |

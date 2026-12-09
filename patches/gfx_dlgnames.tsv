@@ -1,0 +1,11 @@
+# Dialog-box speaker-name accent: the printer's mode-2 spans land on BG-palette
+# entries 3 and 7 of the scene's bank 0; the salon/send-off scene loads its bank
+# from the raw tables at 0x323d10 and 0x325d80 (entries 3/7 = violet 0x71af).
+# Repainted to yellow 0x7fe0 so speaker names read yellow in those scenes.
+# Scenes whose bank is assembled in code (e.g. the tutorial classroom) keep the
+# engine accent - see docs/re/graphics.md "Speaker-name accent".
+# rom_offset	old_hex	new_hex
+3292438	af71	ff03
+3292446	af71	ff03
+3300742	af71	ff03
+3300750	af71	ff03

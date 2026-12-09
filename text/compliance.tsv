@@ -3,11 +3,11 @@
 # row matches the built ROM's other side; it records what was wrong (e.g. surname-first
 # names). It is NOT what ships - the en column is. Never "fix" the jp column.
 # Audit that produced these rows: tools/compliance.py (re-run it after every text stage).
-0x2706c0	63	Hikaru "Yo Ⅲ①Ⅰ. Me? I'm↓Shindou Hikaru. Nice to meet↓you!	Hikaru "Yo Ⅲ①Ⅰ. Me? I'm↓Hikaru Shindou. Nice to meet↓you!	0x270c00
-0x2738f0	53	Hikaru "Hey it's Ⅲ①Ⅰ.↓What, you met Touya Akira?	Hikaru "Hey it's Ⅲ①Ⅰ.↓What, you met Akira Touya?	0x273c88
-0x275020	72	Tsutsui "Ah Ⅲ①Ⅰ. I am↓Tsutsui Kimihiro. Shindou↓told me about you.	Tsutsui "Ah Ⅲ①Ⅰ. I am↓Kimihiro Tsutsui. Shindou↓told me about you.	0x275250
+0x2706c0	63	Hikaru "Yo Ⅲ①Ⅰ. Me? I'm↓Shindou Hikaru. Nice to meet↓you!	ⅢHikaruⅠ "Yo Ⅲ①Ⅰ. Me? I'm↓Hikaru Shindou. Nice to meet↓you!	0x270c00
+0x2738f0	53	Hikaru "Hey it's Ⅲ①Ⅰ.↓What, you met Touya Akira?	ⅢHikaruⅠ "Hey it's Ⅲ①Ⅰ.↓What, you met Akira Touya?	0x273c88
+0x275020	72	Tsutsui "Ah Ⅲ①Ⅰ. I am↓Tsutsui Kimihiro. Shindou↓told me about you.	ⅢTsutsuiⅠ "Ah Ⅲ①Ⅰ. I am↓Kimihiro Tsutsui. Shindou↓told me about you.	0x275250
 # Pass 92 batch (tools/textreview.py --patterns): W/B -> White/Black in the 60 tsumego
 # lines whose slot already fits the longer word, plus two "seperated" typos. The 4 W/B
 # lines with stone-count notation (1B/3B/5B) and the diagram-label "at B" row need
 # rewording or relocation: queued in docs/status.md, not silently left Japanese-order.
-0x275f86	65	Tsutsui "Then, it seems↓Ⅲ①Ⅰ will be Touya↓Akira's opponent.	Tsutsui "Then, it seems↓Ⅲ①Ⅰ will face↓Akira Touya.	0x276500
+0x275f86	65	Tsutsui "Then, it seems↓Ⅲ①Ⅰ will be Touya↓Akira's opponent.	ⅢTsutsuiⅠ "Then, it seems↓Ⅲ①Ⅰ will face↓Akira Touya.	0x276500
