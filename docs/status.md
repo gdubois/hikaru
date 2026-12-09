@@ -1,6 +1,16 @@
 # Status
 
-## Resume here (2026-12-09, after pass 120: the A-apex defect was the TSV, fixed and verified)
+## Resume here (2026-12-09, after pass 121: the lesson band is unreachable and container-composed; v0.7.7 is the shipped state)
+  - **Pass 121 (2026-12-09, this commit)**: LessonRoute slice closed negative with a lead: the
+    lesson panel is unreachable by key route (story intro-locked; hub objects replay the intro;
+    `tools/routes/lesson_panel.txt` is the documented tour) and the ルール band glyphs are not in
+    the ROM atlas (shot_tilefind with positive control + maskvec whole ROM, both zero). New lead:
+    the event record at `0x2D5150-0x2D5164` points at HG containers `0x5364BC` (10-11 px
+    metrics) / `0x4492CC` (type 02) / `0x48CD94` (type 05) / `0x324890` (palette, ink-index
+    match) - the band is composed at runtime from them. Unblocks: playtest savestate, unlock-flag
+    poke, or an HG 02/05/06 decoder. Promoted `tools/bandscan.py` + `tools/routes/lesson_panel.txt`.
+    Entry:
+    `docs/passes/pass-121-2026-12-09-the-lesson-band-is-unreachable-and-composed-from-undecoded-hg-containers.md`.
   - **Pass 120 (2026-12-09, this commit)**: the options "missing A tops" defect root-caused and
     fixed: pass 80's manual speck clear had nibble-cleared the apex rows of the two A cells
     inside `patches/gfx_labels.tsv` (rows 3942660 / 3942820 shipped legs-only and diagonal-
@@ -506,10 +516,10 @@
   `tools/compliance.py` + `tests/test_compliance.py`, 0 violations.
 
 ## In progress
-- **Slices in flight (2026-12-09)**: LessonRoute - cold-boot route to the story-lesson panel
-  (the ルール band screen, text-index `gfx.tutorial.rulesband`) plus tile localization of the
-  band glyphs; the panel has no route and pB's savestates are stale, so it is the last Japanese
-  drawn surface without a proof path.
+- **Closed (pass 121, 2026-12-09)**: LessonRoute - lesson panel unreachable by key route (story
+ intro-locked; `tools/routes/lesson_panel.txt` documents the tour), ルール band glyphs not in the
+ ROM atlas; the band's runtime container lead (`0x2D5150-0x2D5164` -> 0x5364BC/0x4492CC/
+ 0x48CD94/0x324890) and the three unblocks are in `docs/re/graphics.md` §Rules band.
 - **Shipped (2026-12-08)**: OptionsClean - equal-length underlines via the free-space trampoline
   hook (pass 106, design `docs/re/underline-blit.md`) plus a grid-line edge palette probe;
   WbReword - W/B notation/tutorial reword through the proven relocation path (pass 107, 353 rows).
@@ -857,3 +867,4 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-118-2026-12-09-the-options-word-layer-is-in-no-map-and-the-apex-cell-is-in-no-probe.md
 - docs/passes/pass-119-2026-12-09-the-erase-data-d-bar-is-container-art-and-a-re-typeset-lands-as-fragments.md
 - docs/passes/pass-120-2026-12-09-the-a-apex-defect-was-pass-80-s-speck-clear-still-sitting-in-the-tsv.md
+- docs/passes/pass-121-2026-12-09-the-lesson-band-is-unreachable-and-composed-from-undecoded-hg-containers.md

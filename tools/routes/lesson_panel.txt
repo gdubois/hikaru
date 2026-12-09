@@ -1,0 +1,124 @@
+# lesson_panel.txt - ATTEMPT route for gfx.tutorial.rulesband (the drawn ルール header
+# band on the story-lesson panel, build/remaining_jap_1.ss0 / _2.ss0).
+#
+# RESULT: NEGATIVE - the lesson panel is not reachable by any key route tried so far.
+# The story is intro-locked: the classroom intro conversation (triggered with A at the
+# desk monitor, then A-marched to completion) ends by returning to the hub; every other
+# interactive object in the hub (magazines, keyboard, bed, dresser) replays the same
+# intro conversation. No menu entry, save state or map location shows the band.
+#
+# Reproduce (seeded save required; a cold new-game run stalls in name entry):
+#   python3 -X utf8 tools/mgba_run.py "rom/Hikaru no Go (Japan).gba" \
+#     --route tools/routes/lesson_panel.txt --frames 18000 \
+#     --sav work/qa/tsg/w9p.sav --shot $(seq -s, 3000 500 12000) \
+#     --shot-out work/gfx/lesson/lp
+#   then band-scan every shot:
+#   python3 work/gfx/lesson/bandscan.py "work/gfx/lesson/lp/*.png"
+# The raw bandscan does print hits on this route (f3000 = tower splash screen,
+# f5000+ = hub window/poster in the scan box) - all visually confirmed NOT the band
+# (work/gfx/lesson/lp_sheet.png). The band (violet plate + dark ink glyphs over the
+# portrait thumb) never appears: the deepest screen is the classroom conversation.
+#
+# What the lesson screen's content is (found 2026-12-09): the book/lesson event
+# scripting lives at ROM 0x2D51A4-0x2D5800 - TOC "1. 囲碁とは 2. 基本ルール 3. 基本戦法
+# 4. テスジ" (0x2D541E+), entry "4-5. 鶴の巣" (0x2D551E), lesson dialogues mentioning
+# 鶴の巣 at 0x2ECD3E/0x2ECF43/0x2ECF68. The panel is the book's lesson playback screen, gated
+# behind story progress no routed tour can advance (rank/story beats are unreachable -
+# same class of gate as the rank banner, docs/re/graphics.md §Rank-up banner).
+#
+# Body: save-resume preamble -> A at the monitor (classroom conversation starts) ->
+# A-march through the whole intro -> walk the hub objects (magazine, bed, dresser)
+# tapping A at each. Shots at 3000..12000 show classroom dialog; 13000+ back at hub.
+900 -
+300 -
+20 a
+3600 -
+20 start
+300 -
+20 a
+300 -
+20 a
+900 -
+# classroom trigger: cursor to the desk monitor, A starts the intro conversation
+120 down
+60 -
+200 right
+60 -
+20 a
+# A-march: run the entire intro conversation to its end
+60 a
+60 -
+60 a
+60 -
+60 a
+60 -
+60 a
+60 -
+60 a
+60 -
+60 a
+60 -
+60 a
+60 -
+60 a
+60 -
+60 a
+60 -
+60 a
+60 -
+60 a
+60 -
+60 a
+60 -
+60 a
+60 -
+60 a
+60 -
+60 a
+60 -
+60 a
+60 -
+60 a
+60 -
+60 a
+60 -
+60 a
+60 -
+60 a
+60 -
+60 a
+60 -
+60 a
+60 -
+60 a
+60 -
+60 a
+60 -
+60 a
+60 -
+# back in the hub: probe magazines / bed / dresser for a story trigger
+100 left
+300 -
+20 a
+400 -
+20 b
+400 -
+100 right
+400 -
+100 right
+400 -
+20 a
+400 -
+100 up
+400 -
+100 up
+400 -
+20 a
+400 -
+20 b
+400 -
+100 left
+400 -
+100 up
+400 -
+20 a

@@ -1967,3 +1967,40 @@ Sweep 2 verdict: the negative stands, now permanent against transforms, packing,
 mirrored copies. What would still be needed to ever fix the band: the HG pixel codec decoded
 (type-01/04/05 containers) or a causal hook on the unreachable lesson scene - unchanged from the
 close above. Probes and sheets: `work/gfx/rb2/` (notes.md, sweep48.txt, sweep_rest.txt).
+
+### Lesson route and the container lead (2026-12-09, LessonRoute): unreachable, but the band's
+asset set is named
+
+Route tour: `tools/routes/lesson_panel.txt` (save-resume preamble on `work/qa/tsg/w9p.sav`, A at
+the desk monitor starts the classroom intro, 20-tap A-march completes it, then A at every hub
+object). Negative with a cause: the story is **intro-locked** - the intro conversation is the
+only story trigger, hub objects replay it, and a menu/options sweep plus a 40k-frame map walk
+with dense band scans found no other entry (`work/gfx/lesson/lp_sheet.png`, `cr_sheet.png`).
+The lesson panel is a late-story beat gated behind progress, same class as the rank banner and
+the tsumego screens; the band-signature raw hits at f3000/f5000+ are confirmed false positives.
+
+Independent re-verification of the tile negative with a positive control: `shot_tilefind.py`
+makes the dialog font match in the same screenshot (cells 94+ -> `0x06A8AC`-`0x06ABxx`) while
+the band boxes (185,0,48,16) and (176,0,48,16) return zero assignments, and `maskvec.py` at
+4 and 8 bpp, all palette assignments, both nibble orders, dihedral-8, whole ROM, returns no hit
+within tol (best mismatch 1). The 8 px font atlas is ruled out a second time; the band face is
+11 px (first close, geometry).
+
+The new lead: the book/lesson event scripting lives at `0x2D51A4-0x2D5800` - TOC
+`1. 囲碁とは 2. 基本ルール 3. 基本戦法 4. テスジ` at `0x2D541E+`, entry `4-5. 鶴の巣` at
+`0x2D551E`, lesson dialogues mentioning 鶴の巣 at `0x2ECD3E/0x2ECF43/0x2ECF68`. The event record
+at `0x2D5150-0x2D5164` holds four graphics pointers into the HG container system:
+
+| pointer target | type | note |
+|---|---|---|
+| `0x5364BC` | `48 47 06` | metrics-style records {01,0A},{02,0B},{03,0A}, widths 10-11 px = the band face |
+| `0x4492CC` | `48 47 02` | undecoded shape, `cd cd` markers |
+| `0x48CD94` | `48 47 05` | undecoded row-offset table (0x10..0x70 step 0x10) |
+| `0x324890` | `48 47 03` | palette ramp, 32 colors; index 1 = (57,65,74) ~ the band ink (57,57,74) |
+
+The ramp's ink-index match ties the band's palette to this event's asset set: the band is
+composed at runtime from these containers, which is the concrete answer to "where the band comes
+from" short of decoding the HG pixel codec. Three unblocks, cheapest first: (1) a savestate of
+the lesson panel from a playtest (`tools/mgba_warp.py` then proves any staged art on-screen);
+(2) the story-unlock flag poked through `mgba_run --poke` so a route can reach the panel;
+(3) decoding HG type-02/05/06. Probes and sheets: `work/gfx/lesson/`.
