@@ -18,3 +18,13 @@ def test_build_audit():
                        capture_output=True, text=True, cwd=ROOT)
     assert r.returncode == 0, r.stdout + r.stderr
     assert "findings: 0" in r.stdout, r.stdout
+
+
+def test_stage_pools_mirror():
+    """audit.stage_pools() regex-scrapes build.py's insert lines to mirror the --pool
+    args. Pin the mirror: a reformat of build.py's command lines that the regex misses
+    fails here instead of silently desyncing the audit's chain simulation."""
+    sys.path.insert(0, os.path.join(ROOT, "tools"))
+    import audit
+    assert audit.stage_pools() == {"untranslated.tsv": 0, "script.tsv": 0x800000,
+                                   "compliance.tsv": 0}

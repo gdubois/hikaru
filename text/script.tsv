@@ -185,7 +185,7 @@
 0x273735	30	また今度おねがいね。	See you later then.	0x2738a0
 0x27392b	38	佐為「次は必ずヒカルに勝つと言ってましたよ。	ⅢSaiⅠ "He will defeat Hikaru,↓he said.	0x273cf0
 0x273958	66	本当は彼の知っているヒカルの実力は私の手助けあってのものなのですけどね。	Well, the Hikaru he knows↓actually played with my↓help, though.	0x273d14
-0x2739a1	31	ヒカル「なあ、あいつ、スゴイだろ。	ⅢHikaruⅠ "Isn't Touya↓great.	0x273d8c
+0x2739a1	31	ヒカル「なあ、あいつ、スゴイだろ。	ⅢHikaruⅠ "Isn't Akira↓great.	0x273d8c
 0x2739c4	47	あんなに碁にまっすぐなヤツ、めずらしーよなー。	Not many people are as↓focused on go as him.	0x273db0
 0x2739f3	66	あいつはオレの目標なんだ。↓いつか絶対追いついて、追いこしてやるんだ。	He's my target. Someday I↓will catch up and be better↓than him.	0x273dec
 0x273ae7	27	ハンデをあげてくださいね。	Please give some handicap.	0x273f78
@@ -310,7 +310,7 @@
 0x27b981	66	おまえは囲碁部になんかもったいない。今度将棋部に入らねえか？	It's a pity you're in go↓club. Wanna join the shogi↓club?	0x27bbe4
 0x27bcf0	78	加賀「ちっ、また負けか・・・↓おまえなかなか筋がいいぜ。↓今度は将棋で勝負するか？	ⅢKagaⅠ "Tch, I lost again...↓you are pretty good. Wanna↓play a game of shogi?	0x27be30
 0x27bf6b	75	佐為「残念でしたね。でも可能性の広がる碁でした。次は勝てるかもしれませんよ。	ⅢSaiⅠ "Too bad. But that game↓showed possibilities. You↓may win next time.	0x27c2c4
-0x27bfb8	28	ところで“ぷうる”ってなんです？	ⅢBy the way what is aⅠ "puu"?	0x27c300
+0x27bfb8	28	ところで“ぷうる”ってなんです？	By the way what is a "puu"?	0x27c300
 0x27bfd9	61	加賀「ほらっ、さっさと出ていきな。出ていかねーなら、本当にプールに飛び込ませるぞ！	ⅢKagaⅠ "Now, be gone. Or I'll↓really kick you into the↓pool!	0x27c360
 0x27c02c	83	加賀「まァまァってとこか。↓二子置きとはいえ、オレと引き分けるなんて自慢していいぜ。	ⅢKagaⅠ "Meh. Even with 2↓handicap stones you can be↓proud that we came to a↓draw.	0x27c234
 0x27c081	44	しょうがねぇ、プールは勘弁してやらぁ。↓さっさと出ていきな！	Fine, I'll forget about the↓pool. Be gone!	0x27c258
@@ -1758,7 +1758,7 @@
 0x2cbf23	21	金子「私がにぎるわよ。	ⅢKanekoⅠ "I'll nigiri.	0x2cc998
 0x2cbf70	33	あかり「当たり！↓あなたが黒番ね。	ⅢAkariⅠ "Correct! You take↓black.	0x2cca00
 0x2cbfd3	36	加賀「おっ、当たりだな。↓おまえが黒番だぜ。	ⅢKagaⅠ "Ho, correct. You take↓black.	0x2cca30
-0x2cc000	41	アキラ「当たりですね。↓キミが黒番です。	ⅢAkariⅠ "You are correct. You↓take black.	0x2cca40
+0x2cc000	41	アキラ「当たりですね。↓キミが黒番です。	ⅢAkiraⅠ "You are correct. You↓take black.	0x2cca40
 0x2cc048	47	平八「うむ、当たっとるぞ。↓おまえさんが黒じゃな。	ⅢHeihachiⅠ "Hmm, correct. You↓play black, then.	0x2cca60
 0x2cc07b	34	金子「うーん、当たりか。↓アンタが黒番ね。	ⅢKanekoⅠ "Correct. You take↓black.	0x2cca70
 0x2cc0e6	29	あかり「はずれ！↓私が黒番だね！	ⅢAkariⅠ "Missed! I take black!	0x2ccad8

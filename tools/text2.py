@@ -162,26 +162,6 @@ def extend(path, size):
     print("extended to 0x%X bytes" % size)
 
 
-def repack(tsv):
-    """Repack the rekeyed rows (off >= RELOC_FLOOR) edge-to-edge from RELOC_FLOOR.
-    The free zone holds them with 1-3 B dead gaps between the old placements, so
-    the overflow chain has no contiguous block left anywhere; repacking frees the
-    zone tail as one piece. insert() repoints each row's pointers, so nothing but
-    the TSV references the old offsets."""
-    rows = read_tsv(tsv)
-    assert all(len(r) == TSV_COLS for r in rows), "ragged tsv"
-    cur, moved, out = RELOC_FLOOR, 0, []
-    for off_s, max_s, jp, en, ptrs_s in rows:
-        if en.strip() and int(off_s, 16) >= RELOC_FLOOR:
-            n = len(en.encode("cp932")) + 1
-            off_s, max_s = "0x%x" % cur, str(n)
-            cur += n
-            moved += 1
-        out.append((off_s, max_s, jp, en, ptrs_s))
-    with open(tsv, "w", encoding="utf-8", newline="") as f:
-        f.write("\n".join("\t".join(r) for r in out) + "\n")
-    print("repacked %d rows, zone now 0x%X-0x%X" % (moved, RELOC_FLOOR, cur))
-
 
 def selftest(built="build/Hikaru no Go (English).gba"):
     import os
@@ -216,4 +196,4 @@ if __name__ == "__main__":
     elif cmd == "selftest":
         selftest()
     else:
-        raise SystemExit("usage: text2.py extract|insert|repack|selftest|extend ROM SIZE [--pool=HEX]")
+        raise SystemExit("usage: text2.py extract|insert|selftest|extend ROM SIZE [--pool=HEX]")

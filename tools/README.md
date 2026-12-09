@@ -116,6 +116,27 @@ below still name every tool by its short name; `tools/shared/README.md` lists wh
 - `gfxpatch.py` - apply `offset old_hex new_hex` TSV stages, with selftest
 - `upstream_gfx.py` - diff our graphics stages against upstream's redrawn `docs/re/hikago/graphics/*.bmp`
 
+## Probes and gates added in passes 80-119
+- `inkcheck.py` - diff the shipped pixels against the rendered intent, per pixel
+- `gfx_cellmap.py` - map screen cells to ROM tile offsets through one marker shot
+- `shot_tilefind.py` - match a screenshot region's BG tiles against the raw ROM
+- `maskvec.py` - ROM-wide palette-invariant mask sweep of a shot glyph box
+- `gfx_tilecell.py` - causal probe: paint tile(s) with a constant in a scratch ROM, shoot, diff vs baseline
+- `gfx_mapwriter.py` - pass 106: find the code that writes the options-screen BG1 tilemap cells
+- `gfx_options_tilemap.py` - pass 104: locate the options-screen BG tilemap by fill-and-shoot
+- `gfx_barprobe.py` - dump which tiles of the options-label record carry the JP underline
+- `gfx_underline_probe.py` - is the options underline length patchable by painting the source tiles?
+- `gfx_underline_blit.py` - find the options underline blit's call site (pass 102 follow-up)
+- `gfx_underline_display.py` - is the options underline bar PPU/tilemap-driven or CPU-stored?
+- `gfx_underline_hook.py` - build `patches/gfx_options_underline_hook.tsv`: equal-length options underlines
+- `gfx_bandtext.py` - stamp a bold TTF label into the options-screen label bands, and align a bar
+- `gfx_gridlines.py` - pass 108: de-stray the options-screen grid lines over the whole BG2 sheet
+- `gfx_plategrid.py` - brighten the options plate grid strays out of the sheet
+- `gfx_crossretouch.py` - retouch the plus/cross outline baked into the options BG2 plate sheet
+- `gfx_rowscan.py` - report stage-TSV rows whose `new` column painted face over a line tile
+- `gfx_unchain.py` - fold chained stage rows into one row per offset
+- `gfx_freereg.py` - rank the unreferenced free regions of the 8 MB ROM (code-cave survey)
+
 ## What changes when you port this to another GBA game
 
 The emulator harness (`mgba_run`, `mgba_snap`, `mgba_warp`, `mgba_sweep`, `sentinel`) and
@@ -149,6 +170,11 @@ seam of the shared tool package - rulings 29-31 in `docs/decisions.md`, contract
   punct/stray/token; `--check` gates, `--patterns` dumps W/B templates); `--fit` measures per wb row
   whether a White/Black reword (+4 B/token) fits its `max_len` field and the gap to the next string,
   so the queue knows which rewords are in-place and which need a relocation proof
+- `wbfield.py` - where the field-width cap for the overflow W/B rows comes from
+- `wbreword.py` - reword the queued W/B stone-shorthand rows to White/Black, rekeying the pointers
+- `tbl_validate.py` - decode and check every text pointer entry named by `text/script.tsv`
+- `relocate_proof.py` - relocate one script.tsv row's string to free space and prove its pointers
+- `drophon.py` - strip honorific suffixes from the English column of the text TSVs
 
 ## QA
 - `qa_tour.py`, `qa_shots.py` - route tours + shots; a DIFF row also writes `<screen>_pair.png` (package `shotpair`); `smoke.py` does the boot gate
