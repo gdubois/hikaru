@@ -88,7 +88,7 @@ gfx.gridlines.stray | options background BG2 grid: the 4 row-0 tiles pass 88 lef
 gfx.kifu.buttons | post-game kifu archive | OBJ tile art | 4bpp run, 8x8 tiles | 棋譜 / 棋譜保存 / 終了 | GAMES / SAVE / END | grey-ramp palette, not the +0x200 OBJ half: hdr ink 15 (66,66,66) on plate 0; sv/end white ink 7 (255,255,255) embossed on plate 0 | hdr (195,11)-(226,26); sv (186,112)-(233,125); end (198,141)-(229,154) | patches/gfx_kifu.tsv | * | painted
 gfx.options.crossretouch | options page (RENAME/ERASE DATA/END) BG2 plate | BG art retouch (cross outline over label panel) | 4bpp, BG2 sheet 0x5E90C0+, tile-major | - | - | - | - | patches/gfx_crossretouch.tsv | * | painted
 
-## shipped (8)
+## shipped (9)
 
 ID | SCREEN | KIND | ENCODING | JP | EN | PALETTE | BOX | STAGE | RANGES | STATUS
 --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
@@ -99,14 +99,14 @@ gfx.archive.records | archive panel | OBJ tile art | 4bpp run, 32x16 label | 対
 gfx.linkmsg.dialog | link-cable dialog message | chunky 4bpp tile atlas | chunky 4bpp, low nibble = left pixel, index 0 draws transparent | three lines of kana system message | STARTING LINK PLAY. / CHECK THAT THE CABLE IS / CONNECTED CORRECTLY. | per-cell OBJ palette: white ink, dark-blue outline, index 0 frame | (32,40)-(208,104) | patches/gfx_link_dialog.tsv | 0x3C2FF4+0x1260 | shipped
 gfx.banners.v03 | mode/location banners (23 labels) | BG tile art shipped by the upstream patch | 4bpp | - | English already in the v0.3 BPS | - | 0x7E8948-0x7EE988 | patches/hikago_v0.3_text.bps | file:docs/re/hikago/graphics/ | shipped
 nameentry.keys | name-entry screen | keypad cursor handlers | THUMB instructions | - | dead kana cells unselectable | - | - | patches/nameentry_keys.tsv | * | shipped
+text.tutorial.nameline | story lesson panel, line under portrait thumb | engine text (name table 0x67990) | shift_jis, 4-byte GBA pointers | 藤原佐為 | Sai | - | - | text/script.tsv | 0x67990+0xC | shipped
 gfx.dlgname.palette | dialog box (salon/send-off scenes) | BG palette accent repainted | 16-bit BGR555 palette words | violet 0x71af (engine accent) | yellow speaker names | BG pal bank 0 entries 3 and 7 (name body / name accent) | n/a (palette words) | patches/gfx_dlgnames.tsv | 0x323D16+0x2,0x323D1E+0x2,0x325D86+0x2,0x325D8E+0x2 | shipped
 
-## open (3)
+## open (2)
 
 ID | SCREEN | KIND | ENCODING | JP | EN | PALETTE | BOX | STAGE | RANGES | STATUS
 --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
 gfx.tutorial.rulesband | story lesson panel (build/remaining_jap_1.ss0, remaining_jap_2.ss0) | drawn header band | tile art, not text | ルール | RULES | - | - | - | - | open
-text.tutorial.nameline | story lesson panel, line under portrait thumb | engine text (name table 0x67990) | shift_jis, 4-byte GBA pointers | 藤原佐為 | Sai | - | - | text/script.tsv | 0x67990+0xC | open
 text.book.tocleftover | book TOC block at 0x2D5429 | engine text leftover | shift_jis | ール | - | - | - | - | 0x2d5431+0x4 | open
 
 ## dead (2)
