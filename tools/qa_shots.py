@@ -10,6 +10,7 @@ contact-sheet tour), so both ROMs are always shot on the same real screen.
     python3 tools/qa_shots.py                    # every tour screen
     python3 tools/qa_shots.py options archive    # a few by screen name
 """
+import concurrent.futures
 import hashlib
 import os
 import subprocess
@@ -50,11 +51,16 @@ def main():
     os.makedirs(OUT, exist_ok=True)
     start = {rom: sha1(rom) for rom in (JP, EN)}
     print("ROM sha1  jp %s\n          en %s" % (start[JP], start[EN]))
-    for name, route, shots in tour(sys.argv[1:] or None):
+    screens = list(tour(sys.argv[1:] or None))
+    # Every shot is an independent cold mgba run; the emulator is the wall clock, so run
+    # them side by side (each writes its own frame file) and diff per screen afterwards.
+    jobs = [(rom, route, shots[-1], os.path.join(OUT, name + ("_jp.png" if rom is JP else "_en.png")))
+            for name, route, shots in screens for rom in (JP, EN)]
+    with concurrent.futures.ThreadPoolExecutor(min(8, os.cpu_count() or 4)) as ex:
+        list(ex.map(lambda j: shot(*j), jobs))
+    for name, route, shots in screens:
         f = shots[-1]
         a, b = os.path.join(OUT, name + "_jp.png"), os.path.join(OUT, name + "_en.png")
-        shot(JP, route, f, a)
-        shot(EN, route, f, b)
         n = int((np.asarray(Image.open(a)) != np.asarray(Image.open(b))).any(axis=2).sum())
         extra = ""
         if n:  # adjudication pair: JP left, EN right, whole screen at x3

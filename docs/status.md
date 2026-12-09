@@ -1,6 +1,13 @@
 # Status
 
-## Resume here (2026-12-09, after pass 117: options A-top open, live atlas copy found, render tooling landed)
+## Resume here (2026-12-09, after pass 118: parallel check/battery, apex ships as open bug, v0.7.6)
+  - **Pass 118 (2026-12-09, this commit)**: check.py shards pytest with `-n auto` when xdist
+  is installed; qa_shots.py runs the battery's 42 cold mGBA shots side by side (8 workers).
+  Apex hunt closed as an open bug after four dead measurements: the boot-probe sweep
+  (atlasmap, 9 s) shows zero JP↔build ink above y65, the marker scratch shows no marker rows
+  at the cell grid, a fresh vramfull has the 21 staged word tiles with zero map/OAM refs in
+  all 128 KB, and atlasgrid (untested) pins 40/93. Next probes in the entry. Entry:
+  `docs/passes/pass-118-2026-12-09-the-options-word-layer-is-in-no-map-and-the-apex-cell-is-in-no-probe.md`.
 - **Pass 117 (2026-12-09, this commit)**: options A-top root-caused to the atlas copy, then the
   fix itself died on measurement: a f5300 VRAM dump matches the **0x5EC** copy of every word tile
   verbatim and nothing at 0x3C2, and stamped-vs-unstamped shots are pixel-identical - the 0x3C2
@@ -610,6 +617,12 @@
   too-dark lines are one ink byte (52) inside the shared plate sheet `0x5E90C0-0x5EC080`;
   `patches/gfx_plategrid.tsv` rewrites them per tile to that tile's majority face byte, keeping
   each tile's gradient step. The 8 px plate texture is the game's art and stays.
+- **OPEN BUG (user report 2026-12-08, still open at v0.7.6): options DATA / ERASE DATA - the
+  top row of the A is missing.** inkcheck proves the missing ink objectively; four fix routes
+  died on measurement (pass 118 entry: no cell map in circulation contains the apex cell, the
+  boot-probe sweep sees no JP↔build ink above y65, the marker scratch shows no marker rows at
+  the cell grid, and a fresh vramfull holds the staged word tiles with zero map/OAM refs).
+  Next probes: boot DMA trace of the word tiles, per-frame BG fetch windows, finish atlasgrid.
 - **OPEN BUG (user report 2026-11-28): softlock when changing a setting in the freeplay
   setup. NOT reproduced on the English build** (pass 74): `tools/routes/p74_all.txt` changes EVERY
   value (handicap, komi, board, FX, each committed), starts the match - live game at f30000,
@@ -818,3 +831,4 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-115-2026-12-08-the-cart-grew-to-16-mb-yellow-speaker-names-and-the-white-black-reword-both-landed-on-it.md
 - docs/passes/pass-116-2026-12-09-honorifics-come-out-and-the-speaker-accent-gets-its-text-index-row.md
 - docs/passes/pass-117-2026-12-09-the-apex-dash-is-a-jp-remnant-and-a-solid-marker-block-hides-which-record-a-cell-uses.md
+- docs/passes/pass-118-2026-12-09-the-options-word-layer-is-in-no-map-and-the-apex-cell-is-in-no-probe.md
