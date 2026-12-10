@@ -359,7 +359,7 @@
   `tools/compliance.py` + `tests/test_compliance.py`, 0 violations.
 
 ## In progress
-- **In flight (pass 124, 2026-12-10)**: DataTopBar slice - the pass-119 open bug (options
+- **In flight (pass 125, 2026-12-10)**: DataTopBar slice - the pass-119 open bug (options
  screen "ERASE DATA": D top bar missing / stray wedge, `docs/re/graphics.md` §325-350) now has a
  vision-confirmed repro (`work/qa/zoom_data_8x.png`) and a dispatched root-cause/fix slice
  (screencheck predicate `options_data_d` red-first). Vision review of the rest of the options
@@ -720,3 +720,4 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-121-2026-12-09-the-lesson-band-is-unreachable-and-composed-from-undecoded-hg-containers.md
 - docs/passes/pass-122-2026-12-09-bandcodec-the-four-hg-containers-hold-no-stored-band-pixels.md
 - docs/passes/pass-123-2026-12-10-retro-gates-wired-komi-drift-fixed.md
+- docs/passes/pass-124-2026-12-10-speaker-names-yellow-from-the-dialog-bank-the-classroom-white-is-a-residual.md

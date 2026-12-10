@@ -2047,3 +2047,35 @@ both standing, the ルール band has no stored bitmap in any form - the engine 
 at runtime from the geometry + metrics, so the only remaining levers are the savestate /
 story-unlock routes (LessonRoute above) or a causal hook on the F0 loader itself.
 Probes and sheets: `work/gfx/bc/`.
+
+## Speaker-name accent: two palette layers, one measured per scene (pass 124, 2026-12-10)
+
+The dialog box paints speaker names from TWO palette layers, not one:
+
+1. **Frame** (the box border stripe): bank 0 of the scene, from the raw tables at
+   `0x323D10` / `0x325D80`, entries 3 and 7 (violet `0x71AF`). Repainted yellow
+   `0x7FE0` since pass 116 (`patches/gfx_dlgnames.tsv` rows 1-4).
+2. **Name glyphs**: a second 16-word dialog bank the renderer copies from one of four
+   identical raw tables - `0x067558`, `0x067578`, `0x067598`, `0x0FFD84`. Entry 9 =
+   cyan `0x7FEC` name body, entry 8 = teal `0x6308` in-glyph stripe, entry 3 = white
+   `0x7FFF` body text. Pass 124 repaints entry 9 -> `0x03FF` and entry 8 -> `0x0210`
+   (all four copies); entry 3 stays white.
+
+Attribution is by sentinel poke, not inference: at `tools/routes/match_setup.txt` f8100,
+poking dialog-bank entry 9 turned "Ishikawa" lime, entry 3 turned "Welcome." magenta and
+entry 8 striped magenta inside the name glyphs (probe pattern in pass 124's entry; the
+live 16-word dialog bank reads back byte-identical to the `0x0FFD84` copy).
+
+Per-scene map (measured 2026-12-10):
+
+| scene | name body | name stripe | body text | after pass 124 |
+|---|---|---|---|---|
+| salon / send-off (routed, `match_setup` f8100) | entry 9 cyan | entry 8 teal | entry 3 white | name yellow, stripe dark yellow, body white; `tools/screencheck.py` `speaker_yellow` PASSES |
+| tutorial classroom (story-locked, user shots `build/sai_blue.ss0`, `build/hikaru_white_3.ss0`) | loads the same `0x0FFD84` copy (state palette byte-identical - `tools/sspal.py` extracts it from the user's savestate) | same | same | embedded cyan name refs in body text turn yellow with the same rows; the SPEAKER name is white and shares entry 3 with the body text - repainting entry 3 would yellow the whole body, so it stays white: residual, fixable only at the renderer's per-span colour index (scene script / code), not in a palette table |
+
+The classroom speaker's white is byte-identical `(255,255,255)` to its body text in the
+user's defect shots, and the salon poke proves the salon body is entry 3; the classroom
+shares that bank, so the two whites are one entry. Cold-route proof of the classroom was
+attempted and failed (the seeded save `work/qa/tsg/w9p.sav` resumes mid-story, splashes
+then hub, never the conversation; `tools/routes/lesson_panel.txt`'s A-march ends before
+hub arrival) - the classroom row above is state-measured, not cold-shot.

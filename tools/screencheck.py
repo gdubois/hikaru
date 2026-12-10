@@ -13,12 +13,14 @@ Predicates:
   80's speck clear nibble-cleared the apex rows inside patches/gfx_labels.tsv.
 - speaker_yellow: tools/routes/match_setup.txt at f8100 (the salon welcome line,
   "Ishikawa"). The speaker-name band must be yellow: high R, high G, low B.
-  MEASURED 2026-12-10, no routed screen renders the name yellow on the current
-  build: the classroom conversation (the build/sai_blue.ss0 defect class) is
-  story-locked, and the routed salon/match names render cyan (99,255,255) because
-  patches/gfx_dlgnames.tsv repaints the dialog-box border, not the name glyphs.
-  So this predicate FAILS on the current build - that is the gate doing its job on
-  the stable-but-wrong art it was built for, not a broken gate.
+  MEASURED 2026-12-10 (pass 124): the name glyphs come from a second dialog bank
+  (entries 8/9 of the 0x067558/0x067578/0x067598/0x0FFD84 copies), not the frame
+  entries pass 116 repainted; gfx_dlgnames.tsv now repaints those too, so this
+  predicate PASSES on a build carrying pass 124. It failed on every earlier build -
+  the gate doing its job on the stable-but-wrong art it was built for. The tutorial
+  classroom (story-locked, no key route) keeps its white speaker name: same bank,
+  but its white is entry 3, shared with the body text - see docs/re/graphics.md
+  "Speaker-name accent".
 
 CLI: python3 -X utf8 tools/screencheck.py ROM --check NAME[,NAME...] (default all);
 exit 0 when every selected predicate passes, 1 otherwise; one line per predicate.
