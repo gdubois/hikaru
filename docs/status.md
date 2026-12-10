@@ -1,26 +1,20 @@
 # Status
 
-## Resume here (2026-12-10, after pass 123: retro gates wired, komi drift fixed; build fea1d817 awaits the v0.7.8 say-so)
-  - **Pass 123 (2026-12-10, this commit)**: Retro follow-through, gates wired: `textreview.py`
-    waivers (`text/waivers.tsv`, 18 reviewed) + `--check` failing only on unwaived binding
-    families; pytest now runs the shipped corpus through it. Two real drift rows fixed (komi
-    capitalised mid-sentence, script 394/3517) -> rebuild, build sha1 `fea1d817`, battery
-    re-run green (21 rows), smoke ok; v0.7.7's bps/notes are stale against it - v0.7.8 waits
-    on the user's say-so. `tools/release.py` drives check -> smoke -> bps -> re-apply compare
-    -> notes-sha1 gate, stopping before `gh` unless `--yes`. AGENTS.md gained the visual-proof
-    rule, the release-driver line and the dead-probe pointer; the Resume block is capped at 2
-    pass bullets (`splitstatus.py` gate). Entry:
+## Resume here (2026-12-10, after pass 124: speaker names yellow from the dialog bank; build
+ c9e1fe3c; pass 125/126 slices in flight; v0.7.8 waits on them plus the user's say-so)
+  - **Pass 124 (2026-12-10)**: speaker names yellow from the dialog bank. Pass 116 had repainted
+    the dialog *frame*; the glyphs live in a second 16-word bank copied from four identical raw
+    tables (0x067558/78/98 + 0x0FFD84): entry 9 = name body, entry 8 = in-glyph stripe, entry 3 =
+    body white. `patches/gfx_dlgnames.tsv` +8 rows repaint e9/e8 in all four copies;
+    screencheck `speaker_yellow` green (161 yellow px), cold f8100 vision-read yellow. Classroom
+    speaker stays white (shares entry 3 with body) -> pass 126 slice in flight. New
+    `tools/sspal.py` (palette + shot out of the user's .ss0 states) and `tools/tsvverify.py`
+    (stage byte-exact vs base JP / patched ROM). Entry:
+    `docs/passes/pass-124-2026-12-10-speaker-names-yellow-from-the-dialog-bank-the-classroom-white-is-a-residual.md`.
+  - **Pass 123 (2026-12-10)**: retro gates wired: `textreview.py` waivers + `--check`; two komi
+    drift rows fixed; battery green, smoke ok; `tools/release.py` drives check -> smoke -> bps ->
+    re-apply compare -> notes-sha1 gate. Entry:
     `docs/passes/pass-123-2026-12-10-retro-gates-wired-komi-drift-fixed.md`.
-  - **Pass 122 (2026-12-09, this commit)**: BandCodec closed negative: the four HG containers
-    the ルール band event record names hold no stored band pixels - type-02 is geometry
-    (size == 16 + 8*A), type-06 is 10-11 px metrics, type-05 is a dithered plate texture, and
-    type-03 is the ramp where the band ink (57,65,74) is index 5 read as BGR555 (the earlier
-    "index 1 = ink" note was a channel-order slip). The engine rasterises the band at runtime;
-    remaining levers unchanged: playtest savestate, story-unlock poke, or a causal hook on the
-    F0 loader. `tools/hgcontainer.py` + `tests/test_hgcontainer.py` pin the measured grammar.
-    v0.7.7 GitHub release published (bps + notes): built sha1 14a270ba matches the notes, the
-    bps re-applied to the JP base reproduces it byte-for-byte, smoke boots. Entry:
-    `docs/passes/pass-122-2026-12-09-bandcodec-the-four-hg-containers-hold-no-stored-band-pixels.md`.
 - **Latent -> fixed (2026-12-09, sentinel pass)**: `tests/test_session.py::test_sentinel_maps_known_tile_windows_to_screen_boxes`
   failed under its LD_PRELOAD gate: the 112 px tight-box cap predated the pass-102 finding that
   the bar underline is DMA'd at runtime from the ROM record at `0x3C2044`
@@ -367,6 +361,10 @@
  underlines equal at the ERASE DATA length on all three rows, teal under-word runs word-width
  by design (JP original, `patches/gfx_options_underline_hook.tsv` header), all other glyphs
  clean - the D top bar is the only remaining defect on that screen.
+- **In flight (pass 126, 2026-12-10)**: ClassSpan slice - the pass-124 residual (classroom
+ speaker label white, shares dialog-bank entry 3 with body text; user shots
+ `build/hikaru_white*.ss0`): RE of the renderer's per-span colour index, fix via stage row if
+ possible, proof path uncertain (no cold route reaches the classroom conversation).
 - **Closed (pass 121, 2026-12-09)**: LessonRoute - lesson panel unreachable by key route (story
  intro-locked; `tools/routes/lesson_panel.txt` documents the tour), ルール band glyphs not in the
  ROM atlas; the band's runtime container lead (`0x2D5150-0x2D5164` -> 0x5364BC/0x4492CC/
