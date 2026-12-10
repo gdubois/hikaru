@@ -6,11 +6,18 @@ was wrong from the start (a glyph shipped without its apex row, a speaker name t
 never took the yellow accent) diffs as SAME and sails through. This tool asserts what
 routed screens must show, cold-booted through mGBA.
 
-Predicates:
 - options_apex: tools/routes/options.txt at f5900. The two A glyph cells of the
-  ERASE DATA word (x80 and x120, y56-63; the cells pass 120 root-caused) must carry
-  ink in their apex row - the defect class users re-reported three times, when pass
-  80's speck clear nibble-cleared the apex rows inside patches/gfx_labels.tsv.
+  ERASE DATA word (x80 and x128, y56-63; the cells pass 120 root-caused, x120
+  re-attributed to the true first DATA A in pass 125 - the x120 cell is the D's
+  right cell, whose stray mouth tile carried the apex ink this predicate was
+  silently gating) must carry ink in their apex row - the defect class users
+  re-reported three times, when pass 80's speck clear nibble-cleared the apex rows
+  inside patches/gfx_labels.tsv.
+- options_data_d: tools/routes/options.txt at f5900. The D of ERASE DATA is one
+  8 px cell (x119-126). Pass 80's typeset left the mouth/A tile stamped inside
+  it (wedge ink x121-126, y56-61) while the top bar (x119-124, y53-54) stayed;
+  pass 125 zeroes that one stage row (gfx_labels.tsv 3942660). The gate: D
+  top-bar ink present, no wedge ink in the mouth's left/top block.
 - speaker_yellow: tools/routes/match_setup.txt at f8100 (the salon welcome line,
   "Ishikawa"). The speaker-name band must be yellow: high R, high G, low B.
   MEASURED 2026-12-10 (pass 124): the name glyphs come from a second dialog bank
@@ -36,8 +43,14 @@ sys.path.insert(0, TOOLS)
 sys.path.insert(0, os.path.join(TOOLS, "shared", "tools"))
 from inkcheck import ink_from_shot  # noqa: E402  (ink extraction, not reinvented here)
 
-# the two A cells of ERASE DATA / DATA, 8x8 each (pass 120); apex row = the cell's top row
-APEX_CELLS = ((80, 56, 8, 8), (120, 56, 8, 8))
+# the two A cells of ERASE DATA / DATA, 8x8 each (pass 120; x120->x128 pass 125,
+# see module docstring); apex row = the cell's top row
+APEX_CELLS = ((80, 56, 8, 8), (128, 56, 8, 8))
+# D of ERASE DATA (x119-126): top bar row, and the wedge box on the stray mouth's
+# left/top block inside the cell; a future right-stem fix (x124-126) would need
+# this predicate re-pointed - the mouth top bar and the stem share columns
+D_TOPBAR_BOX = (119, 53, 6, 2)
+WEDGE_BOX = (121, 56, 5, 6)
 # speaker-name band inside the salon dialog box, below the yellow top border stripe
 NAME_BOX = (6, 106, 60, 16)
 
@@ -47,6 +60,13 @@ def apex_verdict(img):
     counts = [sum(1 for (_, y) in ink_from_shot(img, box, "dark") if y == box[1])
               for box in APEX_CELLS]
     return all(counts), "apex ink px per cell: %s" % counts
+
+
+def data_d_verdict(img):
+    """(ok, detail): D top bar must carry ink and the stray right cell stay clean."""
+    topbar = sum(1 for _ in ink_from_shot(img, D_TOPBAR_BOX, "dark"))
+    wedge = sum(1 for _ in ink_from_shot(img, WEDGE_BOX, "dark"))
+    return (wedge == 0 and topbar > 0), "wedge px: %d, D top-bar px: %d" % (wedge, topbar)
 
 
 def is_yellow(p):
@@ -64,6 +84,7 @@ def speaker_verdict(img):
 # name -> (route under tools/routes, shot frame, verdict fn, sampled boxes)
 PREDICATES = {
     "options_apex": ("options.txt", 5900, apex_verdict, APEX_CELLS),
+    "options_data_d": ("options.txt", 5900, data_d_verdict, (WEDGE_BOX, D_TOPBAR_BOX)),
     "speaker_yellow": ("match_setup.txt", 8100, speaker_verdict, [NAME_BOX]),
 }
 

@@ -322,7 +322,7 @@ six-row variant, **not** the shipped stage: it is a design record only - do not 
 `patches/` (it would overwrite the hand-trimmed TSV with the boot-breaking file). `build.py`
 applies the hand-trimmed `gfx_options_underline_hook.tsv` through GFX_STAGES and never runs it.
 
-## Options screen, ERASE DATA top bar: pass-119 measurements (2026-12-09)
+## Options screen, ERASE DATA top bar: pass-119 measurements (2026-12-09), resolved pass 125 (2026-12-10)
 
 - Defect on the current build (clean options route, frames 5300/5600/6000/6400 byte-identical
   ink rows -> not an animation artifact): in "ERASE DATA" only the D loses its top bar
@@ -345,9 +345,19 @@ applies the hand-trimmed `gfx_options_underline_hook.tsv` through GFX_STAGES and
   swaps); the glyph tiles are the verbatim hits (2005/2122). The thumb loop at 0x002E40 is a
   DMA-descriptor builder, not a tile codec. The D top bar is a map-entry / tile-selection
   defect, not compressed art.
-- Fix path: phase-align the options route on both ROMs, diff the word-cell map entries, then
-  fix the map builder's source table (stageable if it lives in ROM). Until then ERASE DATA
-  ships with the D top bar missing; open bug in `docs/status.md`.
+- Resolved (pass 125, 2026-12-10): the wedge is not a map-entry defect. The D of ERASE DATA is
+  one 8 px cell (x119-126; END's D at x81-88 y89-96 is the intact template) and its container
+  tile never carried the right stem - the user-era shot shows the same stemless D. The stray
+  wedge is the mouth/A tile pass 80's typeset stamped inside that cell (x121-126, y56-61)
+  through stage row `3942660` (gfx_labels.tsv row 59, new column); bisecting the two
+  mouth-pattern rows by zeroing separated the stray (3942660) from the ERASE-A feeder (3942820,
+  kept). Zeroing row 59 removes the wedge; the options-route f5900 diff vs the pre-fix shot is
+  34 px confined to x120-127 y56-63 - RENAME/END/grid/underlines byte-identical. Gates: new
+  `options_data_d` predicate (red on the build, green on the fix) and `options_apex`'s second
+  cell re-attributed x120 -> x128 (x120 sat on the stray, silently gating its top; the true
+  first DATA A is x127-134). The D's missing right stem is a pre-existing typeset omission,
+  present in the user-era build too; restoring it needs the container source table decoded, not
+  a stage row.
 
 ## Name-entry screen (pass 9, 2026-11-22): blocked on the atlas codec
 

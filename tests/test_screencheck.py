@@ -44,6 +44,32 @@ def test_apex_predicate_fails_on_apexless_cells():
     assert not ok
 
 
+def test_data_d_predicate_passes_when_the_wedge_cell_is_clean():
+    """Pass 125 state: D top bar ink, stray right cell blank plate."""
+    img = _blank()
+    _paint(img, (112, 48, 16, 16), (206, 198, 206))  # light options plate
+    _paint(img, screencheck.D_TOPBAR_BOX, (16, 16, 16))
+    ok, _ = screencheck.data_d_verdict(img)
+    assert ok
+
+
+def test_data_d_predicate_fails_on_the_stray_mouth_wedge():
+    """The pass-80 defect: mouth tile stamped into the D's right cell."""
+    img = _blank()
+    _paint(img, (112, 48, 16, 16), (206, 198, 206))
+    _paint(img, screencheck.D_TOPBAR_BOX, (16, 16, 16))
+    _paint(img, screencheck.WEDGE_BOX, (16, 16, 16))
+    ok, _ = screencheck.data_d_verdict(img)
+    assert not ok
+
+
+def test_data_d_predicate_fails_when_the_top_bar_is_gone():
+    img = _blank()
+    _paint(img, (112, 48, 16, 16), (206, 198, 206))
+    ok, _ = screencheck.data_d_verdict(img)
+    assert not ok
+
+
 def test_speaker_predicate_fails_on_a_wrong_colored_name():
     """White/blue name pixels in the band must not pass the yellow assertion."""
     img = _blank()

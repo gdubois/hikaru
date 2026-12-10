@@ -719,3 +719,4 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-122-2026-12-09-bandcodec-the-four-hg-containers-hold-no-stored-band-pixels.md
 - docs/passes/pass-123-2026-12-10-retro-gates-wired-komi-drift-fixed.md
 - docs/passes/pass-124-2026-12-10-speaker-names-yellow-from-the-dialog-bank-the-classroom-white-is-a-residual.md
+- docs/passes/pass-125-2026-12-10-the-erase-data-d-wedge-was-a-stray-mouth-tile-stamped-inside-the-d-cell.md
