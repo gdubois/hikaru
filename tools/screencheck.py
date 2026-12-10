@@ -19,6 +19,11 @@ routed screens must show, cold-booted through mGBA.
   pass 125 zeroes that stage row (gfx_labels.tsv 3942660) and pass 127 refills it
   with the D's stem tile so the right stem (x125-126) renders. The gate: D top-bar
   ink present, right-stem ink present, no wedge ink in the D interior (x121-124).
+- options_rename_tick: tools/routes/options.txt at f5900. A stray dark tick right of the
+  RENAME word (bar y23 x112-118, diagonal x119-122 y25-26) was leftover ink of the JP
+  label 名前変更's last glyph, which spans cells past the EN word's right edge; pass 128
+  zeroes the three stage rows carrying it (gfx_labels.tsv 3942404/3943428/3943460) and the
+  BG2 grid shows through. The gate: zero dark px in TICK_BOX - red pre, green post.
 - speaker_yellow: tools/routes/match_setup.txt at f8100 (the salon welcome line,
   "Ishikawa"). The speaker-name band must be yellow: high R, high G, low B.
   MEASURED 2026-12-10 (pass 124): the name glyphs come from a second dialog bank
@@ -59,6 +64,8 @@ APEX_CELLS = ((80, 56, 8, 8), (128, 56, 8, 8))
 D_TOPBAR_BOX = (119, 53, 6, 2)
 WEDGE_BOX = (121, 56, 4, 6)
 RIGHTSTEM_BOX = (125, 56, 2, 6)
+# right of the RENAME word (pass 128): the leftover JP glyph tick's box must stay clean
+TICK_BOX = (112, 23, 16, 9)
 # speaker-name band inside the salon dialog box, below the yellow top border stripe
 NAME_BOX = (6, 106, 60, 16)
 # classroom label band (the 'To beginners' line's accent name at f12600)
@@ -79,6 +86,12 @@ def data_d_verdict(img):
     rstem = sum(1 for _ in ink_from_shot(img, RIGHTSTEM_BOX, "dark"))
     detail = "wedge px: %d, D top-bar px: %d, right-stem px: %d" % (wedge, topbar, rstem)
     return wedge == 0 and topbar > 0 and rstem > 0, detail
+
+
+def rename_tick_verdict(img):
+    """(ok, detail): no dark ink may survive right of the RENAME word (pass 128)."""
+    n = sum(1 for _ in ink_from_shot(img, TICK_BOX, "dark"))
+    return n == 0, "rename-tick dark px: %d" % n
 
 
 def is_yellow(p):
@@ -110,6 +123,7 @@ PREDICATES = {
     "options_apex": ("options.txt", 5900, apex_verdict, APEX_CELLS),
     "options_data_d": ("options.txt", 5900, data_d_verdict,
                        (WEDGE_BOX, D_TOPBAR_BOX, RIGHTSTEM_BOX)),
+    "options_rename_tick": ("options.txt", 5900, rename_tick_verdict, (TICK_BOX,)),
     "speaker_yellow": ("match_setup.txt", 8100, speaker_verdict, [NAME_BOX]),
     "classroom_speaker_colored": ("classroom_speaker.txt", 12600, classroom_speaker_verdict,
                                   [CLASSROOM_NAME_BOX], "work/qa/states/hw3_y.ss"),

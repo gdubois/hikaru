@@ -82,6 +82,22 @@ def test_data_d_predicate_fails_when_the_top_bar_is_gone():
     assert not ok
 
 
+def test_rename_tick_predicate_fails_on_the_leftover_jp_tick():
+    """The pass-128 defect: leftover JP glyph ink right of RENAME must not pass."""
+    img = _blank()
+    _paint(img, (112, 23, 16, 9), (206, 198, 206))  # light options plate
+    _paint(img, screencheck.TICK_BOX, (16, 16, 16))
+    ok, _ = screencheck.rename_tick_verdict(img)
+    assert not ok
+
+
+def test_rename_tick_predicate_passes_on_a_clean_band():
+    img = _blank()
+    _paint(img, (112, 23, 16, 9), (206, 198, 206))
+    ok, _ = screencheck.rename_tick_verdict(img)
+    assert ok
+
+
 def test_speaker_predicate_fails_on_a_wrong_colored_name():
     """White/blue name pixels in the band must not pass the yellow assertion."""
     img = _blank()

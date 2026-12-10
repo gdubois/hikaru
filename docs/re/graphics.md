@@ -322,6 +322,18 @@ six-row variant, **not** the shipped stage: it is a design record only - do not 
 `patches/` (it would overwrite the hand-trimmed TSV with the boot-breaking file). `build.py`
 applies the hand-trimmed `gfx_options_underline_hook.tsv` through GFX_STAGES and never runs it.
 
+**Pass 128 (2026-12-10): the stray tick right of RENAME was leftover JP glyph ink.** The
+options band still carried a small dark tick right of the RENAME word (bar y23 x112-118,
+diagonal x119-122 y25-26, stroke y29 x112-117): the last glyph of the JP label 名前変更
+spans cells past the EN word's right edge and the pass-80 typeset never cleared them. The
+three stage rows carrying that ink (3942404, 3943428, 3943460 - the band cells at x112-127)
+go to all-zero in `patches/gfx_labels.tsv`: the band layer is transparent at index 0, so
+the BG2 grid shows through and the seam runs clean; the cyan/blue underline is DMA'd from
+the row blobs (pass 113) and stays untouched. Proof: scratch ROM (build + zeroed blocks)
+f5900 shot has 0 dark px in TICK_BOX (112,23,16,9); predicate `options_rename_tick` red
+pre / green post. Entry:
+`docs/passes/pass-128-2026-12-10-the-rename-tick-was-leftover-jp-glyph-ink.md`.
+
 ## Options screen, ERASE DATA top bar: pass-119 measurements (2026-12-09), resolved pass 125 (2026-12-10), right stem restored pass 127 (2026-12-10)
 
 - Defect on the current build (clean options route, frames 5300/5600/6000/6400 byte-identical

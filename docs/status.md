@@ -1,20 +1,18 @@
 # Status
 
-## Resume here (2026-12-10, after pass 127: ERASE DATA D is a full glyph; v0.7.8 gate-green,
+## Resume here (2026-12-10, after pass 128: RENAME tick cleared; v0.7.8 gate-green,
   waits on the user's say-so)
-  - **Pass 126 (2026-12-10)**: the classroom speaker label is a per-line `Ⅲ<NameⅠ "` token parsed
-    off the dialog string, not a palette entry: the v0.3 EN pass deleted the spaces around the
-    `Ⅰ`/`"` punctuation on 115 wrapped classroom lines, fusing the token with the body quote, so the
-    renderer fell back to white body entry 3. `text/script.tsv` +115 rows re-split the token and
-    relocated (`max_len = min(gap-to-next, len)` keeps spans disjoint after the audit NO-GO on the
-    first attempt); predicate `classroom_speaker_colored` red 0 px / green 205 px at f12600.
-    Entry: `docs/passes/pass-126-2026-12-10-classroom-speaker-white-is-a-label-token-in-the-string.md`.
   - **Pass 127 (2026-12-10)**: the ERASE DATA D right stem was simply missing a stage row: row 59
     (offset 3942660) new column -> the `01001001` x8 stem/bowl pattern (END's D bytes), which
     falsifies pass 125's "needs the container source table decoded" claim; predicate
     `options_data_d` gains RIGHTSTEM_BOX (125,56,2,6), red 0 px pre / green 12 px post; the ROM diff
     is confined to the D tile (24 bytes, 0x3c2904-0x3c2924). Entry:
     `docs/passes/pass-127-2026-12-10-the-erase-data-d-right-stem-was-missing-a-stage-row-restored-it.md`.
+  - **Pass 128 (2026-12-10)**: the stray tick right of RENAME was leftover JP glyph ink from the
+    last glyph of 名前変更 (the JP label is wider than EN's RENAME): three gfx_labels rows
+    (3942404/3943428/3943460) zeroed over the tick offsets; predicate `options_rename_tick`
+    red 14 px pre / green 0 px post. Entry:
+    `docs/passes/pass-128-2026-12-10-the-rename-tick-was-leftover-jp-glyph-ink.md`.
 - **Latent -> fixed (2026-12-09, sentinel pass)**: `tests/test_session.py::test_sentinel_maps_known_tile_windows_to_screen_boxes`
   failed under its LD_PRELOAD gate: the 112 px tight-box cap predated the pass-102 finding that
   the bar underline is DMA'd at runtime from the ROM record at `0x3C2044`
@@ -727,3 +725,4 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-125-2026-12-10-the-erase-data-d-wedge-was-a-stray-mouth-tile-stamped-inside-the-d-cell.md
 - docs/passes/pass-126-2026-12-10-classroom-speaker-white-is-a-label-token-in-the-string.md
 - docs/passes/pass-127-2026-12-10-the-erase-data-d-right-stem-was-missing-a-stage-row-restored-it.md
+- docs/passes/pass-128-2026-12-10-the-rename-tick-was-leftover-jp-glyph-ink.md
