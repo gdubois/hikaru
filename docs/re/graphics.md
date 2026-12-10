@@ -322,7 +322,7 @@ six-row variant, **not** the shipped stage: it is a design record only - do not 
 `patches/` (it would overwrite the hand-trimmed TSV with the boot-breaking file). `build.py`
 applies the hand-trimmed `gfx_options_underline_hook.tsv` through GFX_STAGES and never runs it.
 
-## Options screen, ERASE DATA top bar: pass-119 measurements (2026-12-09), resolved pass 125 (2026-12-10)
+## Options screen, ERASE DATA top bar: pass-119 measurements (2026-12-09), resolved pass 125 (2026-12-10), right stem restored pass 127 (2026-12-10)
 
 - Defect on the current build (clean options route, frames 5300/5600/6000/6400 byte-identical
   ink rows -> not an animation artifact): in "ERASE DATA" only the D loses its top bar
@@ -356,8 +356,18 @@ applies the hand-trimmed `gfx_options_underline_hook.tsv` through GFX_STAGES and
   `options_data_d` predicate (red on the build, green on the fix) and `options_apex`'s second
   cell re-attributed x120 -> x128 (x120 sat on the stray, silently gating its top; the true
   first DATA A is x127-134). The D's missing right stem is a pre-existing typeset omission,
-  present in the user-era build too; restoring it needs the container source table decoded, not
-  a stage row.
+  present in the user-era build too. Pass 125 closed by saying restoring it needs the container
+  source table decoded, not a stage row - pass 127 falsified that (next bullet).
+- Restored (pass 127, 2026-12-10): the right stem is stage-row reachable after all. Stage row
+  `3942660` - the tile that renders in the D cell's right region (where pass 80's stray mouth
+  had been and pass 125 wrote zeros) - is the feed for the right stem. Writing the synthesized
+  stem/bowl pattern `01 00 10 01` x8 there closes the bowl; the D renders full (left stem +
+  top bar + right stem/bowl), no wedge. The pattern is not a verbatim 32-byte copy anywhere in
+  the ROM (full-ROM `find` over build + JP base: zero hits) - consistent with the container-codec
+  close above - but the stage row writes the tile source directly, so no container source-table
+  decode is needed. `options_data_d` gained a right-stem term (`RIGHTSTEM_BOX (125,56,2,6)`,
+  `rstem > 0`): red on the build, green on the patched scratch. Scratch f5900 diff = 24 px
+  confined to x120-126 y56-63; ROM diff = 24 bytes, all inside the D tile [0x3c2904, 0x3c2924).
 
 ## Name-entry screen (pass 9, 2026-11-22): blocked on the atlas codec
 

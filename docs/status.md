@@ -1,24 +1,7 @@
 # Status
 
-## Resume here (2026-12-10, after pass 126: classroom speaker label fixed; build e69af5a7;
-  pass 127 slice in flight; v0.7.8 waits on it plus the user's say-so)
-  - **Pass 124 (2026-12-10)**: speaker names yellow from the dialog bank. Pass 116 had repainted
-    the dialog *frame*; the glyphs live in a second 16-word bank copied from four identical raw
-    tables (0x067558/78/98 + 0x0FFD84): entry 9 = name body, entry 8 = in-glyph stripe, entry 3 =
-    body white. `patches/gfx_dlgnames.tsv` +8 rows repaint e9/e8 in all four copies;
-    screencheck `speaker_yellow` green (161 yellow px), cold f8100 vision-read yellow. Classroom
-    speaker stays white (shares entry 3 with body) -> pass 126 (committed e34300d). New
-    `tools/sspal.py` (palette + shot out of the user's .ss0 states) and `tools/tsvverify.py`
-    (stage byte-exact vs base JP / patched ROM). Entry:
-    `docs/passes/pass-124-2026-12-10-speaker-names-yellow-from-the-dialog-bank-the-classroom-white-is-a-residual.md`.
-  - **Pass 125 (2026-12-10)**: the ERASE DATA D wedge was a stray mouth tile stamped inside the
-    D cell by pass 80's typeset (gfx_labels.tsv row 59, offset 3942660; bisect separated it from
-    the ERASE-A feeder 3942820). Row 59 new column -> 32 zeros; wedge ink 21->0 px, options
-    battery row 4733->4709. New screencheck predicate `options_data_d` (red pre-fix / green
-    post-fix) and `options_apex`'s second cell re-attributed x120->x128. Residual: the D still
-    renders as a partial glyph (stem + top diagonal; the top bar/right stem were never typeset -
-    the user-era shot is stemless the same way) -> pass 127 slice in flight. Entry:
-    `docs/passes/pass-125-2026-12-10-the-erase-data-d-wedge-was-a-stray-mouth-tile-stamped-inside-the-d-cell.md`.
+## Resume here (2026-12-10, after pass 127: ERASE DATA D is a full glyph; v0.7.8 gate-green,
+  waits on the user's say-so)
   - **Pass 126 (2026-12-10)**: the classroom speaker label is a per-line `Ⅲ<NameⅠ "` token parsed
     off the dialog string, not a palette entry: the v0.3 EN pass deleted the spaces around the
     `Ⅰ`/`"` punctuation on 115 wrapped classroom lines, fusing the token with the body quote, so the
@@ -26,6 +9,12 @@
     relocated (`max_len = min(gap-to-next, len)` keeps spans disjoint after the audit NO-GO on the
     first attempt); predicate `classroom_speaker_colored` red 0 px / green 205 px at f12600.
     Entry: `docs/passes/pass-126-2026-12-10-classroom-speaker-white-is-a-label-token-in-the-string.md`.
+  - **Pass 127 (2026-12-10)**: the ERASE DATA D right stem was simply missing a stage row: row 59
+    (offset 3942660) new column -> the `01001001` x8 stem/bowl pattern (END's D bytes), which
+    falsifies pass 125's "needs the container source table decoded" claim; predicate
+    `options_data_d` gains RIGHTSTEM_BOX (125,56,2,6), red 0 px pre / green 12 px post; the ROM diff
+    is confined to the D tile (24 bytes, 0x3c2904-0x3c2924). Entry:
+    `docs/passes/pass-127-2026-12-10-the-erase-data-d-right-stem-was-missing-a-stage-row-restored-it.md`.
 - **Latent -> fixed (2026-12-09, sentinel pass)**: `tests/test_session.py::test_sentinel_maps_known_tile_windows_to_screen_boxes`
   failed under its LD_PRELOAD gate: the 112 px tight-box cap predated the pass-102 finding that
   the bar underline is DMA'd at runtime from the ROM record at `0x3C2044`
@@ -737,3 +726,4 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-124-2026-12-10-speaker-names-yellow-from-the-dialog-bank-the-classroom-white-is-a-residual.md
 - docs/passes/pass-125-2026-12-10-the-erase-data-d-wedge-was-a-stray-mouth-tile-stamped-inside-the-d-cell.md
 - docs/passes/pass-126-2026-12-10-classroom-speaker-white-is-a-label-token-in-the-string.md
+- docs/passes/pass-127-2026-12-10-the-erase-data-d-right-stem-was-missing-a-stage-row-restored-it.md

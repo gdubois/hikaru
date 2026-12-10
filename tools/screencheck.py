@@ -16,8 +16,9 @@ routed screens must show, cold-booted through mGBA.
 - options_data_d: tools/routes/options.txt at f5900. The D of ERASE DATA is one
   8 px cell (x119-126). Pass 80's typeset left the mouth/A tile stamped inside
   it (wedge ink x121-126, y56-61) while the top bar (x119-124, y53-54) stayed;
-  pass 125 zeroes that one stage row (gfx_labels.tsv 3942660). The gate: D
-  top-bar ink present, no wedge ink in the mouth's left/top block.
+  pass 125 zeroes that stage row (gfx_labels.tsv 3942660) and pass 127 refills it
+  with the D's stem tile so the right stem (x125-126) renders. The gate: D top-bar
+  ink present, right-stem ink present, no wedge ink in the D interior (x121-124).
 - speaker_yellow: tools/routes/match_setup.txt at f8100 (the salon welcome line,
   "Ishikawa"). The speaker-name band must be yellow: high R, high G, low B.
   MEASURED 2026-12-10 (pass 124): the name glyphs come from a second dialog bank
@@ -51,11 +52,13 @@ from inkcheck import ink_from_shot  # noqa: E402  (ink extraction, not reinvente
 # the two A cells of ERASE DATA / DATA, 8x8 each (pass 120; x120->x128 pass 125,
 # see module docstring); apex row = the cell's top row
 APEX_CELLS = ((80, 56, 8, 8), (128, 56, 8, 8))
-# D of ERASE DATA (x119-126): top bar row, and the wedge box on the stray mouth's
-# left/top block inside the cell; a future right-stem fix (x124-126) would need
-# this predicate re-pointed - the mouth top bar and the stem share columns
+# D of ERASE DATA (x119-126): top bar row, the wedge box on the D interior (the
+# stray mouth's left/top block, pass 125), and the right stem pass 127 restores.
+# The mouth top bar and the stem share column x125, so the wedge box stops at x124
+# and the stem gets its own box - the re-point the old comment here anticipated.
 D_TOPBAR_BOX = (119, 53, 6, 2)
-WEDGE_BOX = (121, 56, 5, 6)
+WEDGE_BOX = (121, 56, 4, 6)
+RIGHTSTEM_BOX = (125, 56, 2, 6)
 # speaker-name band inside the salon dialog box, below the yellow top border stripe
 NAME_BOX = (6, 106, 60, 16)
 # classroom label band (the 'To beginners' line's accent name at f12600)
@@ -70,10 +73,12 @@ def apex_verdict(img):
 
 
 def data_d_verdict(img):
-    """(ok, detail): D top bar must carry ink and the stray right cell stay clean."""
+    """(ok, detail): D top bar and right stem must carry ink, D interior stay clean."""
     topbar = sum(1 for _ in ink_from_shot(img, D_TOPBAR_BOX, "dark"))
     wedge = sum(1 for _ in ink_from_shot(img, WEDGE_BOX, "dark"))
-    return (wedge == 0 and topbar > 0), "wedge px: %d, D top-bar px: %d" % (wedge, topbar)
+    rstem = sum(1 for _ in ink_from_shot(img, RIGHTSTEM_BOX, "dark"))
+    detail = "wedge px: %d, D top-bar px: %d, right-stem px: %d" % (wedge, topbar, rstem)
+    return wedge == 0 and topbar > 0 and rstem > 0, detail
 
 
 def is_yellow(p):
@@ -103,7 +108,8 @@ def classroom_speaker_verdict(img):
 # name -> (route under tools/routes, shot frame, verdict fn, sampled boxes[, state])
 PREDICATES = {
     "options_apex": ("options.txt", 5900, apex_verdict, APEX_CELLS),
-    "options_data_d": ("options.txt", 5900, data_d_verdict, (WEDGE_BOX, D_TOPBAR_BOX)),
+    "options_data_d": ("options.txt", 5900, data_d_verdict,
+                       (WEDGE_BOX, D_TOPBAR_BOX, RIGHTSTEM_BOX)),
     "speaker_yellow": ("match_setup.txt", 8100, speaker_verdict, [NAME_BOX]),
     "classroom_speaker_colored": ("classroom_speaker.txt", 12600, classroom_speaker_verdict,
                                   [CLASSROOM_NAME_BOX], "work/qa/states/hw3_y.ss"),
