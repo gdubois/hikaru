@@ -1,7 +1,7 @@
 # Status
 
-## Resume here (2026-12-10, after pass 124: speaker names yellow from the dialog bank; build
- c9e1fe3c; pass 125/126 slices in flight; v0.7.8 waits on them plus the user's say-so)
+## Resume here (2026-12-10, after pass 125: options D wedge gone; build f38b99e4;
+  passes 126/127 slices in flight; v0.7.8 waits on them plus the user's say-so)
   - **Pass 124 (2026-12-10)**: speaker names yellow from the dialog bank. Pass 116 had repainted
     the dialog *frame*; the glyphs live in a second 16-word bank copied from four identical raw
     tables (0x067558/78/98 + 0x0FFD84): entry 9 = name body, entry 8 = in-glyph stripe, entry 3 =
@@ -11,10 +11,14 @@
     `tools/sspal.py` (palette + shot out of the user's .ss0 states) and `tools/tsvverify.py`
     (stage byte-exact vs base JP / patched ROM). Entry:
     `docs/passes/pass-124-2026-12-10-speaker-names-yellow-from-the-dialog-bank-the-classroom-white-is-a-residual.md`.
-  - **Pass 123 (2026-12-10)**: retro gates wired: `textreview.py` waivers + `--check`; two komi
-    drift rows fixed; battery green, smoke ok; `tools/release.py` drives check -> smoke -> bps ->
-    re-apply compare -> notes-sha1 gate. Entry:
-    `docs/passes/pass-123-2026-12-10-retro-gates-wired-komi-drift-fixed.md`.
+  - **Pass 125 (2026-12-10)**: the ERASE DATA D wedge was a stray mouth tile stamped inside the
+    D cell by pass 80's typeset (gfx_labels.tsv row 59, offset 3942660; bisect separated it from
+    the ERASE-A feeder 3942820). Row 59 new column -> 32 zeros; wedge ink 21->0 px, options
+    battery row 4733->4709. New screencheck predicate `options_data_d` (red pre-fix / green
+    post-fix) and `options_apex`'s second cell re-attributed x120->x128. Residual: the D still
+    renders as a partial glyph (stem + top diagonal; the top bar/right stem were never typeset -
+    the user-era shot is stemless the same way) -> pass 127 slice in flight. Entry:
+    `docs/passes/pass-125-2026-12-10-the-erase-data-d-wedge-was-a-stray-mouth-tile-stamped-inside-the-d-cell.md`.
 - **Latent -> fixed (2026-12-09, sentinel pass)**: `tests/test_session.py::test_sentinel_maps_known_tile_windows_to_screen_boxes`
   failed under its LD_PRELOAD gate: the 112 px tight-box cap predated the pass-102 finding that
   the bar underline is DMA'd at runtime from the ROM record at `0x3C2044`
@@ -353,18 +357,17 @@
   `tools/compliance.py` + `tests/test_compliance.py`, 0 violations.
 
 ## In progress
-- **In flight (pass 125, 2026-12-10)**: DataTopBar slice - the pass-119 open bug (options
- screen "ERASE DATA": D top bar missing / stray wedge, `docs/re/graphics.md` §325-350) now has a
- vision-confirmed repro (`work/qa/zoom_data_8x.png`) and a dispatched root-cause/fix slice
- (screencheck predicate `options_data_d` red-first). Vision review of the rest of the options
- screen on build fea1d817 (frames 5300/7500, byte-identical): grid edges uniform, blue/violet
- underlines equal at the ERASE DATA length on all three rows, teal under-word runs word-width
- by design (JP original, `patches/gfx_options_underline_hook.tsv` header), all other glyphs
- clean - the D top bar is the only remaining defect on that screen.
+- **Committed (pass 125, 2026-12-10)**: DataTopBar - the stray wedge inside the ERASE DATA D is
+  gone (gfx_labels.tsv row 59 zeroed; `options_data_d` predicate red/green; build f38b99e4,
+  battery options row 4733->4709, all other screens byte-identical). Residual partial-D stub ->
+  pass 127. Entry: `docs/passes/pass-125-*.md`.
+- **In flight (pass 127, 2026-12-10)**: DataStem slice - restore the ERASE DATA D to a full glyph
+  (copy END's D plate tile over the partial-D tile; tests pass 119's "container art, not a stage
+  row" claim) - DustyViper.
 - **In flight (pass 126, 2026-12-10)**: ClassSpan slice - the pass-124 residual (classroom
- speaker label white, shares dialog-bank entry 3 with body text; user shots
- `build/hikaru_white*.ss0`): RE of the renderer's per-span colour index, fix via stage row if
- possible, proof path uncertain (no cold route reaches the classroom conversation).
+  speaker label white, shares dialog-bank entry 3 with body text; user shots
+  `build/hikaru_white*.ss0`): root cause found (bare vs token-wrapped speaker labels in the
+  dialog strings); fix + proof path in flight (AdequateChipmunk).
 - **Closed (pass 121, 2026-12-09)**: LessonRoute - lesson panel unreachable by key route (story
  intro-locked; `tools/routes/lesson_panel.txt` documents the tour), ルール band glyphs not in the
  ROM atlas; the band's runtime container lead (`0x2D5150-0x2D5164` -> 0x5364BC/0x4492CC/
