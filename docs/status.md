@@ -435,16 +435,16 @@
   W/B chip and turn strings: **measured 2026-12-07, closed no-action** - `match_start` shots at
   f15000/30000/45000 (`work/qa/chips/`) show the in-match panel as drawn stone chips plus
   name/PRISONERS/MOVES rows and no W/B glyph anywhere, so the chip rows (script.tsv 10/11, 36/37,
-  stay in the wb queue - reword **in flight as the WbReword slice (pass 107)** now that
-  relocation is proven (pass 101). The in-match name row shows the same single token
+  stay in the wb queue - reword **landed, WbReword slice (pass 107)**; relocation proven in
+  (pass 101). The in-match name row shows the same single token
   ("Akari") - a second field of the ruling-39 family the KifuName slice does not cover.
-  (6) equal-length option underlines: **in flight as the OptionsClean slice (pass 106)** - the
+  (6) equal-length option underlines: **landed, OptionsClean slice (pass 106)** - the
   blit-table RE (pass 102) and the tilemap decode (pass 105) both closed negative for stage
   edits, so the design on the table is the free-space trampoline hook
   (`docs/re/underline-blit.md`); the same slice probes the grid-line edges for palette-stage
   reachability; per-row alignment ships in the meantime (OptionsArt);
-  (7) stone-count notation rows (`1W cannot escape...`) and the `at B` diagram row: **in flight
-  as the WbReword slice (pass 107)** through the proven relocation path; what remains stays
+  (7) stone-count notation rows (`1W cannot escape...`) and the `at B` diagram row: **landed,
+  WbReword slice (pass 107)** through the proven relocation path; what remains stays
   documented with its reason (free-area overflow vs field geometry).
 - (8) the kifu summary name row field: widen the band or shrink the row font so full western-order
   names fit - `Akari Fujisaki` is 14 chars against the measured ~12.6-char field (pass 98, ruling 39) -
@@ -454,10 +454,9 @@
   the name-entry screen (mechanism unknown; suspect a runtime check or copy of the code window),
   so any engine attempt must solve that blocker first. Ruling 39 stands; the withdrawal addendum
   lives in the pass-100 entry and `docs/re/kifu-name.md`.
-- Slice status: underline RE delivered pass 102 (hook-only); the hook build (widen RENAME/END to
-  the 152 px of ERASE DATA, procedural bar fill) is dispatched as a follow-up to UnderlineRE3.
-  Its stage rows ship in a new `patches/gfx_underline_hook.tsv` (the coverage gate exempts
-  `*_hook.tsv` stages); the coordinator adds the build.py stage line at commit time.
+- Slice status: underline RE delivered pass 102 (hook-only); the hook build landed as
+  `patches/gfx_options_underline_hook.tsv`, wired in build.py's GFX_STAGES (RENAME/END widened
+  to the 152 px of ERASE DATA, procedural bar fill); shipped 2026-12-08 with the v0.7 cut.
 - **Open defect (pass 96, still open in v0.5): the kifu summary's name row shows given names only**
   (EN "Akari" where JP reads the full name). Mechanism corrected 2026-12-07 (pass 98): the row draws
   ONE NUL-terminated string - the EN copy in place at the JP slot `0x679f8` - through the record
