@@ -100,7 +100,7 @@ gfx.linkmsg.dialog | link-cable dialog message | chunky 4bpp tile atlas | chunky
 gfx.banners.v03 | mode/location banners (23 labels) | BG tile art shipped by the upstream patch | 4bpp | - | English already in the v0.3 BPS | - | 0x7E8948-0x7EE988 | patches/hikago_v0.3_text.bps | file:docs/re/hikago/graphics/ | shipped
 nameentry.keys | name-entry screen | keypad cursor handlers | THUMB instructions | - | dead kana cells unselectable | - | - | patches/nameentry_keys.tsv | * | shipped
 text.tutorial.nameline | story lesson panel, line under portrait thumb | engine text (name table 0x67990) | shift_jis, 4-byte GBA pointers | 藤原佐為 | Sai | - | - | text/script.tsv | 0x67990+0xC | shipped
-gfx.dlgname.palette | dialog box (salon/send-off scenes) | BG palette accent repainted | 16-bit BGR555 palette words | violet 0x71af (engine accent) | yellow speaker names | BG pal bank 0 entries 3 and 7 (name body / name accent) | n/a (palette words) | patches/gfx_dlgnames.tsv | 0x323D16+0x2,0x323D1E+0x2,0x325D86+0x2,0x325D8E+0x2 | shipped
+gfx.dlgname.palette | dialog box (salon/send-off scenes) | BG palette accent repainted | 16-bit BGR555 palette words | violet 0x71af (engine accent); teal 0x6308 / cyan 0x7fec (name bank) | yellow speaker names | BG pal bank 0 entries 3 and 7 (frame); dialog bank entries 8 and 9 (name stripe / body) | n/a (palette words) | patches/gfx_dlgnames.tsv | 0x323D16+0x2,0x323D1E+0x2,0x325D86+0x2,0x325D8E+0x2,0x67568+0x2,0x6756A+0x2,0x67588+0x2,0x6758A+0x2,0x675A8+0x2,0x675AA+0x2,0xFFD94+0x2,0xFFD96+0x2 | shipped
 
 ## open (2)
 
