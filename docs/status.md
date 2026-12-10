@@ -1,13 +1,13 @@
 # Status
 
-## Resume here (2026-12-10, after pass 125: options D wedge gone; build f38b99e4;
-  passes 126/127 slices in flight; v0.7.8 waits on them plus the user's say-so)
+## Resume here (2026-12-10, after pass 126: classroom speaker label fixed; build e69af5a7;
+  pass 127 slice in flight; v0.7.8 waits on it plus the user's say-so)
   - **Pass 124 (2026-12-10)**: speaker names yellow from the dialog bank. Pass 116 had repainted
     the dialog *frame*; the glyphs live in a second 16-word bank copied from four identical raw
     tables (0x067558/78/98 + 0x0FFD84): entry 9 = name body, entry 8 = in-glyph stripe, entry 3 =
     body white. `patches/gfx_dlgnames.tsv` +8 rows repaint e9/e8 in all four copies;
     screencheck `speaker_yellow` green (161 yellow px), cold f8100 vision-read yellow. Classroom
-    speaker stays white (shares entry 3 with body) -> pass 126 slice in flight. New
+    speaker stays white (shares entry 3 with body) -> pass 126 (committed e34300d). New
     `tools/sspal.py` (palette + shot out of the user's .ss0 states) and `tools/tsvverify.py`
     (stage byte-exact vs base JP / patched ROM). Entry:
     `docs/passes/pass-124-2026-12-10-speaker-names-yellow-from-the-dialog-bank-the-classroom-white-is-a-residual.md`.
@@ -19,6 +19,13 @@
     renders as a partial glyph (stem + top diagonal; the top bar/right stem were never typeset -
     the user-era shot is stemless the same way) -> pass 127 slice in flight. Entry:
     `docs/passes/pass-125-2026-12-10-the-erase-data-d-wedge-was-a-stray-mouth-tile-stamped-inside-the-d-cell.md`.
+  - **Pass 126 (2026-12-10)**: the classroom speaker label is a per-line `Ⅲ<NameⅠ "` token parsed
+    off the dialog string, not a palette entry: the v0.3 EN pass deleted the spaces around the
+    `Ⅰ`/`"` punctuation on 115 wrapped classroom lines, fusing the token with the body quote, so the
+    renderer fell back to white body entry 3. `text/script.tsv` +115 rows re-split the token and
+    relocated (`max_len = min(gap-to-next, len)` keeps spans disjoint after the audit NO-GO on the
+    first attempt); predicate `classroom_speaker_colored` red 0 px / green 205 px at f12600.
+    Entry: `docs/passes/pass-126-2026-12-10-classroom-speaker-white-is-a-label-token-in-the-string.md`.
 - **Latent -> fixed (2026-12-09, sentinel pass)**: `tests/test_session.py::test_sentinel_maps_known_tile_windows_to_screen_boxes`
   failed under its LD_PRELOAD gate: the 112 px tight-box cap predated the pass-102 finding that
   the bar underline is DMA'd at runtime from the ROM record at `0x3C2044`
@@ -370,10 +377,10 @@
 - **In flight (pass 127, 2026-12-10)**: DataStem slice - restore the ERASE DATA D to a full glyph
   (copy END's D plate tile over the partial-D tile; tests pass 119's "container art, not a stage
   row" claim) - DustyViper.
-- **In flight (pass 126, 2026-12-10)**: ClassSpan slice - the pass-124 residual (classroom
-  speaker label white, shares dialog-bank entry 3 with body text; user shots
-  `build/hikaru_white*.ss0`): root cause found (bare vs token-wrapped speaker labels in the
-  dialog strings); fix + proof path in flight (AdequateChipmunk).
+- **Committed (pass 126, 2026-12-10)**: ClassSpan - classroom speaker label is a per-line token in
+  the dialog string, not a palette entry; +115 script rows re-split + relocated; predicate
+  `classroom_speaker_colored` red/green; commit e34300d, build e69af5a7. Entry:
+  `docs/passes/pass-126-*.md`.
 - **Closed (pass 121, 2026-12-09)**: LessonRoute - lesson panel unreachable by key route (story
  intro-locked; `tools/routes/lesson_panel.txt` documents the tour), ルール band glyphs not in the
  ROM atlas; the band's runtime container lead (`0x2D5150-0x2D5164` -> 0x5364BC/0x4492CC/
@@ -729,3 +736,4 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-123-2026-12-10-retro-gates-wired-komi-drift-fixed.md
 - docs/passes/pass-124-2026-12-10-speaker-names-yellow-from-the-dialog-bank-the-classroom-white-is-a-residual.md
 - docs/passes/pass-125-2026-12-10-the-erase-data-d-wedge-was-a-stray-mouth-tile-stamped-inside-the-d-cell.md
+- docs/passes/pass-126-2026-12-10-classroom-speaker-white-is-a-label-token-in-the-string.md
