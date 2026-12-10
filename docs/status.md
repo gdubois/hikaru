@@ -359,6 +359,14 @@
   `tools/compliance.py` + `tests/test_compliance.py`, 0 violations.
 
 ## In progress
+- **In flight (pass 124, 2026-12-10)**: DataTopBar slice - the pass-119 open bug (options
+ screen "ERASE DATA": D top bar missing / stray wedge, `docs/re/graphics.md` §325-350) now has a
+ vision-confirmed repro (`work/qa/zoom_data_8x.png`) and a dispatched root-cause/fix slice
+ (screencheck predicate `options_data_d` red-first). Vision review of the rest of the options
+ screen on build fea1d817 (frames 5300/7500, byte-identical): grid edges uniform, blue/violet
+ underlines equal at the ERASE DATA length on all three rows, teal under-word runs word-width
+ by design (JP original, `patches/gfx_options_underline_hook.tsv` header), all other glyphs
+ clean - the D top bar is the only remaining defect on that screen.
 - **Closed (pass 121, 2026-12-09)**: LessonRoute - lesson panel unreachable by key route (story
  intro-locked; `tools/routes/lesson_panel.txt` documents the tour), ルール band glyphs not in the
  ROM atlas; the band's runtime container lead (`0x2D5150-0x2D5164` -> 0x5364BC/0x4492CC/
