@@ -3519,4 +3519,119 @@
 0x7ffc65	66	佐為「う〜ん、残念。攻め込みすぎるとこの黒石が孤立してしまいます。	ⅢSaiⅠ "Hmm, too bad. Being too↓aggressive, the stone is↓isolated.	0x2fd904
 0x7ffca7	43	三谷姉「そうだ、キミ囲碁は強いの？	ⅢSisterⅠ "I know. You're good↓at Go, right?	0x2781c8
 0x7ffcd2	35	名人「・・・気迫が伝わってくる。	ⅢMeijinⅠ "An energy is↓transferred.	0x32016c
-0x7ffcf5	15	地合表示	Show Territory	0x161d0
+0x7ffcf5	14	地合表示	Show Territory	0x161d0
+0x2711a0	28	ヒカル「Ⅲ①Ⅰ、よく来たな。	ⅢHikaruⅠ "Ⅲ①Ⅰ, welcome.	0x271460
+0x271a10	22	ヒカル「おっ、Ⅲ①Ⅰじゃん。	ⅢHikaruⅠ "Hi Ⅲ①Ⅰ.	0x271bcc
+0x2723d0	71	あかり「こんにちは！あれ、あなた学校でヒカルと話してた↓・・・Ⅲ①Ⅰくんよね。	ⅢAkariⅠ "Hello! Oh it's↓Ⅲ①Ⅰ, Hikaru told me↓about you at school.	0x2725a0
+0x2726a0	48	あかり「あっ、Ⅲ①Ⅰくん。↓また私と対局してくれる？	ⅢAkariⅠ "Hi Ⅲ①Ⅰ. Wanna↓play with me again?	0x2727cc
+0x272d78	56	あかり「そうそう、こちらは↓Ⅲ①Ⅰくん、ヒカルと碁を打っているのよ。	ⅢAkariⅠ "Also, this is↓Ⅲ①Ⅰ. He plays with↓Hikaru.	0x273224
+0x272e63	50	あかり「でも、ヒカルがⅢ①Ⅰくんは素質があるって言ってたわよ。	ⅢAkariⅠ "But, Hikaru says↓Ⅲ①Ⅰ has potential.	0x273354
+0x273a3a	45	佐為「ねえヒカル！Ⅲ①Ⅰと一局打ってみれば？	ⅢSaiⅠ "Hikaru! How about a↓game with Ⅲ①Ⅰ?	0x273e64
+0x273a67	64	ヒカル「そうだな・・・↓よしっ、Ⅲ①Ⅰ、今からオレと一局打とうぜ！	ⅢHikaruⅠ "That's right!↓Ⅲ①Ⅰ, let's play a game↓right now!	0x273edc
+0x273aaa	61	佐為「ヒカル、Ⅲ①Ⅰは初めて自分ひとりで対局するわけですから	ⅢSaiⅠ "Hikaru, since it's↓Ⅲ①Ⅰ's first game on↓their own,	0x273f54
+0x274100	55	ヒカル「ようⅢ①Ⅰ！↓今ヒマしてない？↓一局打っていかないか？	ⅢHikaruⅠ "Yo Ⅲ①Ⅰ! Are you↓free? How about a game?	0x2742a8
+0x274875	63	佐為「それは名案です。Ⅲ①Ⅰは鍛えればますます強くなりますよ。	ⅢSaiⅠ "Good idea. Ⅲ①Ⅰ can↓practice to get even↓stronger.	0x274b8c
+0x275670	65	筒井「Ⅲ①Ⅰくん、一人見つかったんだって？！↓よしっ、あと一人だね。	ⅢTsutsuiⅠ "Ⅲ①Ⅰ, you've↓found one already? Nice, one↓to go.	0x2759c0
+0x275e10	50	ヒカル「Ⅲ①Ⅰ！加賀に勝ったんだって？おまえけっこうやるじゃん！	ⅢHikaruⅠ "Ⅲ①Ⅰ! You↓defeated Kaga? Great job!	0x27627c
+0x275ffa	51	筒井「そんなことないよ。↓だってⅢ①Ⅰくんはキミたち２人に勝ったんだよ。	ⅢTsutsuiⅠ "No we don't.↓Ⅲ①Ⅰ defeated you two.	0x2765e4
+0x2760bd	75	佐為「Ⅲ①Ⅰなら大丈夫。今までやってきたことを出し切れば、きっと勝てます。	ⅢSaiⅠ "Ⅲ①Ⅰ is all right.↓Do what you've been doing↓and you will win.	0x2766e8
+0x276a29	73	筒井「そうだね。そういうわけだからⅢ①Ⅰくんが出てくれると、すごく助かるな。	ⅢTsutsuiⅠ "Right. Because of↓that, Ⅲ①Ⅰ helped a lot↓by joining us.	0x277144
+0x276b57	64	ヒカル「こうなったら、なにがなんでもⅢ①Ⅰに試合に出てもらわなきゃな。	ⅢHikaruⅠ "Then Ⅲ①Ⅰ please↓enter the match no matter↓what.	0x27734c
+0x279382	57	佐為「大丈夫。今のⅢ①Ⅰなら負けませんよ。さあ、自信を持って。	ⅢSaiⅠ "It's all right.↓Ⅲ①Ⅰ won't lose. Have↓faith.	0x279794
+0x27ac44	23	佐為「Ⅲ①Ⅰ、冷静に。	ⅢSaiⅠ "Ⅲ①Ⅰ, chill.	0x27af64
+0x27b560	49	加賀「おう、Ⅲ①Ⅰ！↓将棋部に入部する気にでもなったのか？	ⅢKagaⅠ "Hey Ⅲ①Ⅰ! Wanna↓join the shogi club?	0x27b740
+0x27b90b	70	佐為「すごい！勝ちましたね。Ⅲ①Ⅰの意志が伝わってくるすばらしい一局でした。	ⅢSaiⅠ "Congrats! That was a↓great game filled with↓Ⅲ①Ⅰ's wills.	0x27bb50
+0x27c907	62	ヒカル「塔矢、そんなことないぜ。Ⅲ①Ⅰはすごくいい碁を打つからな。	ⅢHikaruⅠ "Not yet, Touya.↓Ⅲ①Ⅰ is a very skilled↓player.	0x27ccd8
+0x27ca76	48	佐為「Ⅲ①Ⅰ、きっと勝てます。気持ちを落ち着けて！	ⅢSaiⅠ "Ⅲ①Ⅰ, you can do↓it. Just stay calm!	0x27ced8
+0x27d237	40	佐為「Ⅲ①Ⅰ、あなたはとても強くなりました。	ⅢSaiⅠ "Ⅲ①Ⅰ, you have↓grown strong.	0x27d960
+0x27ecf0	40	金子「あっ、Ⅲ①Ⅰじゃない。どうしたの？	ⅢKanekoⅠ "Hey it's Ⅲ①Ⅰ.↓What's up?	0x27ef0c
+0x2802dc	61	佐為「この者、すさまじき気迫です。Ⅲ①Ⅰ、心して挑みなさい。	ⅢSaiⅠ "He has a strong aura.↓Ⅲ①Ⅰ, fight with your↓heart.	0x280504
+0x2d5664	67	ヒカル「Ⅲ①Ⅰはまだ初心者だから、九路盤から始めるのがお勧めかな。	ⅢHikaruⅠ "To beginners like↓Ⅲ①Ⅰ, I suggest starting↓with 9x9.	0x2d5ab4
+0x2db4d7	80	ヒカル「ちなみに、白と黒の地の数が同じになることをⅡ持碁↓(じご)Ⅰっていうんだ。	ⅢHikaruⅠ "By the way, when↓both players have the same↓moku, it's a ⅡdrawⅠ.	0x2dc208
+0x2dd290	55	佐為「Ⅱ着手禁止点Ⅰとは、石を打ってはいけない場所のことです。	ⅢSaiⅠ "ⅡIllegal playsⅠ are↓places you cannot play.	0x2dd8ec
+0x2dd4f4	54	佐為「すごい、ヒカル、正解ですよ！Ⅲ①Ⅰは飲み込みが早いですね。	ⅢSaiⅠ "Wow that's correct!↓Ⅲ①Ⅰ is learning fast.	0x2de3ac
+0x2df276	75	ヒカル「こんな風に、一度に２箇所にアタリをかけることをⅡ両アタリⅠっていうんだ。	ⅢHikaruⅠ "Like that, making 2↓ataris with 1 move is a↓Ⅱdouble atariⅠ.	0x2dfee4
+0x2e1410	48	佐為「囲碁には、ⅡコウⅠという特別なルールがあります。	ⅢSaiⅠ "There's a special rule↓called ⅡkouⅠ.	0x2e19c4
+0x2e2810	70	佐為「盤上の石には生きている石と死んでいる石があります。それが石のⅡ死活(シカツ)Ⅰです。	ⅢSaiⅠ "On the board, some↓stones are ⅡaliveⅠ, some↓are ⅡdeadⅠ.	0x2e34e4
+0x2e4df0	78	佐為「お互いに相手の石を取ろうとすると自分の石が取られてしまう形をⅡセキⅠといいます。	ⅢSaiⅠ "ⅡSekiⅠ is when↓neither player can capture↓without being captured.	0x2e52ec
+0x2e61ae	31	佐為「まず最初はⅡシチョウⅠです。	ⅢSaiⅠ "First, the ⅡladderⅠ.	0x2e6a54
+0x2e8130	59	佐為「ⅡゲタⅠとは、相手の石を待ち伏せして取ってしまう手筋です。	ⅢSaiⅠ "ⅡNetⅠ is to ambush↓and capture opponent stones.	0x2e874c
+0x2e9ca0	30	佐為「ⅡウッテガエシⅠという手筋を説明しましょう。	ⅢSaiⅠ "Next is ⅡsnapbackⅠ.	0x2ea2d4
+0x2eb190	36	佐為「ⅡオイオトシⅠという手筋を説明しましょう。	ⅢSaiⅠ "I'll explain↓ⅡoiotoshiⅠ.	0x2eb93c
+0x2ecd30	66	佐為「最後にⅡ鶴の巣ごもりⅠという、おもしろい形の手筋を紹介しましょう。	ⅢSaiⅠ "Finally, an interesting↓tesuji called Ⅱcrane's↓nestⅠ.	0x2ed1b4
+0x2f8779	58	佐為「大ヨセが終わると、次は細かいヨセ、Ⅱ小ヨセ(こよせ)Ⅰに入ります。	ⅢSaiⅠ "After large yoses come↓delicate Ⅱsmall yosesⅠ.	0x2f90a8 0x2fa354 0x2fa384
+0x2fa91c	67	ヒカル「こんどはⅢ①Ⅰの番。Вでカーソルを動かして、ⅡГⅠで打つんだよ。	ⅢHikaruⅠ "Then it's Ⅲ①Ⅰ's↓turn. В moves cursor, Г to↓play.	0x2fb68c
+0x2fa9bf	56	ヒカル「ヘルプ機能には、いまお互いの地がどれくらいかを教えてくれるⅡ地合分析Ⅰと	ⅢHikaruⅠ "One function is the↓Ⅱterritory analyzerⅠ.	0x2fb788
+0x2fb0b1	74	ヒカル「このメニューでⅡ終局確認Ⅰを選んで、終局しても良いかを相手に確認して	ⅢHikaruⅠ "Choose Ⅱpropose↓endgameⅠ from here to↓propose end of game.	0x2fbd34
+0x2fb1bd	64	佐為「そうですね。↓Ⅱ終局確認Ⅰを使えば、相手がＯＫしなかった場合に	ⅢSaiⅠ "Right. When opponent↓denies your Ⅱpropose↓endgameⅠ,	0x2fbdf8
+0x2fc800	49	あかり「Ⅲ①Ⅰくんが黒で私が白、コミは５目半ね。	ⅢAkariⅠ "Ⅲ①Ⅰ takes black.↓The komi is 5.5 moku.	0x2fd488
+0x2fc844	49	佐為「ここでは私がⅢ①Ⅰに見せるための一局を打ちましょう。	ⅢSaiⅠ "Now I will play a demo↓game for Ⅲ①Ⅰ.	0x2fd4d8
+0x2fd057	55	佐為「相手がハネてきました。今度はⅢ①Ⅰが守る番です。	ⅢSaiⅠ "Opponent played hane.↓Now it's Ⅲ①Ⅰ's defense.	0x2fdd54
+0x2fd295	27	あかり「Ⅲ①Ⅰくんが34目。	ⅢAkariⅠ "Ⅲ①Ⅰ has 34 moku.	0x2fe38c
+0x2fecf0	49	あかり「Ⅲ①Ⅰくんが黒で私が白、コミは５目半ね。	ⅢAkariⅠ "Ⅲ①Ⅰ takes black.↓The komi is 5.5 moku.	0x2ff8c8
+0x2fed34	49	佐為「ここでは私がⅢ①Ⅰに見せるための一局を打ちましょう。	ⅢSaiⅠ "Now I will play a demo↓game for Ⅲ①Ⅰ.	0x2ff918
+0x2feee3	19	佐為「さてⅢ①Ⅰ。	ⅢSaiⅠ "Now Ⅲ①Ⅰ.	0x2ffb10
+0x2ff328	20	佐為「では、Ⅲ①Ⅰ。	ⅢSaiⅠ "Now Ⅲ①Ⅰ.	0x300160
+0x2ff6c5	27	あかり「Ⅲ①Ⅰくんが28目。	ⅢAkariⅠ "Ⅲ①Ⅰ has 28 moku.	0x300ae0
+0x301290	49	あかり「Ⅲ①Ⅰくんが黒で私が白、コミは５目半ね。	ⅢAkariⅠ "Ⅲ①Ⅰ takes black.↓The komi is 5.5 moku.	0x301eb8
+0x3012d4	49	佐為「ここでは私がⅢ①Ⅰに見せるための一局を打ちましょう。	ⅢSaiⅠ "Now I will play a demo↓game for Ⅲ①Ⅰ.	0x301efc
+0x3013e3	57	あかり「Ⅲ①Ⅰくんは右下スミに地を固めてきたみたいね・・・	ⅢAkariⅠ "Seems Ⅲ①Ⅰ has↓taken bottom-right corner...	0x301ff8
+0x301cbe	27	あかり「Ⅲ①Ⅰくんが27目。	ⅢAkariⅠ "Ⅲ①Ⅰ has 27 moku.	0x302f4c
+0x303770	49	あかり「Ⅲ①Ⅰくんが黒で私が白、コミは５目半ね。	ⅢAkariⅠ "Ⅲ①Ⅰ takes black.↓The komi is 5.5 moku.	0x304328
+0x3037b4	49	佐為「ここでは私がⅢ①Ⅰに見せるための一局を打ちましょう。	ⅢSaiⅠ "Now I will play a demo↓game for Ⅲ①Ⅰ.	0x304378
+0x303b07	20	佐為「さて、Ⅲ①Ⅰ。	ⅢSaiⅠ "Now Ⅲ①Ⅰ.	0x304790
+0x30414c	27	あかり「Ⅲ①Ⅰくんが17目。	ⅢAkariⅠ "Ⅲ①Ⅰ has 17 moku.	0x305214
+0x305a70	49	あかり「Ⅲ①Ⅰくんが黒で私が白、コミは５目半ね。	ⅢAkariⅠ "Ⅲ①Ⅰ takes black.↓The komi is 5.5 moku.	0x3065b8
+0x305ab4	49	佐為「ここでは私がⅢ①Ⅰに見せるための一局を打ちましょう。	ⅢSaiⅠ "Now I will play a demo↓game for Ⅲ①Ⅰ.	0x306608
+0x3061ca	53	佐為「白はアタリをかけてきましたよ。Ⅲ①Ⅰならどう打ちますか？	ⅢSaiⅠ "White played atari.↓Where will Ⅲ①Ⅰ play?	0x306fdc
+0x3063ae	27	あかり「Ⅲ①Ⅰくんが22目。	ⅢAkariⅠ "Ⅲ①Ⅰ has 22 moku.	0x307560
+0x307dc0	49	あかり「Ⅲ①Ⅰくんが黒で私が白、コミは５目半ね。	ⅢAkariⅠ "Ⅲ①Ⅰ takes black.↓The komi is 5.5 moku.	0x308ae8
+0x307e04	49	佐為「ここでは私がⅢ①Ⅰに見せるための一局を打ちましょう。	ⅢSaiⅠ "Now I will play a demo↓game for Ⅲ①Ⅰ.	0x308b38
+0x307ea1	46	あかり「Ⅲ①Ⅰくんには負けてばっかりだからね。	ⅢAkariⅠ "I've always been↓losing to Ⅲ①Ⅰ.	0x308bd4
+0x308204	48	佐為「もちろんⅢ①Ⅰはシチョウを覚えていますよね。	ⅢSaiⅠ "Of course Ⅲ①Ⅰ↓knows ladders, right?	0x309008
+0x3085a7	58	佐為「さて、Ⅲ①Ⅰ。次はどこへ打つのが最も良い手だと思いますか？	ⅢSaiⅠ "Now Ⅲ①Ⅰ. Where do↓you think is the best move?	0x309454
+0x30889a	27	あかり「Ⅲ①Ⅰくんが27目。	ⅢAkariⅠ "Ⅲ①Ⅰ has 27 moku.	0x309bb0
+0x30a490	49	あかり「Ⅲ①Ⅰくんが黒で私が白、コミは５目半ね。	ⅢAkariⅠ "Ⅲ①Ⅰ takes black.↓The komi is 5.5 moku.	0x30aec8
+0x30a4d4	49	佐為「ここでは私がⅢ①Ⅰに見せるための一局を打ちましょう。	ⅢSaiⅠ "Now I will play a demo↓game for Ⅲ①Ⅰ.	0x30af18
+0x30a6a4	19	佐為「さてⅢ①Ⅰ。	ⅢSaiⅠ "Now Ⅲ①Ⅰ.	0x30b1f8
+0x30aa90	41	佐為「さぁ、Ⅲ①Ⅰ。どうしたら良いですか？	ⅢSaiⅠ "Now, Ⅲ①Ⅰ. What↓should we do?	0x30b804
+0x30acaf	27	あかり「Ⅲ①Ⅰくんが43目。	ⅢAkariⅠ "Ⅲ①Ⅰ has 43 moku.	0x30c0dc
+0x30c870	49	あかり「Ⅲ①Ⅰくんが黒で私が白、コミは５目半ね。	ⅢAkariⅠ "Ⅲ①Ⅰ takes black.↓The komi is 5.5 moku.	0x30d268
+0x30c8b4	49	佐為「ここでは私がⅢ①Ⅰに見せるための一局を打ちましょう。	ⅢSaiⅠ "Now I will play a demo↓game for Ⅲ①Ⅰ.	0x30d2bc
+0x30c97c	49	あかり「Ⅲ①Ⅰくんのおかげでどんどん上達してるよ、私。	ⅢAkariⅠ "I've been improving↓thanks to Ⅲ①Ⅰ.	0x30d384
+0x30c9b3	48	佐為「本当はⅢ①Ⅰではなく、私ですけどね。ふふふ。	ⅢSaiⅠ "Actually it's me, not↓Ⅲ①Ⅰ. Heh heh.	0x30d3bc
+0x30d00a	23	あかり「①くんが28目。	ⅢAkariⅠ "Ⅲ①Ⅰ 28 moku.	0x30e240
+0x30eb80	49	あかり「Ⅲ①Ⅰくんが黒で私が白、コミは５目半ね。	ⅢAkariⅠ "Ⅲ①Ⅰ takes black.↓The komi is 5.5 moku.	0x30f748
+0x30ebc4	49	佐為「ここでは私がⅢ①Ⅰに見せるための一局を打ちましょう。	ⅢSaiⅠ "Now I will play a demo↓game for Ⅲ①Ⅰ.	0x30f798
+0x30ee89	61	佐為「さて、次の黒の一手ですが、Ⅲ①Ⅰならどこに打ちますか。	ⅢSaiⅠ "Now it's black's turn.↓Ⅲ①Ⅰ, where would you↓play?	0x30fc04
+0x30f00b	45	佐為「さあ、Ⅲ①Ⅰも狙いが見えてきましたね。	ⅢSaiⅠ "Ⅲ①Ⅰ do you see↓where this is going?	0x30feb8
+0x30f557	27	あかり「Ⅲ①Ⅰくんが35目。	ⅢAkariⅠ "Ⅲ①Ⅰ has 35 moku.	0x310924
+0x311140	49	あかり「Ⅲ①Ⅰくんが黒で私が白、コミは５目半ね。	ⅢAkariⅠ "Ⅲ①Ⅰ takes black.↓The komi is 5.5 moku.	0x311a58
+0x311184	49	佐為「ここでは私がⅢ①Ⅰに見せるための一局を打ちましょう。	ⅢSaiⅠ "Now I will play a demo↓game for Ⅲ①Ⅰ.	0x311aa8
+0x311628	41	あかり「あ、Ⅲ①Ⅰくんの石、うまくつながった。	ⅢAkariⅠ "Wow, nice connection,↓Ⅲ①Ⅰ.	0x311f94
+0x31186a	27	あかり「Ⅲ①Ⅰくんが29目。	ⅢAkariⅠ "Ⅲ①Ⅰ has 29 moku.	0x3126b4
+0x313092	37	ヒカル「Ⅲ①Ⅰ！↓もう容赦無しだぜ！	ⅢHikaruⅠ "Ⅲ①Ⅰ! I won't↓hold back!	0x313e34
+0x3131cb	35	ヒカル「Ⅲ①Ⅰ、ほんとうに強くなったな！	ⅢHikaruⅠ "Ⅲ①Ⅰ is really↓good!	0x314070
+0x313209	37	ヒカル「あちゃ～。もう↓Ⅲ①Ⅰに負けるなんて・・・	ⅢHikaruⅠ "Ack. I lost to↓Ⅲ①Ⅰ...	0x3140e8
+0x31324f	54	ヒカル「あー、まさかⅢ①Ⅰがオレの先をいくなんてなぁ・・・	ⅢHikaruⅠ "Maybe Ⅲ①Ⅰ is↓already better than me...	0x314154
+0x313328	36	ヒカル「よっしぁ！↓Ⅲ①Ⅰに勝ったー！	ⅢHikaruⅠ "Yes! I defeated↓Ⅲ①Ⅰ!	0x31422c
+0x313378	48	ヒカル「へへー。まだまだ↓Ⅲ①Ⅰには負けねーゼ。	ⅢHikaruⅠ "Heh heh. I'll never↓lose to Ⅲ①Ⅰ.	0x31429c
+0x31490e	48	あかり「Ⅲ①Ⅰくんに対局してもらえるなんてうれしいな。	ⅢAkariⅠ "It's a pleasure to↓play with Ⅲ①Ⅰ.	0x3155d0
+0x314945	37	あかり「Ⅲ①Ⅰくん、お手柔らかにね。	ⅢAkariⅠ "Ⅲ①Ⅰ please go↓easy on me.	0x3155e0
+0x3149c8	47	あかり「Ⅲ①Ⅰくん、今度、碁を教えてくれる？	ⅢAkariⅠ "Ⅲ①Ⅰ, teach me to↓play go please?	0x315664
+0x314a38	39	あかり「すっごーい。Ⅲ①Ⅰくんて強いんだ！	ⅢAkariⅠ "Wow Ⅲ①Ⅰ you are↓so good!	0x3156c0
+0x314a8a	43	あかり「あ～ん。Ⅲ①Ⅰくんのバカ、バカァ！	ⅢAkariⅠ "Ahh, Ⅲ①Ⅰ is an↓idiot! Idiot!	0x3156f0
+0x314af8	44	あかり「勝ったぁ！Ⅲ①Ⅰくん、また打とうね。	ⅢAkariⅠ "I won! Ⅲ①Ⅰ,↓let's play again.	0x315758
+0x314b25	46	あかり「やったぁ！Ⅲ①Ⅰくんと打つの楽しいな。	ⅢAkariⅠ "Yes! It's fun to play↓with Ⅲ①Ⅰ.	0x315768
+0x314bc3	56	あかり「えへへ、これからは私がⅢ①Ⅰくんに碁を教えてあげるね。	ⅢAkariⅠ "Heh heh, from now I↓can be Ⅲ①Ⅰ's teacher.	0x3157fc
+0x314c02	40	あかり「すごい！すごい！↓Ⅲ①Ⅰくんに勝った！	ⅢAkariⅠ "Yes! Yes! I defeated↓Ⅲ①Ⅰ!	0x315818
+0x315d9e	50	筒井「やるね、Ⅲ①Ⅰくん。碁がわかってきたみたいだね。	ⅢTsutsuiⅠ "Good job Ⅲ①Ⅰ.↓You are good at go.	0x316b04
+0x315f33	49	筒井「くやしいな、↓もうⅢ①Ⅰくんにはかなわないよ。	ⅢTsutsuiⅠ "What a pity. I'm↓behind Ⅲ①Ⅰ now.	0x316c0c
+0x315f68	66	筒井「Ⅲ①Ⅰくん、どんどんよくなってきているよ。これからもがんばろうね。	ⅢTsutsuiⅠ "Ⅲ①Ⅰ is getting↓better. Please keep working↓hard.	0x316c64
+0x31870d	42	加賀「Ⅲ①Ⅰか。おめぇ、きっと強くなるぜ。	ⅢKagaⅠ "Ⅲ①Ⅰ huh. You've↓become good.	0x3194b0
+0x319b80	48	アキラ「Ⅲ①Ⅰくんですね、よろしくおねがいします。	ⅢAkiraⅠ "Ⅲ①Ⅰ, I look↓forward to this game.	0x31a914
+0x319cc5	50	アキラ「Ⅲ①Ⅰくん、ボクはキミの名前を忘れない・・・	ⅢAkiraⅠ "Ⅲ①Ⅰ, I have↓remembered your name...	0x31aa44
+0x31b240	47	岸本「Ⅲ①Ⅰくんか。よろしく、お互い良い対局にしよう。	ⅢKishimotoⅠ "Ⅲ①Ⅰ. Let's↓have a good game.	0x31be5c
+0x31b353	47	岸本「Ⅲ①Ⅰくん、キミが迷惑じゃなければ、また対局してもらえるかな？　	ⅢKishimotoⅠ "Ⅲ①Ⅰ, how↓about another game?	0x31bef4
+0x31c614	64	平八「おぉ、ヒカルの友達の↓・・・Ⅲ①Ⅰくんか！↓さぁさぁ、打とう打とう！	ⅢHeihachiⅠ "Oh! You are↓Hikaru's friend, Ⅲ①Ⅰ!↓Let's play!	0x31d204
+0x31f0df	33	名人「Ⅲ①Ⅰ君か。覚えておこう。	ⅢMeijinⅠ "Ⅲ①Ⅰ, remember↓this.	0x31fea8

@@ -24,10 +24,15 @@ routed screens must show, cold-booted through mGBA.
   (entries 8/9 of the 0x067558/0x067578/0x067598/0x0FFD84 copies), not the frame
   entries pass 116 repainted; gfx_dlgnames.tsv now repaints those too, so this
   predicate PASSES on a build carrying pass 124. It failed on every earlier build -
-  the gate doing its job on the stable-but-wrong art it was built for. The tutorial
-  classroom (story-locked, no key route) keeps its white speaker name: same bank,
-  but its white is entry 3, shared with the body text - see docs/re/graphics.md
-  "Speaker-name accent".
+  the gate doing its job on the stable-but-wrong art it was built for.
+- The tutorial classroom (story-locked, no key route) was the residual: its label span fell
+  back to the body entry because the v0.3 text fused the label token with the body quote;
+  pass 126 re-split the token in text/script.tsv (docs/re/graphics.md "Speaker-name accent").
+- classroom_speaker_colored: state-derived (work/qa/states/hw3_y.ss, from
+  build/hikaru_white_3.ss0 via tools/sspal.py + the pass-124 bank patch), route
+  classroom_speaker.txt at f12600 - the 'To beginners' classroom line. The name box must
+  carry accent ink (cyan under the lesson-panel override bank, yellow in a raw-bank scene):
+  red on the unpatched build, green on pass 126's script fix. SKIPs without the state.
 
 CLI: python3 -X utf8 tools/screencheck.py ROM --check NAME[,NAME...] (default all);
 exit 0 when every selected predicate passes, 1 otherwise; one line per predicate.
@@ -53,6 +58,8 @@ D_TOPBAR_BOX = (119, 53, 6, 2)
 WEDGE_BOX = (121, 56, 5, 6)
 # speaker-name band inside the salon dialog box, below the yellow top border stripe
 NAME_BOX = (6, 106, 60, 16)
+# classroom label band (the 'To beginners' line's accent name at f12600)
+CLASSROOM_NAME_BOX = (6, 108, 40, 15)
 
 
 def apex_verdict(img):
@@ -81,19 +88,35 @@ def speaker_verdict(img):
     return n > 0, "yellow name px: %d" % n
 
 
-# name -> (route under tools/routes, shot frame, verdict fn, sampled boxes)
+def classroom_speaker_verdict(img):
+    """(ok, detail): the classroom label span must carry accent ink (cyan or yellow)."""
+    n = 0
+    x, y, w, h = CLASSROOM_NAME_BOX
+    for yy in range(y, y + h):
+        for xx in range(x, x + w):
+            r, g, b = img.getpixel((xx, yy))
+            if (r < 120 and g > 150 and b > 150) or is_yellow((r, g, b)):
+                n += 1
+    return n >= 100, "accent name px: %d" % n
+
+
+# name -> (route under tools/routes, shot frame, verdict fn, sampled boxes[, state])
 PREDICATES = {
     "options_apex": ("options.txt", 5900, apex_verdict, APEX_CELLS),
     "options_data_d": ("options.txt", 5900, data_d_verdict, (WEDGE_BOX, D_TOPBAR_BOX)),
     "speaker_yellow": ("match_setup.txt", 8100, speaker_verdict, [NAME_BOX]),
+    "classroom_speaker_colored": ("classroom_speaker.txt", 12600, classroom_speaker_verdict,
+                                  [CLASSROOM_NAME_BOX], "work/qa/states/hw3_y.ss"),
 }
 
 
 def shoot(rom, name):
-    """One cold-booted frame of PREDICATE[name]'s route."""
-    route, frame, _, _ = PREDICATES[name]
+    """One frame of PREDICATE[name]'s route, warped into its state if it has one."""
+    route, frame, _, _ = PREDICATES[name][:4]
+    state = PREDICATES[name][4] if len(PREDICATES[name]) > 4 else None
     from mgba_run import Session, plan_of  # the shim re-exec must not fire on a plain import
-    return next(Session(rom, plan_of(os.path.join(TOOLS, "routes", route))).run([frame])).image
+    return next(Session(rom, plan_of(os.path.join(TOOLS, "routes", route)),
+                        state=state).run([frame])).image
 
 
 def main(argv=None):
@@ -107,7 +130,11 @@ def main(argv=None):
         ap.error("unknown predicate(s): %s (have: %s)" % (",".join(unknown), ",".join(PREDICATES)))
     ok_all = True
     for name in names:
-        _, _, check, boxes = PREDICATES[name]
+        spec = PREDICATES[name]
+        _, _, check, boxes = spec[:4]
+        if len(spec) > 4 and not os.path.exists(spec[4]):
+            print("%-14s SKIP (needs %s)" % (name, spec[4]))
+            continue
         ok, detail = check(shoot(a.rom, name))
         ok_all = ok and ok_all
         print("%-14s %s boxes=%s %s" % (name, "PASS" if ok else "FAIL", boxes, detail))

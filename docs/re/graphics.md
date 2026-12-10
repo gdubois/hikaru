@@ -2081,11 +2081,32 @@ Per-scene map (measured 2026-12-10):
 | scene | name body | name stripe | body text | after pass 124 |
 |---|---|---|---|---|
 | salon / send-off (routed, `match_setup` f8100) | entry 9 cyan | entry 8 teal | entry 3 white | name yellow, stripe dark yellow, body white; `tools/screencheck.py` `speaker_yellow` PASSES |
-| tutorial classroom (story-locked, user shots `build/sai_blue.ss0`, `build/hikaru_white_3.ss0`) | loads the same `0x0FFD84` copy (state palette byte-identical - `tools/sspal.py` extracts it from the user's savestate) | same | same | embedded cyan name refs in body text turn yellow with the same rows; the SPEAKER name is white and shares entry 3 with the body text - repainting entry 3 would yellow the whole body, so it stays white: residual, fixable only at the renderer's per-span colour index (scene script / code), not in a palette table |
+| tutorial classroom (story-locked, user shots `build/sai_blue.ss0`, `build/hikaru_white_3.ss0`) | loads the same `0x0FFD84` copy (state palette byte-identical - `tools/sspal.py` extracts it from the user's savestate) | same | same | embedded cyan name refs in body text turn yellow with the same rows; the SPEAKER name stayed white (entry 3, shared with body) until pass 126 - see the resolution below |
 
-The classroom speaker's white is byte-identical `(255,255,255)` to its body text in the
-user's defect shots, and the salon poke proves the salon body is entry 3; the classroom
-shares that bank, so the two whites are one entry. Cold-route proof of the classroom was
-attempted and failed (the seeded save `work/qa/tsg/w9p.sav` resumes mid-story, splashes
-then hub, never the conversation; `tools/routes/lesson_panel.txt`'s A-march ends before
-hub arrival) - the classroom row above is state-measured, not cold-shot.
+## Pass 126 resolution: the label span is a per-line token in the string, not a palette entry
+
+The residual's "renderer per-span colour index" turned out to live in the conversation
+string itself. The renderer parses a leading `Ⅲ<NameⅠ` token off each line into a label
+span painted with the scene accent (dialog-bank entry 9, `0x03FF` after pass 124) - but
+only while the token stays well-formed. The v0.3 EN pass deleted the spaces around the
+`Ⅰ` and `"` punctuation on 115 wrapped classroom lines, fusing label token with body
+quote; the parser then fell back to the body entry (3, white) for the name. Fix: re-insert
+the space (`ⅢHikaruⅠ "` form, matching the 913 already-wrapped lines), relocate the
+over-long strings to free space and repoint the line records - `text/script.tsv` rows
+appended 2026-12-10 (pass 126), applied by `tools/text2.py insert` in `build.py`.
+
+Proof chain (no cold route reaches the conversation; state-warp + A-march):
+
+- State `build/hikaru_white_3.ss0` -> `work/qa/states/hw3_y.ss` (sspal extract + the
+  pass-124 bank patch), route `tools/routes/classroom_speaker.txt` (A-march), frame 12600
+  renders the "To beginners" line (one of the 115). Unpatched build: label white, 0 accent
+  px in the name box `(6,108,40,15)`; patched: 205 accent px (cyan under the lesson-panel
+  override bank at that frame; the same token renders yellow `0x03FF` in a raw-bank
+  context - `hikaru_white.ss0` march f1200, fresh parse of a wrapped line).
+- The user's capture-moment white (`--state`, no presses) persists on the patched ROM
+  too: the state freezes the *parsed* span buffer, so only a fresh parse (any A-press
+  march) picks up the token. State-warp semantics, not a fix failure.
+- Gate: `tools/screencheck.py` predicate `classroom_speaker_colored` (state-derived,
+  SKIPs without `work/qa/states/hw3_y.ss`): red on the unpatched build, green on the
+  patched one. The old cold-route attempt (seeded save `work/qa/tsg/w9p.sav`,
+  `lesson_panel.txt`) still reaches nothing - the state path is the only proof route.

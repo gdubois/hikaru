@@ -88,7 +88,7 @@ gfx.gridlines.stray | options background BG2 grid: the 4 row-0 tiles pass 88 lef
 gfx.kifu.buttons | post-game kifu archive | OBJ tile art | 4bpp run, 8x8 tiles | 棋譜 / 棋譜保存 / 終了 | GAMES / SAVE / END | grey-ramp palette, not the +0x200 OBJ half: hdr ink 15 (66,66,66) on plate 0; sv/end white ink 7 (255,255,255) embossed on plate 0 | hdr (195,11)-(226,26); sv (186,112)-(233,125); end (198,141)-(229,154) | patches/gfx_kifu.tsv | * | painted
 gfx.options.crossretouch | options page (RENAME/ERASE DATA/END) BG2 plate | BG art retouch (cross outline over label panel) | 4bpp, BG2 sheet 0x5E90C0+, tile-major | - | - | - | - | patches/gfx_crossretouch.tsv | * | painted
 
-## shipped (9)
+## shipped (10)
 
 ID | SCREEN | KIND | ENCODING | JP | EN | PALETTE | BOX | STAGE | RANGES | STATUS
 --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
@@ -101,6 +101,7 @@ gfx.banners.v03 | mode/location banners (23 labels) | BG tile art shipped by the
 nameentry.keys | name-entry screen | keypad cursor handlers | THUMB instructions | - | dead kana cells unselectable | - | - | patches/nameentry_keys.tsv | * | shipped
 text.tutorial.nameline | story lesson panel, line under portrait thumb | engine text (name table 0x67990) | shift_jis, 4-byte GBA pointers | 藤原佐為 | Sai | - | - | text/script.tsv | 0x67990+0xC | shipped
 gfx.dlgname.palette | dialog box (salon/send-off scenes) | BG palette accent repainted | 16-bit BGR555 palette words | violet 0x71af (engine accent); teal 0x6308 / cyan 0x7fec (name bank) | yellow speaker names | BG pal bank 0 entries 3 and 7 (frame); dialog bank entries 8 and 9 (name stripe / body) | n/a (palette words) | patches/gfx_dlgnames.tsv | 0x323D16+0x2,0x323D1E+0x2,0x325D86+0x2,0x325D8E+0x2,0x67568+0x2,0x6756A+0x2,0x67588+0x2,0x6758A+0x2,0x675A8+0x2,0x675AA+0x2,0xFFD94+0x2,0xFFD96+0x2 | shipped
+gfx.dlgname.labelspans | classroom conversation lines | engine | cp932 label token + GBA pointer repoints | see text/script.tsv JP column | see text/script.tsv EN column (115 rows) | n/a (label span rides dialog-bank entry 9 accent) | - | text/script.tsv | file:text/script.tsv | shipped
 
 ## open (2)
 

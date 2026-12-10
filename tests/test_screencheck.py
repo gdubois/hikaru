@@ -86,6 +86,22 @@ def test_speaker_predicate_passes_on_a_yellow_name():
     assert ok
 
 
+def test_classroom_speaker_predicate_fails_on_a_white_name():
+    """The pass-124 residual: white label ink must not pass the accent assertion."""
+    img = _blank()
+    _paint(img, screencheck.CLASSROOM_NAME_BOX, (255, 255, 255))
+    ok, _ = screencheck.classroom_speaker_verdict(img)
+    assert not ok
+
+
+def test_classroom_speaker_predicate_passes_on_an_accent_name():
+    """Pass 126 fix: cyan (override bank) or yellow (raw bank) label ink passes."""
+    img = _blank()
+    _paint(img, screencheck.CLASSROOM_NAME_BOX, (0, 255, 255))
+    ok, _ = screencheck.classroom_speaker_verdict(img)
+    assert ok
+
+
 ROM = "build/Hikaru no Go (English).gba"
 if not os.path.exists(ROM):
     pytest.skip("needs the built ROM", allow_module_level=True)
