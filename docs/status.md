@@ -1,18 +1,20 @@
 # Status
 
-## Resume here (2026-12-10, after pass 128: RENAME tick cleared; v0.7.8 gate-green,
-  waits on the user's say-so)
-  - **Pass 127 (2026-12-10)**: the ERASE DATA D right stem was simply missing a stage row: row 59
-    (offset 3942660) new column -> the `01001001` x8 stem/bowl pattern (END's D bytes), which
-    falsifies pass 125's "needs the container source table decoded" claim; predicate
-    `options_data_d` gains RIGHTSTEM_BOX (125,56,2,6), red 0 px pre / green 12 px post; the ROM diff
-    is confined to the D tile (24 bytes, 0x3c2904-0x3c2924). Entry:
-    `docs/passes/pass-127-2026-12-10-the-erase-data-d-right-stem-was-missing-a-stage-row-restored-it.md`.
+## Resume here (2026-12-10, after pass 129: RENAME E restored, predicates re-pointed;
+  pass 130 in flight: apex + stray-slash causal fix)
+  - **Pass 129 (2026-12-10)**: RENAME's "I" was pass 128's over-clear - row 3942404 carried
+    the last E's middle arm together with the tick; restored pre-128 bytes with the tick
+    nibble cleared, 8x vision clean. Gap dither row 3942852 zeroed (no index-1 ink in it,
+    lossless). `options_apex` re-boxed to the three apex rows with a centre-column demand
+    (red [0,0,0] on the current build - it was blind while users saw clipped apexes),
+    `options_rename_tick` box moved right of the E arm. Entry:
+    `docs/passes/pass-129-2026-12-10-the-rename-e-arm-restore-and-the-predicate-re-box.md`.
   - **Pass 128 (2026-12-10)**: the stray tick right of RENAME was leftover JP glyph ink from the
     last glyph of 名前変更 (the JP label is wider than EN's RENAME): three gfx_labels rows
     (3942404/3943428/3943460) zeroed over the tick offsets; predicate `options_rename_tick`
     red 14 px pre / green 0 px post. Entry:
-    `docs/passes/pass-128-2026-12-10-the-rename-tick-was-leftover-jp-glyph-ink.md`.
+    `docs/passes/pass-128-2026-12-10-the-rename-tick-was-leftover-jp-glyph-ink.md` (pass 129
+    restored row 3942404: it also carried the E's middle arm; only the tick nibble stays cleared).
 - **Latent -> fixed (2026-12-09, sentinel pass)**: `tests/test_session.py::test_sentinel_maps_known_tile_windows_to_screen_boxes`
   failed under its LD_PRELOAD gate: the 112 px tight-box cap predated the pass-102 finding that
   the bar underline is DMA'd at runtime from the ROM record at `0x3C2044`
@@ -32,9 +34,11 @@
   site is hook-dead and the engine would be a relocated program, not a patch: it stays out of
   this release cycle. Pass 113's repack started at RELOC_FLOOR 0x7FC78C, above the cave, so
   the cave is still free.
-- **In flight**: none. v0.7.8 (build `fea1d817`) is gate-green and waits on the user's
-  say-so; `python3 -X utf8 tools/release.py v0.7.8` runs the chain. Next gate after that =
-  user playtest; the improvement backlog sits under Next.
+- **In flight**: pass 130 (one subagent): causal attribution of the stray slash crossing
+  R/A and the three clipped A apexes on the options plate (feeder-row candidates and
+  measured ink rows in the pass-129 entry); gate = `options_apex` green + 8x vision, then
+  the coordinator rebuilds, re-runs the battery and commits. v0.7.8 stays gate-green and
+  waits on the user's say-so; `python3 -X utf8 tools/release.py v0.7.8` runs the chain.
 - **Route hunt closed negative (2026-12-08)**: no key route reaches a tsumego screen (hub
   objects inert past the four bubbles/door; the town map has no 詰碁 location; every 詰碁
   string is late-story dialogue). The first-ever town-map route is promoted to
@@ -361,9 +365,10 @@
   gone (gfx_labels.tsv row 59 zeroed; `options_data_d` predicate red/green; build f38b99e4,
   battery options row 4733->4709, all other screens byte-identical). Residual partial-D stub ->
   pass 127. Entry: `docs/passes/pass-125-*.md`.
-- **In flight (pass 127, 2026-12-10)**: DataStem slice - restore the ERASE DATA D to a full glyph
-  (copy END's D plate tile over the partial-D tile; tests pass 119's "container art, not a stage
-  row" claim) - DustyViper.
+- **In flight (pass 130, 2026-12-10)**: apex + stray-slash causal fix on the options plate
+  (feeder rows: 3942884 R block, 3942820 A1 block, 3943716 A1 top tile; measured: A_d1/A_d2
+  top ink row 56 = clipped, A_er top 53 right-edge only) - subagent, gate = options_apex
+  green + 8x vision; DustyViper's pass-127 slice is committed (see log).
 - **Committed (pass 126, 2026-12-10)**: ClassSpan - classroom speaker label is a per-line token in
   the dialog string, not a palette entry; +115 script rows re-split + relocated; predicate
   `classroom_speaker_colored` red/green; commit e34300d, build e69af5a7. Entry:
@@ -726,3 +731,4 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-126-2026-12-10-classroom-speaker-white-is-a-label-token-in-the-string.md
 - docs/passes/pass-127-2026-12-10-the-erase-data-d-right-stem-was-missing-a-stage-row-restored-it.md
 - docs/passes/pass-128-2026-12-10-the-rename-tick-was-leftover-jp-glyph-ink.md
+- docs/passes/pass-129-2026-12-10-the-rename-e-arm-restore-and-the-predicate-re-box.md

@@ -54,9 +54,10 @@ sys.path.insert(0, TOOLS)
 sys.path.insert(0, os.path.join(TOOLS, "shared", "tools"))
 from inkcheck import ink_from_shot  # noqa: E402  (ink extraction, not reinvented here)
 
-# the two A cells of ERASE DATA / DATA, 8x8 each (pass 120; x120->x128 pass 125,
-# see module docstring); apex row = the cell's top row
-APEX_CELLS = ((80, 56, 8, 8), (128, 56, 8, 8))
+# the three A cells of ERASE DATA / DATA, apex rows y53-55 (pass 129: the old
+# y56 boxes gated the legs' top row, blind to the clipped apex users re-reported;
+# the verdict now demands ink in the apex's centre columns x0+2..x0+5)
+APEX_CELLS = ((80, 53, 8, 3), (127, 53, 8, 3), (145, 53, 8, 3))
 # D of ERASE DATA (x119-126): top bar row, the wedge box on the D interior (the
 # stray mouth's left/top block, pass 125), and the right stem pass 127 restores.
 # The mouth top bar and the stem share column x125, so the wedge box stops at x124
@@ -64,8 +65,10 @@ APEX_CELLS = ((80, 56, 8, 8), (128, 56, 8, 8))
 D_TOPBAR_BOX = (119, 53, 6, 2)
 WEDGE_BOX = (121, 56, 4, 6)
 RIGHTSTEM_BOX = (125, 56, 2, 6)
-# right of the RENAME word (pass 128): the leftover JP glyph tick's box must stay clean
-TICK_BOX = (112, 23, 16, 9)
+# right of the RENAME word (pass 128): the leftover JP glyph tick's box must stay
+# clean; x starts at 118 because the E's middle arm (x112-117) is legitimate ink
+# and the old box counted its tip as the tick (pass 129 re-box after the arm row restore)
+TICK_BOX = (118, 23, 10, 9)
 # speaker-name band inside the salon dialog box, below the yellow top border stripe
 NAME_BOX = (6, 106, 60, 16)
 # classroom label band (the 'To beginners' line's accent name at f12600)
@@ -73,8 +76,9 @@ CLASSROOM_NAME_BOX = (6, 108, 40, 15)
 
 
 def apex_verdict(img):
-    """(ok, detail): each A cell's apex row must carry dark ink on the light plate."""
-    counts = [sum(1 for (_, y) in ink_from_shot(img, box, "dark") if y == box[1])
+    """(ok, detail): each A cell's apex centre must carry dark ink on the light plate."""
+    counts = [sum(1 for (x, y) in ink_from_shot(img, box, "dark")
+                  if y == box[1] and box[0] + 2 <= x <= box[0] + 5)
               for box in APEX_CELLS]
     return all(counts), "apex ink px per cell: %s" % counts
 
