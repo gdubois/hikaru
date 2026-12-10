@@ -178,6 +178,7 @@ seam of the shared tool package - rulings 29-31 in `docs/decisions.md`, contract
 
 ## QA
 - `qa_tour.py`, `qa_shots.py` - route tours + shots; a DIFF row also writes `<screen>_pair.png` (package `shotpair`); `smoke.py` does the boot gate
+- `screencheck.py` - pixel predicates on routed screens (`--check options_apex,speaker_yellow`); the gate for stable-but-wrong art qa_shots' change-diff cannot see
 - `splitstatus.py` - keep `docs/status.md` to the standing state: move the pass log into `docs/passes/` (one file per entry) and check the split is still complete
 - `romdiff.py` - what a patch changed, by region
 - `audit.py` - whole-build byte audit: every changed byte must be a declared write (record span, pointer slot, free area or gfx run), no text record overlaps another or the free area, no gfx run lands on a text record, all pointers and in-place records decode to their EN. Gated by `tests/test_audit.py`.

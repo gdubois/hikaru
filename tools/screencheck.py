@@ -1,0 +1,95 @@
+#!/usr/bin/env python3
+"""screencheck.py - pixel predicates on routed screens: the gate for stable-but-wrong art.
+
+qa_shots.py diffs the build against the Japanese base and catches CHANGES; art that
+was wrong from the start (a glyph shipped without its apex row, a speaker name that
+never took the yellow accent) diffs as SAME and sails through. This tool asserts what
+routed screens must show, cold-booted through mGBA.
+
+Predicates:
+- options_apex: tools/routes/options.txt at f5900. The two A glyph cells of the
+  ERASE DATA word (x80 and x120, y56-63; the cells pass 120 root-caused) must carry
+  ink in their apex row - the defect class users re-reported three times, when pass
+  80's speck clear nibble-cleared the apex rows inside patches/gfx_labels.tsv.
+- speaker_yellow: tools/routes/match_setup.txt at f8100 (the salon welcome line,
+  "Ishikawa"). The speaker-name band must be yellow: high R, high G, low B.
+  MEASURED 2026-12-10, no routed screen renders the name yellow on the current
+  build: the classroom conversation (the build/sai_blue.ss0 defect class) is
+  story-locked, and the routed salon/match names render cyan (99,255,255) because
+  patches/gfx_dlgnames.tsv repaints the dialog-box border, not the name glyphs.
+  So this predicate FAILS on the current build - that is the gate doing its job on
+  the stable-but-wrong art it was built for, not a broken gate.
+
+CLI: python3 -X utf8 tools/screencheck.py ROM --check NAME[,NAME...] (default all);
+exit 0 when every selected predicate passes, 1 otherwise; one line per predicate.
+"""
+from __future__ import annotations
+
+import argparse
+import os
+import sys
+
+TOOLS = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, TOOLS)
+sys.path.insert(0, os.path.join(TOOLS, "shared", "tools"))
+from inkcheck import ink_from_shot  # noqa: E402  (ink extraction, not reinvented here)
+
+# the two A cells of ERASE DATA / DATA, 8x8 each (pass 120); apex row = the cell's top row
+APEX_CELLS = ((80, 56, 8, 8), (120, 56, 8, 8))
+# speaker-name band inside the salon dialog box, below the yellow top border stripe
+NAME_BOX = (6, 106, 60, 16)
+
+
+def apex_verdict(img):
+    """(ok, detail): each A cell's apex row must carry dark ink on the light plate."""
+    counts = [sum(1 for (_, y) in ink_from_shot(img, box, "dark") if y == box[1])
+              for box in APEX_CELLS]
+    return all(counts), "apex ink px per cell: %s" % counts
+
+
+def is_yellow(p):
+    return p[0] > 180 and p[1] > 180 and p[2] < 120
+
+
+def speaker_verdict(img):
+    """(ok, detail): the speaker-name pixels must be yellow."""
+    px = img.convert("RGB").load()
+    bx, by, bw, bh = NAME_BOX
+    n = sum(1 for y in range(by, by + bh) for x in range(bx, bx + bw) if is_yellow(px[x, y]))
+    return n > 0, "yellow name px: %d" % n
+
+
+# name -> (route under tools/routes, shot frame, verdict fn, sampled boxes)
+PREDICATES = {
+    "options_apex": ("options.txt", 5900, apex_verdict, APEX_CELLS),
+    "speaker_yellow": ("match_setup.txt", 8100, speaker_verdict, [NAME_BOX]),
+}
+
+
+def shoot(rom, name):
+    """One cold-booted frame of PREDICATE[name]'s route."""
+    route, frame, _, _ = PREDICATES[name]
+    from mgba_run import Session, plan_of  # the shim re-exec must not fire on a plain import
+    return next(Session(rom, plan_of(os.path.join(TOOLS, "routes", route))).run([frame])).image
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description="pixel predicates on routed screens")
+    ap.add_argument("rom")
+    ap.add_argument("--check", help="comma list of predicate names (default all)")
+    a = ap.parse_args(argv)
+    names = a.check.split(",") if a.check else list(PREDICATES)
+    unknown = [n for n in names if n not in PREDICATES]
+    if unknown:
+        ap.error("unknown predicate(s): %s (have: %s)" % (",".join(unknown), ",".join(PREDICATES)))
+    ok_all = True
+    for name in names:
+        _, _, check, boxes = PREDICATES[name]
+        ok, detail = check(shoot(a.rom, name))
+        ok_all = ok and ok_all
+        print("%-14s %s boxes=%s %s" % (name, "PASS" if ok else "FAIL", boxes, detail))
+    return 0 if ok_all else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())
