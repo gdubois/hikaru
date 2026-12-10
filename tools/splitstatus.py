@@ -9,7 +9,8 @@ section becomes one file, listed in a Pass log block.
     python3 tools/splitstatus.py --check  # the split is still complete (gated by tests/test_statussplit.py)
 
 `--check` reads what is on disk and returns problems, empty when the list matches the files, every file
-still starts with its `## ` heading, and no log section has crept back into status.md.
+still starts with its `## ` heading, no log section has crept back into status.md, and the Resume block
+holds at most 2 pass bullets (RESUME_PASS_CAP).
 
 Gate tool: repo-shaped (this repo's docs/status.md and docs/passes/), stays by design.
 """
@@ -22,6 +23,7 @@ STATUS = os.path.join(ROOT, "docs", "status.md")
 PASSES = os.path.join(ROOT, "docs", "passes")
 HEADINGS = re.compile(r"(?m)^(?=## )")
 HEAD_TITLES = {"Resume here", "Done", "In progress", "Next", "Open bugs", "Pass log"}
+RESUME_PASS_CAP = 2
 
 
 def title(section):
@@ -53,9 +55,26 @@ def pointer(names):
     )
 
 
+def resume_cap_problems(text):
+    """Resume keeps at most RESUME_PASS_CAP pass bullets; older detail lives in docs/passes/."""
+    m = re.search(r"(?m)^## Resume here", text)
+    if not m:
+        return []
+    body = text[m.end():]
+    end = re.search(r"(?m)^## ", body)
+    if end:
+        body = body[: end.start()]
+    n = len(re.findall(r"(?m)^\s*- \*\*Pass ", body))
+    if n > RESUME_PASS_CAP:
+        return ["Resume holds %d pass bullets; cap is %d - older detail lives in docs/passes/"
+                % (n, RESUME_PASS_CAP)]
+    return []
+
+
 def check():
     problems = []
     text = open(STATUS, newline="", encoding="utf-8").read()
+    problems.extend(resume_cap_problems(text))
     _, sections = split_sections(text)
     log = [s for s in sections if not is_head(s) and title(s) != "Pass log"]
     if log:

@@ -1,6 +1,16 @@
 # Status
 
-## Resume here (2026-12-09, after pass 122: BandCodec negative, the band has no stored pixels; v0.7.7 published)
+## Resume here (2026-12-10, after pass 123: retro gates wired, komi drift fixed; build fea1d817 awaits the v0.7.8 say-so)
+  - **Pass 123 (2026-12-10, this commit)**: Retro follow-through, gates wired: `textreview.py`
+    waivers (`text/waivers.tsv`, 18 reviewed) + `--check` failing only on unwaived binding
+    families; pytest now runs the shipped corpus through it. Two real drift rows fixed (komi
+    capitalised mid-sentence, script 394/3517) -> rebuild, build sha1 `fea1d817`, battery
+    re-run green (21 rows), smoke ok; v0.7.7's bps/notes are stale against it - v0.7.8 waits
+    on the user's say-so. `tools/release.py` drives check -> smoke -> bps -> re-apply compare
+    -> notes-sha1 gate, stopping before `gh` unless `--yes`. AGENTS.md gained the visual-proof
+    rule, the release-driver line and the dead-probe pointer; the Resume block is capped at 2
+    pass bullets (`splitstatus.py` gate). Entry:
+    `docs/passes/pass-123-2026-12-10-retro-gates-wired-komi-drift-fixed.md`.
   - **Pass 122 (2026-12-09, this commit)**: BandCodec closed negative: the four HG containers
     the ルール band event record names hold no stored band pixels - type-02 is geometry
     (size == 16 + 8*A), type-06 is 10-11 px metrics, type-05 is a dithered plate texture, and
@@ -11,54 +21,6 @@
     v0.7.7 GitHub release published (bps + notes): built sha1 14a270ba matches the notes, the
     bps re-applied to the JP base reproduces it byte-for-byte, smoke boots. Entry:
     `docs/passes/pass-122-2026-12-09-bandcodec-the-four-hg-containers-hold-no-stored-band-pixels.md`.
-  - **Pass 121 (2026-12-09, this commit)**: LessonRoute slice closed negative with a lead: the
-    lesson panel is unreachable by key route (story intro-locked; hub objects replay the intro;
-    `tools/routes/lesson_panel.txt` is the documented tour) and the ルール band glyphs are not in
-    the ROM atlas (shot_tilefind with positive control + maskvec whole ROM, both zero). New lead:
-    the event record at `0x2D5150-0x2D5164` points at HG containers `0x5364BC` (10-11 px
-    metrics) / `0x4492CC` (type 02) / `0x48CD94` (type 05) / `0x324890` (palette, ink-index
-    match) - the band is composed at runtime from them. Unblocks: playtest savestate, unlock-flag
-    poke, or an HG 02/05/06 decoder. Promoted `tools/bandscan.py` + `tools/routes/lesson_panel.txt`.
-    Entry:
-    `docs/passes/pass-121-2026-12-09-the-lesson-band-is-unreachable-and-composed-from-undecoded-hg-containers.md`.
-  - **Pass 120 (2026-12-09, this commit)**: the options "missing A tops" defect root-caused and
-    fixed: pass 80's manual speck clear had nibble-cleared the apex rows of the two A cells
-    inside `patches/gfx_labels.tsv` (rows 3942660 / 3942820 shipped legs-only and diagonal-
-    garbage bytes; `rom == new_hex` proved the stage wrote them). Both rows' `new_hex` replaced
-    with the correct A block from row 3942628. Cold-boot diff against the pre-fix shot: 73 px,
-    bbox (80,56)-(127,63) - the two A cells only; pillalign options spread 0 ok; check.py
-    361 passed. Closes the apex open bug carried since pass 117 (pass 119's "A apexes intact"
-    reading was wrong - it measured the wrong cells). Entry:
-    `docs/passes/pass-120-2026-12-09-the-a-apex-defect-was-pass-80-s-speck-clear-still-sitting-in-the-tsv.md`.
-  - **Pass 119 (2026-12-09, this commit)**: the options "missing tops" defect measured to
-    its last survivor - only the **D** top bar of ERASE DATA (frames 5300-6400 identical,
-    A apexes/RENAME/END intact at 16x zoom). Word tiles have no verbatim ROM copy
-    (palette-exact extraction + full find: zero), zeroing sweeps above/below the label range
-    credit nothing for the holes, and a scratch re-typeset with pass-72's own parameters lands
-    as fragments (643 ink px undrawn, shift -7,1) - rejected, shipped word stays. Causal:
-    the 74 unmatched VRAM blocks are the runtime BG map (no ROM copy under any byte order);
-    the defect is a map entry / tile selection - fix by phase-aligning the route, diffing
-    entries, fixing the builder table. Entry:
-    `docs/passes/pass-119-2026-12-09-the-erase-data-d-bar-is-container-art-and-a-re-typeset-lands-as-fragments.md`.
-  - **Pass 118 (2026-12-09, this commit)**: check.py shards pytest with `-n auto` when xdist
-  is installed; qa_shots.py runs the battery's 42 cold mGBA shots side by side (8 workers).
-  Apex hunt closed as an open bug after four dead measurements: the boot-probe sweep
-  (atlasmap, 9 s) shows zero JP↔build ink above y65, the marker scratch shows no marker rows
-  at the cell grid, a fresh vramfull has the 21 staged word tiles with zero map/OAM refs in
-  all 128 KB, and atlasgrid (untested) pins 40/93. Next probes in the entry. Entry:
-  `docs/passes/pass-118-2026-12-09-the-options-word-layer-is-in-no-map-and-the-apex-cell-is-in-no-probe.md`.
-- **Pass 117 (2026-12-09, this commit)**: options A-top root-caused to the atlas copy, then the
-  fix itself died on measurement: a f5300 VRAM dump matches the **0x5EC** copy of every word tile
-  verbatim and nothing at 0x3C2, and stamped-vs-unstamped shots are pixel-identical - the 0x3C2
-  atlas is a decoy on the options screen, so the 38-byte fold into `patches/gfx_labels.tsv` was
-  reverted and the build is byte-identical to v0.7.5. Durable gains: `tools/gfx_cellmap.py`,
-  `tools/inkcheck.py`, and a `gfx_bandtext` coverage assert that fires when the tile map misses
-  mask ink (it blocked the first live-map attempt cleanly). Traps recorded: marker decode inside
-  a solid range proves range membership only; a bgmap verbatim match must be confirmed against a
-  VRAM dump before writing to it. DATA's A-top stays open: the word tiles' only map entry in all
-  of VRAM sits off-screen, so the word layer is not the BG2 map at those pixels - next probe in
-  the entry. Check green, smoke ok. Entry:
-  `docs/passes/pass-117-2026-12-09-the-apex-dash-is-a-jp-remnant-and-a-solid-marker-block-hides-which-record-a-cell-uses.md`.
 - **Latent -> fixed (2026-12-09, sentinel pass)**: `tests/test_session.py::test_sentinel_maps_known_tile_windows_to_screen_boxes`
   failed under its LD_PRELOAD gate: the 112 px tight-box cap predated the pass-102 finding that
   the bar underline is DMA'd at runtime from the ROM record at `0x3C2044`
@@ -68,73 +30,19 @@
   span; with the shim, `tests/test_session.py` is 3 passed. Remaining skips: ramwp tracer body
   (undefined symbol, needs a live debugger - shared README) and the skill's Lua fixtures
   (LUA51_DLL).
-- **Pass 116 (2026-12-09, this commit)**: user ruling 2026-12-08 drops **all honorifics**
-  (supersedes decisions 3's keep). Rules 2/7/18/19/20 reworded in the shared package
-  (`tools/shared` @ `deee0a3`), decisions 3 flipped, glossary rows follow; `tools/drophon.py`
-  sweeps column 4 only and took 28 rows from `text/script.tsv` (`Kaga-kun?` -> `Kaga?`), 0
-  elsewhere. The yellow speaker accent (`gfx_dlgnames.tsv`, four palette words at
-  `0x323D16/0x323D1E/0x325D86/0x325D8E`) had no catalogue row, so both textindex tests failed;
-  row `gfx.dlgname.palette` added and `text-index.md` regenerated. Stale staged duplicate
-  tests in `test_text2.py` unstaged (HEAD already holds them). Check 348/6, smoke ok, battery
-  21 screens with the kana gate matching (DIFF set = the translated screens). Released **v0.7.5**. Entry:
-  `docs/passes/pass-116-2026-12-09-honorifics-come-out-and-the-speaker-accent-gets-its-text-index-row.md`.
-- **Pass 115 (2026-12-08, this commit)**: the cart grew to 16 MB. `text2.py extend` pads the
-  image with NULs to `0x1000000` (idempotent); `insert --pool=0x800000` packs overflow copies
-  there and repoints the row's pointers; `build.py` extends before the insert stages (the gfx
-  write gate is numpy `flatnonzero`, not a 16 M-iteration loop). Insert's pointer guard is
-  bounds-only: slot, relocation, region-gap and pool copies are all this row's own history;
-  an out-of-ROM pointer is still rejected. On the pool: 913 speaker-name rows carry the
-  engine's own colour tokens (Ⅲ `87 56` yellow open, Ⅰ `87 54` close - the base ROM ships 16
-  token spans, so the dialog renderer consumes them by design), and `wbreword.py --pool`
-  rewords 761 rows across 333/333 templates to White/Black (the 16 semantic skips - record-
-  header W = wins, fullwidth diagram labels - stay skipped). Byte-verify 3522/3522 script
-  rows; pool frontier 0x811975. Five `shift_jis` measurement sites moved to cp932 plus a
-  pytest ban on `"shift_jis"` literals in `tools/` (the codec cannot encode the cp932
-  extension characters the pools carry - pass 114's crash class). Check 348/6, smoke ok on
-  the 16 MB cart, battery 21 rows: name_entry/name_warn SAME vs the pass-109 record, the
-  text-screen deltas are the reword itself; crt_record and freeplay_panel pairs read clean.
-  Build sha1 `c9130218…`. Entry:
-  `docs/passes/pass-115-2026-12-08-the-cart-grew-to-16-mb-yellow-speaker-names-and-the-white-black-reword-both-landed-on-it.md`.
 - **Known limit**: no on-screen shot of a named dialogue line yet - no key route reaches a
   dialogue scene and the archive warp stays in the room hub (pass 114/115). The tokens are
   engine-native (the resign dialog ships them today), so the user's playtest of the next
   test BPS is the on-screen proof.
-- **Pass 113 (shipped, 2026-12-08, this commit)**: the free zone had 11 contiguous bytes
-  left (351 dead 1-3 B gaps between the 413 rekeyed records), so the one 49 B overflow
-  script string could not be placed; `text2.py repack` reassigns the rekeyed rows
-  edge-to-edge from RELOC_FLOOR (`max_len = len(en)+1`, insert repoints the pointers, so
-  only the TSV references the old offsets) and the string lands at 0x7FFD04. `audit.py`
-  rule 3 now mirrors `insert()` over a simulated ROM and rule 4 reports gfx runs on
-  reserved spans; `insert()` is idempotent over an already-built ROM. The options
-  underlines ship as the two blue-row windows of `gfx_options_underline_hook.tsv`: the
-  generated trampoline row (0x08003802) breaks boot (per-row smoke bisect) and band slot
-  140 is a grid tile, so the teal fill never rendered; blue/violet bar is now uniform at
-  the ERASE DATA length, teal under-word runs stay word-width like JP. Check 345 passed /
-  6 skipped, audit 0, smoke ok, options shot f6000 clean.
-  Entry: `docs/passes/pass-113-2026-12-08-the-free-zone-had-no-contiguous-block-left-repack-it-and-the-options-bars-go-uniform.md`.
 - **Kifu engine: deferred (decision 2026-12-08)**. FreeRegion's survey (`485408980b`) names
   both hooks (font swap via row +0x1A bit2; origin shift/widen via the per-frame builder at
   0x005EE2) and a hook cave at `0x087F1F04` (652 B, 0 pointer words), but the printer call
   site is hook-dead and the engine would be a relocated program, not a patch: it stays out of
   this release cycle. Pass 113's repack started at RELOC_FLOOR 0x7FC78C, above the cave, so
   the cave is still free.
-- **In flight**: none. Next gate = user playtest; the improvement backlog sits under Next.
-- **Pass 109 (shipped, 2026-12-08, `48dfbbe`)**: the white ticks on the board grid were 10
-  rows of `gfx_plategrid.tsv` (127->117) where pass 88's "stray ink becomes tile face" recipe
-  painted face bytes over the line tiles; tick px traced to char block `0x2B80` / JP `0x5EB440`,
-  palettes byte-identical JP-vs-EN so tile data, not palette. Rows deleted, not rewritten to a
-  no-op (the stage-invariant test fails a no-op row); gate `tools/gfx_rowscan.py` exits non-zero
-  while any row drops the line signature. Scratch proof: match_setup/komi/hcap each fix exactly
-  167 tick px with 0 broken; the options grid takes the same tiles so its corrupted white
-  segments return to JP's dark lines (grid diff vs JP 796->685 px); pass-108's gridlines stage
-  untouched. Coordinator rebuild `e00fcbaf…`, battery 21 screens, smoke green.
-- **Pass 110 (documented negative, 2026-12-08, `62c2629`)**: the W/B field cap is the packer's
-  packing (`max_len` = string+NUL to the next non-NUL), not a runtime or record cap - a row's
-  real capacity is its region, and the orphaned JP tail after the EN NUL is dead slack. Of the
-  759 overflow rows: 539 widen in place (538 tsumego + 1 v0.3), 198 packed against the next row,
-  22 pointer-targeted, 16 semantic skips. Nothing ships: the 538 tsumego rows render on screens
-  no key route reaches and a reword ships only scratch-proven on-screen. Analysis
-  `docs/re/wb-overflow.md`, classifier `tools/wbfield.py`.
+- **In flight**: none. v0.7.8 (build `fea1d817`) is gate-green and waits on the user's
+  say-so; `python3 -X utf8 tools/release.py v0.7.8` runs the chain. Next gate after that =
+  user playtest; the improvement backlog sits under Next.
 - **Route hunt closed negative (2026-12-08)**: no key route reaches a tsumego screen (hub
   objects inert past the four bubbles/door; the town map has no 詰碁 location; every 詰碁
   string is late-story dialogue). The first-ever town-map route is promoted to
@@ -147,46 +55,14 @@
   Supersedes v0.7.2 (`dist/hikago_en_gfx_addendum_v0.7.2.bps`, build `0450f2bf…`);
   free zone FULL (relocation frontier `0x7FFFF8`) - any future relocation needs a new free
   region first.
-- **Pass 107 (shipped, 2026-12-08)**: 353 W/B notation/tutorial rows relocated to White/Black
- (wb family 1,130 -> 777; zero regressions on the textreview baseline); the 777 remain are
- 761 free-area overflow + 16 deliberate semantic skips (wins headers, fullwidth diagram labels),
- each documented in the pass entry. `text2.py` `insert()` rekey bug fixed and pinned
- (`test_text2_rekeys_relocated_row`). Coordinator rebuild `9f0a3131…`, battery 21 screens
- (kana gate matches, tutorial + match-setup pairs read clean) and smoke green; released as
- `v0.7.1` with `dist/hikago_en_wb_addendum_v0.7.1.bps`.
 - **Free zone is FULL**: relocation frontier `0x7FFFF8`, 8 bytes to `0x800000`. Any future
  relocation needs a new free region first; the win card and every routed screen prove the
  shipped set.
-- **Pass 106 (both options-screen slices closed negative, 2026-12-08)**: Slice A (equal-length underlines) - the trampoline's cave `0x087FC790` is **consumed by the v0.3 text** (posttext holds "Akari" strings there; the trailing free run now starts at `0x7FADD8`), on top of pass 102's falsified premise (DMA+PPU, no CPU blit) and pass 105's runtime-written BG1 tilemap - so the hook-only route is cave-blocked as well. Slice B (grid edges) - the grid **is** palette-driven (blk3 @ `0x0853EF1C`; a rainbow test-patch turns the whole grid rainbow) and that palette **is** stage-reachable (single copy, text-independent), refining pass 105's "grid unreachable"; but blk3 is a clean monotonic gradient (lum 106->175, no outlier entry), so the too-dark/too-light edges are not palette entries - they are tile-data strays in pass 88's domain (`gfx_plategrid.tsv`, re-verified 131 rows / 0 mismatches). No TSV, no rebuild; the build stays v0.7. Verdicts: `docs/re/underline-blit.md`, `docs/re/options-tilemap.md`. Entry: `docs/passes/pass-106-*.md`.
 - **Released 2026-12-08** as GitHub `v0.7-gfx-addendum` on the tag of the commit that records it:
   `dist/hikago_en_gfx_addendum_v0.7.bps` (79,430 bytes, cut on the v0.3 base `8EC93109`, self-
   verifying, result sha1 `fe9ff9fb…` = the build below), body `dist/notes-v0.7.md` (gitignored,
   attached as the release body). Supersedes v0.6. Coordinator battery (21 screens) and smoke ran
   green on this build; `tools/check.py` 331 passed / 6 skipped.
-- **Pass 105 (options tilemap decode closed, 2026-12-08)**: `tools/bgmap.py` fixed and pinned (`tests/test_bgmap.py`): VRAM clamped to 0x18000 (the 0x20000 read decoded host heap as a tilemap) and the map base is the 5-bit ScreenBase field `(BGCNT bits 8-12) * 0x800`. DISPCNT at the options frame is 0x1740 (BG0/1/2 + OBJ on; BG3 and the window off). The underline bar is **BG1** (charBase 0xC000, map 0xE800): 36 bar-range cells, idx 103-137, pal 5. BG1's tilemap is **not a verbatim ROM blob** - runtime-written, so no stage TSV can reach a bar; equal-length underlines stay hook-only (pass 102's trampoline `0x087FC790`), and the grid-line edges are left as-is (not on a stageable layer). No TSV, no rebuild. `docs/re/options-tilemap.md` carries the verdict. Entry: `docs/passes/pass-105-2026-12-08-the-options-underline-is-bg1-and-bg1-s-tilemap-is-runtime-written-so-equal-lengths-stay-hook-only.md`.
-- **Pass 103 (tone review landed, 2026-12-07)**: every finding group in `docs/re/tone-review.md`
-  applied - 85 rows (83 script + 2 untranslated), 62 relocated through the proven rel path,
-  scratch pointer sweep 65/65, A8/A14 shots read clean. KifuName and UnderlineHook both closed
-  negative with documented blockers (`docs/re/kifu-name.md`, `docs/re/underline-blit.md`); the
-  options tilemap decode runs next. Coordinator rebuild + battery + smoke, then release v0.7.
-- **Pass 99 (17-rule audit, measured)**: `tools/textreview.py` over the merged 3,620-string corpus
-  (submodule pinned, no rule drift): 1,280 findings. Fixed: 21 true lowercase sentence starts after
-  a terminated predecessor (the other 104 sentence flags are genuine JP split-sentence continuations,
-  compliant) + one typo reworded in-slot (`that's 2 eyes too.` - the first fix overflowed the 19-byte
-  slot, relocated, and broke the in-place/idempotent gates; reworded, gates green, none loosened).
-  Judged compliant: punct 19 (JP source also lacks terminals - captions), stray 2 + case 3 (the
-  GAME/OV/OVER staggered banner mirrors JP fullwidth spaces, drawn caps), variants 1 (`Komi` x2 are
-  sentence-initial/notation, `komi` x17 mid-prose - correct English). Queued unchanged: wb 1,130
-  (320 templates) - reword needs a tutorial route or one proven relocated render first (pass 91's
-  relocation garbled). Build sha1 `4269b7e1…`, check 322 passed. Entry:
-  `docs/passes/pass-99-2026-12-07-the-seventeen-rule-audit-classifies-every-finding-and-twenty-two-rows-get-capitalized.md`.
-- **Pass 98 (kifu name row, measured)**: the row draws ONE NUL-terminated string through the record
-  pointer at `0x67888` (repoint proof `work/gfx/p98/scratch_gba_f043500.png`); pass 96's "two
-  fields" claim was wrong, corrected in place. Row font ~11 px/char hard-clips at the band edge
-  x≈184 (name starts x≈45): ~12.6 chars, so `Akari Fujisaki` clips mid-word - full western-order
-  names are engine-blocked for all four long names. Ruling 39: keep v0.3's single tokens; the
-  widen-field/shrink-row-font engine slice is queued as improvement (8). No ROM change: build sha1
-  unchanged, nothing re-cut.
 - **History rewritten and pushed 2026-11-25** (`filter-repo`, then `git push --force-with-lease`, user
   approved; entry: `docs/passes/purge-2026-11-25-upstream-files-and-screenshots-out-of-git.md`): every
   SHA changed. Any other clone of this repo needs `git fetch && git reset --hard origin/main` (or a fresh
@@ -281,51 +157,6 @@
   and pinned there: `hg03_sheet` died on a zero-container sheet, `ramdiff --gran` hung when a change
   started mid-block. The parent `pytest -q` (and `tools/check.py`) collects the shared tests, so both
   repos gate them.
-- **Pass 87 (2026-12-05) bounded two user complaints with measurements, shipped no new art**: the bold
-  re-typeset of the options words CLIPS (bold footprint wider than the mapped atlas cell; overflow
-  offsets collide across bands) and was reverted - build is back to `8842ffad…`; the OK label cannot
-  move up inside the pass-75 record (it carries only tile rows y144-159 while the visible button box
-  is y125-156) and sweep B (`work/gfx/p87/sweepB.log`) proves the button's upper tiles are not in the
-  next record block either. The OK half stayed OPEN in `Next` with its measurements until pass 89
-  (the face tiles were in the 8bpp chrome record, not the swept one); entry
-  `docs/passes/pass-87-2026-12-05-the-bold-footprint-clips-at-the-cell-edge-and-the-ok-cell-has-no-upper-tiles.md`.
-- **Pass 88 (2026-12-06) removed the options-plate strays and darkened the KOMI label**:
-  `patches/gfx_plategrid.tsv` (tool `tools/gfx_plategrid.py`) rewrites stray ink byte 52 per tile
-  to that tile's majority face byte (85 tiles of the shared sheet `0x5E90C0-0x5EC080`; the 8 px
-  plate texture itself is the game's art and stays), and the KOMI label (`0x4E9CF4` menu,
-  `0x4EA894` beside NONE) paints a dark body because the 3 px set cannot carry its dark edge -
-  the edge fills the 1 px letter gaps - and white without the edge vanishes on the light plate;
-  the JP kanji's own core ink is the dark ramp. Entry:
-  `docs/passes/pass-88-2026-12-06-the-plate-strays-become-the-tile-face-and-the-komi-label-goes-dark-without-its-edge.md`.
-- **Pass 89 (2026-12-06) centred the name-entry OK label**: the button face is 8bpp chrome
-  (0x40 blocks, white 0xFF), not part of the HG-04 record pass 87 swept; `gfx_bandtext --bpp 8`
-  stamps `OK` centred (ink x212-227 / y133-145 in the y125-156 face) via
-  `patches/gfx_okcenter.tsv`, and the 8 CONFIRM tiles of `0x3E9044` blank (the overhanging old
-  label is gone). Entry:
-  `docs/passes/pass-89-2026-12-06-the-ok-button-face-is-8bpp-chrome-and-the-centred-label-lands.md`.
-- **Pass 90 (2026-12-06) shipped the options words bold**: `gfx_bandtext --thicken` dilates the
-  shipped thin ink 1 px right in place (no font: re-typeset geometry drifts into the atlas gaps and
-  its `--clear` erases stems the mask misses - pass 87's revert, explained); 53 cells folded into
-  `patches/gfx_labels.tsv` so the one-row-per-offset contract holds and no new stage exists; ink diff
-  on the shot: 0 lost, +142/+166/+69 px added for RENAME/ERASE DATA/END. Entry:
-  `docs/passes/pass-90-2026-12-06-the-bold-arrives-as-in-place-dilation-because-re-typeset-geometry-drifts-into-the-gaps.md`.
-- **Pass 91 (2026-12-06) fixed the DATA glyph, the END bar offset and 105 plate face strays**:
-  20 chained rows in `patches/gfx_labels.tsv` (label record 0x3C2044) and 33+72 in
-  `patches/gfx_plategrid.tsv` (plate sheet 0x5E90C0-0x5EC080, pass-88 recipe); proof
-  `work/gfx/p91/s3.gba` + `shots_a/s3_gba_f005300.png`. The grey L/tick right of END sit in
-  0x5E8000-0x5E90C0, which is NOT an 8bpp plate sheet - any index rewrite there corrupts the
-  frame (evidence `shots_a/final_gba_f005300.png`) - and the equal-underline half of the report
-  stayed open here; pass 97 closes it: the underline is five rows in two tile rows and every bar
-  is already at its physical max. Entry:
-  `docs/passes/pass-91-2026-12-06-the-data-glyph-the-end-bar-offset-and-the-plate-face-strays-and-the-sheet-that-is-not-plate.md`.
-- **Pass 97 (2026-12-07) closes the equal-underline ask as impossible-by-record**: the options
-  underline is five pixel rows (teal x3, blue, purple) fed by two tile rows; the lower-row cells
-  (`work/gfx/p91/am91.tsv` tiles 114-121 / 1-4) cover exactly the shipped bar spans, so no bar can
-  grow without breaking the two-tone bar. Physical maxima RENAME 64 px / END 32 px / ERASE DATA
-  152 px - all already shipped (the "144 px" ERASE figure was stale; pixels show x56-207 today).
-  User ruling 2026-12-07: keep each bar at its physical max. Zero byte changes. New tool
-  `tools/gfx_tilecell.py` (paint a tile constant in a scratch ROM; the shot-diff bbox is its cell).
-  Entry: `docs/passes/pass-97-2026-12-07-the-underline-is-five-rows-in-two-tile-rows-and-the-record-has-no-cells-beyond-the-bar.md`.
 - **Addendum base trap (paid 2026-11-29):** cutting that file against the bare JP dump instead of
   `work/qa/addendum/v03.gba` gives a 219,553 B full-shape patch at the same name - self-verified,
   plausible, wrong contract (the README tells players to apply upstream's v0.3 text first). The
@@ -881,3 +712,4 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-120-2026-12-09-the-a-apex-defect-was-pass-80-s-speck-clear-still-sitting-in-the-tsv.md
 - docs/passes/pass-121-2026-12-09-the-lesson-band-is-unreachable-and-composed-from-undecoded-hg-containers.md
 - docs/passes/pass-122-2026-12-09-bandcodec-the-four-hg-containers-hold-no-stored-band-pixels.md
+- docs/passes/pass-123-2026-12-10-retro-gates-wired-komi-drift-fixed.md

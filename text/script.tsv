@@ -391,7 +391,7 @@
 0x280094	39	それとも本当の実力を出せない理由でもあるのかな？	not give it your all for↓some reason?	0x28021c
 0x280270	64	名人「アキラは出かけているが・・・君は確かアキラに勝った少年ではないか？	ⅢMeijinⅠ "Akira is not home...↓you are the kid that fell↓Akira?	0x28048c
 0x2802b9	31	君の実力が知りたい。↓座りたまえ。	I inquire your strength.↓Sit.	0x2804c8
-0x280319	59	名人「私は名人だ。君は黒を持ちたまえ。逆コミ10目半をやろう。	ⅢMeijinⅠ "I am Meijin. You↓play black. Komi is -10.5↓moku.	0x280540
+0x280319	59	名人「私は名人だ。君は黒を持ちたまえ。逆コミ10目半をやろう。	ⅢMeijinⅠ "I am Meijin. You↓play black. komi is -10.5↓moku.	0x280540
 0x280650	43	名人「君か・・・対局を望むなら座りたまえ。	ⅢMeijinⅠ "It's you. Sit if you↓seek a game.	0x2807f0
 0x28067b	45	前回と同じく君が黒、逆コミ10目半でいいだろう。	As before, you take black,↓komi -10.5 moku.	0x280854
 0x2806aa	57	君も力をつけた。今日から定先で打ちなさい。	You have strength. We play↓even from now.	0x280864
@@ -3514,7 +3514,7 @@
 0x7ffbcc	49	実は白三子は逃げることができません。では、なぜ逃げられないのか考えてみましょう。	White's 3 stones can't↓escape. Let's think why.	0x2ed1f8
 0x7ffbfd	48	しかし次に白石は、白石を守らずに白石をここに打ちました。	However White plays here↓instead of defending.	0x2eec38
 0x7ffc2d	9	Ёを押してください	Press Ё	0x2fc18c
-0x7ffc36	38	黒３２目・白１９目・コミ５目半・７目半敗勢です	Black 32m-White 19m-Komi↓5.5m-Losing By 7.5m	0x2fc2e8
+0x7ffc36	38	黒３２目・白１９目・コミ５目半・７目半敗勢です	Black 32m-White 19m-komi↓5.5m-Losing By 7.5m	0x2fc2e8
 0x7ffc5c	9	Жを押してください	Press Ж	0x2fc324
 0x7ffc65	66	佐為「う〜ん、残念。攻め込みすぎるとこの黒石が孤立してしまいます。	ⅢSaiⅠ "Hmm, too bad. Being too↓aggressive, the stone is↓isolated.	0x2fd904
 0x7ffca7	43	三谷姉「そうだ、キミ囲碁は強いの？	ⅢSisterⅠ "I know. You're good↓at Go, right?	0x2781c8

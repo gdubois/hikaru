@@ -1,0 +1,22 @@
+# textreview waivers: family <TAB> lineno <TAB> reason (lineno 0 waives the family).
+# Every line here is a reviewed, deliberate string - re-review before waiving more.
+# 2026-12-09 retro pass: the wb family flags board-diagram point labels and the
+# wins-counter label, which rules 10/11 and ruling 16 make legitimate.
+wb	103	wins counter label (jp 勝); rules 10/11 counter convention W/L/D
+wb	1786	wins counter label (jp 勝); rules 10/11 counter convention W/L/D
+wb	1931	board-diagram point label, not a player-color reference
+wb	1932	board-diagram point label, not a player-color reference
+wb	1958	board-diagram point label, not a player-color reference
+wb	2093	board-diagram point label, not a player-color reference
+wb	2118	board-diagram point label, not a player-color reference
+wb	2139	board-diagram point label, not a player-color reference
+wb	2140	board-diagram point label, not a player-color reference
+wb	2142	board-diagram point label, not a player-color reference
+wb	2168	board-diagram point label, not a player-color reference
+wb	2169	board-diagram point label, not a player-color reference
+wb	2171	board-diagram point label, not a player-color reference
+stray	356	drawn plate label: wide space mirrors the source's full-width spacing
+stray	357	drawn plate label: wide space mirrors the source's full-width spacing
+wb	2272	board-diagram point label, not a player-color reference
+wb	2293	board-diagram point label, not a player-color reference
+wb	2350	board-diagram point label, not a player-color reference

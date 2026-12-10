@@ -21,6 +21,13 @@ Hard limit of 2 subagents at a time
   and still shows none - the result-card object table at `0x321E00` picks the bubble, and the value it
   reads is never written anywhere in a routed tour. `docs/re/graphics.md` §Rank-up banner, closed issue #1.
 - Release:  `python3 -X utf8 tools/shared/tools/bps.py make "rom/Hikaru no Go (Japan).gba" "build/Hikaru no Go (English).gba" dist/NAME.bps` (self-verifying; never publish without the user)
+- Release driver: `python3 -X utf8 tools/release.py vX.Y.Z` runs the whole chain - check -> smoke -> bps
+  make -> re-apply-to-base compare -> notes sha1 gate - and stops before `gh release create` unless
+  `--yes`; publishing still needs the user's say-so. The manual bps line below is what it runs.
+- Visual proof: after any rendered-text change, READ the shot with vision; a SAME/DIFF battery row
+  proves change, never correctness (speaker colour, glyph tops). Pair-sheet protocol:
+  `docs/reviewer-brief.md`. The skill's `qa_gate.py` needs a `work/qa/**/manifest.tsv` this repo does
+  not ship - here the gates are check.py + smoke + battery + screencheck.py.
 - Probe: `python3 tools/mgba_run.py ROM --frames N --route tools/routes/X.txt --shot F --probe F --dump vram:0:98304=v.bin --dump palette:0:1024=p.bin` then `tools/vramfind.py v.bin ROM`, `tools/shared/tools/blobs.py p.bin ROM` (`emu.py` is for `--smoke` only)
 - Sweep cost: `tools/mgba_sweep.py` ~2 s per window at `--step 0x2000` (whole ROM in ~40 min), 4-8 s at `--step 0x20` - read `docs/re/graphics.md` first: some ranges are unloaded at that frame and sweep to nothing. `tools/sentinel.py` maps many windows per boot when you need exact screen boxes.
 - Screen battery (drawn text): `python3 tools/qa_shots.py` shots every routed screen on the base JP ROM and the build, printing SAME/DIFF under a header naming each image's sha1 - it refuses to print rows for an image that changed mid-run or that `build.py` did not make. `jp_left.py` only sees text tables, so a SAME screen still needs its shot read for Japanese drawn art. `work/qa/battery.log` is a stale artifact (gitignored) - re-run the battery after any route or stage change and read the whole set of rows.
@@ -71,3 +78,5 @@ Pass log list) - read it whole. The pass log is one file per entry in `docs/pass
 `grep -rn "pass 49" docs/passes/`. Rewrite the `Resume here` block at the end of every session (or phase
 end); add an entry as a new file plus its line in the list (`tools/splitstatus.py --check` is pytest-gated),
 and never edit an old entry except to correct a fact.
+- Pass entries record dead measurements and dead leads: consult `docs/passes/` before re-probing
+  anything a prior pass already measured (the apex hunt re-ran three dead probes across passes).

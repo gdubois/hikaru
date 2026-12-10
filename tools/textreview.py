@@ -9,8 +9,13 @@ punctuation families that disagree, stray tokens and double spaces. Judgment cal
 ("does this dialog read right") are not this tool's job; the report is the input to
 that read, not a substitute for it.
 
+--check gates only the BINDING families (wb, nameorder, person, stray, token,
+variants) and only unwaived findings: reviewed-and-deliberate strings are waived in
+text/waivers.tsv (family, lineno, reason); the sentence/punct/case families are
+judgement calls and are reported, never gated.
+
     python3 -X utf8 tools/textreview.py            # report to stdout
-    python3 -X utf8 tools/textreview.py --check    # exit 1 on any finding
+    python3 -X utf8 tools/textreview.py --check    # exit 1 on any unwaived binding finding
 """
 from __future__ import annotations
 
@@ -38,6 +43,23 @@ FAMILIES = {
     "handicap": re.compile(r"\bhandicap\b", re.I),
     "beginner": re.compile(r"\bbeginner\b", re.I),
 }
+
+BINDING = {"wb", "nameorder", "person", "stray", "token", "variants"}
+
+
+def load_waivers(path):
+    """(family, lineno) -> reason; lineno 0 waives every finding of the family."""
+    out = {}
+    if not os.path.exists(path):
+        return out
+    with open(path, encoding="utf-8") as fh:
+        for line in fh:
+            line = line.rstrip("\n")
+            if not line or line.startswith("#"):
+                continue
+            fam, lineno, reason = line.split("\t", 2)
+            out[(fam, int(lineno))] = reason
+    return out
 
 
 def rows(path):
@@ -148,7 +170,8 @@ def fit_report(en_rows, script_offs):
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("--check", action="store_true", help="exit 1 on any finding")
+    ap.add_argument("--check", action="store_true",
+                    help="exit 1 on any unwaived binding-rule finding")
     ap.add_argument("--corpus", default=os.path.join(ROOT, "text"))
     ap.add_argument("--patterns", action="store_true",
                     help="dump distinct W/B templates with counts")
@@ -164,6 +187,17 @@ def main(argv=None):
                 script_offs.append(int(cols[0], 16))
     en_rows = list(merged.values())
     found = scan(en_rows)
+    waivers = load_waivers(os.path.join(a.corpus, "waivers.tsv"))
+    waived = []
+    for key, items in found.items():
+        keep = []
+        for item in items:
+            reason = waivers.get((key, item[0])) or waivers.get((key, 0))
+            if reason:
+                waived.append((key, item[0], item[1], reason))
+            else:
+                keep.append(item)
+        found[key] = keep
     if a.patterns:
         groups = {}
         for lineno, en, note in found["wb"]:
@@ -185,8 +219,14 @@ def main(argv=None):
             print("  %s:%s  %s" % (lineno, en[:70], note))
         if len(items) > 40:
             print("  ... %d more" % (len(items) - 40))
-    print("corpus %d strings, %d findings" % (len(en_rows), total))
-    return 1 if a.check and total else 0
+    if waived:
+        print("== waived (%d)" % len(waived))
+        for key, lineno, en, reason in waived:
+            print("  %s:%s  %s  [waived: %s]" % (key, lineno, en[:60], reason))
+    binding = sum(len(v) for k, v in found.items() if k in BINDING)
+    print("corpus %d strings, %d findings, %d waived, %d binding unwaived"
+          % (len(en_rows), total, len(waived), binding))
+    return 1 if a.check and binding else 0
 
 
 if __name__ == "__main__":

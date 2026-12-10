@@ -71,3 +71,37 @@ def test_person_demonstrative_fires_on_this_person_not_on_plain_nouns():
                     ("0x130", "A man enters the room.")])
     found = TR.scan(rows)
     assert {n for n, _, _ in found["person"]} == {2, 3}
+
+def test_check_ignores_report_only_families(tmp_path):
+    # sentence/punct/case are judgement calls: reported, never gated
+    corpus = tmp_path / "text"
+    corpus.mkdir()
+    (corpus / "script.tsv").write_text(
+        HEADER + "\n0x100\t40\tx\tplease give some komi now, friend.\t0x1\n",
+        encoding="utf-8")
+    r = subprocess.run([sys.executable, "-X", "utf8",
+                        os.path.join(ROOT, "tools", "textreview.py"),
+                        "--corpus", str(corpus), "--check"],
+                       capture_output=True, text=True)
+    assert r.returncode == 0
+
+
+def test_waiver_clears_a_binding_finding(tmp_path):
+    corpus = tmp_path / "text"
+    corpus.mkdir()
+    (corpus / "script.tsv").write_text(
+        HEADER + "\n0x100\t20\tB\u0081AB\tB's turn. How to capture W?\t0x1\n",
+        encoding="utf-8")
+    (corpus / "waivers.tsv").write_text("wb\t2\tdiagram point label\n",
+                                        encoding="utf-8")
+    r = subprocess.run([sys.executable, "-X", "utf8",
+                        os.path.join(ROOT, "tools", "textreview.py"),
+                        "--corpus", str(corpus), "--check"],
+                       capture_output=True, text=True)
+    assert r.returncode == 0
+    assert "[waived:" in r.stdout
+
+
+def test_shipped_corpus_passes_binding_check():
+    """The gate runs the shipped corpus: unwaived binding findings fail it."""
+    assert TR.main(["--check"]) == 0
