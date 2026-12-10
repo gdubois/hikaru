@@ -34,11 +34,15 @@
   site is hook-dead and the engine would be a relocated program, not a patch: it stays out of
   this release cycle. Pass 113's repack started at RELOC_FLOOR 0x7FC78C, above the cave, so
   the cave is still free.
-- **In flight**: pass 130 (one subagent): causal attribution of the stray slash crossing
-  R/A and the three clipped A apexes on the options plate (feeder-row candidates and
-  measured ink rows in the pass-129 entry); gate = `options_apex` green + 8x vision, then
-  the coordinator rebuilds, re-runs the battery and commits. v0.7.8 stays gate-green and
-  waits on the user's say-so; `python3 -X utf8 tools/release.py v0.7.8` runs the chain.
+- **In flight**: pass 130 (subagent `ApexSlash`, root cause confirmed): the corrupted apex
+  row is 3942660 and an intact glyph of the same letter survives at 3942628; what remains
+  is the pixel transplant, the `options_apex` green + 8x vision gate, then the coordinator
+  rebuilds, re-runs the battery and commits. Read-only `SweepVision` sweeps all 21 battery
+  screens for leftover Japanese, clipped/stray pixels, uneven underlines and border-crossing
+  text before the release. Tool landed `5ae3c09`: `tools/gfx_nibbles.py` + tests decode the
+  16x8 plane-major stage rows (the hand-decode trap that cost passes 119-127) into an index
+  map. v0.7.8 stays gate-green and waits on the user's say-so;
+  `python3 -X utf8 tools/release.py v0.7.9` runs the chain once pass 130 lands.
 - **Route hunt closed negative (2026-12-08)**: no key route reaches a tsumego screen (hub
   objects inert past the four bubbles/door; the town map has no 詰碁 location; every 詰碁
   string is late-story dialogue). The first-ever town-map route is promoted to
@@ -365,10 +369,20 @@
   gone (gfx_labels.tsv row 59 zeroed; `options_data_d` predicate red/green; build f38b99e4,
   battery options row 4733->4709, all other screens byte-identical). Residual partial-D stub ->
   pass 127. Entry: `docs/passes/pass-125-*.md`.
-- **In flight (pass 130, 2026-12-10)**: apex + stray-slash causal fix on the options plate
-  (feeder rows: 3942884 R block, 3942820 A1 block, 3943716 A1 top tile; measured: A_d1/A_d2
-  top ink row 56 = clipped, A_er top 53 right-edge only) - subagent, gate = options_apex
-  green + 8x vision; DustyViper's pass-127 slice is committed (see log).
+- **In flight (pass 130/131, 2026-12-10)**: options plate apex + slash fix. `ApexSlash`
+  finished measurement-only (cell->row map: ERASE-A apex 0x3c2d24 = row 3943716 carries an
+  apex fragment; DATA-A2 apex 0x3c2ae4 = row 3943140 blank but a real tile sits there;
+  DATA-A1 apex has no tile in 0x3C2504-0x3C2E04; slash candidates 3942884/3942820/3943716
+  unbisected) and was cut before editing; `ApexFix2` dispatched with that map, gates
+  options_apex/options_data_d/options_rename_tick + 8x vision. `CardHeader` dispatched for
+  the result-card 黒/白 markers (credits/kifu_saved x8-24 y8-42; JP base shows the same
+  glyphs; no keep-jp ruling on file) and the beginner-page HINTNONE 2 px gap
+  (gfx_begpage.tsv). 21-screen vision sweep done (`work/qa/shots/`): these plus the options
+  plate are the only new defects, 14 screens clean. Two sweep observations closed without a
+  fix: the freeplay "Akar/i" wrap does not reproduce on the current shot, and the match_tabs
+  blue panel (JP 初心者設定変更 vs EN FIRST) is runtime-composed - 初心者設定変更 is absent
+  from every ROM text record (`jp_left --sjis`), from the v0.3 sources (hikago.xml, menu.act)
+  and from every stage TSV, so fixing the wording is engine-RE scale and stays queued.
 - **Committed (pass 126, 2026-12-10)**: ClassSpan - classroom speaker label is a per-line token in
   the dialog string, not a palette entry; +115 script rows re-split + relocated; predicate
   `classroom_speaker_colored` red/green; commit e34300d, build e69af5a7. Entry:
