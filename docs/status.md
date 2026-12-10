@@ -356,6 +356,12 @@
   `tools/audit.py` moved to cp932 (the `0x8740/41` control pairs break strict shift_jis). Standing gate:
   `tools/compliance.py` + `tests/test_compliance.py`, 0 violations.
 
+- Shared-module move (2026-12-10): `gfx_unstage`, `tsvverify`, `sspal`, `gfx_strippng` moved into
+  `gba-re-tools` (`tools/shared`): logic tests moved or written in the package (206 passed there),
+  this repo keeps ten-line shims (tsvverify's pins the base via `TSVVERIFY_BASE`, strippng's the
+  painter default), `docs/re/seam.tsv` regenerated and `docs/re/tool-seam.md` + the package README
+  index updated (45 tools). Repo check 385 passed / 8 skipped.
+
 ## In progress
 - **Committed (pass 125, 2026-12-10)**: DataTopBar - the stray wedge inside the ERASE DATA D is
   gone (gfx_labels.tsv row 59 zeroed; `options_data_d` predicate red/green; build f38b99e4,

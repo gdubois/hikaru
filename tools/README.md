@@ -106,8 +106,9 @@ below still name every tool by its short name; `tools/shared/README.md` lists wh
 - `gfx_rankdown.py` - the rank-DOWN bubble twin of the banner above (`patches/gfx_rankdown.tsv`); same `--dump PNG` read-back
 - `gfx_panel.py` - the free-play in-match side panel's label rows (`patches/gfx_panel.tsv`); the pool is raw 8bpp (one byte per screen pixel), packed as one 4x8 strip per `0x20` entry in diagonal column-pair order, so there is no codec to reverse - `--dump ROM.png` renders every screen pixel the pool region feeds as a grey ramp (x0,y0 = the region's first byte), `--apply ROM` prints what is painted there now, `--scratch ROM` writes the English label rows into a copy; A/B it cold with `patchdiff.py --patch name=@patches/gfx_panel.tsv --shot FRAME` (patchdiff now takes a stage TSV, and its default shot frame is the longest press line, not the route total - pass `--shot`)
 - `gfx_locsheet.py` - the 23 mode/location banner labels straight out of a ROM
-- `gfx_strippng.py` - strip PNGs for the bubble/bar canvases
-- `gfx_unstage.py` - rebuild a stage's "unstaged" base ROM (undo one patch)
+- `gfx_strippng.py` - strip PNG for bubble/bar canvases (shared package
+  `tools/shared/tools/gfx_strippng.py`; the shim here supplies the painter search path and default)
+- `gfx_unstage.py` - rebuild a stage's "unstaged" base ROM (undo one patch) (shared package; shim here)
   - `gfx_stagescan.py` - `overlaps`: no two stage TSV rows claim the same ROM bytes; `diff BASE SCRATCH`: every byte the scratch changes falls inside the merged union of declared spans. Gated by `tests/test_gfx_stagescan.py`
 - `gfx_preview.py` - preview a repaint as an image before any byte moves: shared `gfx_canvas`
   as a CLI (`--text/--x/--y/--scale`, `--rule y,x0,x1`, `--line x0,y0,x1,y1`) printing stamped
@@ -119,6 +120,10 @@ below still name every tool by its short name; `tools/shared/README.md` lists wh
 ## Probes and gates added in passes 80-119
 - `inkcheck.py` - diff the shipped pixels against the rendered intent, per pixel
 - `gfx_cellmap.py` - map screen cells to ROM tile offsets through one marker shot
+- `tsvverify.py` - byte-exact check of a gfx stage TSV against the base JP and a patched ROM
+  (shared package `tools/shared/tools/tsvverify.py`; the shim here pins this repo's base)
+- `sspal.py` - read an mGBA `.ss0` savestate without an emulator: palette banks + the embedded
+  shot (shared package `tools/shared/tools/sspal.py`; shim here)
 - `shot_tilefind.py` - match a screenshot region's BG tiles against the raw ROM
 - `maskvec.py` - ROM-wide palette-invariant mask sweep of a shot glyph box
 - `gfx_tilecell.py` - causal probe: paint tile(s) with a constant in a scratch ROM, shoot, diff vs baseline

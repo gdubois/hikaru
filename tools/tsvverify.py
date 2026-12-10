@@ -1,53 +1,20 @@
 #!/usr/bin/env python3
-"""tsvverify.py - byte-exact check of a patches/gfx_*.tsv stage against two ROMs.
-
-    python3 -X utf8 tools/tsvverify.py patches/gfx_dlgnames.tsv [--rom ROM]
-
-Without --rom: every row's old_hex must match the base JP ROM (the pre-patch image the
-stage is applied to). With --rom: every row's new_hex must match that ROM (the post-
-patch image), proving a scratch/build carries the stage byte-for-byte.
-"""
-from __future__ import annotations
-
-import argparse
+"""Shim - the implementation lives in the shared package: tools/shared/tools/tsvverify.py
+(kept here so `tools/tsvverify.py` call sites keep working; the submodule holds the code,
+its tests and its documentation). The shim only pins this repo's base ROM, which the
+shared tool takes as --base / TSVVERIFY_BASE instead of hard-coding."""
+import importlib.util as _u
 import os
-import sys
 
-REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-BASE = os.path.join(REPO, "rom", "Hikaru no Go (Japan).gba")
+_TOOLS = os.path.dirname(os.path.abspath(__file__))
+_P = os.path.join(_TOOLS, "shared", "tools", "tsvverify.py")
+_s = _u.spec_from_file_location("shared_tsvverify", _P)
+_m = _u.module_from_spec(_s)
+_s.loader.exec_module(_m)
+globals().update({k: v for k, v in vars(_m).items() if not k.startswith("__")})
 
-
-def rows(path):
-    with open(path, encoding="utf-8") as fh:
-        return [r.rstrip("\n").split("\t") for r in fh
-                if r.strip() and not r.startswith("#")]
-
-
-def main(argv=None):
-    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("tsv")
-    ap.add_argument("--rom", help="post-patch ROM whose bytes must equal new_hex")
-    a = ap.parse_args(argv)
-    base = open(BASE, "rb").read() if os.path.exists(BASE) else None
-    rom = open(a.rom, "rb").read() if a.rom else None
-    bad = []
-    for off, old, new in rows(a.tsv):
-        o = int(off)
-        n = len(old) // 2
-        if base and base[o:o + n].hex() != old:
-            bad.append("offset %d: base has %s, row says %s"
-                       % (o, base[o:o + n].hex(), old))
-        if rom and rom[o:o + n].hex() != new:
-            bad.append("offset %d: rom has %s, row says %s"
-                       % (o, rom[o:o + n].hex(), new))
-    for line in bad:
-        print("MISMATCH", line)
-    if bad:
-        return 1
-    print("%s: %d rows verified%s" % (a.tsv, len(rows(a.tsv)),
-                                      " against %s" % a.rom if a.rom else " against base"))
-    return 0
-
-
-if __name__ == "__main__":
-    sys.exit(main())
+if __name__ == "__main__" and hasattr(_m, "main"):
+    os.environ.setdefault("TSVVERIFY_BASE",
+                          os.path.join(os.path.dirname(_TOOLS), "rom",
+                                       "Hikaru no Go (Japan).gba"))
+    _m.main()
