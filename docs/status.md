@@ -369,20 +369,19 @@
   gone (gfx_labels.tsv row 59 zeroed; `options_data_d` predicate red/green; build f38b99e4,
   battery options row 4733->4709, all other screens byte-identical). Residual partial-D stub ->
   pass 127. Entry: `docs/passes/pass-125-*.md`.
-- **In flight (pass 130/131, 2026-12-10)**: options plate apex + slash fix. `ApexSlash`
-  finished measurement-only (cell->row map: ERASE-A apex 0x3c2d24 = row 3943716 carries an
-  apex fragment; DATA-A2 apex 0x3c2ae4 = row 3943140 blank but a real tile sits there;
-  DATA-A1 apex has no tile in 0x3C2504-0x3C2E04; slash candidates 3942884/3942820/3943716
-  unbisected) and was cut before editing; `ApexFix2` dispatched with that map, gates
-  options_apex/options_data_d/options_rename_tick + 8x vision. `CardHeader` dispatched for
-  the result-card 黒/白 markers (credits/kifu_saved x8-24 y8-42; JP base shows the same
-  glyphs; no keep-jp ruling on file) and the beginner-page HINTNONE 2 px gap
-  (gfx_begpage.tsv). 21-screen vision sweep done (`work/qa/shots/`): these plus the options
-  plate are the only new defects, 14 screens clean. Two sweep observations closed without a
-  fix: the freeplay "Akar/i" wrap does not reproduce on the current shot, and the match_tabs
-  blue panel (JP 初心者設定変更 vs EN FIRST) is runtime-composed - 初心者設定変更 is absent
-  from every ROM text record (`jp_left --sjis`), from the v0.3 sources (hikago.xml, menu.act)
-  and from every stage TSV, so fixing the wording is engine-RE scale and stays queued.
+- **In flight (pass 131, 2026-12-11)**: the options plate is still defective in the build - D1
+  RENAME tail stroke, D2 ERASE DATA clipped A apexes + fused R/A, D3 unequal underlines; 6x
+  evidence and the encoding fact in `docs/re/options-plate-findings.md`. Landed this pass:
+  `gfx_nibbles` retargeted to 8x8 4bpp chunky, low nibble = left (`ab0fc463`, tests re-pinned to
+  3943716), ruling 42 recorded (黒/白 markers keep JP for 0.7.9, engine fix queued), HINTNONE gap
+  shipped (`db27b5e3`) and verified on a coordinator shot + 5x vision. `ApexFix2` re-dispatched
+  with the 4bpp model: single-nibble mapping probe, y17-29 RENAME-A sweep, slash bisect; gates
+  options_apex/options_data_d/options_rename_tick + 8x vision. Tool gaps queued in the findings
+  doc: shape-level glyph gate, painter-vs-stage-bytes self-check, promote the p30 cmp/overlay
+  helpers. 21-screen vision sweep done: the plate is the only open defect class, 14 screens
+  clean; the freeplay "Akar/i" wrap does not reproduce; the match_tabs blue panel (JP
+  初心者設定変更 vs EN FIRST) is runtime-composed - absent from every ROM text record, the v0.3
+  sources and every stage TSV - so its wording stays queued at engine-RE scale.
 - **Committed (pass 126, 2026-12-10)**: ClassSpan - classroom speaker label is a per-line token in
   the dialog string, not a palette entry; +115 script rows re-split + relocated; predicate
   `classroom_speaker_colored` red/green; commit e34300d, build e69af5a7. Entry:
