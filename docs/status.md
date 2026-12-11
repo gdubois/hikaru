@@ -2,15 +2,21 @@
 
 ## Resume here (2026-12-11, late: user-ordered pivot off byte surgery; session reset)
  - **Decision (2026-12-11, user)**: the options-plate byte-surgery route is too slow (six user
- reports across passes 125-132, each fix regressing another row window). Pivot to
- painter-first: regenerate the plate words (RENAME / ERASE DATA / END) with `tools/gfx_labels.py`
- on a scratch ROM (`--scratch work/gfx/pNN/scratch.gba`), prove with 8x vision, and fall back to
- byte surgery only if the painter's block model cannot represent the plate layout. The findings
- doc's step 0 already ordered this; it was skipped in favour of surgery.
+ reports across passes 125-132, each fix regressing another row window). Pivot to a three-step
+ pipeline, per user: (1) render the wanted text to an image with the font atlas
+ (`tools/gfx_labels.py` FONT + blit), (2) attribute every rendered pixel to its source 8x8 tile
+ through a tile->screen map pinned ONCE from the live game at the options frame
+ (`tools/sentinel.py` / an `mgba_warp.py` snapshot - the BG1 tilemap is runtime-written, so
+ static inference is what produced the y48-vs-y53 confusion), (3) 4bpp-planar-encode each whole
+ modified tile (`tools/shared/tools/gbagfx.py` encode) and emit stage TSV rows plus a preview PNG
+ for the vision gate. Tiles shared with untouched art (grid lines, band slot 140) are preserved
+ pixel-for-pixel, never rewritten. Hand byte-clears are banned on this route: every plate defect
+ since pass 80 is a hand speck-clear stacked on painter output (passes 120/125/127 lineage).
  - **ApexFix3 killed** (user direction) mid-analysis; its byte facts are in
  `docs/re/options-plate-findings.md` (incl. the 8x vision section, commit 507f8f4); its
- in-flight transcript stays readable at `history://ApexFix3`. Its tile->screen map was only
- needed by the surgery route and the queued shape gate - the painter route does not need it.
+ in-flight transcript stays readable at `history://ApexFix3`. Its partial tile->screen mapping is
+ NOT a dependency: the new pipeline pins its own map in step 2; the queued shape gate reuses
+ whichever map is pinned.
  - **Open**: D1 (RENAME final E missing bottom bar, reads "RENAMI"), D2 (ERASE A apex missing +
  R/A fuse; reconcile the y48 vs y53 tile-row feeds - screen shows DATA apexes while the
  zeroed-tile bytes and the green options_apex gate disagree), D3 (equal-length teal =
