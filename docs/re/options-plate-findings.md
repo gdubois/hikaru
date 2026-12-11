@@ -6,17 +6,21 @@ frame 5900, shot `work/qa/opt_now/Hikaru_no_Go__English__gba_f005900.png`; 6x cr
 
 ## Defects observed (vision read of the 6x crop, coordinator, 2026-12-11)
 
-- **D1 RENAME tail.** The final glyph carries a stray stroke; the word reads as the
-  RENAMEF/RENAMI family. Pass 128 zeroed the three RENAME tick cells and pass 129 restored the
-  E arm, but a residual stroke survives in the built ROM - the tick re-point or the E-arm
-  restore is incomplete, not merely mis-boxed.
+- **D1 RENAME last glyph.** Mask-verified (x94-134 y14-33 of the f5900 shot): the E renders
+  with top bar (y17) and middle bar (y22-23) but NO bottom bar - y26-29 in cell x110-117 is
+  stem only, so the word reads as the RENAMEF/RENAMI family. Pass 128 zeroed the tick cells
+  (confirmed empty) and pass 129 restored the middle arm; the bottom bar was never restored.
+  **Gate blind spot:** `options_rename_tick`'s box (118,23,10,9) covers only the zeroed tick
+  area right of the word, so the predicate is GREEN on this defect (coordinator audit,
+  2026-12-11). The gate must check the E glyph cell's bottom-bar ink, not the empty tick box;
+  handed to ApexFix3 with the mask coordinates before it gates D1.
 - **D2 ERASE DATA apexes + R/A fusion.** Both A apexes (the A of ERASE and the first A of DATA)
   render flat-topped; the R/A junction is a fused blob (the stray slash still present). This is
-  the defect class the user raised six times; it is NOT fixed in this build.
+  the defect class the user raised six times; it is NOT fixed in this build. `options_apex`
+  is correctly RED on it (apex ink [0,0,0]); `options_data_d` holds pass 125.
 - **D3 underline lengths.** RENAME's cyan under-run is shorter than ERASE DATA's full-width run.
   Equal-length underlines (improvement 6) are not in the build; the OptionsArt per-row alignment
   that ships "in the meantime" does not equalise lengths.
-
 ## Encoding fact (settled this pass)
 
 The word band is 8x8 4bpp chunky tiles, low nibble = left pixel (the house convention shared with
