@@ -449,6 +449,13 @@
   readable means a code patch (OBJ priority/position), out of text scope and a JP-visible change.
 
 ## Next
+- **Queued (ruling 42, 2026-12-11)**: result-card 黒/白 markers ship as JP kanji, documented
+  limitation: hardcoded engine-placed 16x16 OBJ glyphs (obj#34/35 @ 0xbee84/0xe7f04), the art
+  slot is shared with the score row and dialogue mentions, and no font fits "Black"/"White" in
+  16 px (narrowest needs 20 px); the same card already reads "Black +Res" in English, so nothing
+  is ambiguous without them. A Go-stone-icon repaint was offered and declined by the user
+  (C_now_A_queued). The fix is an engine pass: trace the marker OAM write, widen the cell,
+  paint the word; not started.
 - **Potential improvements (user ack 2026-12-06, not started unless noted)**: (1) route the
   unverified screens: credits and the save-present kifu list have battery rows since pass 96
   (`credits` f46500, `kifu_saved` f33000/43500); the ending marquee is **measured inert** -
@@ -746,3 +753,4 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-127-2026-12-10-the-erase-data-d-right-stem-was-missing-a-stage-row-restored-it.md
 - docs/passes/pass-128-2026-12-10-the-rename-tick-was-leftover-jp-glyph-ink.md
 - docs/passes/pass-129-2026-12-10-the-rename-e-arm-restore-and-the-predicate-re-box.md
+- docs/passes/gfx-begpage-none-gap-2026-12-11-hint-and-none-read-as-two-words.md

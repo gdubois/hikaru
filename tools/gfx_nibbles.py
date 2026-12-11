@@ -1,18 +1,20 @@
 #!/usr/bin/env python3
-"""gfx_nibbles.py - read and write 32-byte chunky 4bpp tile rows as an index map.
+"""gfx_nibbles.py - read and write 32-byte tile rows as an 8x8 index map.
 
-Stage rows (patches/gfx_*.tsv) are offset + old-hex + new-hex of one 16x8 tile row
-in 4bpp chunky order, plane-major: bytes 0-15 = plane0 (row r = bytes 2r,2r+1),
-bytes 16-31 = plane1 (row r = bytes 16+2r,16+2r+1); pixel (row, col), col 0-15,
-takes index bit0 from plane0 row byte (c//8) at bit 7-(c%8) and bit1 from plane1.
-The 16-wide row spans two 8-px cells side by side. Ink on the options plate is
-index 1; index 2/3 are the plate's dither greys. Decoding a row by hand is the
-trap that cost passes 119-127, so the map is printed here instead:
+Stage rows (patches/gfx_*.tsv) are offset + old-hex + new-hex of one 8x8 4bpp
+tile cell: byte 4r + c//2 holds pixels (r, 2*(c//2)) and (r, 2*(c//2)+1),
+low nibble = even column (GBA 4bpp convention). Ink on the options plate is
+index 1; the other indices are the plate's dither greys. Decoding a row by
+hand is the trap that cost passes 119-127, so the map is printed here instead:
 
-    python3 tools/gfx_nibbles.py --tsv patches/gfx_labels.tsv 3942404
+    python3 tools/gfx_nibbles.py --tsv patches/gfx_labels.tsv 3943716
     python3 tools/gfx_nibbles.py --hex 00111100... --set 7,7=0   # patched hex
 
---set takes row,col=index pairs (col 0 = left, 0-15) and prints the patched row.
+--set takes row,col=index pairs (row/col 0-7) and prints the patched row.
+The 2bpp plane-major 16x8 model this tool shipped with was wrong for the
+word band (pass 131 calibration: 4bpp decode of 3943716 reproduces the
+on-screen apex fragment, 2bpp decode is noise); a single-nibble screen probe
+is the authority if the nibble order is ever doubted.
 """
 from __future__ import annotations
 
@@ -27,11 +29,9 @@ def decode(hexrow: str) -> list[list[int]]:
     grid = []
     for r in range(8):
         row = []
-        for c in range(16):
-            p0 = b[2 * r + c // 8]
-            p1 = b[16 + 2 * r + c // 8]
-            bit = 7 - (c % 8)
-            row.append(((p0 >> bit) & 1) | (((p1 >> bit) & 1) << 1))
+        for c in range(8):
+            byte = b[4 * r + c // 2]
+            row.append(byte & 0xF if c % 2 == 0 else (byte >> 4) & 0xF)
         grid.append(row)
     return grid
 
@@ -39,21 +39,20 @@ def decode(hexrow: str) -> list[list[int]]:
 def encode(grid: list[list[int]]) -> str:
     b = bytearray(32)
     for r in range(8):
-        for c in range(16):
-            v = grid[r][c]
-            bit = 7 - (c % 8)
-            byte = 2 * r + c // 8
-            if v & 1:
-                b[byte] |= 1 << bit
-            if v & 2:
-                b[16 + byte] |= 1 << bit
+        for c in range(8):
+            v = grid[r][c] & 0xF
+            byte = 4 * r + c // 2
+            if c % 2 == 0:
+                b[byte] = (b[byte] & 0xF0) | v
+            else:
+                b[byte] = (b[byte] & 0x0F) | (v << 4)
     return bytes(b).hex()
 
 
 def show(grid: list[list[int]]) -> str:
     out = []
     for r in range(8):
-        out.append("%d %s" % (r, " ".join("%d" % v for v in grid[r])))
+        out.append("%d %s" % (r, " ".join("%2d" % v for v in grid[r])))
     return "\n".join(out)
 
 

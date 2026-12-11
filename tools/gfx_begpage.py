@@ -70,7 +70,10 @@ RECORDS = (
     # ヒント is a vertical 32x64 column; the word sits in the value row (y99..114 ->
     # canvas rows 5..20) so the pair reads HINT NONE.
     ("ヒント", 0x4F0C2C, 0x400, [(0, 2, 94, 4, 8)], ("HINT",), 5, (0, 5, 31, 20)),
-    ("無", 0x4F122C, 0x100, [(0, 27, 99, 4, 2)], ("NONE",)),
+    # centred, NONE's outline touches HINT's T (0 px gap) and the pair reads as one word;
+    # the box is pushed right so NONE starts 6 px clear of HINT - it still fits the 32 px
+    # cell, its end outlines clip at the cell edge.
+    ("無", 0x4F122C, 0x100, [(0, 27, 99, 4, 2)], ("NONE",), 5, (9, 0, 31, 15)),
     # 警告: same, in the OFF value row (y100..115 -> rows 28..43); 7 letters will not fit
     # 32 px in 5x7, so the 3 px set.
     ("警告", 0x4EF3A4, 0x400, [(0, 208, 72, 4, 8)], ("WARNING",), 3, (0, 28, 31, 43)),
