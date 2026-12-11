@@ -31,7 +31,7 @@ from gfx_font import GLYPHS  # noqa: E402
 
 WORD0 = 0x4F5D4C               # first word block (パス); stride 0x380
 STRIDE = 0x380
-WORDS = ["PASS", "END", "RESIGN", "PAUSE", "UNDO", "FIRST"]   # jp order
+WORDS = ["PASS", "END GAME", "RESIGN", "PAUSE", "UNDO", "BEGINNER SETTINGS"]  # jp order: パス 終局確認 投了 中断 待った 初心者設定変更 (ruling 10)
 CELLS = ((160, 16), (128, 32), (96, 32), (64, 32))            # OBJ cells, strip order
 ORIGIN = (64, 61)             # canvas top-left on screen
 

@@ -369,6 +369,12 @@
   gone (gfx_labels.tsv row 59 zeroed; `options_data_d` predicate red/green; build f38b99e4,
   battery options row 4733->4709, all other screens byte-identical). Residual partial-D stub ->
   pass 127. Entry: `docs/passes/pass-125-*.md`.
+- **Committed (pass 132, 2026-12-11)**: bar words repainted to the ruled words - WORDS[2]
+  "END", WORDS[5] "FIRST" violated decisions #10 (blue bar = PASS / END GAME / RESIGN /
+  PAUSE / UNDO / BEGINNER SETTINGS); gfx_barwords.tsv rows 1+5 regenerated (rows 0,2,3,4
+  byte-identical), glossary/compose/text-index labels corrected from tab names to panel
+  words; build 4d5a3dac, 6x vision confirms both repaints; recon in docs/re/matchtabs-panel.md,
+  entry docs/passes/pass-132-*.md.
 - **In flight (pass 131, 2026-12-11)**: the options plate is still defective in the build - D1
   RENAME tail stroke, D2 ERASE DATA clipped A apexes + fused R/A, D3 unequal underlines; 6x
   evidence and the encoding fact in `docs/re/options-plate-findings.md`. Landed this pass:
@@ -380,9 +386,11 @@
   options_apex/options_data_d/options_rename_tick + 8x vision. Tool gaps queued in the findings
   doc: shape-level glyph gate, painter-vs-stage-bytes self-check, promote the p30 cmp/overlay
   helpers. 21-screen vision sweep done: the plate is the only open defect class, 14 screens
-  clean; the freeplay "Akar/i" wrap does not reproduce; the match_tabs blue panel (JP
-  初心者設定変更 vs EN FIRST) is runtime-composed - absent from every ROM text record, the v0.3
-  sources and every stage TSV - so its wording stays queued at engine-RE scale.
+  clean; the freeplay "Akar/i" wrap does not reproduce. The match_tabs "runtime-composed"
+  note is RETRACTED (MatchTabsSource, 2026-12-11, docs/re/matchtabs-panel.md): the EN word
+  ships in patches/gfx_barwords.tsv row 5205708 (WORDS[5]); "FIRST" mistranslated the tab
+  name 初手 over the 初心者設定変更 panel - ruled words per decisions #10, repaint landing
+  as pass 132.
 - **Committed (pass 126, 2026-12-10)**: ClassSpan - classroom speaker label is a per-line token in
   the dialog string, not a palette entry; +115 script rows re-split + relocated; predicate
   `classroom_speaker_colored` red/green; commit e34300d, build e69af5a7. Entry:
@@ -754,3 +762,4 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-128-2026-12-10-the-rename-tick-was-leftover-jp-glyph-ink.md
 - docs/passes/pass-129-2026-12-10-the-rename-e-arm-restore-and-the-predicate-re-box.md
 - docs/passes/gfx-begpage-none-gap-2026-12-11-hint-and-none-read-as-two-words.md
+- docs/passes/pass-132-2026-12-11-barwords-ruled-words-repaint.md

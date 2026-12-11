@@ -20,11 +20,11 @@ Six blocks, 0x380 bytes each, stride 0x380 (contiguous, no gap):
 
     k   JP     ROM base
     0   パス   0x4F5D4C
-    1   終局   0x4F60CC
+    1   終局確認 0x4F60CC
     2   投了   0x4F644C
     3   中断   0x4F67CC
     4   待った 0x4F6B4C
-    5   初手   0x4F6ECC
+    5   初心者設定変更 0x4F6ECC
 
 The copy lands in OBJ VRAM 0x10500. Canvas = **112 x 16 px at screen x64-176,
 y61-77** = 28 tiles of 8x8, 4bpp chunky (low nibble = left pixel), index 0
