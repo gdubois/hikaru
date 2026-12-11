@@ -140,3 +140,40 @@ Yes - three, all queued above, now with on-screen proof of the gap:
    (painter render vs TSV rows) flags drift before a build.
 3. **Promote the p30 cmp/overlay helpers** out of `work/gfx/p30` into `tools/` so the
    next strip reuses them instead of re-deriving (status standing rule: keep analysis code).
+
+## Pass 133 (2026-12-11): the marker cellmap is partial and internally inconsistent - no surgery
+
+Resuming the user's three-step pipeline (status Resume-here), this pass attempted its step 2
+(pin the tile->screen map) with `tools/gfx_cellmap.py` marker tagging on a scratch ROM, then
+decoded the RENAME / ERASE DATA tiles (`work/gfx/p133/decode.py`) to characterise D1/D2. No
+fix landed.
+
+### What was measured
+- Pinned map `work/gfx/p133/cells.tsv` (41 cells, `x<TAB>y<TAB>off`). Cell rows present: y23
+  (RENAME bottom), y47 / y55 / y63 (ERASE DATA). RENAME's glyph tops (cell row y15, glyph
+  y17-22) are absent.
+- Tile decode (build vs JP base): the tiles feeding RENAME's last-E bottom bar - 0x3c2c00
+  (x104-111) and 0x3c2c20 (x112-119) - are EMPTY in the build; the JP base carries ink there.
+  That confirms D1's mechanism: the bottom bar was zero-cleared (pass-128 lineage) and never
+  restored. The intact R-E-N-A-M sit in 0x3c2b40-0x3c2be0.
+
+### Why the map is not trustworthy
+- Tile sharing across words: 0x3c2c00, 0x3c2c20 and 0x3c2be0 are EACH claimed by two rows -
+  RENAME's bottom (y23, x104/112/96) and ERASE DATA's top (y47, x112/96/136). One 8x8 tile
+  cannot be one word's bottom bar and another word's top at once; the shared tiles decode
+  empty, so whichever row they truly feed, the other row's attribution is wrong. The marker
+  detection is misattributing.
+- Row y15 is missing entirely, so `gfx_bandtext.py --text` (aborts unless every ink pixel has a
+  mapped cell, gfx_bandtext.py:129-136) cannot run on this map.
+- Format: cells.tsv emits `x<TAB>y<TAB>off`; `gfx_bandtext.py --tiles-map` parses
+  `off<TAB>x<TAB>y` - columns would need reordering before the painter reads it.
+
+### Disposition
+- No pixel surgery: through a partial, self-contradicting map that is guesswork, and the
+  regression record (six user reports, passes 125-132) makes a speculative edit worse than the
+  cosmetic defect.
+- The pipeline's step 2 pins the map from the LIVE game at the options frame (`tools/sentinel.py`
+  / an `mgba_warp.py` snapshot) precisely because inferred attribution is what produced the
+  y48-vs-y53 confusion; marker tagging is inferred attribution. Reconciling with - or switching
+  to - that runtime source is the next step, then step 3 (painter re-render, 4bpp encode, stage
+  TSV + preview PNG), then the vision/gates/battery chain. D3 stays engine-blocked.

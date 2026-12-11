@@ -1,6 +1,7 @@
 # Status
 
-## Resume here (2026-12-11, late: user-ordered pivot off byte surgery; session reset)
+## Resume here (2026-12-11, pass 133: map pin partial+inconsistent, no surgery; runtime pin is next)
+ - **Pass 133 (2026-12-11) - checkpoint, no fix landed**: pinned a tile->screen map with `tools/gfx_cellmap.py` (marker tagging, `work/gfx/p133/cells.tsv`) and decoded the RENAME / ERASE DATA tiles. The map is PARTIAL (no y15 row -> RENAME glyph tops unmapped) and internally inconsistent (0x3c2c00/c20/be0 each claimed by both RENAME's bottom row y23 and ERASE DATA's top row y47; those tiles decode empty), so no surgery ran. Tile decode confirms D1's mechanism: RENAME's last-E bottom tiles are zero-cleared in the build, the JP base carries ink there. The fix needs the pipeline's step-2 runtime map (`sentinel.py` / `mgba_warp.py` at the options frame), then painter re-render + vision/gates/battery - a substantial sub-project, not attempted at this budget. Findings: `docs/re/options-plate-findings.md` §Pass 133.
  - **Decision (2026-12-11, user)**: the options-plate byte-surgery route is too slow (six user
  reports across passes 125-132, each fix regressing another row window). Pivot to a three-step
  pipeline, per user: (1) render the wanted text to an image with the font atlas
@@ -33,8 +34,7 @@
  engine-blocked, documented in underline-blit.md); tool gaps (shape-level glyph gate,
  painter-vs-stage-bytes check, p30 helper promotion) queued in the findings doc; release chain
  (battery + smoke + BPS, 0.7.9) waits on a vision-clean plate.
- - **Build state**: 4d5a3dac (pass 132) is the last vision-checked build; HEAD carries docs
- through 507f8f4, pushed. Pass 132 (bar words repaint) is done and committed.
+ - **Build state**: 4d5a3dac (pass 132) is the last vision-checked build; no newer build exists. Pass 132 (bar words repaint) is done and committed. Pass 133 landed no build (investigation + checkpoint only).
 - **Latent -> fixed (2026-12-09, sentinel pass)**: `tests/test_session.py::test_sentinel_maps_known_tile_windows_to_screen_boxes`
   failed under its LD_PRELOAD gate: the 112 px tight-box cap predated the pass-102 finding that
   the bar underline is DMA'd at runtime from the ROM record at `0x3C2044`
@@ -783,3 +783,4 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-129-2026-12-10-the-rename-e-arm-restore-and-the-predicate-re-box.md
 - docs/passes/gfx-begpage-none-gap-2026-12-11-hint-and-none-read-as-two-words.md
 - docs/passes/pass-132-2026-12-11-barwords-ruled-words-repaint.md
+- docs/passes/pass-133-2026-12-11-the-marker-cellmap-is-partial-and-internally-inconsistent.md
