@@ -1,15 +1,24 @@
 # Status
 
-## Resume here (2026-12-11, after pass 132: bar words repainted and pushed; D1 lens
-  verdict in flight)
-  - **Pass 132 (2026-12-11)**: bar words repainted to the ruled words (decisions #10):
-    WORDS[2] "END GAME", WORDS[5] "BEGINNER SETTINGS"; gfx_barwords.tsv rows 1+5 regenerated,
-    rows 0/2/3/4 byte-identical; glossary/compose/text-index labels corrected from tab names
-    to panel words; build 4d5a3dac, 6x vision confirms both repaints (f21900, f16700; f18000
-    RESIGN unchanged). Commits c7dd9a3 + 1a4cee5 pushed. Entry: docs/passes/pass-132-*.md.
-  - **In flight**: ApexFix3's D1 lens verdict (apex clip vs missing E bottom bar; mask-verified
-    by 7725e03) - the fix and a vision-capable options_rename_tick gate follow that verdict;
-    the 0.7.9 release chain (battery + smoke + BPS) waits on it.
+## Resume here (2026-12-11, late: user-ordered pivot off byte surgery; session reset)
+ - **Decision (2026-12-11, user)**: the options-plate byte-surgery route is too slow (six user
+ reports across passes 125-132, each fix regressing another row window). Pivot to
+ painter-first: regenerate the plate words (RENAME / ERASE DATA / END) with `tools/gfx_labels.py`
+ on a scratch ROM (`--scratch work/gfx/pNN/scratch.gba`), prove with 8x vision, and fall back to
+ byte surgery only if the painter's block model cannot represent the plate layout. The findings
+ doc's step 0 already ordered this; it was skipped in favour of surgery.
+ - **ApexFix3 killed** (user direction) mid-analysis; its byte facts are in
+ `docs/re/options-plate-findings.md` (incl. the 8x vision section, commit 507f8f4); its
+ in-flight transcript stays readable at `history://ApexFix3`. Its tile->screen map was only
+ needed by the surgery route and the queued shape gate - the painter route does not need it.
+ - **Open**: D1 (RENAME final E missing bottom bar, reads "RENAMI"), D2 (ERASE A apex missing +
+ R/A fuse; reconcile the y48 vs y53 tile-row feeds - screen shows DATA apexes while the
+ zeroed-tile bytes and the green options_apex gate disagree), D3 (equal-length teal =
+ engine-blocked, documented in underline-blit.md); tool gaps (shape-level glyph gate,
+ painter-vs-stage-bytes check, p30 helper promotion) queued in the findings doc; release chain
+ (battery + smoke + BPS, 0.7.9) waits on a vision-clean plate.
+ - **Build state**: 4d5a3dac (pass 132) is the last vision-checked build; HEAD carries docs
+ through 507f8f4, pushed. Pass 132 (bar words repaint) is done and committed.
 - **Latent -> fixed (2026-12-09, sentinel pass)**: `tests/test_session.py::test_sentinel_maps_known_tile_windows_to_screen_boxes`
   failed under its LD_PRELOAD gate: the 112 px tight-box cap predated the pass-102 finding that
   the bar underline is DMA'd at runtime from the ROM record at `0x3C2044`
