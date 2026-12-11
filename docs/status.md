@@ -1,20 +1,15 @@
 # Status
 
-## Resume here (2026-12-10, after pass 129: RENAME E restored, predicates re-pointed;
-  pass 130 in flight: apex + stray-slash causal fix)
-  - **Pass 129 (2026-12-10)**: RENAME's "I" was pass 128's over-clear - row 3942404 carried
-    the last E's middle arm together with the tick; restored pre-128 bytes with the tick
-    nibble cleared, 8x vision clean. Gap dither row 3942852 zeroed (no index-1 ink in it,
-    lossless). `options_apex` re-boxed to the three apex rows with a centre-column demand
-    (red [0,0,0] on the current build - it was blind while users saw clipped apexes),
-    `options_rename_tick` box moved right of the E arm. Entry:
-    `docs/passes/pass-129-2026-12-10-the-rename-e-arm-restore-and-the-predicate-re-box.md`.
-  - **Pass 128 (2026-12-10)**: the stray tick right of RENAME was leftover JP glyph ink from the
-    last glyph of 名前変更 (the JP label is wider than EN's RENAME): three gfx_labels rows
-    (3942404/3943428/3943460) zeroed over the tick offsets; predicate `options_rename_tick`
-    red 14 px pre / green 0 px post. Entry:
-    `docs/passes/pass-128-2026-12-10-the-rename-tick-was-leftover-jp-glyph-ink.md` (pass 129
-    restored row 3942404: it also carried the E's middle arm; only the tick nibble stays cleared).
+## Resume here (2026-12-11, after pass 132: bar words repainted and pushed; D1 lens
+  verdict in flight)
+  - **Pass 132 (2026-12-11)**: bar words repainted to the ruled words (decisions #10):
+    WORDS[2] "END GAME", WORDS[5] "BEGINNER SETTINGS"; gfx_barwords.tsv rows 1+5 regenerated,
+    rows 0/2/3/4 byte-identical; glossary/compose/text-index labels corrected from tab names
+    to panel words; build 4d5a3dac, 6x vision confirms both repaints (f21900, f16700; f18000
+    RESIGN unchanged). Commits c7dd9a3 + 1a4cee5 pushed. Entry: docs/passes/pass-132-*.md.
+  - **In flight**: ApexFix3's D1 lens verdict (apex clip vs missing E bottom bar; mask-verified
+    by 7725e03) - the fix and a vision-capable options_rename_tick gate follow that verdict;
+    the 0.7.9 release chain (battery + smoke + BPS) waits on it.
 - **Latent -> fixed (2026-12-09, sentinel pass)**: `tests/test_session.py::test_sentinel_maps_known_tile_windows_to_screen_boxes`
   failed under its LD_PRELOAD gate: the 112 px tight-box cap predated the pass-102 finding that
   the bar underline is DMA'd at runtime from the ROM record at `0x3C2044`
