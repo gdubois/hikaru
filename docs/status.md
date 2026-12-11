@@ -10,8 +10,18 @@
  static inference is what produced the y48-vs-y53 confusion), (3) 4bpp-planar-encode each whole
  modified tile (`tools/shared/tools/gbagfx.py` encode) and emit stage TSV rows plus a preview PNG
  for the vision gate. Tiles shared with untouched art (grid lines, band slot 140) are preserved
- pixel-for-pixel, never rewritten. Hand byte-clears are banned on this route: every plate defect
- since pass 80 is a hand speck-clear stacked on painter output (passes 120/125/127 lineage).
+ pixel-for-pixel inside the rewrite (see composition rule below). Hand byte-clears are banned on
+ this route: every plate defect since pass 80 is a hand speck-clear stacked on painter output
+ (passes 120/125/127 lineage).
+ - **Per-tile composition rule (agreed 2026-12-11)**: the 4bpp codec round-trip is bit-exact
+ (32 B <-> 64 px bijection), so decode -> overwrite -> encode keeps untouched pixels identical;
+ there is no codec hazard. Per touched tile T: footprint = every screen cell the pinned map maps
+ to T. Cells inside the word span: write the rendered bitmap mask (clears JP strays, stamps EN
+ ink). Cells outside the span but in T's footprint: T's pixels as currently displayed there are
+ the decoration contract - preserve those pixels inside the span instead of clearing to flat
+ plate. Word-only footprint (the common case after pass 80's per-word repaints): simple rule,
+ bitmap mask in span, nothing else touched. Tile index != screen cell: band slot 140 is a grid
+ tile, the aliasing proof on this plate.
  - **ApexFix3 killed** (user direction) mid-analysis; its byte facts are in
  `docs/re/options-plate-findings.md` (incl. the 8x vision section, commit 507f8f4); its
  in-flight transcript stays readable at `history://ApexFix3`. Its partial tile->screen mapping is
