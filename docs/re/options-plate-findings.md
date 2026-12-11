@@ -41,3 +41,102 @@ if the nibble order is ever doubted.
     committed TSV row, catching hand-edit drift and layer overwrites (the D2 class);
   - promote the `work/gfx/p30` cmp/overlay helpers into `tools/` once the probe concludes, per
     the keep-analysis-code ruling.
+
+## ApexFix3 investigation (2026-12-11) - defects characterized, fix NOT landed
+
+Budget handoff under the procedure's budget clause: `patches/gfx_labels.tsv` left untouched, no
+scratch build run. Everything below is measured on the candidate f5900 shot plus the committed
+TSV rows decoded with `gfx_nibbles` (4bpp chunky, low nibble = left; ink = index 1, dither =
+2-9). Step 0 (painter-vs-bytes regeneration) was NOT run - see remaining step.
+
+### Verified
+- Build == TSV (compare31 build-sync, 0 mismatches) and T| == S| per cell: the word band is
+  stage-editable through these rows; nothing paints over these glyphs at runtime.
+- Gate state: `options_apex` RED (apex ink [0,0,0] at the y53 centre of all three A boxes),
+  `options_data_d` GREEN, `options_rename_tick` GREEN - but the tick box (118,23,10,9) is the
+  D1 blind spot above (it checks the empty area right of the word, not the E's bottom bar).
+- Encoding re-confirmed by decode: `gfx_nibbles` reads the rows cleanly; no hand-rolled model.
+
+### The glyph geometry - this is the blocker
+Glyphs are NOT one-per-tile on an 8px grid. They are composed from 8x8 tiles placed at
+sub-tile positions, and the two words sit at different vertical offsets inside their tile row:
+- RENAME body y17-29; top tile row y16, glyph starts 1px into it.
+- ERASE DATA body y53-65; top tile row y48, glyph starts 5px into it, and the body runs past
+  the bottom tile row y56-63 - so a third tile row or a baseline shift is involved.
+- Horizontally the final E of RENAME sits at screen x110-117 (coordinator mask), i.e. across
+  the x104-111 / x112-119 tile seam. Adjacent glyphs' pixels touch, so a naive "tile = glyph"
+  read merges them - the trap that made passes 119-127 mis-edit.
+Consequence: every tile edit must be placed through the tile->screen map, which is still
+unpinned. That is exactly what the single-nibble marker probe (`probe30.py` fill mode) pins;
+it has not been run to conclusion.
+
+### Reference + broken tile bitmaps (decoded, for the next agent)
+- RENAME-A (intact reference): top x88 y16 = 3942308, bottom x88 y24 = 3943332. Pure ink, no
+  dither, coherent glyph - use it as the apex source.
+- ERASE-A top x80 y48 = 3943716 (broken): vertical bar cols 2-3 at y48-52, then ink jumps to
+  cols 6-7 at y53-55 - no centred apex; the y53 gate row is empty at centre.
+- ERASE-A bottom x80 y56 = 3942820 (broken): flat `####` block cols 2-5 at y56-58 (the
+  "flat top"), legs y59-61, crossbar y62, legs y63.
+- DATA-A2 top x144 y48 = 3943140: fully zeroed (a stray was cleared; the apex never redrawn).
+- DATA-A1's feeding tile: not yet located - decode the x120-136 y48 neighbours.
+
+### D1 (RENAME tail) specifics
+Coordinator mask (x94-134 y14-33): the final E has top bar y17 + middle bar y22-23 but the
+bottom bar is missing - y26-29 in the x110-117 column is stem only. Restore the bottom bar to
+match the intact FIRST E's bottom row (x72 band), placed through the tile->screen map. The
+`options_rename_tick` predicate must also be re-boxed onto the E glyph cell's bottom-bar ink,
+or it stays green on a broken word.
+
+### Exact remaining step
+1. Run the single-nibble marker probe (`probe30.py` fill) on 3943716 to pin tile->screen for
+   the ERASE-A apex row (which tile row / column feeds screen y53). Also settle whether the
+   ERASE DATA band uses a third tile row (y64+) or a baseline shift.
+2. With the map pinned, redraw the three A apex tiles (3943716, 3943140, DATA-A1 feeding tile)
+   to the RENAME-A apex pattern at the correct vertical offset; restore the RENAME E bottom bar.
+3. Bisect/kill the fused R/A slash (3942884 / 3942820 / 3943716).
+4. Re-box `options_rename_tick` onto the E bottom bar; run gates options_apex + options_data_d
+   + options_rename_tick on a scratch ROM (`mgba_run`), then 8x vision.
+5. Before byte surgery, try step 0 (painter-vs-bytes): if `gfx_labelbands`-family regeneration
+   of the ERASE DATA row yields intact apexes, fix the painter and regenerate instead.
+
+D3 stays open: `underline-blit.md` verdict is hook-only (free-space cave consumed, tilemap
+runtime-written); equal-length underlines are not reachable by TSV edits.
+## Coordinator 8x vision on build 4d5a3dac (2026-12-11, pass 132 build)
+
+Shots: options route f5900 (`work/qa/opt/Hikaru_no_Go__English__gba_f005900.png`), crops via
+`sheet.py --zoom 8`: RENAME (56,12,72,26), ERASE DATA (50,44,164,30). On-screen verdicts:
+
+- **D1 confirmed**: the final E of RENAME carries top + middle bars but no bottom bar
+  (stem-only y26-29 columns), so the word reads "RENAM" + a bar-topped stem - the user's
+  "RENAMI". Matches the mask fact above (bottom bar missing); nothing on screen contradicts it.
+- **D2 confirmed, one correction**: the ERASE A (x80) has no centred apex - its top row is a
+  bar-over-diagonal stub fused with the R remnant (reads "E⌐ASE"). The DATA A apexes (x127,
+  x145) DO carry a visible apex at 8x, contra the user's "3 A chars clipped" (that report
+  predates pass 129's redraw); the byte-level fact above (DATA-A2 top 3943140 zeroed) says
+  otherwise - reconcile at the tile level before repainting: the gate's y53 centre-column ink
+  and the visible apex disagree, so one of the two maps is off by a row.
+- **D3 confirmed as shipped design**: teal under-word runs are word-width (RENAME ends ~x113,
+  ERASE DATA ~x207); the blue/violet rows are equal full-width (the shipped hook stage).
+  Equal-length teal is engine-blocked (cave consumed, band slot 140 is a grid tile,
+  trampoline breaks boot - underline-blit.md close-out). The user's "same length as ERASE
+  DATA" ruling is unmeetable by stage bytes; either accept JP-faithful word-width teal or
+  reopen the hook with a verified cave.
+- **Grid strays visible**: darker-than-plate vertical seams at ~x104 and ~x172 (ERASE crop)
+  and ~x115 (RENAME crop); lighter ones elsewhere. Status line 100 rules grid edges
+  stage-unreachable (BG1 runtime-written) - re-verify against the pass-105 decode before
+  spending a pass on them.
+
+## Tool verdict (answer to "is there a need to fix or enhance a tool?")
+
+Yes - three, all queued above, now with on-screen proof of the gap:
+
+1. **Shape-level glyph gate** (highest value): every shipped predicate counts ink in a box;
+   a word whose last glyph lost its bottom bar ("RENAMI") passes all three options gates.
+   A gate that diffs each glyph cell against the painter's own render (cell map:
+   `tools/gfx_cellmap.py`) fails at commit time. This is the class of bug the user has
+   reported six times; box-counting cannot see it.
+2. **Painter-vs-stage-bytes self-check**: the D2 breakage is byte-level (speck-clears,
+   zeroed tiles), i.e. stage bytes drifted from the painter. A regeneration-diff check
+   (painter render vs TSV rows) flags drift before a build.
+3. **Promote the p30 cmp/overlay helpers** out of `work/gfx/p30` into `tools/` so the
+   next strip reuses them instead of re-deriving (status standing rule: keep analysis code).
