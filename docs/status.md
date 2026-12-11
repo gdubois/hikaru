@@ -374,8 +374,9 @@
   evidence and the encoding fact in `docs/re/options-plate-findings.md`. Landed this pass:
   `gfx_nibbles` retargeted to 8x8 4bpp chunky, low nibble = left (`ab0fc463`, tests re-pinned to
   3943716), ruling 42 recorded (黒/白 markers keep JP for 0.7.9, engine fix queued), HINTNONE gap
-  shipped (`db27b5e3`) and verified on a coordinator shot + 5x vision. `ApexFix2` re-dispatched
-  with the 4bpp model: single-nibble mapping probe, y17-29 RENAME-A sweep, slash bisect; gates
+  shipped (`db27b5e3`) and verified on a coordinator shot + 5x vision. `ApexFix3` dispatched
+  with the 4bpp model and a painter-first procedure (painter-vs-bytes check, single-nibble
+  mapping probe, y17-29 RENAME-A sweep, slash bisect); gates
   options_apex/options_data_d/options_rename_tick + 8x vision. Tool gaps queued in the findings
   doc: shape-level glyph gate, painter-vs-stage-bytes self-check, promote the p30 cmp/overlay
   helpers. 21-screen vision sweep done: the plate is the only open defect class, 14 screens
