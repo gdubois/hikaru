@@ -198,3 +198,98 @@ cursor. `tools/nameentry_probe.py` (scene-block store tracer, interpreter chain 
 needed once the object was named; `tools/disasm.py --xref` found the single table reference.
 Note `mgba_run.py --dump` has no frame selector (it dumps at the end of the run) — use `--ramdump
 FRAME:REGION` or `ramwp.py --dump`.
+
+## Doubling the entry limit - verdict (2026-12-11; fix lands post-0.7.9 with the small-glyph patch)
+
+**The limit is 4 full-width characters, enforced in code - no ROM byte carries it.** Keypad
+scene window `0x01AA00-0x01AF6E`, object base `r5 = 0x0200B144`:
+
+- **Buffer** = `obj+0x10` = `0x0200B154`: 4 SJIS pairs (`0x154-0x15B`), empty slots hold the
+  blank filler `0x8140`. Writer `0x01AD68` (r0=buffer, r1=char, r2=pos) stores the pair at
+  `buffer+pos*2`, then pads every earlier slot whose high byte is zero with `81 40`
+  (`0x01AD76-0x01AD98`, bound `pos*2` - adapts to any new cap by itself).
+- **Write head** = byte `obj+0xF` = `0x0200B153`. Cursor logic `0x01AC80-0x01AC96` increments
+  it only while `<= 3`; at 4 the grid cursor jumps to the button row. Delete (`0x01AA72`)
+  decrements and refills with `0x8140` (literal at `0x01AA9C`).
+- **Validator** `0x01ADA4` scans exactly offsets 0-7 (4 cells: `cmp r2,#7; bgt`), flags any
+  non-filler pair; caller `0x01ACB8` gates OK on the flag.
+
+**Naive doubling to 8 collides.** 8 cells = 16 bytes -> `0x154-0x163`. `0x0200B160` is a live
+scene object, not scratch: setup `0x01ADD0` clears `0x160`+ before use, the scene reads state
+words at its `+0/+4` and grid data at `+0xC-+0x14`, and teardown `0x01AE3C` frees 15
+sub-object pointers at `+0xA0` (x3) and `+0xAC` (x12). An 8th character would clobber `+0/+4`.
+
+**Options, in cost order:**
+1. **6 chars, no relocation** - if `0x15C-0x15F` is truly dead (between buffer and object; the
+   validator never scans it, the pad loop never reaches it, the cursor logic never writes it -
+   inferred from this disassembly window only). Confirm first with a `ramwp.py` watch on
+   `0x0200B15C:4` across a full entry tour. Changes: pos cap `0x01AC82` `cmp #3`->`cmp #5` and
+   `0x01AC84` `cmp #4`->`cmp #6`; validator `0x01ADB0` `cmp #7`->`cmp #0xB`. Writer/pad adapt.
+2. **8 chars = engine patch** - relocate the buffer to a scanned-free 16-byte EWRAM home
+   (`docs/re/free-regions.md` carries no 0x0200 liveness map near `0x0200B154`; a runtime
+   write-trace scan comes first), then rewire every base site - all `r5+0x10` relative today:
+   `0x01AA7C` (delete), `0x01AC1A` (write), `0x01ACB8` (validate), `0x01AA8A`/`0x01AC26`
+   (display update via `0x21648`), plus out-of-window consumers of the buffer (the
+   record/scorecard name display - pass 70 showed it resolves the same contents through the
+   `0x08145190` row table). Plus the pos cap and validator bound as in (1).
+3. **Display geometry** - the name field measures ~139 px (passes 98/100) and pass 98 sized it
+   for 6 full-width cells while entry is provably 4; settle what the display actually reads
+   (4 slots, or 6 incl. `0x15C-0x15F`) in the glyph pass. With half-width (small-glyph)
+   rendering the doubled name likely fits the existing field - doubling and the glyph patch
+   want to land together.
+
+### Save side carries no cap either (pass-134 disassembly + save hexdumps, 2026-12-11)
+
+The name leaves the keypad as a NUL-terminated string written into the save block at offset
+`0x2A0` by a strcpy-class routine (`0x60D10`: word-chase copy until NUL, **no internal cap**).
+Measured fields (`work/gfx/p92/sav/`):
+
+| save | `0x2A0` bytes | reads as |
+| --- | --- | --- |
+| `type4.sav` (4 kana typed) | `82 a0 82 a0 82 a0 82 a0 00` | 4 BE-SJIS pairs + NUL |
+| `win1.sav` | `82 a0 00 40 81 40 81 40 00` | あ + filler pairs + NUL |
+| `longname2.sav` (hand-injected) | `41 6b 69 72 61 20 54 6f 75 79 61 00` | "Akira Touya" + NUL, **12 bytes** |
+
+`longname2` loads on the record route, so the field carries **at least 12 bytes** before the next
+field. The 4-pair shape is the *input buffer's* contents, not a save-side limit. The limit lives
+entirely in the keypad object: pos cap + validator + the `0x8140` filler.
+
+### The half-width route needs no relocation - it is the answer
+
+8 half-width chars = 8 bytes = the existing `0x154-0x15B` buffer **exactly** (4 pairs today are
+the same 8 bytes). The save writes 8 chars + NUL = 9 bytes, inside the proven ≥12-byte field. The
+record-row printer already renders half-width: bit2 of object `+0x1a` selects a stride-32 glyph
+table at `0x0806CF7C` vs the stride-128 full-width table (`docs/re/kifu-name.md`, `0x28bc0` /
+`0x28bfa`). So **doubling and the small-glyph patch want to land together and the buffer never
+moves** - option 2's relocation is only for full-width.
+
+The format change is pairs -> bytes. Patch surface (all in the keypad window unless noted):
+
+- **pos cap** `0x01AC82`/`0x01AC84`: `<=3`/`<=4` -> `<=7`/`<=8`, byte-wise (today pair-wise).
+- **validator** `0x01ADA4`: the scan range is *unchanged* - it already walks offsets 0-7 (8
+  bytes = 4 pairs today, 8 half-width chars tomorrow); only the filler test changes
+  (`0x8140` pair -> half-width blank). (Contrast option 1's 6 full-width pairs, which extends the
+  range to `cmp #0xB`.)
+- **writer** `0x01AD68`: 1 byte/char, not a pair; the earlier-slot pad loop (`0x01AD76-0x01AD98`)
+  refills with the half-width blank.
+- **filler literal** `0x01AA9C` (`0x8140`) -> a half-width blank byte.
+- **row table** `0x08145190` (sole consumer = keypad, name-entry.md): needs half-width rows for
+  the input grid - the glyph patch's half-width set is the source.
+- **display**: the composer (`0x21648` -> `0x25494`) and the record row must render half-width -
+  the record printer's bit2 is the precedent; the glyph patch owns this.
+- **load-side seed copy**: whatever copies SRAM `0x2A0` -> buffer `0x154` at scene init and caps
+  at 4 pairs (the "truncate to four pairs" copy) must read 8 bytes, not 4 pairs.
+
+**The full-width route stays blocked** (option 2): 16 bytes overruns `0x160` (relocation), the
+save needs 17 bytes (past the proven 12-byte floor; the next field's offset is unmeasured), and
+the entry composer is 4 cells wide, so 88 px of full-width glyphs would not fit the field even if
+the buffer moved. Not worth it while half-width fits.
+
+**Open items for the implementation pass (post-0.7.9, lands with the glyph patch):**
+
+- The load-side seed-copy site (pins the "truncate to four pairs" cap): watch `0x0200B154` with
+  `ramwp.py --range 0x0200B154:8 --type change` across a save-load boot.
+- The save-field boundary past `0x2AC` (which field follows the name) - only the full-width route
+  needs it; half-width needs 9 bytes and ≥12 are proven.
+- Whether the composer display object renders half-width automatically once the glyph patch's
+  scale flag is set, or needs its own bit2 wiring (record printer is the precedent to copy).
