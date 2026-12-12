@@ -1,4 +1,4 @@
-# Pass 139 (2026-12-12) — ERASE DATA bottoms re-pointed to the RENAME slots
+## Pass 139 (2026-12-12) - ERASE DATA bottoms repointed to rename slots
 
 User report after v0.7.9: the options plate ERASE DATA row rendered starburst/blob
 glyphs under R and the A's. Vision read of a cold-boot options shot
