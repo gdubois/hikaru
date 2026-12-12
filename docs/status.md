@@ -1,6 +1,6 @@
 # Status
 
-## Resume here (2026-12-12, v0.7.9 RELEASED: options plate vision-clean, DATA-A1 fixed, release chain green)
+## Resume here (2026-12-12, pass 139 committed: ERASE DATA bottoms fixed; 8-char in progress)
 - **Released 2026-12-12** as GitHub `v0.7.9` on tag `v0.7.9`:
   `dist/hikago_en_gfx_addendum_v0.7.9.bps` (267,399 bytes, cumulative from the JP base,
   self-verifying, result crc32 `02A38D74`), body `dist/notes-v0.7.9.md`. Build sha1
@@ -8,8 +8,8 @@
   check 403 passed / 8 skipped. Supersedes v0.7.3. Release URL:
   https://github.com/gdubois/hikaru/releases/tag/v0.7.9
 - **Testing directive (user, 2026-12-11, priority)**: every tool created or improved in this work must ship a pytest test catching a plausible user-visible bug - no tautologies, "does not raise", wiring echoes or length-grew checks - and be run GREEN before commit. Relayed to MapPin (agent://MapPin); the coordinator verifies MapPin's tools identically before committing them, and applies the same rule to any tool the fix itself adds.
-- **8-char name entry (2026-12-11) - investigation DONE, implementation deferred post-0.7.9**: isolated worktree `work/8char` (branch `feat/8char-name`; base ROM symlinked in, sha1 `a96299f5…`). Subagent `EightChar` (agent://EightChar, complete) resolved all three open items - load-side seed copy (SRAM `0x2A0` -> buffer `0x154` cap), the save-field boundary (>= 12 bytes past `0x2AC`), and the composer's half-width wiring (its own wiring, record-printer bit2 precedent) - and a scratch prototype (`work/gfx/p136/scratch.gba`) now types 5 half-width chars. One documented blocker: presses 6-8 hit the event router `0x215C4` returning 0 (needs an r0-object trace); the actual 8-char patch + full-width glyph wiring stay post-0.7.9. Half-width route only: 8 chars = 8 bytes = the existing `0x0200B154` buffer; the full-width 8 route stays blocked. Findings: `work/8char/docs/re/name-entry.md` §Pass 136 + patch backup `work/gfx/p136/eightchar_name_entry_analysis.patch` + transcript `history://EightChar`. Next probe: event-guard trace at `0x215C4`.
-- **8-char stopped + deferred post-0.7.9 (2026-12-11)**: `NineChar` (agent://NineChar) ran the 8-char work in parallel (user order), then was stopped at a request-budget soft-stop to protect the plate's context; transcript readable at `history://NineChar`, findings checkpointed in `work/8char/NOTES.md` (branch `feat/8char-name`, base ROM symlinked, sha1 `a96299f5…`). Post-0.7.9 resume = dispatch a fresh agent with NOTES.md as head start (seed copy + save boundary RESOLVED, composer verdict recorded, prototype types 5 half-width chars; remaining: event guard `0x215C4` for presses 6-8, composer half-width wiring, full 8-char end-to-end). Plate is the priority; 8-char does not gate 0.7.9.
+- **Pass 139 (2026-12-12) committed**: the options plate ERASE DATA R/A bottom cells pointed at broken art slots (starburst/blob); re-pointed to the known-good RENAME bottom slots (R=0x68, A=0x6b) in the live table `0x33D870` and the unused duplicate `0x33D3F8` (`patches/gfx_labels.tsv` rows 3397744/3396600, 32-byte rows per the stage-shape test). Build sha1 `c9e03679…`; check 403/8, battery 21 screens, smoke green; cold-boot shot `work/qa/p139/fix6100.png` read with vision (ERASE DATA legible, RENAME/END untouched). Commits `4e8fda4` (stage rows) + `d899e5f` (catalogue rows, incl. the pass-138 data-a1 line left uncommitted).
+- **8-char in progress (2026-12-12)**: `GuardTrace` (event guard `0x215C4`, presses 6-8) and `DisplayWire` (narrow display sites; record screen already renders narrow Latin glyphs, investigating the 4-glyph truncation) run in the `work/8char` worktree (branch `feat/8char-name`, merge main first). Head start `work/8char/NOTES.md`; prior transcripts `history://EightChar`, `history://NineChar`. Remaining: guard end-to-end 8 half-width chars, composer + every display site half-width, JP default-name regression check. Half-width route only: 8 chars = 8 bytes = the existing `0x0200B154` buffer; full-width 8 stays blocked.
  - **Decision (2026-12-11, user)**: the options-plate byte-surgery route is too slow (six user
  reports across passes 125-132, each fix regressing another row window). Pivot to a three-step
  pipeline, per user: (1) render the wanted text to an image with the font atlas
@@ -816,3 +816,4 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-132-2026-12-11-barwords-ruled-words-repaint.md
 - docs/passes/pass-133-2026-12-11-the-marker-cellmap-is-partial-and-internally-inconsistent.md
 - docs/passes/pass-137-2026-12-11-tilemaptrace-investigation.md
+- docs/passes/pass-139-2026-12-12-erase-data-bottoms-repointed-to-rename-slots.md
