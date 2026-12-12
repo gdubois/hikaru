@@ -28,6 +28,11 @@ correct if a second row ever reads it).
 ## Gates
 Build sha1 `c9e03679b566c9bba089788c474640fe6cbb3515` (identical sha as the pre-32-byte
 attempt: the extended rows write the same values plus unchanged neighbours).
+
+Cross-check for the duplicate-table patch (user ask 2026-12-12): built a variant with the
+`3396600` row reverted and re-ran all 21 battery routes; every screen pixel-identical to the
+shipped build, so `0x33D3F8` feeds no routed screen and the extra patch is neutral there.
+Variant sha `e76eb15d…`; TSV restored and build sha back to `c9e03679…` afterwards.
 check 403 passed / 8 skipped; battery 21 screens (options DIFF row = EN≠JP text, as always);
 smoke green. Cold-boot shot and the battery options shot both read with vision:
 ERASE DATA legible, RENAME/END untouched, underline bar unchanged.
