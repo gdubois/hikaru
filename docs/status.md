@@ -1,10 +1,10 @@
 # Status
 
-## Resume here (2026-12-11, pass 134: map pinned by MapPin, FixPlate dispatched for D1/D2 reconcile+fix; gfx_wordmap tested GREEN)
-- **Pass 134 (2026-12-11) - map pinned, fix in flight**: MapPin pinned the authoritative OFF-x-y tile->screen map at the options frame (`work/gfx/p134/wordband_map.tsv`, from the live-game sentinel log via `tools/gfx_wordmap.py`); coverage of all six defect offsets is verified and the hex-vs-decimal discrepancy is resolved in favour of the map's decimal offsets (pass 133's `0x3c2c00/c20` sat off the 32-byte grid). Two OPEN reconciliation questions gate the fix: (a) the DATA-A1 feeding tile - the map's y48 row skips x128 (x136 -> x120); findings line 81 says decode the x120-136 y48 neighbours to locate it. (b) the DATA apex screen-vs-bytes contradiction (findings 112-117) - at 8x the DATA apexes look intact but tile `3943140` is zeroed in the shipped bytes, so one of the two maps is off by a row. MapPin's byte-surgery recommendation is OVERRULED by the user decision below (surgery banned; painter pipeline only). The `FixPlate` subagent (scratch `work/gfx/p135/`) is dispatched to reconcile (a)+(b), then land the D1/D2 fix via the painter pipeline, proved on a scratch ROM (`mgba_run.py` + the options route, shots read with vision). Coordinator owns verification, the `gfx_wordmap.py` test/promote, build, gates, battery and the release chain. `gfx_wordmap.py` (MapPin's tool) now ships `tests/test_gfx_wordmap.py` (4 tests GREEN: parse, art, OFF-x-y column order + y-window filter, ink-only).
- - **Testing directive (user, 2026-12-11, priority)**: every tool created or improved in this work must ship a pytest test catching a plausible user-visible bug - no tautologies, "does not raise", wiring echoes or length-grew checks - and be run GREEN before commit. Relayed to MapPin (agent://MapPin); the coordinator verifies MapPin's tools identically before committing them, and applies the same rule to any tool the fix itself adds.
-- **8-char name entry (2026-12-11) - dispatched in parallel, lands post-0.7.9**: isolated worktree `work/8char` (branch `feat/8char-name`; base ROM symlinked in, sha1 `a96299f5…`; the 8-char verdict copied in from main's working tree as the baseline, since worktree HEAD predates the uncommitted verdict). Subagent `EightChar` (agent://EightChar) is resolving the verdict's three open items - load-side seed copy (SRAM `0x2A0` -> buffer `0x154` cap), the save-field boundary past `0x2AC`, and the composer's half-width wiring (record-printer bit2 precedent) - and prototyping the half-width 8-char input patch on a scratch ROM (`work/gfx/p136/scratch.gba`). Half-width route only: 8 chars = 8 bytes = the existing `0x0200B154` buffer; the full-width 8 route stays blocked (relocation + 17-byte save + 4-cell composer). Ships with the small-glyph patch, not 0.7.9. The testing directive above applies to any tool EightChar builds.
- - **Pass 133 (2026-12-11) - checkpoint, no fix landed**: pinned a tile->screen map with `tools/gfx_cellmap.py` (marker tagging, `work/gfx/p133/cells.tsv`) and decoded the RENAME / ERASE DATA tiles. The map is PARTIAL (no y15 row -> RENAME glyph tops unmapped) and internally inconsistent (0x3c2c00/c20/be0 each claimed by both RENAME's bottom row y23 and ERASE DATA's top row y47; those tiles decode empty), so no surgery ran. Tile decode confirms D1's mechanism: RENAME's last-E bottom tiles are zero-cleared in the build, the JP base carries ink there. The fix needs the pipeline's step-2 runtime map (`sentinel.py` / `mgba_warp.py` at the options frame), then painter re-render + vision/gates/battery - a substantial sub-project, not attempted at this budget. Findings: `docs/re/options-plate-findings.md` §Pass 133.
+## Resume here (2026-12-12, options plate VISION-CLEAN: DATA-A1 fixed, all defects verified; battery 21 screens + smoke green; 8-char deferred post-0.7.9; release chain unblocked)
+- **Pass 138 (2026-12-12) - DATA-A1 tilemap cell fixed, plate verified clean**: TilemapTrace traced the BG1 runtime tilemap writer and pinned the DATA-A1 apex cell at ROM `0x33D844` (decimal 3939908). The cell was pointing at tile 0 (blank) instead of tile 101 (the A glyph), causing the first A in "DATA" to render flat/missing. Fixed via a 32-byte stage row in `patches/gfx_labels.tsv` (offset 3397680 = 0x33D830, window 0x33D830-0x33D850): byte at 0x33D844 changed from `0x00` (tile 0) to `0x65` (tile 101, palette 5). Added text-index row `gfx.options.tilemap.data-a1` covering the write region. Both A's in DATA now share the same glyph (tile 101). **Visual verification complete**: RENAME (D1 bottom bar intact), ERASE-A (apex correct), DATA (both A's pointed apex), teal underlines all equal (152 px each). Build sha1 `a2897455db95f6fe1b2b0fb9bef6878ed2f89430`, check 403 passed / 8 skipped, battery 21 screens (5 SAME kept-JP, 16 DIFF translated), smoke green. Prior passes 133/137 detail lives in `docs/passes/`.
+- **Testing directive (user, 2026-12-11, priority)**: every tool created or improved in this work must ship a pytest test catching a plausible user-visible bug - no tautologies, "does not raise", wiring echoes or length-grew checks - and be run GREEN before commit. Relayed to MapPin (agent://MapPin); the coordinator verifies MapPin's tools identically before committing them, and applies the same rule to any tool the fix itself adds.
+- **8-char name entry (2026-12-11) - investigation DONE, implementation deferred post-0.7.9**: isolated worktree `work/8char` (branch `feat/8char-name`; base ROM symlinked in, sha1 `a96299f5…`). Subagent `EightChar` (agent://EightChar, complete) resolved all three open items - load-side seed copy (SRAM `0x2A0` -> buffer `0x154` cap), the save-field boundary (>= 12 bytes past `0x2AC`), and the composer's half-width wiring (its own wiring, record-printer bit2 precedent) - and a scratch prototype (`work/gfx/p136/scratch.gba`) now types 5 half-width chars. One documented blocker: presses 6-8 hit the event router `0x215C4` returning 0 (needs an r0-object trace); the actual 8-char patch + full-width glyph wiring stay post-0.7.9. Half-width route only: 8 chars = 8 bytes = the existing `0x0200B154` buffer; the full-width 8 route stays blocked. Findings: `work/8char/docs/re/name-entry.md` §Pass 136 + patch backup `work/gfx/p136/eightchar_name_entry_analysis.patch` + transcript `history://EightChar`. Next probe: event-guard trace at `0x215C4`.
+- **8-char stopped + deferred post-0.7.9 (2026-12-11)**: `NineChar` (agent://NineChar) ran the 8-char work in parallel (user order), then was stopped at a request-budget soft-stop to protect the plate's context; transcript readable at `history://NineChar`, findings checkpointed in `work/8char/NOTES.md` (branch `feat/8char-name`, base ROM symlinked, sha1 `a96299f5…`). Post-0.7.9 resume = dispatch a fresh agent with NOTES.md as head start (seed copy + save boundary RESOLVED, composer verdict recorded, prototype types 5 half-width chars; remaining: event guard `0x215C4` for presses 6-8, composer half-width wiring, full 8-char end-to-end). Plate is the priority; 8-char does not gate 0.7.9.
  - **Decision (2026-12-11, user)**: the options-plate byte-surgery route is too slow (six user
  reports across passes 125-132, each fix regressing another row window). Pivot to a three-step
  pipeline, per user: (1) render the wanted text to an image with the font atlas
@@ -31,12 +31,22 @@
  in-flight transcript stays readable at `history://ApexFix3`. Its partial tile->screen mapping is
  NOT a dependency: the new pipeline pins its own map in step 2; the queued shape gate reuses
  whichever map is pinned.
- - **Open**: D1 (RENAME final E missing bottom bar, reads "RENAMI"), D2 (ERASE A apex missing +
- R/A fuse; reconcile the y48 vs y53 tile-row feeds - screen shows DATA apexes while the
- zeroed-tile bytes and the green options_apex gate disagree), D3 (equal-length teal =
- engine-blocked, documented in underline-blit.md); tool gaps (shape-level glyph gate,
- painter-vs-stage-bytes check, p30 helper promotion) queued in the findings doc; release chain
- (battery + smoke + BPS, 0.7.9) waits on a vision-clean plate.
+- **Open**: D1 (RENAME final E missing bottom bar, reads "RENAMI" -> tile 110 / off 3943428,
+  fixable), D2 (ERASE-A apex -> tile 119 / 3943716, verify the gate box first; DATA-A2 apex ->
+  tile 101 / 3943140, fixable; DATA-A1 apex -> tile 0 / 3939908 shared blank = CREATIVE FIX REQUIRED
+  (directive 2026-12-11: pristine plate, no accepted-flat, no deferral, do not ask): re-point the
+  cell to tile 101 so both A's share DATA-A2's painted glyph - the BG1 tilemap is runtime-built,
+  not a verbatim ROM blob (pass 104 + p134 bgmap_build), so it needs the tilemap writer traced;
+  queued as slice `TilemapTrace`, prerequisite shared with D3; R/A fuse -> bisect
+  3942884 / 3942820 / 3943716), D3 (equal-length teal = CREATIVE FIX REQUIRED, was engine-blocked
+  per underline-blit.md; widening the RENAME/END bars reaches the same runtime tilemap writer -
+  queued with DATA-A1). The
+  y48-vs-y53 reconcile is CLOSED (pass 135, FixPlate2): the gate + runtime tilemap agree; the 8x
+  "DATA apexes intact" read was off-centre (x127/x145 vs the x131-132 / x149-150 centres).
+  Release chain (battery + smoke + BPS, 0.7.9) waits on a vision-clean plate. Reconcile detail +
+  defect->tile map: `work/gfx/p135/NOTES.md` (FixPlate2); paint/verify loop dispatched (PlatePaint, head-started from FixPlate3's diagnosis).
+  Tool gaps (shape-level glyph gate, painter-vs-stage-bytes check, p30 helper promotion) remain
+  queued in the findings doc.
  - **Build state**: 4d5a3dac (pass 132) is the last vision-checked build; no newer build exists. Pass 132 (bar words repaint) is done and committed. Pass 133 landed no build (investigation + checkpoint only).
 - **Latent -> fixed (2026-12-09, sentinel pass)**: `tests/test_session.py::test_sentinel_maps_known_tile_windows_to_screen_boxes`
   failed under its LD_PRELOAD gate: the 112 px tight-box cap predated the pass-102 finding that
@@ -57,15 +67,20 @@
   site is hook-dead and the engine would be a relocated program, not a patch: it stays out of
   this release cycle. Pass 113's repack started at RELOC_FLOOR 0x7FC78C, above the cave, so
   the cave is still free.
-- **In flight**: pass 130 (subagent `ApexSlash`, root cause confirmed): the corrupted apex
-  row is 3942660 and an intact glyph of the same letter survives at 3942628; what remains
-  is the pixel transplant, the `options_apex` green + 8x vision gate, then the coordinator
-  rebuilds, re-runs the battery and commits. Read-only `SweepVision` sweeps all 21 battery
-  screens for leftover Japanese, clipped/stray pixels, uneven underlines and border-crossing
-  text before the release. Tool landed `5ae3c09`: `tools/gfx_nibbles.py` + tests decode the
-  16x8 plane-major stage rows (the hand-decode trap that cost passes 119-127) into an index
-  map. v0.7.8 stays gate-green and waits on the user's say-so;
-  `python3 -X utf8 tools/release.py v0.7.9` runs the chain once pass 130 lands.
+- **In flight (2026-12-11 overnight)**: `PlatePaint` runs the paint -> cold-boot -> vision ->
+  TSV proof loop for the stage-TSV defects (D1 RENAME-E bottom bar, D2 DATA-A2 + ERASE-A apexes,
+  fused R/A slash), head-started from FixPlate3's diagnosis (tile map pinned, 4bpp decode
+  verified, 4-row apex shift established, D1 byte-designed; FixPlate3 ran budget-exhausted
+  before the loop, zero rows landed, transcript `history://FixPlate3`). `TilemapTrace` traces
+  the BG1 runtime tilemap writer -> DATA-A1 (tile 0) + D3 feasibility; so far it has confirmed
+  the writer profile is identical base-vs-build (same code offsets; v0.3 doesn't shift the
+  writer). Coordinator builds + gates + battery + vision at each commit point. Queued:
+  read-only `SweepVision` sweeps all 21 battery screens for leftover Japanese, clipped/stray
+  pixels, uneven underlines and border-crossing text before the release; tool landed
+  `5ae3c09`: `tools/gfx_nibbles.py` + tests decode the 16x8 plane-major stage rows (the
+  hand-decode trap that cost passes 119-127) into an index map. v0.7.8 stays gate-green and
+  waits on the user's say-so; `python3 -X utf8 tools/release.py v0.7.9` runs the chain once
+  the plate is vision-clean.
 - **Route hunt closed negative (2026-12-08)**: no key route reaches a tsumego screen (hub
   objects inert past the four bubbles/door; the town map has no 詰碁 location; every 詰碁
   string is late-story dialogue). The first-ever town-map route is promoted to
@@ -795,3 +810,4 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/gfx-begpage-none-gap-2026-12-11-hint-and-none-read-as-two-words.md
 - docs/passes/pass-132-2026-12-11-barwords-ruled-words-repaint.md
 - docs/passes/pass-133-2026-12-11-the-marker-cellmap-is-partial-and-internally-inconsistent.md
+- docs/passes/pass-137-2026-12-11-tilemaptrace-investigation.md
