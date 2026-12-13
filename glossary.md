@@ -22,7 +22,7 @@ Binding for every translator and reviewer. Agents propose additions in reports; 
 | アキラ | Akira | - | 塔矢アキラ - Touya Akira | |
 | 進藤 | Shindou | - | Hikaru's family name; the title-screen brush kanji stays JP (decisions.md #8) | "Shindo", "Shindoh" |
 | 塔矢 | Touya | - | Touya Akira; his father 塔矢行洋 is the Meijin | "Toya" |
-| 名人 | Meijin | - | title used as a name for Touya Kogyo | |
+| 名人 | Meijin | - | title used as a name for Kouyou Touya (塔矢行洋, western order per rules 2); romanisation matches the shipped line 3281 "Kouyou Touya" | |
 | 加賀 | Kaga | - | Kaga of the shogi club | |
 | 筒井 | Tsutsui | - | go-club president; 筒井公宏 = Tsutsui Kimihiro | "Tsitsui" - v0.3 really does ship that typo in one speaker tag (ROM 0x315e2d, fixed in `text/script.tsv` row 3078, pass 69) |
 | 三谷 | Mitani | - | 三谷祐輝 = Mitani Yuuki | |
