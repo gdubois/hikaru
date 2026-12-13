@@ -2,8 +2,14 @@
 # Translation-repo pre-commit hook (translate-retro-game skill).
 # Install: cp <skill>/scripts/hooks/pre-commit tools/hooks/, commit it, git config core.hooksPath tools/hooks; then set CHECK to this repo's one-command
 # check (tests + text lint). Keep it under ~60 s: put slow emulator/build tests behind a marker and leave them out.
-CHECK='python3 -X utf8 tools/check.py'
-PY=$(command -v python3 || command -v python)   # Linux: no bare python; Windows clones: python may be the only name
+# Linux: no bare python; Windows clones: python may be the only name, and the
+# Microsoft Store alias makes `python3` exist while failing - probe, don't trust.
+PY=""
+for cand in python3 python py; do
+  if command -v "$cand" >/dev/null 2>&1 && "$cand" -c "import sys" >/dev/null 2>&1; then PY="$cand"; break; fi
+done
+[ -n "$PY" ] || { echo "pre-commit: no usable python interpreter"; exit 1; }
+CHECK="$PY -X utf8 tools/check.py"
 
 files=$(git diff --cached --name-only --diff-filter=AM)
 

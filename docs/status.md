@@ -1,6 +1,8 @@
 # Status
 
-## Resume here (2026-12-12, pass 140 committed: ERASE DATA family repaint vision-clean; 8-char probes next)
+## Resume here (2026-12-13, pass 142 committed: options plate painter folded into labels, vision-clean; name-entry D2/cap next)
+- **Pass 142 (2026-12-13) committed**: options plate repainted by painter `tools/gfx_options_p142.py` (word rendered from the committed font, stray kana fragments cleared, RENAME dither-line hole filled from its neighbour, vacated word-tail cells plus top-band cell 18 repointed); its 67 rows overlapping `gfx_labels.tsv` folded in by the new `tools/gfx_supersede.py` (chain-asserted byte merge - build sha1 identical before and after the fold); the one repoint with no labels window to merge into stayed a stage row, catalogued `gfx.options.tilemap.pass142`. The 8-char row-table item is parked as open catalog row `nameentry.8char` (its stage TSV and build wiring were drafted in pass 141 but never landed; `docs/re/name-entry.md` retitled to proposal). Platform gate fixes: `test_release` normalises path separators, `test_mgba_state` skips without the Linux-only mGBA bindings (emulator gates run under WSL). Gates: check 411 passed / 9 skipped; battery 21 screens with options DIFF 4981 px and the 8x crop sheet vision-clean; smoke green. Entry: `docs/passes/pass-142-2026-12-13-options-plate-painter-folded-into-labels.md`
+- **NameDisplay slice done (2026-12-13, report untracked at `work/gfx/p142/display_report.md`)**: the name band's live-render trigger is dead upstream of the display slice in EN (blank for every content variant while JP renders live); the record row already renders ASCII narrow and clean, so no display-code change is needed there. Open: input-side regression - EN `0x1aa9c` (B-delete char's SJIS literal `8140`) is zeroed by a landed stage, B-delete writes 0x0000; D1 composer fill-stride hygiene proven on a scratch copy but not landed; the 5-char cap itself still unpatched (GuardTrace probes stand).
 - **Released 2026-12-12** as GitHub `v0.7.9` on tag `v0.7.9`:
   `dist/hikago_en_gfx_addendum_v0.7.9.bps` (267,399 bytes, cumulative from the JP base,
   self-verifying, result crc32 `02A38D74`), body `dist/notes-v0.7.9.md`. Build sha1
@@ -818,3 +820,4 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-137-2026-12-11-tilemaptrace-investigation.md
 - docs/passes/pass-139-2026-12-12-erase-data-bottoms-repointed-to-rename-slots.md
 - docs/passes/pass-140-2026-12-12-erase-data-family-repaint-and-bottom-row-repoint.md
+- docs/passes/pass-142-2026-12-13-options-plate-painter-folded-into-labels.md

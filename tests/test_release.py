@@ -25,7 +25,8 @@ def test_dry_run_prints_the_gate_chain_in_order():
          os.path.join(ROOT, "tools", "release.py"), "v9.9.9", "--dry-run"],
         capture_output=True, text=True)
     assert r.returncode == 0
-    out = r.stdout
+    # release.py prints os.path.join commands: backslashes on Windows
+    out = r.stdout.replace("\\", "/")
     for mark in ("tools/check.py", "tools/smoke.py", "bps.py make", "gh release"):
         assert mark in out, mark
     order = [out.index(m) for m in
