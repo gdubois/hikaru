@@ -2102,7 +2102,7 @@ Per-scene map (measured 2026-12-10):
 
 | scene | name body | name stripe | body text | after pass 124 |
 |---|---|---|---|---|
-| salon / send-off (routed, `match_setup` f8100) | entry 9 cyan | entry 8 teal | entry 3 white | name yellow, stripe dark yellow, body white; `tools/screencheck.py` `speaker_yellow` PASSES |
+| salon / send-off (routed, `match_setup` f8100) | entry 9 cyan | entry 8 teal | entry 3 white | name yellow after pass 124; reverted to JP cyan 2026-12-13, `tools/screencheck.py` `speaker_cyan` PASSES |
 | tutorial classroom (story-locked, user shots `build/sai_blue.ss0`, `build/hikaru_white_3.ss0`) | loads the same `0x0FFD84` copy (state palette byte-identical - `tools/sspal.py` extracts it from the user's savestate) | same | same | embedded cyan name refs in body text turn yellow with the same rows; the SPEAKER name stayed white (entry 3, shared with body) until pass 126 - see the resolution below |
 
 ## Pass 126 resolution: the label span is a per-line token in the string, not a palette entry

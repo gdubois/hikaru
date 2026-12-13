@@ -98,19 +98,19 @@ def test_rename_tick_predicate_passes_on_a_clean_band():
     assert ok
 
 
-def test_speaker_predicate_fails_on_a_wrong_colored_name():
-    """White/blue name pixels in the band must not pass the yellow assertion."""
+def test_speaker_cyan_predicate_fails_on_a_wrong_colored_name():
+    """Yellow/white name pixels in the band must not pass the cyan assertion."""
     img = _blank()
-    _paint(img, (20, 110, 30, 8), (255, 255, 255))  # white name
-    _paint(img, (24, 118, 20, 3), (99, 255, 255))  # cyan shadow
-    ok, _ = screencheck.speaker_verdict(img)
+    _paint(img, (20, 110, 30, 8), (255, 255, 0))  # yellow name
+    _paint(img, (24, 118, 20, 3), (255, 255, 255))  # white shadow
+    ok, _ = screencheck.speaker_cyan_verdict(img)
     assert not ok
 
 
-def test_speaker_predicate_passes_on_a_yellow_name():
+def test_speaker_cyan_predicate_passes_on_a_cyan_name():
     img = _blank()
-    _paint(img, (20, 110, 30, 8), (255, 255, 0))
-    ok, _ = screencheck.speaker_verdict(img)
+    _paint(img, (20, 110, 30, 8), (0, 255, 255))  # cyan name (the JP accent)
+    ok, _ = screencheck.speaker_cyan_verdict(img)
     assert ok
 
 
@@ -148,10 +148,10 @@ def test_options_apex_passes_on_the_build():
     assert ok, detail
 
 
-def test_speaker_yellow_samples_a_band_that_holds_the_name_on_the_build():
+def test_speaker_cyan_samples_a_band_that_holds_the_name_on_the_build():
     """Geometry check, hue-independent: the sampled band must contain name ink on a
     real frame (whatever hue the build ships), or the predicate samples nothing."""
-    img = _shoot("speaker_yellow").convert("RGB")
+    img = _shoot("speaker_cyan").convert("RGB")
     px = img.load()
     bx, by, bw, bh = screencheck.NAME_BOX
     ink = sum(1 for y in range(by, by + bh) for x in range(bx, bx + bw) if px[x, y] != PLATE)

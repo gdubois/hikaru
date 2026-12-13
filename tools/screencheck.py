@@ -24,13 +24,13 @@ routed screens must show, cold-booted through mGBA.
   label 名前変更's last glyph, which spans cells past the EN word's right edge; pass 128
   zeroes the three stage rows carrying it (gfx_labels.tsv 3942404/3943428/3943460) and the
   BG2 grid shows through. The gate: zero dark px in TICK_BOX - red pre, green post.
-- speaker_yellow: tools/routes/match_setup.txt at f8100 (the salon welcome line,
-  "Ishikawa"). The speaker-name band must be yellow: high R, high G, low B.
-  MEASURED 2026-12-10 (pass 124): the name glyphs come from a second dialog bank
-  (entries 8/9 of the 0x067558/0x067578/0x067598/0x0FFD84 copies), not the frame
-  entries pass 116 repainted; gfx_dlgnames.tsv now repaints those too, so this
-  predicate PASSES on a build carrying pass 124. It failed on every earlier build -
-  the gate doing its job on the stable-but-wrong art it was built for.
+- speaker_cyan: tools/routes/match_setup.txt at f8100 (the salon welcome line,
+  "Ishikawa"). The speaker-name band must be cyan: low R, high G, high B - the JP
+  accent. The name glyphs come from a second dialog bank (entries 8/9 of the
+  0x067558/0x067578/0x067598/0x0FFD84 copies), not the frame entries pass 116
+  repainted; pass 124 repainted them yellow and gfx_dlgnames.tsv carried those
+  rows, but the 2026-12-13 revert-from-yellow dropped them, so the name ships at
+  its JP cyan again and this predicate checks cyan.
 - The tutorial classroom (story-locked, no key route) was the residual: its label span fell
   back to the body entry because the v0.3 text fused the label token with the body quote;
   pass 126 re-split the token in text/script.tsv (docs/re/graphics.md "Speaker-name accent").
@@ -102,12 +102,16 @@ def is_yellow(p):
     return p[0] > 180 and p[1] > 180 and p[2] < 120
 
 
-def speaker_verdict(img):
-    """(ok, detail): the speaker-name pixels must be yellow."""
+def is_cyan(p):
+    return p[0] < 120 and p[1] > 150 and p[2] > 150
+
+
+def speaker_cyan_verdict(img):
+    """(ok, detail): the speaker-name pixels must be cyan (the JP accent)."""
     px = img.convert("RGB").load()
     bx, by, bw, bh = NAME_BOX
-    n = sum(1 for y in range(by, by + bh) for x in range(bx, bx + bw) if is_yellow(px[x, y]))
-    return n > 0, "yellow name px: %d" % n
+    n = sum(1 for y in range(by, by + bh) for x in range(bx, bx + bw) if is_cyan(px[x, y]))
+    return n > 0, "cyan name px: %d" % n
 
 
 def classroom_speaker_verdict(img):
@@ -128,7 +132,7 @@ PREDICATES = {
     "options_data_d": ("options.txt", 5900, data_d_verdict,
                        (WEDGE_BOX, D_TOPBAR_BOX, RIGHTSTEM_BOX)),
     "options_rename_tick": ("options.txt", 5900, rename_tick_verdict, (TICK_BOX,)),
-    "speaker_yellow": ("match_setup.txt", 8100, speaker_verdict, [NAME_BOX]),
+    "speaker_cyan": ("match_setup.txt", 8100, speaker_cyan_verdict, [NAME_BOX]),
     "classroom_speaker_colored": ("classroom_speaker.txt", 12600, classroom_speaker_verdict,
                                   [CLASSROOM_NAME_BOX], "work/qa/states/hw3_y.ss"),
 }
