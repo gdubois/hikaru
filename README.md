@@ -18,13 +18,16 @@ crashes. Attaching a savestate helps most.
 ## Install
 
 1. Dump **Hikaru no Go (Japan).gba** (8 MiB, SHA-1 `a96299f55026b959ed806bff0fb4a440d33e65af`).
-2. Apply the upstream **v0.3 English patch** (get it from the page linked above).
-3. Apply **`hikago_en_gfx_addendum.bps`** from [Releases](../../releases) to the result.
+2. Apply **`hikago_en_gfx_addendum.bps`** from [Releases](../../releases) to your dump.
 
-Any GBA patcher works (e.g. `fliip/beat`, LunarIPS). If you are rebuilding from this repo,
-step 3 is automatic - see below.
+The addendum is a **complete** translation patch: it already carries the upstream v0.3 dialogue
+translation plus every graphics redraw, cut as one self-verifying file against the bare Japanese
+dump - so you do **not** apply the v0.3 patch first. A `.bps` patcher verifies the source CRC, so
+it rejects a wrong base rather than patching it incorrectly. Any GBA patcher works (e.g.
+`fliip/beat`, LunarIPS). If you are rebuilding from this repo, the patched ROM is produced
+automatically - see below.
 
-The latest addendum is **v0.4.1** (2026-11-28); it supersedes the 2026-11-27 build.
+The latest addendum is **v0.7.11** (2026-12-13); it supersedes v0.7.10 and every earlier build.
 
 ## Translation status
 
