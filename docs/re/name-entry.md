@@ -360,3 +360,25 @@ field `[r7+0x11]` source (object template chain `0x2CEA60`) before geometry work
 Build-byte correction: `0x1AA9C` in the current build is `40810000` (= JP). The
 "B-delete literal zeroed by a landed stage" claim applies to the parked draft's
 `CODE_EDITS` row, not to a shipped stage; status bullet corrected in pass 143.
+
+## Pass 144 (2026-12-13): freeze bisect - the writer edits livelock, spin = writer body + BIOS
+Full record: `docs/passes/pass-144-2026-12-13-8char-freeze-bisect-spin-lives-in-writer-plus-bios.md`.
+Eleven single-group poke scratch ROMs run through route_del2 (commit two chars), WRAM dump +
+state struct at 0x0200B144 + 200-frame CPU-PC histogram per run (`tools/mgba_pcprobe.py`):
+
+- FREEZE set, each edit alone: `0x01AD74` (nop the lo-byte store), `0x01AD7E` (nop the
+  `rsbs`), `0x01AD80` (nop `adds r6,r0`). Innocent: cap `<=3`->`<=8`, filler literal,
+  pad shift, every validator edit, `r6 = 0x20`, untouched.
+- The spin is a livelock, not a hang: the cycle alternates the edited writer instruction with
+  its successor plus BIOS `0x1A8`/`0x8` (writer re-runs ~every 2 frames, per-frame BIOS SWI
+  still fires); healthy idle spins at BIOS `0x1F8`. State stays 4, tick frozen.
+- Frozen WR_B struct: buffer slot 0 pair `(0x82, 0x40)` - hi store ran, lo store nopped, lead
+  byte sits on stale pad lo. [INFERENCE] the scene re-enters the writer every frame because a
+  downstream validity check rejects the emitted pair; handler tail `0x1ACBE` confirms
+  `bl 0x1ADA4` (validator) + `cmp/bne`, but the branch that keeps state 4 is off-paper
+  (handler head `0x01AC08-0x01AC6E` still undisassembled).
+- Consequence for the patch: the writer body's three stores are load-bearing; the cap patch
+  surface is the cap/validator pair plus the composer NUL-termination problem (lead 2 above),
+  not writer geometry.
+- Next probe: disassemble `0x01AC08-0x01AC6E` and trace the writer's return path to name the
+  retry branch; then revisit lead 2 (composer copy cap at 8).
