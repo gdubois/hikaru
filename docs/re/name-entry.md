@@ -293,3 +293,25 @@ the buffer moved. Not worth it while half-width fits.
   needs it; half-width needs 9 bytes and ≥12 are proven.
 - Whether the composer display object renders half-width automatically once the glyph patch's
   scale flag is set, or needs its own bit2 wiring (record printer is the precedent to copy).
+
+## pass 141 concretized the row-table item - proposal, NOT landed (2026-12-12; parked 2026-12-13)
+
+The "row table needs half-width rows" item above is concretized as an **in-place conversion**,
+not new rows: a stage rewriting
+all 105 cells of the alnum row `0x0806811C` (7 rows x 15 cols, BE16) from full-width SJIS to
+the ASCII value of the letter the cell shows. The stage TSV and its `build.py` wiring were
+drafted but **not landed**: the catalogue carries the item as the open target `nameentry.8char`
+(range 0x6811C+0xD2) until the entry-limit cap work (GuardTrace probes) lands alongside it.
+The display mechanics below were proven on the live game before the park.
+
+Ruling 36 points all three keypad modes at this
+row and the display resolves glyphs by *cell position in the table*, so an ASCII buffer finds
+its letter at the same cell and renders the same art - no mode re-pointing, no new art, and
+old kana saves keep the ruling-36 "grid-aligned Latin" behaviour.
+
+Mapping: A-Z/a-z/0-9 and `．，’”！？：；／＆＃＊＠＝＜＞（）` take their ASCII equivalents;
+cells with no half-width glyph (full-width space `0x8140`, `♪ 0x81F4`, `☆ 0x8199`,
+`0x8445` shown as © by the art, arrows `0x81A8/0x81A9`) become space `0x20` - the record
+printer's bit2 picks one width mode per string, so a mixed-width buffer would render the
+full-width cells blank. The grid art is untouched; the ~9px narrow rendering of an ASCII
+buffer is the composer/record wiring (NameDisplay slice), not this stage.
