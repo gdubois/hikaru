@@ -1,6 +1,13 @@
 # Status
 
-## Resume here (2026-12-13, pass 145 committed: options-plate geometry - ERASE DATA to y53, word-width band removed, ERASE bar trimmed; vision-clean)
+## Resume here (2026-12-13, v0.7.10 released: options geometry pass 145; text QA sweep next)
+- **Released 2026-12-13** as GitHub `v0.7.10` on tag `v0.7.10`:
+`dist/hikago_en_gfx_addendum_v0.7.10.bps` (267,446 bytes, cumulative from the JP base,
+self-verifying, result crc32 `8A81C25E`), body `dist/notes-v0.7.10.md`. Build sha1
+`7adc6b2acbe7f829575fc4c20c5dd18d4c86a938`; battery 21 screens and smoke green on it
+(WSL: smoke needs the Mesen AppImage, native Windows cannot launch it - WinError 216);
+check 428 passed / 9 skipped. Supersedes v0.7.9. Release URL:
+https://github.com/gdubois/hikaru/releases/tag/v0.7.10
 - **Passes 142-143 (2026-12-13) committed**: options plate repainted by painter `tools/gfx_options_p142.py` and folded into `gfx_labels.tsv` via `tools/gfx_supersede.py` (build sha1 identical before/after the fold), 8x crop sheet vision-clean; 8-char commit path mapped (`0x1AC08` handler -> writer `0x1AD68` -> state 5 cap `0x1AC80`), halfwidth stage parked as catalog row `nameentry.8char`. Entries: `docs/passes/pass-142-*.md`, `docs/passes/pass-143-*.md`.
 - **NameDisplay slice done (2026-12-13, report untracked at `work/gfx/p142/display_report.md`)**: the name band's live-render trigger is dead upstream of the display slice in EN (blank for every content variant while JP renders live); the record row already renders ASCII narrow and clean, so no display-code change is needed there. Open: D1 composer fill-stride hygiene proven on a scratch copy but not landed; the 5-char cap itself still unpatched (GuardTrace probes stand; pass-143 bisect in `docs/re/name-entry.md`). The B-delete literal `0x1aa9c` is intact in the current build (`40810000` = JP): the "zeroed by a landed stage" claim applies to the parked pass-141 draft, not to any shipped stage (pass-143 build-byte check).
 - **Pass 144 (2026-12-13) committed**: the freeze bisect named the livelock set - poking `0x01AD74` (lo-byte store), `0x01AD7E` (`rsbs`) or `0x01AD80` (`adds r6,r0`) alone freezes the name scene on commit (state 4, tick frozen, WRAM dump + 200-frame PC histogram per run); the cap/filler/pad/validator edits are innocent. The spin is writer body + BIOS `0x1A8`/`0x8`, not one hanging instruction; healthy idle = BIOS `0x1F8`. [INFERENCE] a downstream validity check rejects the corrupted emitted pair and the scene re-enters the writer every frame; the handler head `0x01AC08-0x01AC6E` (retry branch) is the next probe. New tools with green tests both envs: `tools/mgba_pcprobe.py` (4) and `tools/gfx_nameentry8_scratch.py` (8). Battery re-run on build `89c1b864`: 21 screens, name_entry/name_warn pairs vision-read - ASCII keypad row, half-width banner and translated marquee clean.
