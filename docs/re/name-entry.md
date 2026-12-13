@@ -315,3 +315,48 @@ cells with no half-width glyph (full-width space `0x8140`, `♪ 0x81F4`, `☆ 0x
 printer's bit2 picks one width mode per string, so a mixed-width buffer would render the
 full-width cells blank. The grid art is untouched; the ~9px narrow rendering of an ASCII
 buffer is the composer/record wiring (NameDisplay slice), not this stage.
+
+## pass 143: commit-path map + freeze bisect (2026-12-13; the parked set stays parked)
+
+Disasm map of what the halfwidth set has to survive, base ROM:
+
+- Dispatch `0x1A988` (jump table `0x1A9A8`). State 4 handler `0x1AC08` = the commit:
+  cell value via `0x1AD4C`, writer `0x1AD68` (buffer `r5+0x10`, slot `[r5+0xf]`,
+  stride 2: hi `strb [r2]`, lo `strb r1,[r2,#1]`), then counter reset + state 5 at
+  `0x1AC30`. The slot cap block `0x1AC80` (increment while <=3, wrap `[r5+0xd]`/`[r5+0xe]`
+  to 0x0d/05 at ==4) runs in **state 5**, ~2 frames after the write, then state 2.
+  Struct `r5 = 0x0200B144`: `+0xd` col, `+0xe` row, `+0xf` slot, `+0x10` 8-byte buffer.
+- The state-4 handler's `bl 0x21648` reaches the composer `0x25494`, which clears
+  `[r7+0x11]` cells as 8140 pairs and then draws through `0x60D5C` (SWAR zero search)
+  + `0x60DA0` (byte copy until NUL): both are byte-wise NUL-terminated, so an
+  8-byte fully-filled halfwidth buffer has no in-buffer terminator.
+
+Bisect on scratch copies of the current build (route `work/gfx/p146/route_del2.txt`,
+dumps at f6920 and f6380-6500):
+
+| scratch | edits | result |
+| --- | --- | --- |
+| row table only | cells -> 0x00XX | pad loop clobbers every char pair with 8140 (hi 0x00 reads as empty); band blank; slot still advances |
+| row + cap + validator | as left | same clobber; commit progresses |
+| writer/pad/cap/val/literals only | no row table | **freeze** at the first commit |
+| full parked set | all | **freeze** at the first commit |
+
+Freeze = state word `0xB144` stuck at 4 and frame counter `0xB14C` stuck at 271
+across f6380-f6500 (first-commit frame never completes), slot stuck 0 with one byte
+written. It isolates to the writer-geometry edits, not the row-table values. The
+writer's pad loop reuses `r3` as value pointer AND counter (bound read `[r0+0xd]`
+with `r0` = row-table value pointer), so stride-1 edits change what the pad loop
+walks; together with the NUL-terminated composer utils that is two interacting
+unknowns - static modeling is exhausted, the next probe must trace at runtime.
+
+Next leads, ordered: (1) poke/shot bisect inside the writer edit groups (one group
+per run, dump slot + counter +20 frames per press) to name the hanging instruction;
+(2) cap the composer copy length at 8 at `0x254F6-0x25500` (4 free bytes: needs a
+code cave or caller-side guard) or pin what owns `0xB15C..` for a reserved NUL;
+(3) stride-2-preserving encodings (BE16 `0x20XX` or unused `0x81XX`) after checking
+band/printer tolerance for invalid SJIS leads; (4) pin the composer clear-count
+field `[r7+0x11]` source (object template chain `0x2CEA60`) before geometry work.
+
+Build-byte correction: `0x1AA9C` in the current build is `40810000` (= JP). The
+"B-delete literal zeroed by a landed stage" claim applies to the parked draft's
+`CODE_EDITS` row, not to a shipped stage; status bullet corrected in pass 143.
