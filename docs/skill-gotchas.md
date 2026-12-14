@@ -126,3 +126,12 @@
   of each block. And check *sharing* before blanking an "empty" cell: one chrome block painted 64 px of
   the button row across x104-240, shared with the kept confirm cell, so the dead cells' dividers could
   not be dropped at all - pass 76 deleted that half of the stage instead.
+- Dispatch hazard, learned the hard way: `task` returned two job ids whose agents never registered -
+  no transcript, no result, ~40 minutes lost. Confirm every dispatch with `read proc://` before
+  relying on it.
+- History-sweep gotchas paid for during the 2026-11-25 purge: `git rev-list --all` also walks fetched
+  remote-tracking refs, so verify a rewrite against `refs/heads/main` only; `filter-repo` silently
+  removes the `origin` remote; `xargs -P` over `git ls-tree` interleaves output into garbage paths -
+  dump serially.
+- Smoke on native Windows cannot launch the Mesen AppImage (WinError 216): run `tools/smoke.py`
+  through WSL; the battery (`tools/qa_shots.py`) runs natively.

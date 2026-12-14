@@ -9,6 +9,9 @@ CLI tools plus the boot seam (`mgba_env`) and shared libraries (`gfx_canvas`, `p
 `tools/shared/tools/<name>.py`, their logic tests with them in `tools/shared/tools/tests/`. The bullets
 below still name every tool by its short name; `tools/shared/README.md` lists what stayed and why.
 
+Nouns these bullets lean on (stage TSV, cell, band, slot, charbase, plate, pin, falsified, ...) are defined
+one line each in `docs/re/vocabulary.md`.
+
 ## Build / release
 - `check_rom.py` - verify `rom.sha1` before anything else (called by `build.py`)
 - `build.py` (repo root) - apply the pinned text patch + every graphics stage

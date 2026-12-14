@@ -44,6 +44,7 @@ name exists before running a copied command.
 | underline-blit.md | The options-screen underline blit (pass 102) |
 | untranslated.md | Untranslated text still in the v0.3 build, and the pointer-reachable subset |
 | upstream.md | Untracked inputs: upstream material and screenshots; fetch/verify/sha1s |
+| vocabulary.md | One-line definitions of the pipeline nouns used across these notes |
 | wb-overflow.md | W/B overflow: where the field-width cap comes from (pass 107) |
 | graphics/ | Pair sheets (`<name>_pair.png`: JP control vs EN build) per the reviewer protocol; untracked |
 

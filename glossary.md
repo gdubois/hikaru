@@ -7,7 +7,7 @@ Binding for every translator and reviewer. Agents propose additions in reports; 
 - Romanisation source: **the v0.3 text patch** (decisions.md #2).
 - Credits: **stay Japanese** where they are decorative kanji (decisions.md #8).
 - Register / flavour: follow v0.3 wording; it is the source of every term below that v0.3 already translated.
-- Abbreviations: the fitting ladder of `tools/shared/TRANSLATION-RULES.md` 1 - names: full, first-name-only, truncated + period; other UI strings: full term, dictionary-approved shorter rendering, truncated + period (decisions.md #32/#33 supersede ruling 9's blanket ban; shipped per-string font rulings 12/15/17/20 stand as shipped).
+- Abbreviations: the fitting ladder of `tools/shared/TRANSLATION-RULES.md` 1 - names: full, first-name-only, truncated + period; other UI strings: full term, dictionary-approved shorter rendering, truncated + period (decisions.md #32/#33 supersede ruling 9's blanket ban; shipped per-string font rulings 12/15/17/20 stand as shipped). The ladder governs engine-rendered text-table strings; drawn graphics labels follow `docs/reviewer-brief.md`'s ban instead - wider box, smaller cap, rewording (decisions.md #43).
 - Full copy rules: `tools/shared/TRANSLATION-RULES.md` (**FINAL 14-rule set**, binding incl. shipped strings; this file is the game's dictionary, rules 3; myth-entity names stay romanised - rules 4).
 ## Style rules
 - Punctuation map: 「」 -> "...", 『』 -> '...', ・・・ -> ..., ！？ -> !?; the full repertoire and the
@@ -41,6 +41,8 @@ Binding for every translator and reviewer. Agents propose additions in reports; 
 | 海王中 | Kaio junior high | - | 海王 = Kaio; "打倒海王" = beat Kaio | "Kaiou" |
 
 ## Items / skills / terms
+
+max = pixel-width budget of the drawn label in pixels; the target's address ranges live in `docs/text-index.tsv` (box/ranges columns).
 | JP | EN | max | notes | Avoid |
 |---|---|---|---|---|
 | 対局記録 | RECORDS | 64 px | drawn title of the archive screen (ROM 0x4FED74+0x4FEC74, two 32x16 blocks) | "KIFU" |

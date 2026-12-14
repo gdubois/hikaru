@@ -82,3 +82,10 @@ encoder `hw1 = 0xF000 | ((imm>>12)&0x3FF)`, `hw2 = 0xD000 | 0x1000 | (((imm>>22)
 ((imm>>1)&0x7FF)` (J2 bit stays 0 for positive imm).
 
 - `work/gfx/p100/Bclean/`, `Minim/`, `Minim2/` - hook falsification shots (f4030).
+
+## Engine deferral (decision 2026-12-08): relocation, not a patch
+FreeRegion's survey (`485408980b`) names both hooks (font swap via row +0x1A bit2; origin
+shift/widen via the per-frame builder at 0x005EE2) and a hook cave at `0x087F1F04` (652 B,
+0 pointer words), but the printer call site is hook-dead and the engine would be a relocated
+program, not a patch: it stays out of the release cycle. Pass 113's repack started at
+RELOC_FLOOR 0x7FC78C, above the cave, so the cave is still free.

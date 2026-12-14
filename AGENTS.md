@@ -37,6 +37,7 @@ Hard limit of 2 subagents at a time
 - Text: already translated upstream (v0.3) and applied as `patches/hikago_v0.3_text.bps` — build applies it. Don't re-extract text unless fixing a text bug.
 - Untracked inputs, purged from history 2026-11-25 (upstream's files and screenshots of the game): `patches/hikago_v0.3_text.bps`, `patches/upstream/`, `docs/re/hikago/`, `docs/re/graphics/`, `docs/re/refs/`, `tools/plate_base.png`, `tools/fonts/`. Fetch/verify/sha1s: `docs/re/upstream.md`. Never commit or `git add -f` these; gates skip when they are absent.
 - Project scope: REDRAW GRAPHICS TEXT (titles, menus, banners, scene labels, credits) that v0.3 left in Japanese.
+- Pipeline nouns: `docs/re/vocabulary.md` - one line per noun (stage TSV, cell, band, slot, charbase, plate, op stream, pin, falsified, ...); glossary is translation terms, tools/README is tools.
 - Glossary: `glossary.md`. Tool map: `tools/README.md` (names are what they do; `docs/re/*` and old `docs/status.md` sections cite the pre-rename pass-prefixed names - the pre-rename list at the bottom of `tools/README.md` maps them). RE notes: `docs/re/README.md`. Decisions: `docs/decisions.md`. Fonts/licences: `docs/fonts.md`. Tool traps already paid for: `docs/skill-gotchas.md`. Status: `docs/status.md`.
 - Tool layer (ruling 31, extraction pass landed 2026-11-25; the seam came home 2026-11-26): submodule
   `tools/shared` -> `github.com/gdubois/gba-re-tools` — the contract (ROM is always an argument, game tables

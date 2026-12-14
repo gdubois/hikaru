@@ -431,3 +431,12 @@ state struct at 0x0200B144 + 200-frame CPU-PC histogram per run (`tools/mgba_pcp
   not writer geometry.
 - Next probe: disassemble `0x01AC08-0x01AC6E` and trace the writer's return path to name the
   retry branch; then revisit lead 2 (composer copy cap at 8).
+
+### NameDisplay slice (2026-12-13): the display side needs no change
+The name band's live-render trigger is dead upstream of the display slice in EN (blank for every
+content variant while JP renders live); the record row already renders ASCII narrow and clean, so
+no display-code change is needed there. Open: D1 composer fill-stride hygiene proven on a scratch
+copy but not landed; the 5-char cap itself still unpatched (GuardTrace probes stand; the pass-143
+bisect above). The B-delete literal `0x1aa9c` is intact in the current build (`40810000` = JP):
+the "zeroed by a landed stage" claim applies to the parked pass-141 draft, not to any shipped
+stage (pass-143 build-byte check). Report: `work/gfx/p142/display_report.md` (untracked).

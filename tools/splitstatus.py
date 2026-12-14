@@ -10,7 +10,8 @@ section becomes one file, listed in a Pass log block.
 
 `--check` reads what is on disk and returns problems, empty when the list matches the files, every file
 still starts with its `## ` heading, no log section has crept back into status.md, and the Resume block
-holds at most 2 pass bullets (RESUME_PASS_CAP).
+holds at most 2 pass bullets (RESUME_PASS_CAP), 1 release bullet (RESUME_RELEASE_CAP) and
+RESUME_LINE_CAP lines; older detail lives in docs/passes/ and dist/notes-*.md.
 
 Gate tool: repo-shaped (this repo's docs/status.md and docs/passes/), stays by design.
 """
@@ -24,6 +25,8 @@ PASSES = os.path.join(ROOT, "docs", "passes")
 HEADINGS = re.compile(r"(?m)^(?=## )")
 HEAD_TITLES = {"Resume here", "Done", "In progress", "Next", "Open bugs", "Pass log"}
 RESUME_PASS_CAP = 2
+RESUME_RELEASE_CAP = 1
+RESUME_LINE_CAP = 120
 
 
 def title(section):
@@ -56,7 +59,9 @@ def pointer(names):
 
 
 def resume_cap_problems(text):
-    """Resume keeps at most RESUME_PASS_CAP pass bullets; older detail lives in docs/passes/."""
+    """Resume keeps standing state only: at most RESUME_PASS_CAP pass bullets,
+    RESUME_RELEASE_CAP release bullets and RESUME_LINE_CAP lines; older detail
+    lives in docs/passes/ and dist/notes-*.md."""
     m = re.search(r"(?m)^## Resume here", text)
     if not m:
         return []
@@ -64,11 +69,20 @@ def resume_cap_problems(text):
     end = re.search(r"(?m)^## ", body)
     if end:
         body = body[: end.start()]
+    problems = []
     n = len(re.findall(r"(?m)^\s*- \*\*Pass ", body))
     if n > RESUME_PASS_CAP:
-        return ["Resume holds %d pass bullets; cap is %d - older detail lives in docs/passes/"
-                % (n, RESUME_PASS_CAP)]
-    return []
+        problems.append("Resume holds %d pass bullets; cap is %d - older detail lives in docs/passes/"
+                        % (n, RESUME_PASS_CAP))
+    r = len(re.findall(r"(?m)^\s*- \*\*Released ", body))
+    if r > RESUME_RELEASE_CAP:
+        problems.append("Resume holds %d release bullets; cap is %d - older releases live in dist/notes-*.md"
+                        % (r, RESUME_RELEASE_CAP))
+    lines = body.count("\n")
+    if lines > RESUME_LINE_CAP:
+        problems.append("Resume holds %d lines; cap is %d - standing state only, older detail lives in docs/passes/"
+                        % (lines, RESUME_LINE_CAP))
+    return problems
 
 
 def check():

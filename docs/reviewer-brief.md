@@ -20,7 +20,8 @@ controller saves it.
 - **Source.** Quote the Japanese the row replaces and say what it means; the record or canvas offset comes
   from the dispatch. A label with no JP quote is unreviewable - say so.
 - **Copy.** Glossary terms letter-for-letter (a one-letter slip like "Bran" for "Plan" is what players
-  notice). No abbreviation to fit a box: the fix is a wider box, a smaller cap or new wording. Caps style
+  notice). No abbreviation to fit a box on drawn graphics labels: the fix is a wider box, a smaller cap or
+  new wording - the glossary's fitting ladder governs engine-rendered text-table strings (decisions.md #43). Caps style
   follows the surrounding art. No suffix glued onto a variable ("1th"). A label must agree with the same
   word on the screens the player reaches beside it - the ring menu, the setup panel, the result card.
 - **Fit.** Read the pair sheet, not the numbers: ink extent against the frame's inner edge, centring per
