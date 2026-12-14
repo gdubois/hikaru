@@ -238,6 +238,55 @@ sub-object pointers at `+0xA0` (x3) and `+0xAC` (x12). An 8th character would cl
    rendering the doubled name likely fits the existing field - doubling and the glyph patch
    want to land together.
 
+### pass 148: the half-width stride-1 route is REOPENED - the "writer livelock" was a nop-encoding artifact
+Pass 143/144 parked the stride-1 (half-width, 8 chars = 8 bytes = the existing `0x154-0x15B`
+buffer, no relocation) set behind a runtime freeze: "the writer body's three stores are
+load-bearing; nopping any livelocks". Pass 148 traced the freeze at register level
+(`docs/passes/pass-148-*.md`) and falsified that:
+
+- The freeze cycle is `0x0801AD74 -> 0x0801AD76 -> 0x00000008 -> 0x000001A8 -> repeat`
+  under the shimmed mGBA: the step at the pc AFTER an executed `0xBF00` (nop) performs an
+  environment-level transfer through pc 0x8/0x1A8 and resumes at the nop, so the writer
+  tail and the handler tail (composer bl, `state=5` str at `0x01AC36`) never run and the
+  op case `0x0801759A` re-enters the state-4 handler every frame budget.
+- Control: same route, lo-store removed but filler = `0x0000` (movs r0,r0) or `0x2100`
+  (movs r0,#0) instead of `0xBF00`: writer completes, composer runs, onset clean. Moving
+  the nop to `0x01AD76` (store kept) reproduces the freeze => address-independent.
+  **The trigger is the executed halfword `0xBF00`, not the removed store and not geometry.**
+  Every pass-143/144 bisect verdict carrying a nop edit is void; never encode filler as
+  `0xBF00` in pokes under the shimmed mGBA (use `0x0000`/`0x2000`-class real instructions).
+- Composer NUL-termination (lead 2) SOLVED by pinning: watchpoint `0x0200B158:8` over a
+  full type+confirm tour shows the writer's hi-store is the only writer near the buffer;
+  `0x0200B15C-0x0200B15F` has NO owner and the buffer is never initialized by the game
+  (empty-name render already relies on boot-zero bytes). An 8-byte half-width buffer is
+  therefore NUL-terminated at `0x15C` for free - no cap edit, no code cave.
+- The complete stride-1 edit set (writer stride-1 + blank 0x20, cap `cmp #3`->`cmp #7` /
+  `cmp #4`->`cmp #8`, validator stride-1, delete literal `0x2000`, row-table in-place
+  ASCII conversion per the pass-141 proposal) is specified byte-for-byte in the pass-148
+  doc.
+- Landing attempt 2 (`scr_s1b.gba` = edit set + normal-cell gate `0x1AA4E` #3->#7):
+  live typing fills the buffer with single hi bytes up to **5 chars** with slot incrementing
+  through the edited gate - writer geometry, gate and slot-increment are LIVE and correct.
+  Presses >= 6 then die silently: state-2 consumes a non-zero queued type-2 op (`0x1AA0A`)
+  while every physical-level query `bl 0x930C` reads 0 at the consumption frame, so all
+  six bit branches fall through (the B deletes never fire either). Hold/interval widening
+  (20/60 frames, gaps 100-400) changes nothing: the op-consumption latency is on the queue
+  producer side, not decoded yet.
+- Poked-entry commit (buf = 8 ASCII bytes + slot=8 + cursor (5,7) poked in idle state-2;
+  OK cell = code 0x52/0x54/0x56 = (5,7)/(5,9)/(5,11), code 0x58 = (5,13) is only the
+  settle cell; dispatch table `0x0801A9A8`: state 3 = `0x1ABE4`, state 6 = `0x1ACB6`
+  validator+commit, state 7 = `0x1ACD8`) does NOT work: with a non-SJIS byte in the buffer
+  and slot >= 1 (tested 5-8), the scene op stream stops calling the keypad dispatch
+  entirely (zero dispatch hits in `probe_freeze.py`; tick frozen; scene keeps drawing the
+  grid from the poked cursor), so poked state words 3/6 never run their handlers. Live-
+  typed hi-byte buffers keep dispatch alive at slot=5, so the op-stream phase condition is
+  content-sensitive. That condition lives in the bytecode interpreter (IWRAM op stream
+  ~`0x03001000`, case `0x0801759A`), outside the keypad window.
+- Remaining job for the next pass (named in the pass-148 doc): trace the interpreter op
+  stream with/without the buf+slot pokes and at the dead-press frame to name (a) the branch
+  that skips the keypad-dispatch op on non-SJIS buffer content and (b) the type-2 event
+  producer latency; then the 8-char type+confirm+shots land.
+
 ### Save side carries no cap either (pass-134 disassembly + save hexdumps, 2026-12-11)
 
 The name leaves the keypad as a NUL-terminated string written into the save block at offset
