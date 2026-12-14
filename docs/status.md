@@ -147,6 +147,11 @@
   index updated (45 tools). Repo check 385 passed / 8 skipped.
 
 ## In progress
+- **In flight (2026-12-14, slices of pass 153/154)**: SceneLoopPin - pin the main-loop invoke gate
+  (scene-slot iterator `0x08000E00`, active flag `[slot+0x54]`, frame loop `0x0800104A`) that stops
+  the name-entry update after the 5th commit. NormalizerHunt - pursue pass-152's open leads on the
+  boot-load normalizer (`0x08060D10` callers with table awareness, RAM-struct watchpoint,
+  BIOS-early arming). Investigation only; entries land as pass 153/154.
 - **Committed (pass 125, 2026-12-10)**: DataTopBar - the stray wedge inside the ERASE DATA D is
   gone (gfx_labels.tsv row 59 zeroed; `options_data_d` predicate red/green; build f38b99e4,
   battery options row 4733->4709, all other screens byte-identical). Residual partial-D stub ->
