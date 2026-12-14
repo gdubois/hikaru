@@ -1,4 +1,4 @@
-# Pass 149 (2026-12-14) - Name render recon: half-width ASCII is free, but 8-char hits the creation-time cap and boot-load name normalization
+## Pass 149 (2026-12-14) - Name render recon: halfwidth ASCII free, 8char blocked by creation cap, bootload and opstream
 
 No build, no battery, no release. Recon-only pass - the render side of the 8-char name
 question, complementary to pass 148 (input/op-stream side; that decode is still open).

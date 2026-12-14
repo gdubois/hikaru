@@ -1,4 +1,4 @@
-# Pass 148 (2026-12-13) - 8-char stride-1: the "writer livelock" is FALSIFIED; executed 0xBF00 (nop) is the trap
+## Pass 148 (2026-12-13) - 8char stride1 livelock falsified: nop encoding is the trap
 
 No build, no battery, no release. Investigation pass on the parked half-width 8-char set
 (`nameentry.8char` proposal, `docs/re/name-entry.md`). Scratch ROMs in `work/gfx/p148/`,
