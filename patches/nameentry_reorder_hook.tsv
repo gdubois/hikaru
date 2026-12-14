@@ -1,0 +1,8 @@
+# pass 160 CR-2 cave trampoline (CaveProof): the saved-name push is reordered ahead of the
+# pad/creator call so creation measures the seeded name instead of the empty-name filler.
+# Hook bl at 0x08025386 (pad/creator) -> bl 0x080725B8 (cave); the 68-byte push/pop-free
+# trampoline at 0x080725B8 copies B154[0:9] -> DFF8[0:9] gated on B154[0] != 0 and tail-
+# jumps the original creator. Proof: docs/passes/pass-160-*.md - 8-glyph RENAME band vs ABCD,
+# byte-identical new-game band, cave bytes never reach VRAM; byte plan tsvverify-green.
+152454	03f04df8	4df017f9
+468408	0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000	094b1a78002a0bd0074b1a68074b1a60074b1a68074b1a60074b1a78074b1a70b5f724ff064b184754b10002f8df000258b10002fcdf00025cb1000200e000028b530208
