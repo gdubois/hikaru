@@ -440,3 +440,13 @@ copy but not landed; the 5-char cap itself still unpatched (GuardTrace probes st
 bisect above). The B-delete literal `0x1aa9c` is intact in the current build (`40810000` = JP):
 the "zeroed by a landed stage" claim applies to the parked pass-141 draft, not to any shipped
 stage (pass-143 build-byte check). Report: `work/gfx/p142/display_report.md` (untracked).
+
+### NameCapBoot slice (2026-12-14): the cap is the seed glyph count; the normalizer is the real blocker
+The creation cap `row+0x12` is r8 = the seed string's total glyph count (measure accumulators
+summed at COPY8, width and space request from the same r8), so an 8-glyph ASCII seed measures
+cap 8 naturally - no creator patch is needed or correct, and the forced-cap hook is unsafe for
+ANY row (cap above the width allocation => printer overrun => BG stomp). The 4-glyph clip exists
+only because the boot-load normalizer flattens the name to four `81 40` filler pairs before the
+row is created at scene init f4570; its address is still unlocated (SJIS-immediate scans = zero
+hits). Full disasm, hook iteration history, dead leads and open leads:
+`docs/passes/pass-152-2026-12-14-8-char-name-cap-is-the-seed-glyph-count-forced-cap-hook-falsified-unsafe-normalizer-unlocated.md`.
