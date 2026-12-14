@@ -20,22 +20,46 @@ import os
 import sys
 
 TOOLS = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, os.path.join(TOOLS, "shared", "tools"))
-from mgba_env import ensure_env, parse_pokes, KEYS, plan_of  # noqa: E402  (boot seam + grammars)
-ensure_env()  # sys.path + the LD_PRELOAD re-exec; must precede the bindings
-from capstone import Cs, CS_ARCH_ARM, CS_MODE_THUMB  # noqa: E402
-from mgba import log as _log  # noqa: E402
-import mgba.core  # noqa: E402
-from mgba._pylib import ffi, lib  # noqa: E402
 
-_log.silence()
+# Pure helpers and constants stay at module level so a pytest session can import
+# them. The mGBA/capstone bindings load lazily inside main(): importing them runs
+# the LD_PRELOAD boot seam, which re-execs the process and would kill pytest.
 
 NAMES = "r0 r1 r2 r3 r4 r5 r6 r7 r8 r9 sl fp ip".split()
-TYPES = {"write": lib.WATCHPOINT_WRITE, "read": lib.WATCHPOINT_READ,
-         "rw": lib.WATCHPOINT_RW, "change": lib.WATCHPOINT_WRITE_CHANGE}
+SEGS = (("iwram", 0x03000000), ("wram", 0x02000000),
+        ("vram", 0x06000000), ("sram", 0x0E000000))
+
+
+def parse_range(spec, default_step=2):
+    """'START:LEN[:STEP]' -> watchpoint addresses, one every STEP bytes (default 2,
+    so a u16 tilemap cell grid is fully covered)."""
+    parts = [int(x, 0) for x in spec.split(":")]
+    step = parts[2] if len(parts) > 2 else default_step
+    return list(range(parts[0], parts[0] + parts[1], step))
+
+
+def segment_for(addr):
+    """GBA CPU address -> (segment name, base) or None; each segment spans 1 MB."""
+    for name, base in SEGS:
+        if base <= addr < base + 0x100000:
+            return name, base
+    return None
 
 
 def main():
+    # Lazy: importing the bindings re-execs the process (LD_PRELOAD shim), which
+    # would kill a pytest session that only wants the pure helpers above.
+    sys.path.insert(0, os.path.join(TOOLS, "shared", "tools"))
+    from mgba_env import ensure_env, parse_pokes, KEYS, plan_of
+    ensure_env()
+    from capstone import Cs, CS_ARCH_ARM, CS_MODE_THUMB
+    from mgba import log as _log
+    import mgba.core
+    from mgba._pylib import ffi, lib
+    _log.silence()
+    TYPES = {"write": lib.WATCHPOINT_WRITE, "read": lib.WATCHPOINT_READ,
+             "rw": lib.WATCHPOINT_RW, "change": lib.WATCHPOINT_WRITE_CHANGE}
+
     ap = argparse.ArgumentParser()
     ap.add_argument("rom")
     ap.add_argument("--route", required=True)
@@ -56,16 +80,13 @@ def main():
         raise SystemExit("mGBA could not load %s" % a.rom)
     core.reset()
 
-    SEGS = (("iwram", 0x03000000), ("wram", 0x02000000),
-            ("vram", 0x06000000), ("sram", 0x0E000000))
-
     def poke(addr, val, width):  # reaches VRAM/SRAM too, unlike mgba_env.poke
-        for n, base in SEGS:
-            if base <= addr < base + 0x100000:
-                seg = getattr(core.memory, n)
-                getattr(seg, "u%d" % (width * 8))[(addr - base) // width] = val
-                return
-        raise SystemExit("no segment for %08X" % addr)
+        seg_info = segment_for(addr)
+        if seg_info is None:
+            raise SystemExit("no segment for %08X" % addr)
+        n, base = seg_info
+        seg = getattr(core.memory, n)
+        getattr(seg, "u%d" % (width * 8))[(addr - base) // width] = val
     pokes = parse_pokes(a.poke)
     hits = [0]
     per_pc = collections.Counter()
@@ -113,9 +134,7 @@ def main():
     if (a.addr is None) == (a.range is None):
         raise SystemExit("give exactly one of --addr / --range")
     if a.range:
-        parts = [int(x, 0) for x in a.range.split(":")]
-        step = parts[2] if len(parts) > 2 else 2
-        addrs = list(range(parts[0], parts[0] + parts[1], step))
+        addrs = parse_range(a.range)
     else:
         addrs = [a.addr]
     armed = [False]
