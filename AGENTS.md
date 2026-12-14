@@ -44,19 +44,21 @@ Hard limit of 2 subagents at a time
   **this repo's seam inventory and its per-tool stay verdicts are `docs/re/seam.tsv` +
   `docs/re/tool-seam.md`**, re-measured from this repo's root with
   `python3 -X utf8 tools/shared/tools/coupling.py --tsv > docs/re/seam.tsv`.
-  `tools/shared/tools/` holds the 26 game-agnostic tools (called `tools/shared/tools/<name>.py ROM ...`) and
-  their logic tests; repo tools reach them with `sys.path.insert(0, os.path.join(TOOLS, "shared", "tools"))`,
+  `tools/shared/tools/` holds the game-agnostic tools (called `tools/shared/tools/<name>.py ROM ...`;
+  `ls tools/shared/tools/*.py` is the authoritative list - 57 files as of 2026-12-14) and their logic
+  tests; repo tools reach them with `sys.path.insert(0, os.path.join(TOOLS, "shared", "tools"))`,
   and every mGBA runner calls that package's `ensure_env()` (the boot seam) above the bindings, taking the
   `--poke` grammar from the same module.
   17 generic-classed tools stayed here on purpose (gate tools, `rankprobe.py`, and the tools that import a
-  repo-bound helper) - list and reasons in `docs/re/tool-seam.md`. Measured: 104 tools, 17 generic,
-  86 of 136 files juggle `sys.path`.
+  repo-bound helper) - list and reasons in `docs/re/tool-seam.md`. Measured at the seam pass (snapshot; the
+  tree has grown since - re-measure with `coupling.py --tsv`): 104 tools, 17 generic, 86 of 136 files
+  juggle `sys.path`.
 - Review standards: `docs/coding-standards.md` (read at review, not at implementation); the graphics-copy review pass: `docs/reviewer-brief.md`.
 - Every text target in one place: `docs/text-index.tsv` (view: `docs/text-index.md`). `tools/textindex.py --check` cross-checks it against the shipped `patches/gfx_*.tsv` stages (pytest-gated); `--todo` lists open targets with ranges/notes; record a probe finding with `--found ID --ranges ... --status ...` (a write that breaks the contract is rolled back).
 
 ## Rulings
 - Edit source files only with the file-edit tool; scripts here read/analyse, never sed/heredoc rewrites.
-- Names/terms follow the v0.3 patch (honorifics kept); see glossary. Copy rules: `tools/shared/TRANSLATION-RULES.md` **FINAL 14-rule set, binding incl. shipped strings** (Western name order, fitting ladder, mixed-case sentences, class consistency; decisions.md 32/33/34; bulk compliance pass queued in status.md).
+- Names/terms follow the v0.3 patch (honorifics dropped, decisions #3); see glossary. Copy rules: `tools/shared/TRANSLATION-RULES.md` **FINAL 14-rule set, binding incl. shipped strings** (Western name order, fitting ladder, mixed-case sentences, class consistency; decisions.md 32/33/34; bulk compliance pass queued in status.md).
 - Graphics text is in scope: all of it redrawn to English.
 - Pre-approved run: continue through phase checkpoints, report at the end; update `docs/status.md` at every phase end.
 - Never push/publish without the user's say-so.

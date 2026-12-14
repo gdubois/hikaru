@@ -1,6 +1,6 @@
 # Coding standards - read at review, not at implementation
 
-The gate is `python3 -X utf8 tools/check.py` (pytest, ~25 s; the index and stage lints ride inside it).
+The gate is `python3 -X utf8 tools/check.py` (pytest, ~40 s; the index and stage lints ride inside it).
 `tools/hooks/pre-commit` runs it on every commit that touches anything but `.md`/`.txt`; the hook only
 reaches a clone once that clone has run `git config core.hooksPath tools/hooks`. Rules below are either
 backed by that gate - named in parentheses, so a reviewer checks the check exists - or are judgement

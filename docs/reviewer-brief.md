@@ -12,8 +12,8 @@ controller saves it.
   the EN build shot of one frame, side by side.
 - The pass's stage `patches/gfx_<name>.tsv` and its cell map `patches/gfx_<name>_cells.txt`; the index rows
   in `docs/text-index.tsv`.
-- `glossary.md` (rulings at the top) and `docs/decisions.md` (standing rulings: honourifics kept, names per
-  the upstream v0.3 patch, all graphics text in scope).
+- `glossary.md` (rulings at the top) and `docs/decisions.md` (standing rulings: honourifics dropped
+  (#3), names per the upstream v0.3 patch in Western order (#33), all graphics text in scope).
 
 ## Judge
 

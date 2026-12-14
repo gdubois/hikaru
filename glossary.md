@@ -10,8 +10,10 @@ Binding for every translator and reviewer. Agents propose additions in reports; 
 - Abbreviations: the fitting ladder of `tools/shared/TRANSLATION-RULES.md` 1 - names: full, first-name-only, truncated + period; other UI strings: full term, dictionary-approved shorter rendering, truncated + period (decisions.md #32/#33 supersede ruling 9's blanket ban; shipped per-string font rulings 12/15/17/20 stand as shipped).
 - Full copy rules: `tools/shared/TRANSLATION-RULES.md` (**FINAL 14-rule set**, binding incl. shipped strings; this file is the game's dictionary, rules 3; myth-entity names stay romanised - rules 4).
 ## Style rules
-- Punctuation map: 「」 -> "...", 『』 -> '...', ・・・ -> ..., ！？ -> !?, <more>.
-- <voice notes per character, or point to docs/style-reference.md>
+- Punctuation map: 「」 -> "...", 『』 -> '...', ・・・ -> ..., ！？ -> !?; the full repertoire and the
+  drawing font's hard glyph limit are `tools/shared/TRANSLATION-RULES.md` rule 11.
+- Character voice: one English register per speaking character, held across every scene - rule 12 of the
+  same file (ruled 2026-11-27).
 
 ## Characters
 | JP | EN | max | notes | Avoid |
