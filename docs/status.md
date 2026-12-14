@@ -263,7 +263,11 @@
   4-cell entry composer cannot hold 88 px of full-width glyphs). After 0.7.9 per the user.
 - **Potential improvements (user ack 2026-12-06, not started unless noted)**: (1) route the
   unverified screens: credits and the save-present kifu list have battery rows since pass 96
-  (`credits` f46500, `kifu_saved` f33000/43500); the ending marquee is **measured inert** -
+  (`credits` f46500, `kifu_saved` f33000/43500) - **vision-verified 2026-12-14**: EN sides clean,
+  no leftover drawn JP (the floating bookmark icon + dash is shared JP art, present on both ROMs;
+  the given-names-only name header is the documented ruling-39 limitation; "9 Hd. None" mirrors
+  the JP 九子置…なし handicap/komi field pair, icon-separated), shots
+  `work/qa/shots/{credits,kifu_saved}_pair.png` + `work/qa/p158/`; the ending marquee is **measured inert** -
   `tools/routes/p100_marquee.txt` tries b/start/select/a/double-a/held-b/start-again with ten
   byte-identical shots, on top of pass 96's three variants: `docs/re/ending-marquee.md` records
   it as dormant art with no known tile range, so no battery row and no text-index row until some
