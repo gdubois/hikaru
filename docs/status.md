@@ -254,8 +254,10 @@
   (C_now_A_queued). The fix is an engine pass: trace the marker OAM write, widen the cell,
   paint the word; not started.
 - **Queued post-0.7.9 (user 2026-12-11): small-glyph rendering + double the name-entry limit.**
-  (a) Small glyphs: most text already draws small, but the player name renders full-width - look
-  into rendering all text with small glyphs. (b) Double name entry 4 -> 8 chars: verdict in
+  (a) Small glyphs: **closed 2026-12-13 (pass 147)** - the full-width player-name observation was
+  superseded by the NameDisplay report: the record printer's half-width stride-32 table already
+  renders ASCII names at the 8px pitch; verified white + narrow on the match panel, record row and
+  kifu card, shipped in v0.7.11. (b) Double name entry 4 -> 8 chars: verdict in
   `docs/re/name-entry.md` §"Doubling the entry limit" - the half-width route (8 chars = 8 bytes =
   the existing `0x154-0x15B` buffer, no relocation; save = 9 bytes inside the proven >=12-byte
   field; the record printer already has a half-width stride-32 table) lands with the glyph patch;
