@@ -65,3 +65,33 @@ no-op bisect (proved path, not values); harness-as-culprit (falsified by pixel-p
 
 True attr1/attr2 writer address; scratch word-on-card shot; classroom collateral run; freeze root
 cause at balanced push.
+
+## Continuation (167b): the re-aim closes as COLLIDE — no shippable stage exists
+
+- **Slots are reassigned per frame.** At f36000 hardware OAM holds black=14/white=35, but slot 14 at
+  f36100 holds other content (white stays 35) — the per-frame rebuild reassigns. A slot-fixed
+  assumption is a dead end.
+- **Runtime paints are wiped every frame.** The engine re-uploads the OBJ char window from its ROM
+  sources each frame: readback at f36100 shows base 0x1F0 and an engine-unused base 0x380 both zero
+  after a per-frame paint.
+- **OAM/list pokes DO reach hardware** (slot 35 stayed widened to readback) — geometry is pokable —
+  but the widened cell fetches **neighbour atlas tiles**: the marker's own art is 128 B (4 tiles)
+  inside a dense atlas, zero-run scan around ROM 0x0BEE84/0x0E7F04 finds none >=32 B, so a 32x32
+  fetch overflows (stripe garble `work/gfx/p167/shots_wordpoke/wordpoke_f036000.png`, crop
+  `shots_dbg/crop_word.png`).
+- **Collateral.** Dialogue route under the live poke is identical to committed
+  (`shots_dlg_poke` vs `shots_base_dlg`); the win9 card under the current poke form is NOT
+  collateral-clean (diff 2288 px, box x30..93 y3..83, leak past the cell into star/Akari rows) —
+  the poke form is unshippable regardless.
+- **Verdict: collide.** Widen is ink-safe (20 px word in a 32 px cell, 6 px gap to the star
+  neighbour) but not stage-safe. The only in-engine word routes: (i) rewrite the marker's own 128 B
+  atlas tiles into a 2-line 16 px micro-layout — ruled out, bare W/B; (ii) relocate the marker art
+  to a free atlas region by restaging *every* obj sharing the atlas — collateral by construction.
+  Neither exists at acceptable collateral. **Ruling 42's current state (16x16 JP markers) stands as
+  the shipped limitation.**
+- **Draft hook neutrality: moot.** Its gate (marker triple at the zero-loop) never matches — that
+  loop writes zeros via 0x7460 and never carries source entries; the earlier cave draft misread it.
+- **Docs correction landed:** ruling 42 cited 0xbee84/0xe7f04 as OAM-buffer addresses; they are the
+  ROM tile sources of the marker glyphs (corrected in decisions.md).
+- Dead ends (167b): 8x8-grid word packing at base 0x1F0 (stripes), unused-base 0x380 paint (wiped),
+  cave hook at 0x5F4E (zero-loop misread), slot-fixed assumption.
