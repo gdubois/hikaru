@@ -1,4 +1,4 @@
-# Pass 164 (2026-12-14) - the combined live-8 proof: the 162 fix defers the pin to the slot-6 commit, the band clips at 4 from the creation-time measure, confirm starves - the live-8 stack is not complete
+## Pass 164 (2026-12-14) - the combined live-8 proof: the 162 fix defers the pin to slot-6, the band clips at 4 from the creation-time measure, confirm starves - the live-8 stack is not complete
 
 Slice owner: Name8Live. Scratch `work/gfx/p164/scratch.gba` = committed EN build `de313304...6410`
 (pass-160 reorder hook) + cap-8 gate lift (1 byte each @ GBA `0x0801AA4E`/`0x0801AC82`/`0x0801AC8C`:

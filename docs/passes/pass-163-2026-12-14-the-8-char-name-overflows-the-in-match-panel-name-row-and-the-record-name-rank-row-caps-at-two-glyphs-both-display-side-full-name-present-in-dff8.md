@@ -1,4 +1,4 @@
-# Pass 163 (2026-12-14) - the 8-char name overflows the in-match panel name row and the record Name/Rank row caps at two glyphs - both display-side, full name present in DFF8
+## Pass 163 (2026-12-14) - the 8-char name overflows the in-match panel name row and the record Name/Rank row caps at two glyphs - both display-side, full name present in DFF8
 
 Slice owner: Name8End. Read-only QA on the committed build `de313304490c37794b708a7cfa2432fd88676410`
 (pass-160 reorder hook). Rich-save fixture `work/qa/p154/save8_proof.sav` (name field at SRAM 0x2A0 =

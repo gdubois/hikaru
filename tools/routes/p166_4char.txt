@@ -1,0 +1,18 @@
+# p166 4-char regression route: name-scene entry (START -> new game -> scene ~f4570)
+# + 4 commits at the proven p164 cadence (presses f4840/5160/5280/5400 -> commits
+# f4851/5171/5291/5411) + idle tail for the band comparison shot. Committed build
+# (cap 4) auto-fulls/snaps to OK after the 4th commit; the force scratch (cap 8)
+# waits. The BAND (top strip, 4 glyphs) must be pixel-identical across both.
+900 -
+20 a
+3600 -
+20 start
+300 -
+20 a
+300 -
+20 a
+100 -
+20 a
+100 -
+20 a
+700 -

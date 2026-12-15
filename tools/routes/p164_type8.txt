@@ -1,0 +1,35 @@
+# p164 DRAFT route (uncommitted): live 8-char ASCII typing attempt on the combined
+# scratch (committed EN build + cap-8 gate lift + pass-162 author content fix).
+# Boot = tools/routes/name_entry.txt nav -> name scene (~f4568). Char cadence =
+# name_type4 (20-frame press, ~100-frame gap). After 8 presses: manual nav to the
+# OK cell + confirm attempt, then tail frames.
+#
+# Status: the draft shape is proven on the pass-166 live-8 stack (scratch_force.gba and
+# the staged build): all 8 commits land, the band shows 8 glyphs, the OK nav + confirm
+# complete and the scene exits (~f6028). The cap-8 gates, the pass-162 cell-2 content
+# fix, the F0 walk-end terminal and the creation force ship together as
+# patches/nameentry_live8_hook.tsv; this route is its live-typing proof.
+900 -
+20 a
+3600 -
+20 start
+300 -
+20 a
+300 -
+20 a
+100 -
+20 a
+100 -
+20 a
+100 -
+20 a
+100 -
+20 a
+100 -
+20 a
+100 -
+20 a
+60 down
+40 right
+20 a
+1500 -

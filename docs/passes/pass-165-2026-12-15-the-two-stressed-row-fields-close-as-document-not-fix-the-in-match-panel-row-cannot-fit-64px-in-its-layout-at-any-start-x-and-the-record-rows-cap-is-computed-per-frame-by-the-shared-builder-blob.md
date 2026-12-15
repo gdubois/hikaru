@@ -1,4 +1,4 @@
-# Pass 165 (2026-12-15) - the two stressed row fields close as document-not-fix: the in-match panel row can't fit 64px in its layout at any start x, and the record row's cap is computed per-frame by the shared builder blob
+## Pass 165 (2026-12-15) - the two stressed row fields close as document-not-fix: the in-match panel row cannot fit 64px in its layout at any start x, and the record rows cap is computed per-frame by the shared builder blob
 
 Slice owner: RowFields. Read-only on the committed build `de313304...6410` (sha1 verified). Probes and
 shots under `work/gfx/p165/` (`oam_writer.py`, `oam_dump.py`, `zoom_row.py`, `decode_map.py`,
