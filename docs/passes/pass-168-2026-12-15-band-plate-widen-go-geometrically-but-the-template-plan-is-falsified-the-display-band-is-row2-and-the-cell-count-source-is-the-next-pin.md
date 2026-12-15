@@ -362,6 +362,13 @@ that length 8 flows end-to-end at 10 px pitch; in-match/record row clips stay do
   read via computed base 0x0200CFC8 + 0x208. Watchpoint caught the post-switch consumer: the
   object-list compare routine 0x08022020 reads field[index] straddling the switch (f6027 pre /
   f6038 post); not yet proven the sole corrupter. §14.5 next.
+- §15 addendum (168s-F4): field region 0x0200D1D0 lifetime ENDS at the switch - per-frame writer
+  0x08022CC8 rewrites stable values (field[2]=8 = slot), then pc 0x000770 (lr=0x0801907B) ZEROES
+  the region at f6027 (write watchpoint, 185 hits). Ruled out this run: branch-target index
+  overflow (control-flow only, §15.2); compare-handler DISABLE (§15.3: black/stall, not clean -
+  the consumer is on the corrupting path but disabling is not the fix); room-hub init. Next pins:
+  clearing pcs 0x000770/0x007458 via lr 0x0801907B/0x08021FA1; battery-save flush name copy;
+  room-hub/handoff reader.
 - FF-buffer fill is a DMA teardown (CPU watchpoint 0x200DFF8:16 = 0 hits f5960-6100).
 - State machine pinned 0x1A988-0x1AE10 THUMB, struct r5: state[0], tick[8], row[0xd], col[0xe],
   slot[0xf], buf[0x10]. Lifted slot cap lets slot reach 8 -> cursor auto-jump to OK (0x1AC90);
