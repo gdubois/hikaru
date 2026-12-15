@@ -141,8 +141,25 @@ the widen target is the row2 cell-count source. See Continuation (168f).]
   exclusive (168e), so the change is band-safe. Fit test GO stands.
 - Dead leads added: rec[0x18] as glyph count; 0x43F8/0x443C region as plate authoring loop.
 
+## Continuation (168h/168i): the count is a computed register (r4), not a literal; six fn4158 callers
+
+- 168g's "no ROM literal 5" resolved: a BL-xref scan (Thumb-BL decoder verified exact) pins the
+  cell-writer count = **r4, a computed row-width register**. All six fn-0x4158 callers
+  (`0x3708/0x384C/0x3A88/0x3BAC/0x3CEC/0x3F0C`) do `adds r1, r4, #0` before the bl (fn4158 arg1 =
+  count); r4 also scales the source/dest index (`r2 = [sp+0x94] + r4*[sp+0x9c]*2`). r4 is computed
+  earlier in a large scene-builder fn (the 0x35E0-0x3708 region is text-layout/wrap logic; r4
+  defined before 0x35E0).
+- Open: which of the six callers is the name band (or whether the band goes via wrapper 0x3474 ->
+  composer 0x41FC and fn4158 serves a different row); and where r4 derives 5 for the band.
+- The probe report's (d) re-asserts the template-surgery shape; that remains SUPERSEDED by 168f
+  (template feeds staging row1 only; the visible band is row2; template widen/zero is pixel-identical).
+  The count lever is the caller-computed r4 (or the field r4 derives from), NOT the template.
+- Plate face: authored by the composer at scene init (f4571), delivered to VRAM 0x1280 via the DMA
+  blit loop 0x43F8-0x4452 (DAD offset [sp+0x50]=74, 74<<6=0x1280); source face bytes verbatim in
+  the ROM chrome-record family 0x3DA340-0x3DA39F. Widen = widen the authoring loop + DMA length.
+
 ## Next
 
-168h: trace the fn-0x4158 param1=5 caller (static xref + runtime breakpoint cross-check), verify
-exclusivity, then the scratch trial + 8-commit / 4-char / RENAME shoots with vision reads; the
-marker decision (suppression vs on-plate) in the same pass.
+168j: band-caller pin among the six fn4158 callers + r4 derivation trace (runtime BP at 0x415E
+printing r1/r4/lr first), exclusivity, then the count-8 trial (CR-2 cave trampoline if code-patched)
++ face-run/DMA widen + markers + 8-commit / 4-char / RENAME shoots with vision reads.
