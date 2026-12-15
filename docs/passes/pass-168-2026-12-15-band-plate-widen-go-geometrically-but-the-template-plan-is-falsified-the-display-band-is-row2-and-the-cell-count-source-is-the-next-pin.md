@@ -315,3 +315,31 @@ length 8: pin the exact spin bound with the writer pinned at 0x2B58, then the in
 trace - [sp+0x14] at 0x0D4C back to the name-record field and the cap predicate, with a shot proof
 that length 8 flows end-to-end at 10 px pitch; in-match/record row clips stay document-not-fix
 (known limit e).
+
+## Continuation (168s-B, CapTrace): cap gates are the input cmp's; the real cap is the dispatch blob's const-5; full stack renders 8 glyphs at 16 px + 3 spill; confirm at 8 reboots
+
+- CapTrace (work/gfx/p168sB/REPORT.md): lifting the input gates (0x0801AA4E cmp#3->#7,
+  0x0801AC82 cmp#3->#7, 0x0801AC8C cmp#4->#8; cap8_draft.tsv) lets commits 1-5 land but the
+  FREEZE onset lands at count 5 (window f5531/f5540): the real cap is a const-5 churn in the
+  dispatch-blob cycle head 0x082CEB9C (operand 0x082CEC34; stage-5 gates 0x082CEB3C-ish
+  0x082CEC3C/C6C/C84/CB4 carry const 5) - NOT a drop; presses 6-8 never run. Timeline + RAM in
+  the report, handed to FreezeBisect.
+- gd stack (+ pass-162 fix): all 8 commits land (slot=8, seed 8 pairs) but display stays the base
+  length (4 glyphs); scene alive f6500 - the picker never reads the committed count.
+- full stack (+ creation force): 8 commits, 8 GLYPHS render at 16 px pitch (5 on the plate + 3
+  spill past it); scene alive; SUCCESS-with-caveat. The 10 px narrow-pitch hope is FALSIFIED at
+  the current pitch - 168r's vision measurement was wrong; the spill shot is authoritative.
+- NEW WALL: OK-confirm on the 8-char state -> KONAMI boot splash (f6020-6040, pass-166 signature)
+  + EWRAM reinit = reboot; base 4-char confirm is clean (room hub). Mechanism handed to
+  FreezeBisect.
+- Length chain: picker 0x08000D10-D38 keys [r6+0xd] flags -> {3, r10=1, 2, default-from-0x80047A4=4}
+  -> [sp+0x18] -> writer 0x2B58 -> rec[0x18] = DISPLAYED cell count; the committed count lives at
+  0x0200B144+0xF and is NOT read by the picker.
+- Clip surfaces (limit e) unreachable with an 8-char name (confirm reboots); documented state stands.
+
+## Next
+
+168s-C (CapTrace, assigned): narrow the band glyph pitch so 8 glyphs fit the 80 px plate (find the
+compositor's x-step constant, patch on scratch, 8-glyph fit shot + 4-char regression shot).
+FreezeBisect keeps the count-5 freeze + confirm-reboot mechanism. 168s-D (queued): integrate
+freeze + pitch + cap into ONE scratch proof before any coordinator build.

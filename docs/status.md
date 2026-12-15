@@ -150,13 +150,16 @@
   index updated (45 tools). Repo check 385 passed / 8 skipped.
 
 ## In progress
-- **In flight (2026-12-15)**: BandPlate 168r - writer pinned: fn 0x2B58 (bl 0x0D52) re-writes
-  rec[0x16]/rec[0x18] of table 0x0200551C (stride 24) EVERY frame from a stack-passed name length
-  (caller 0x0D20-0x0D4E), so single-frame pokes never stick and the count wall stays open; blob
-  dump kills in-place widen (52 B gap vs 3 cells); f6100 vision measures 10 px glyph pitch -
-  8 half-width chars = 80 px = plate width, so display geometry fits once the input cap lifts and
-  the pass 143/144 length->8 freeze is understood. 168s = freeze-bisect + cap reland, and
-  length-source trace (entry: `docs/passes/pass-168-*.md` 168r section).
+- **In flight (2026-12-15)**: 168s-B LANDED the map (CapTrace, work/gfx/p168sB/REPORT.md): input
+  gate lifts (0x0801AA4E/0x0801AC82 #3->#7, 0x0801AC8C #4->#8) but the real cap is the dispatch
+  blob const-5 churn (cycle head 0x082CEB9C, stage-5 gates 0x082CEC3C/C6C/C84/CB4); full stack
+  (cap+dispatch+creation force) = 8 commits, 8 glyphs at 16 px (5 on plate + 3 spill), scene alive;
+  OK-confirm at 8 chars REBOOTS (pass-166 signature) - FreezeBisect owns freeze + reboot.
+  168s-C assigned to CapTrace: narrow the band pitch so 8 glyphs fit the 80 px plate. 168s-D
+  (queued, coordinator): integrate freeze + pitch + cap into ONE scratch proof before a build.
+  168r facts stand: writer 0x2B58 re-writes rec[0x18] every frame from the picker's length
+  (0x08000D10-D38, committed count at 0x0200B144+0xF NOT read); blob widen dead (entry:
+  `docs/passes/pass-168-*.md` 168r + 168s-B sections).
   COMPLETE this week: MarkerWord (167/167b - pass-167 entry: trace + collide verdict, ruling-42
   limitation stands), Live8Stack (166 - pass-166 entry: CLOSED UNWIRED, input lands / display clips
   at the 5-cell band plate / 7th commit reboots on the stack, committed baseline clean), RowFields
