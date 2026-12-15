@@ -133,5 +133,7 @@
   remote-tracking refs, so verify a rewrite against `refs/heads/main` only; `filter-repo` silently
   removes the `origin` remote; `xargs -P` over `git ls-tree` interleaves output into garbage paths -
   dump serially.
-- Smoke on native Windows cannot launch the Mesen AppImage (WinError 216): run `tools/smoke.py`
-  through WSL; the battery (`tools/qa_shots.py`) runs natively.
+- Smoke on native Windows cannot launch the Mesen AppImage (WinError 216), and the vendored mGBA
+  bindings are `lib.linux-x86_64-cpython-314` only, so `import mgba` dies natively too: the whole
+  emulator stack (`tools/smoke.py`, `tools/qa_shots.py` battery, `tools/mgba_run.py` shots) runs
+  through WSL Ubuntu (`wsl.exe -e python3 ...`); probe kept at `work/probe_mgba.py`.
