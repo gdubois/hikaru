@@ -150,10 +150,10 @@
   index updated (45 tools). Repo check 385 passed / 8 skipped.
 
 ## In progress
-- **In flight (2026-12-15)**: BandPlate (168o) - 8-char reland proof. 168n: CPU write-watch
-  retired (0 hits; row2 is DMA-filled); feasibility probe complete (fit GO, shape defined, writer
-  pin = surgery gate). 168o: DMA-reg read -> SAD source -> bound of 5; trial only if pinned; hard
-  stop budget. Entry: `docs/passes/pass-168-*.md`.
+- **In flight (2026-12-15)**: BandPlate (168p) - 8-char reland proof. 168o: DMA-reg poll retires
+  (no blit exists; io indexing verified) - contradicts 168n's 0-hit CPU watch; one is a harness
+  artifact. 168p: positive control + static strh scan + scroll-aware row derivation -> bound of 5;
+  trial only if pinned; hard stop budget. Entry: `docs/passes/pass-168-*.md`.
   COMPLETE this week: MarkerWord (167/167b - pass-167 entry: trace + collide verdict, ruling-42
   limitation stands), Live8Stack (166 - pass-166 entry: CLOSED UNWIRED, input lands / display clips
   at the 5-cell band plate / 7th commit reboots on the stack, committed baseline clean), RowFields

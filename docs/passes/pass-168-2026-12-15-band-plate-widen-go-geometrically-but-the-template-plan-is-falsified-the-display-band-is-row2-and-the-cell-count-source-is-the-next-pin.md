@@ -239,7 +239,23 @@ the widen target is the row2 cell-count source. See Continuation (168f).]
   frames -> the row2 blit's source address -> watchpoint/trace THAT buffer (or dump a ROM SAD
   region) -> CPU writer + bound source of 5. Plus a positive control so a 0-hit is interpretable.
 
+## Continuation (168o): DMA-reg poll retires - no blit exists; the 168n/168o negatives contradict
+
+- `dma_src_probe.py` polls DMA0-3 per frame f4550-4620; `io_index_verify.py` VERIFIES the io.u8
+  byte-offset indexing is correct (KEYINPUT 0x130 = 0x03FF exact; DISPCNT/BGCNT sane) - the DMA
+  reads are genuine. Result: NO valid DMA blit to VRAM at scene init - all four channels carry the
+  B8 30 io fill with invalid SAD (ch0 0xF6400000, ch1 0x04000000/0), start=0 every frame; the only
+  start=1 is f4595 with invalid SAD/DAD (transient). The 168n "DMA blit" hypothesis is NOT
+  confirmed - a real negative.
+- Combined with 168n (CPU write-watch 0 hits, NO positive control): the two negatives contradict -
+  row2 is displayed but neither CPU-store watch nor DMA blit is caught, so one is a harness
+  artifact. Next: positive control on the known face-word store 0x60001280 (f4571, pc 0x443C) +
+  static strh/str scan of the composer body + scroll-aware row derivation (which BG0 map row
+  actually displays at screen y4-22).
+- Dead leads 168o: DMA-reg polling as a writer-pin method.
+
 ## Next
 
-168o: DMA-reg read at f4550-4600 (+ positive control) -> SAD source -> buffer/ROM pin -> bound
-source of 5 + exclusivity; trial ONLY if pinned; hard stop-if-unpinned budget.
+168p: positive control (ramwp on 0x60001280) settles coverage; static per-cell map-store loop scan
+in dis_composer.txt + wrapper r2=5 supply; scroll-aware row re-derivation; then bound source of 5 +
+exclusivity; trial ONLY if pinned; hard stop-if-unpinned budget.
