@@ -404,7 +404,17 @@ that length 8 flows end-to-end at 10 px pitch; in-match/record row clips stay do
 
 ## Next
 
-168s-C2 (CapTrace): draft the ROM pitch patch (cave/stms candidates), prove on scratch WITHOUT
-pokes, 4-char regression, vision-ready shots, byte list for integration. 168s-F (FreezeBisect):
-handoff-packet consumer fix for slot==8. 168s-D (coordinator, queued): integrate cap + dispatch +
-creation force + pitch + exit into ONE scratch proof, then coordinator build + vision gate.
+## Continuation (168s-C2, CapTrace): the 0x08006208 stms hook region is RULED OUT - boot bisect blanks on any executed instruction beyond the exact 6-byte {stm, ldm, bx} head; ROM re-land needs cave engineering
+
+- 12-variant boot bisect at the 0x08006208 hook: only the exact {stm,ldm,bx} 6-byte head
+  survives; every executed instruction beyond it blanks boot (IO diverges, no fault). Region
+  ruled out (v7). Lever stays poke-proven; ROM re-land = cave engineering (168s-C3).
+- REPORT sec 8 (work/gfx/p168sB/REPORT.md) carries the bisect table.
+
+## Next
+
+168s-C3 (CapTrace): cave-engineer the pitch transform (x halfword 0x4000|(79+10k)) via a safe
+hook outside the ruled-out region; scratch proof without pokes + 4-char regression + byte list.
+168s-F (FreezeBisect): handoff-packet consumer fix for slot==8. 168s-D (coordinator, queued):
+integrate cap + dispatch + creation force + pitch + exit into ONE scratch proof, then coordinator
+build + vision gate.

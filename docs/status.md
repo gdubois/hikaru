@@ -155,12 +155,13 @@
   slot 4-7, corrupt ONLY at slot==8; corrupter = post-switch handoff-packet reader (bound <8),
   no minimal NOP patch isolates it (work/gfx/p168sA/). Stall patch 0x1ACDC `09d9`->`0ae0` =
   documented no-exit fallback; cap<=7 not shippable (early exit). Pitch-10 PROVEN via runtime
-  pokes (8 glyphs in the 80 px plate, 1 px AA kiss; OAM x lever 0x02005FD8 <- 0x03006EE8); ROM
-  patch candidates 0x08005E18 cave / 0x08006208 stms - CapTrace drafting (168s-C2). 168s-F
-  (FreezeBisect): handoff-consumer fix for slot==8 (0x8021220 template 0x082CEA60, handlers
-  0x082D364/0x082D2C8). 168s-D (coordinator): integrate into ONE scratch proof, then build +
-  vision gate. 168r facts stand: writer 0x2B58 re-writes rec[0x18] every frame from the picker's
-  length (0x08000D10-D38; committed count 0x0200B144+0xF NOT read); widen dead.
+  pokes (8 glyphs in the 80 px plate, 1 px AA kiss; OAM x lever 0x02005FD8 <- 0x03006EE8); the
+  0x08006208 stms hook is RULED OUT (12-variant boot bisect: only the exact 6-byte {stm,ldm,bx}
+  head survives) - 168s-C3 (CapTrace): cave-engineer the pitch transform; byte list for 168s-D.
+  168s-F (FreezeBisect): handoff-consumer fix for slot==8 (0x8021220 template 0x082CEA60,
+  handlers 0x082D364/0x082D2C8). 168s-D (coordinator): integrate into ONE scratch proof, then
+  build + vision gate. 168r facts stand: writer 0x2B58 re-writes rec[0x18] every frame from the
+  picker's length (0x08000D10-D38; committed count 0x0200B144+0xF NOT read); widen dead.
   COMPLETE this week: MarkerWord (167/167b - pass-167 entry: trace + collide verdict, ruling-42
   limitation stands), Live8Stack (166 - pass-166 entry: CLOSED UNWIRED, input lands / display clips
   at the 5-cell band plate / 7th commit reboots on the stack, committed baseline clean), RowFields
