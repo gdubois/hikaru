@@ -195,9 +195,26 @@ the widen target is the row2 cell-count source. See Continuation (168f).]
 - Dead leads 168k: fn4158 as band writer/surgery target; its 6 BL callers as band callers; the
   "widen fn4158 count 5->8" surgery shape.
 
+## Continuation (168l): composer row loops don't produce the span; the real writer needs write-watch
+
+- Full composer/wrapper disasm produced (`work/gfx/p168l/dis_composer.txt` + `dis_wrapper.txt`):
+  the composer's row-loop bound yields r6=1 for the band (arg2=rec[0x18]=5 -> (5+0xFF)>>8), so
+  NEITHER composer row loop produces the 5-cell display span. Template falsified (168f); fn4158
+  dead (168k). The real 5-cell writer is still OPEN.
+- Fit GO re-confirmed (step-2 checkpoint passed): map/face/markers as measured in 168a/168c/168j.
+- Surgery shape re-confirmed with two framing corrections: NOT a tilemap edit (the band map is
+  runtime-composed at scene init), NOT a ruling-44 repaint (face is code-authored). Widen = widen
+  the live display-row cell count + face authoring/blit length; glyphs need no change; markers
+  learn 8.
+- Candidates for the next probe: (1) ramwp write-watch on row2 cells 0x06000080 stride 0x40 at
+  scene init for the per-cell store pc + source pointer (ramwp GPR print masks &0xFFFFFF - pointer
+  extraction needs a non-masked read or code bp); (2) the composer entry-loop region source (hit
+  pc 0x42BE); (3) reinterpret rec[0x16]/rec[0x18] as the span source.
+- Dead leads 168l: static-tilemap / ruling-44 framing; composer row loops as the span count.
+
 ## Next
 
-168l: ramwp write-watch on row2 (0x06000080, stride 0x40, f4550-4600) + composer 0x41FC disasm ->
-the real 5-cell writer and the exact source of 5 (r2 argument / record field / template count),
-wrapper 0x3474 supply, exclusivity, corrected row2 attribution; then the count-8 trial + face/
-DMA widen + markers + 8-commit / 4-char / RENAME shoots with vision reads.
+168m: static read of the disasm artifacts (two-loop check: per-cell map-store loop + its bound;
+wrapper r2=5 supply) then ramwp write-watch + code bp at the store pc -> pinned writer + exact
+source of 5 + exclusivity; then the count-8 trial + face/DMA widen + markers + 8-commit / 4-char /
+RENAME shoots with vision reads.

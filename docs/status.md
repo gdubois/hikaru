@@ -150,10 +150,10 @@
   index updated (45 tools). Repo check 385 passed / 8 skipped.
 
 ## In progress
-- **In flight (2026-12-15)**: BandPlate (168l) - 8-char reland proof. 168k: fn4158 falsified as the
-  band writer (0 hits, airtight control) - 168h/i shape patched dead code; composer 0x41FC is live
-  (3x at scene init via wrapper 0x3474, idx0 band r2=5). 168l: re-derive the real 5-cell writer on
-  the composer path, then trial + shoots. Entry: `docs/passes/pass-168-*.md`.
+- **In flight (2026-12-15)**: BandPlate (168m) - 8-char reland proof. 168l: composer row loops
+  yield r6=1 - the real 5-cell writer still open; template + fn4158 dead; fit GO stands. 168m:
+  static two-loop read of the disasm artifacts, then write-watch + code bp at the store pc, then
+  trial + shoots. Entry: `docs/passes/pass-168-*.md`.
   COMPLETE this week: MarkerWord (167/167b - pass-167 entry: trace + collide verdict, ruling-42
   limitation stands), Live8Stack (166 - pass-166 entry: CLOSED UNWIRED, input lands / display clips
   at the 5-cell band plate / 7th commit reboots on the stack, committed baseline clean), RowFields
