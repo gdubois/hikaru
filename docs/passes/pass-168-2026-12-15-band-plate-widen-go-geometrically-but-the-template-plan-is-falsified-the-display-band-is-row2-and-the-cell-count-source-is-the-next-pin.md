@@ -441,6 +441,9 @@ that length 8 flows end-to-end at 10 px pitch; in-match/record row clips stay do
   diff bbox None.
 - Confirm-reboot reproduces unchanged on p10 (KONAMI splash f6100, ok10/) - the exit path is
   FreezeBisect's (168s-F3), not the pitch lever.
+- Coordinator independent re-shoot (scratch_p10 + route8cap, f6000, WSL mgba): ink x81..159,
+  column profile periodic at 10 with 8 glyph groups starting x83..153 - the 8-glyph-at-10px
+  claim reproduces outside CapTrace's run.
 
 ## Next
 
