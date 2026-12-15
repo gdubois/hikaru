@@ -254,8 +254,27 @@ the widen target is the row2 cell-count source. See Continuation (168f).]
   actually displays at screen y4-22).
 - Dead leads 168o: DMA-reg polling as a writer-pin method.
 
+## Continuation (168p): probe re-closed without the coverage checks; coordinator decodes the count source statically
+
+- BandPlate-2 re-closed the probe (fit GO stands) WITHOUT running the three 168p checks (positive
+  control, static strh scan, scroll-aware row derivation); added dead leads: text-tilemap dump at
+  0x1C000/0x1C800/0x1D000/0x1D800 returns non-index values; 8bpp re-exploration superseded by the
+  4bpp/0x1280 finding. Writer pin still open.
+- Coordinator static decode (capstone, base ROM; artifacts work/gfx/p168/dis_composer.txt +
+  dis_composer_tail.txt + dis_wrapper.txt):
+  - Wrapper 0x3474: record table base 0x0200551C (EWRAM), stride 24; rec[0x16]/rec[0x18] read at
+    0x3498/0x349A; idx = (arg0-0xc-base)/24 (div helper 0x805f25c).
+  - Composer 0x41FC: sb = rec[0x18] (0x420A); OUTER per-cell loop 0x42EC/0x43AC iterates r5
+    0..sb-1; first loop bound r6 = (rec[0x18]+0xFF)>>8 (0x424A) - explains "row loops give r6=1";
+    DMA CNT = (rec[0x18]*64 - k*0x4000)>>1 | 0x80000000 (length scales with rec[0x18]); source rows
+    built per outer iteration from arg2 + r5*64 (0x4306, 64 B each); DAD = 0x60000000 + k*0x4000 +
+    (rec[0x16]+r5)*64. The whole band authoring scales with rec[0x18].
+  - Therefore the count source is the EWRAM record field rec[0x18], runtime-built by the scene
+    loader -> EWRAM CPU watchpoint is the pin method (the 168n VRAM blind spot does not apply).
+- Dead leads unchanged; 168p checks not run by the agent (recorded as a process gap, not a fact).
+
 ## Next
 
-168p: positive control (ramwp on 0x60001280) settles coverage; static per-cell map-store loop scan
-in dis_composer.txt + wrapper r2=5 supply; scroll-aware row re-derivation; then bound source of 5 +
-exclusivity; trial ONLY if pinned; hard stop-if-unpinned budget.
+168q: code bp 0x349A -> band record ptr + live rec[0x18]; ramwp on the record field/24 B from f4400
+-> writer pc -> unmasked dump -> source of 5 + exclusivity + arg2 row-data nature; trial (ROM byte
+or CR-2 cave widen, 8 source rows) ONLY if pinned; hard stop-if-unpinned budget.
