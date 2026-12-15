@@ -357,6 +357,11 @@ that length 8 flows end-to-end at 10 px pitch; in-match/record row clips stay do
   field2 (0x0200D1D4)=8 (slot) is the ONLY slot-dependent published value (field1=88 same for
   caps 4-7); corrupter = post-switch consumer of field2 or the full 16-byte name, not yet pinned;
   next probes: room-hub init scene id 0x0200B05C, readers of 0x0200D1D4, save-flush name copy.
+- §14 addendum (168s-F3 in flight): room-hub RULED OUT (scene id 0x0E; init 0x0801E140 = constant
+  memset_words(0x0200B4BC, 0, 5), no slot read). Slot field 0x0200D1D0/D4 has 0 literal refs -
+  read via computed base 0x0200CFC8 + 0x208. Watchpoint caught the post-switch consumer: the
+  object-list compare routine 0x08022020 reads field[index] straddling the switch (f6027 pre /
+  f6038 post); not yet proven the sole corrupter. §14.5 next.
 - FF-buffer fill is a DMA teardown (CPU watchpoint 0x200DFF8:16 = 0 hits f5960-6100).
 - State machine pinned 0x1A988-0x1AE10 THUMB, struct r5: state[0], tick[8], row[0xd], col[0xe],
   slot[0xf], buf[0x10]. Lifted slot cap lets slot reach 8 -> cursor auto-jump to OK (0x1AC90);
