@@ -150,10 +150,10 @@
   index updated (45 tools). Repo check 385 passed / 8 skipped.
 
 ## In progress
-- **In flight (2026-12-15)**: BandPlate (168n) - 8-char reland proof. 168m: static ROM 8-group
-  cell run at 0x37F064 ruled out as display source (byte-identical patch); writer still open.
-  168n: write-watch FIRST (row2 store pc) -> bound source; trial only if pinned; hard stop budget.
-  Entry: `docs/passes/pass-168-*.md`.
+- **In flight (2026-12-15)**: BandPlate (168o) - 8-char reland proof. 168n: CPU write-watch
+  retired (0 hits; row2 is DMA-filled); feasibility probe complete (fit GO, shape defined, writer
+  pin = surgery gate). 168o: DMA-reg read -> SAD source -> bound of 5; trial only if pinned; hard
+  stop budget. Entry: `docs/passes/pass-168-*.md`.
   COMPLETE this week: MarkerWord (167/167b - pass-167 entry: trace + collide verdict, ruling-42
   limitation stands), Live8Stack (166 - pass-166 entry: CLOSED UNWIRED, input lands / display clips
   at the 5-cell band plate / 7th commit reboots on the stack, committed baseline clean), RowFields

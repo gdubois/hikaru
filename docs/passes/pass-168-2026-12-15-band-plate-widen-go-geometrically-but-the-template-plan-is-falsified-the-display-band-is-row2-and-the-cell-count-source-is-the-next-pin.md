@@ -225,8 +225,21 @@ the widen target is the row2 cell-count source. See Continuation (168f).]
   measurement (row2 store pc) has been deferred and is the next slice's FIRST action.
 - Dead leads 168m: "edit/widen static ROM cell runs widens display".
 
+## Continuation (168n): CPU write-watch retired - row2 is DMA-filled; DMA regs are the next lever
+
+- ramwp CPU write-watch: row2 (32 wp), glyph cols (10 wp), staging rows (160 wp), armed f4400/
+  f4550, run wide to f6120+ -> **0 hits on all four probes**; the f5500 shot confirms the scene
+  was reached and the band drawn. So row2 is written by DMA (or otherwise not CPU-store-caught),
+  not by CPU stores to the watched addresses. No positive control was run, so DMA-vs-watchpoint
+  coverage is not separated. 168l candidate (1) retired AS-RUN.
+- Feasibility probe declared complete: fit GO, surgery shape defined, surgery NOT
+  implementation-ready - the live 5-cell writer pin is the surgery-pass gate.
+- Dead leads 168n: ramwp CPU write-watch on row2/glyph-cols/staging as the writer-pin method.
+- Next technique: read the DMA channel registers (0x040000D0+8*c: SAD/DAD/CNT/START) at the blit
+  frames -> the row2 blit's source address -> watchpoint/trace THAT buffer (or dump a ROM SAD
+  region) -> CPU writer + bound source of 5. Plus a positive control so a 0-hit is interpretable.
+
 ## Next
 
-168n: write-watch FIRST (row2 cols 12-21, f4550-4600; widen to whole row2 if silent; DMA-source
-fallback) -> store pc -> unmasked code-bp dump -> bound source of 5 + exclusivity; trial ONLY if
-pinned; hard stop-if-unpinned budget.
+168o: DMA-reg read at f4550-4600 (+ positive control) -> SAD source -> buffer/ROM pin -> bound
+source of 5 + exclusivity; trial ONLY if pinned; hard stop-if-unpinned budget.
