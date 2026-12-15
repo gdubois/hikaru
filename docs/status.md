@@ -150,15 +150,16 @@
   index updated (45 tools). Repo check 385 passed / 8 skipped.
 
 ## In progress
-- **In flight (2026-12-15)**: 168s-B map + 168s-A mechanism landed. Cap: input gates
-  (0x0801AA4E/0x0801AC82 #3->#7, 0x0801AC8C #4->#8) + dispatch-blob const-5 churn (0x082CEB9C
-  head). "Reboot" is NOT a reset: state-8 finalize chain (bl 0x8009470/0x8021220/0x801788C off
-  0x1ACDE; machine 0x1A988-0x1AE10) runs a corrupting teardown that shows splash tiles; stall
-  patch 0x1ACDC `09d9`->`0ae0` isolates it (work/gfx/p168sA/). 168s-C (CapTrace): narrow pitch so
-  8 glyphs fit the 80 px plate. 168s-E (FreezeBisect): wire the clean exit at slot 8 (finalize
-  bounds + 0x1ADA4 blank-scan lift). 168s-D (coordinator): integrate into ONE scratch proof, then
-  build + vision gate. 168r facts stand: writer 0x2B58 re-writes rec[0x18] every frame from the
-  picker's length (0x08000D10-D38; committed count 0x0200B144+0xF NOT read); widen dead.
+- **In flight (2026-12-15)**: 168s-B/A/E landed. Cap: input gates (0x0801AA4E/0x0801AC82
+  #3->#7, 0x0801AC8C #4->#8) + dispatch-blob const-5 churn (0x082CEB9C head). Exit is clean at
+  slot 4-7, corrupt ONLY at slot==8; corrupter = post-switch handoff-packet reader (bound <8),
+  no minimal NOP patch isolates it (work/gfx/p168sA/). Stall patch 0x1ACDC `09d9`->`0ae0` =
+  documented no-exit fallback; cap<=7 not shippable (early exit). 168s-C (CapTrace): narrow pitch
+  so 8 glyphs fit the 80 px plate. 168s-F (FreezeBisect): handoff-consumer fix for slot==8
+  (0x8021220 template 0x082CEA60, handlers 0x082D364/0x082D2C8, room-hub name read). 168s-D
+  (coordinator): integrate into ONE scratch proof, then build + vision gate. 168r facts stand:
+  writer 0x2B58 re-writes rec[0x18] every frame from the picker's length (0x08000D10-D38;
+  committed count 0x0200B144+0xF NOT read); widen dead.
   COMPLETE this week: MarkerWord (167/167b - pass-167 entry: trace + collide verdict, ruling-42
   limitation stands), Live8Stack (166 - pass-166 entry: CLOSED UNWIRED, input lands / display clips
   at the 5-cell band plate / 7th commit reboots on the stack, committed baseline clean), RowFields

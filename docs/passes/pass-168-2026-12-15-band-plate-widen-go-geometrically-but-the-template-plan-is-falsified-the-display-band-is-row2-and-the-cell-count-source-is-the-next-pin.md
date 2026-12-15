@@ -361,7 +361,30 @@ that length 8 flows end-to-end at 10 px pitch; in-match/record row clips stay do
 
 ## Next
 
-168s-C (CapTrace): narrow the band pitch so 8 glyphs fit the 80 px plate. 168s-E (FreezeBisect):
-wire the clean exit at slot 8 (finalize-chain bounds + 0x1ADA4 blank-scan lift). 168s-D
-(coordinator, queued): integrate cap + dispatch + creation force + pitch + exit into ONE scratch
-proof, then coordinator build + vision gate.
+## Continuation (168s-E, FreezeBisect): exit is clean at slot 4-7, corrupt ONLY at slot==8; the consumer is the post-switch handoff-packet reader; no minimal patch isolates it
+
+- Chain bisect (forceE NOPs at 0x1ACE4/0x1ACEA/0x1ACEE): the switch needs ALL THREE calls; any
+  single NOP = black stall, struct intact. No single callee is the corrupter.
+- Threshold map: finalize clean at slot 4/5/6/7 (room hub), corrupt ONLY at slot==8 (struct
+  zeroed + splash). Diverging bound = post-switch next-scene init / handoff-packet reader,
+  bound <8; NOT the cap block. Pass-144 writer+bios livelock attribution dead for this stack.
+- 0x8009470 + callees 0x805EE2C/40 = trivial save-pending flag setters; no global EWRAM name
+  block (name only in scene buf 0x0200B154 + band row 0x0200DFF8, both cleared post-exit;
+  storage = battery save via flag).
+- Correction to 168s-A: the 16 B 0xFF band-row fill is NORMAL teardown (present on clean exits
+  too); the discriminators are struct zeroing + display, not the FF.
+- cap7 is NOT shippable: the 8th press fires early exit (letterboxed room hub at f5950,
+  pre-confirm). The minimal safe stopper (0x1ACDC stall patch) remains proven; cap 8 must not
+  ship without the consumer fix.
+- Verdict: NO minimal patch makes slot==8 finalize exit clean (consumer is post-switch,
+  un-isolable by NOP). Next-pass target (168s-F): 0x8021220 list-entry handoff-packet
+  construction (template 0x082CEA60; type-6/7 handlers 0x082D364/0x082D2C8) + room-hub init
+  name read.
+
+## Next
+
+168s-C (CapTrace): narrow the band pitch so 8 glyphs fit the 80 px plate. 168s-F (FreezeBisect):
+handoff-packet consumer fix for slot==8 (template/handler bound lift + room-hub name read), proof
+= 8-char confirm -> clean room hub + battery save. 168s-D (coordinator, queued): integrate cap +
+dispatch + creation force + pitch + exit into ONE scratch proof, then coordinator build + vision
+gate.
