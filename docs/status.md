@@ -157,10 +157,13 @@
   documented no-exit fallback; cap<=7 not shippable (early exit). Pitch-10 PROVEN via runtime
   pokes (8 glyphs in the 80 px plate, 1 px AA kiss; OAM x lever 0x02005FD8 <- 0x03006EE8); the
   0x08006208 stms hook is RULED OUT (12-variant boot bisect: only the exact 6-byte {stm,ldm,bx}
-  head survives) - 168s-C3 (CapTrace): cave-engineer the pitch transform; byte list for 168s-D.
-  168s-F (FreezeBisect): handoff-consumer fix for slot==8 (0x8021220 template 0x082CEA60,
-  handlers 0x082D364/0x082D2C8). 168s-D (coordinator): integrate into ONE scratch proof, then
-  build + vision gate. 168r facts stand: writer 0x2B58 re-writes rec[0x18] every frame from the
+  head survives) - 168s-C3 LANDED: bl 0x08072628 at 0x08005E18 + 72-byte all-16-bit cave + pool
+  0x02005FD8 (80 diff bytes, builder work/gfx/p168sC3/build_cave.py) - 8 glyphs @10.0px ink
+  84..159 in plate 81..159 zero spill; 4-char band pixel-identical to gd (guard-transparent).
+  168s-F3 (FreezeBisect): consumer probes (§13.4: readers of 0x0200D1D4, room-hub init, save-flush
+  copy) to conclusion or clean stop; clean verdict = cap<=7 + documented limitation. 168s-D
+  (coordinator): integrate cap + dispatch + creation force + C3 cave + exit stance into ONE scratch
+  proof, then build + vision gate. 168r facts stand: writer 0x2B58 re-writes rec[0x18] every frame from the
   picker's length (0x08000D10-D38; committed count 0x0200B144+0xF NOT read); widen dead.
   COMPLETE this week: MarkerWord (167/167b - pass-167 entry: trace + collide verdict, ruling-42
   limitation stands), Live8Stack (166 - pass-166 entry: CLOSED UNWIRED, input lands / display clips

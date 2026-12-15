@@ -424,12 +424,22 @@ that length 8 flows end-to-end at 10 px pitch; in-match/record row clips stay do
   ruled out (v7). Lever stays poke-proven; ROM re-land = cave engineering (168s-C3).
 - REPORT sec 8 (work/gfx/p168sB/REPORT.md) carries the bisect table.
 
+## 168s-C3 (CapTrace): 10 px pitch ROM-landed via cave - 8 glyphs @10.0px in the 80 px plate, booting, guard-transparent
+
+- Hook: bl 0x08072628 at 0x08005E18 (replaces `20 60 61 60`) + 72-byte all-16-bit cave + pool
+  0x02005FD8; 80 ROM diff bytes vs scratch_full. Builder: work/gfx/p168sC3/build_cave.py.
+  Outside the ruled-out 0x08006208 region (v7 verdict holds).
+- Proof (scratch_p10, route8cap): 8 glyphs at exactly 10.0 px, ink x84..159 fits plate 81..159,
+  zero spill; f5550 shows 5@10px; no freeze/reboot on commits. Shots
+  work/gfx/p168sC3/route8/scratch_p10_gba_f00{5550,5900,5950,6000}.png.
+- Guard transparency: gd+cave 4-char band pixel-identical to gd (4@16px) - r4_gd10/ vs r4_gd/
+  diff bbox None.
+- Confirm-reboot reproduces unchanged on p10 (KONAMI splash f6100, ok10/) - the exit path is
+  FreezeBisect's (168s-F3), not the pitch lever.
+
 ## Next
 
-168s-C3 (CapTrace): cave-engineer the pitch transform (x halfword 0x4000|(79+10k)) via a safe
-hook outside the ruled-out region; scratch proof without pokes + 4-char regression + byte list.
-168s-F2 (FreezeBisect): CONSUMER FIX ONLY - the repro is closed (§1-12, route8ok.txt); disassemble
-0x8021220 + template 0x082CEA60 + handlers 0x082D364/0x082D2C8 + room-hub init name read, widen/
-clamp the <8 packet/name bound, prove with route8ok.txt (no nav needed) -> clean room hub + name
-read-back. 168s-D (coordinator, queued): integrate cap + dispatch + creation force + pitch + exit
-into ONE scratch proof, then coordinator build + vision gate.
+168s-F3 (FreezeBisect): consumer probes to conclusion or clean stop (§13.4: readers of
+0x0200D1D4, room-hub init via 0x0200B05C, save-flush name copy); clean verdict = ship cap<=7 +
+document 8-char limitation. 168s-D (coordinator): integrate cap + dispatch + creation force +
+C3 cave + exit stance into ONE scratch proof, then build + vision gate.
