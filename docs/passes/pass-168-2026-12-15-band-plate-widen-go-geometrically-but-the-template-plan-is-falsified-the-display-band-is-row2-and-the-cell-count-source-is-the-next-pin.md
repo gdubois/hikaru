@@ -278,3 +278,40 @@ the widen target is the row2 cell-count source. See Continuation (168f).]
 168q: code bp 0x349A -> band record ptr + live rec[0x18]; ramwp on the record field/24 B from f4400
 -> writer pc -> unmasked dump -> source of 5 + exclusivity + arg2 row-data nature; trial (ROM byte
 or CR-2 cave widen, 8 source rows) ONLY if pinned; hard stop-if-unpinned budget.
+
+## Continuation (168r): writer pinned live at 0x2B58; count rides the name length; single-frame poke does not stick; narrow pitch measured 10 px (8 chars fit the plate)
+
+- Live writer pin (ramwp --addr 0x2005534 --from 4560, write watch): f4567 scene clear at
+  0x2CFA-0x2D02 (strh zeros into +0x10..+0x18); f4568 writer fn 0x2B58 (bl at 0x0D52) writes
+  rec[0x16]=r2 (0x2BB0) and rec[0x18]=[sp+0x14] (0x2BB2-0x2BB6) - a stack-passed length. Caller
+  0x0D20-0x0D4E picks that length from {#3, r10, r2} by flags; the length therefore lives one level
+  up in the name record. The writer re-runs per update, so rec[0x18] is re-written every frame.
+- Live composer args (pcbreak 0x420E --step-from 4565): band invoke r1=1 (rec[0x16]), r2=5
+  (rec[0x18]), r3=0x0837F004 (source rows), r9=5; sibling invokes r0/r4 = 0x02005540 / 0x02005558
+  confirm the entry table 0x0200551C + idx*0x18.
+- Visual falsification attempt FAILED TO FALSIFY (process fact): mgba_run --poke halfword 8 into
+  0x2005534 after each commit (4852/5172/5292/5412), shots f6100 base vs poke = pixel-identical
+  4-glyph band on the same 5-cell plate. The writer re-writes rec[0x18] every frame, so the poke
+  is overwritten before the composer reads; the test proves only that the field does not persist
+  one frame. The count wall stays open; pass 166's 5-glyphs-plus-markers band remains the only live
+  evidence, and its raw seed likely never updated the name-record length.
+- Blob layout dump 0x37F004-0x37F200: 64 B rows; row 0 cells 5-7 are flat fill (2222/1111);
+  repeating 8 B (16 px) units; a ~52 B zero gap at 0x37F154-0x37F177 before the next art at
+  0x37F178. No in-place room for a 3-cell widen; the widen plan stays dead.
+- Narrow-pitch measurement (f6100 shot, vision): the 4 committed glyphs span ~40 px of the ~80 px
+  plate = 10 px pitch; 8 half-width chars = 80 px = exactly the plate width. If the input cap lifts
+  and the writer accepts length 8, the display geometry fits WITHOUT template widen (pass 149's
+  half-width-narrow finding). The walls are the input cap and the writer+bios freeze at length > 5
+  (pass 143/144), not the plate art.
+- Dead leads 168r: DMA-reg span watch 0x40000B0:0x30 - the shim (pc 0x5EF00) writes stack addresses
+  there every frame (old 04850485 -> new 03007Exx), drowning real DMA CNT writes; f4620 shots are
+  pre-commit (empty plate) - band shots must be f >= 5600.
+
+## Next
+
+168s, two slices (<=2 slots): (1) freeze bisect continuation - the pass 143/144 writer+bios spin at
+length 8: pin the exact spin bound with the writer pinned at 0x2B58, then the input-cap reland
+(the dropped patches/nameentry_8char.tsv lineage) as ONE proof on a scratch ROM; (2) length-source
+trace - [sp+0x14] at 0x0D4C back to the name-record field and the cap predicate, with a shot proof
+that length 8 flows end-to-end at 10 px pitch; in-match/record row clips stay document-not-fix
+(known limit e).
