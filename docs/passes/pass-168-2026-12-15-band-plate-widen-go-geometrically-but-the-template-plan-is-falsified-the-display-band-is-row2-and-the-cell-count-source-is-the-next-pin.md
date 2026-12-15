@@ -350,6 +350,13 @@ that length 8 flows end-to-end at 10 px pitch; in-match/record row clips stay do
   artifact of route_c8direct.txt having no confirm press. No-nav repro: route8ok.txt (8 commits +
   confirm @f6000) -> KONAMI splash f6400, struct 0x0200B144 zeroed. scratch_full.gba (p168sF) ==
   force.gba byte-identical (sha1 36bca247, 0 diffs/16 MiB).
+- §13 addendum (168s-F2 in flight): band renderer EXONERATED - rec[0x18] clamps to 5 (composer
+  sb=5), DMA CNT = 320 B = exactly the 5-row blob 0x37F004-0x37F144, NO overread (the
+  step-2 "r5 to sb-1=7" overread is FALSIFIED); name buffer IS NUL-terminated at offset 16
+  (entry memset 0x0200B164) - no-NUL theory dead; livelock 0x78E4 + composer outer loop dead.
+  field2 (0x0200D1D4)=8 (slot) is the ONLY slot-dependent published value (field1=88 same for
+  caps 4-7); corrupter = post-switch consumer of field2 or the full 16-byte name, not yet pinned;
+  next probes: room-hub init scene id 0x0200B05C, readers of 0x0200D1D4, save-flush name copy.
 - FF-buffer fill is a DMA teardown (CPU watchpoint 0x200DFF8:16 = 0 hits f5960-6100).
 - State machine pinned 0x1A988-0x1AE10 THUMB, struct r5: state[0], tick[8], row[0xd], col[0xe],
   slot[0xf], buf[0x10]. Lifted slot cap lets slot reach 8 -> cursor auto-jump to OK (0x1AC90);
