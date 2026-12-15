@@ -61,6 +61,12 @@ max = pixel-width budget of the drawn label in pixels; the target's address rang
 | 初手 | SET / UP | 16 px | SELECT-bar tab, stacked (0x4F5980) - free render of "first move"; the cell is inverted (white plate) | "1ST", "FIRST" |
 | bar words (パス 終局確認 投了 中断 待った 初心者設定変更) | PASS / END GAME / RESIGN / PAUSE / UNDO / BEGINNER SETTINGS | 112 px | in-match SELECT-bar word strips, six 0x380 blocks at 0x4F5D4C+0x380k - one line, no stacking needed; words per ruling 10 | "PS", "KIFU" |
 | 名前変更 | RENAME | 96 px | options-screen label (BG atlas tiles, `docs/re/graphics.md` §Options labels) | "RENAME GAME" |
+| 欠け眼 | false eye | n/a (text table) | standard English Go term (rule 6 domain vocabulary); applied to all 14 欠け眼 rows in the retranslation wave (RT1 report 2026-12-15); v0.3's "fake eye" is non-standard, "fade eye" a typo | "fake eye", "fade eye" |
+| Go terms, text table | ko / seki / ladder / net / snapback / oiotoshi / tsugi / atari / moku / yose / hane-connect | n/a | romanisation matches the shipped v0.3 corpus (text/script.tsv); binding across the whole retranslation wave (RT2 report 2026-12-15) | ad-hoc variants |
+| 先手 / 後手 | sente / gote | n/a | as shipped (script.tsv: 17/10 rows) | "first move" etc. as term translations |
+| 三々 / 星 / 小目 | 3-3 / star / 3-4 | n/a | as shipped (script.tsv) | "hoshi" etc. |
+| 序盤 / 中盤 / 終盤 | opening / middlegame / endgame | n/a | as shipped (script.tsv) | "early/mid/late game" |
+| 鶴の巣ごもり / 捨て石 / 布石 / 逃げ道 / 地合分析 | crane's nesting / sacrifice stone / opening stones / escape route / territory analyzer | n/a | no v0.3 precedent (term absent from shipped corpus); standard Go English, ruled by controller 2026-12-15 from the RT2 report | "crane nest", "fu" for fuseki, "connection" for ツギ |
 | バックアップ初期化 | ERASE DATA | 152 px | options-screen label, wipes the save - matches v0.3 text | "RESET", "DELETE SAVE" |
 | 自動 | AUTO | 32 px | match-setup toggle, top row (0x4EB1EC) | "AUTOMATIC" |
 | 設定 | SETUP | 32 px | match-setup top row (0x4EB0EC) and link-menu title half (0x4F30BC) | "SETTINGS" (41 px, fits nowhere here) |
