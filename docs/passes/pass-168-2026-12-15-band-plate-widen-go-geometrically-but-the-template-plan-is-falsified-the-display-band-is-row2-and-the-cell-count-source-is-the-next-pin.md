@@ -337,9 +337,31 @@ that length 8 flows end-to-end at 10 px pitch; in-match/record row clips stay do
   0x0200B144+0xF and is NOT read by the picker.
 - Clip surfaces (limit e) unreachable with an 8-char name (confirm reboots); documented state stands.
 
+## Continuation (168s-A, FreezeBisect): the "reboot" is a corrupt-display teardown, not a reset; state machine pinned; stall patch isolates it
+
+- pcprobe: BIOS sleep (0x1f8) through the entire fade+splash window; NOT a CPU reset, NOT the
+  writer+bios livelock. The splash tiles are a corrupted display state reached through a code path.
+- Trigger table: 8 commits idle = stable (8 glyphs, 4 in plate); confirms without nav = no-op at
+  every length on the force stack; fade+splash+FF-buffer need a confirm-family press AFTER cursor
+  nav with the slot field at 7-8 (routes r_navc, type8).
+- FF-buffer fill is a DMA teardown (CPU watchpoint 0x200DFF8:16 = 0 hits f5960-6100).
+- State machine pinned 0x1A988-0x1AE10 THUMB, struct r5: state[0], tick[8], row[0xd], col[0xe],
+  slot[0xf], buf[0x10]. Lifted slot cap lets slot reach 8 -> cursor auto-jump to OK (0x1AC90);
+  OK press -> state 7 fade (0x1ACD2); tick>15 -> state 8 (0x1ACDE); state 8 = finalize chain
+  bl 0x8009470 / bl 0x8021220 / bl 0x801788C (0x1ACE4-0x1ACEE) = the corrupting teardown + splash.
+  The bound that diverges at 8: the lifted slot cap (0x1AC82/0x1AC8C cmp #7/#8, base #3/#4) plus
+  the auto-jump-to-OK at slot==8 and the base-cap remnant in the blank-scan bound (cmp r2,#7,
+  4 slots) at 0x1ADA4.
+- Minimal stop (stall) patch: file offset 0x1ACDC (0x0801ACDC) bytes `09 d9` -> `0a e0` - makes
+  the state7->8 transition unconditional-to-tail, so finalize/teardown never runs. Proof
+  force_stall.gba + r_navc: f6400 buffer = 7x8260+0040 (no FF), rec[0x18]=5, shot
+  shots_stall/force_stall_gba_f006040.png = black fade-end stall, no splash - intact buffer
+  proves the teardown DMA never executed. Cost nil: nav-less confirms are no-ops on the force
+  stack anyway; a real 8-char exit needs the finalize handoff wired + the 0x1ADA4 bound lifted.
+
 ## Next
 
-168s-C (CapTrace, assigned): narrow the band glyph pitch so 8 glyphs fit the 80 px plate (find the
-compositor's x-step constant, patch on scratch, 8-glyph fit shot + 4-char regression shot).
-FreezeBisect keeps the count-5 freeze + confirm-reboot mechanism. 168s-D (queued): integrate
-freeze + pitch + cap into ONE scratch proof before any coordinator build.
+168s-C (CapTrace): narrow the band pitch so 8 glyphs fit the 80 px plate. 168s-E (FreezeBisect):
+wire the clean exit at slot 8 (finalize-chain bounds + 0x1ADA4 blank-scan lift). 168s-D
+(coordinator, queued): integrate cap + dispatch + creation force + pitch + exit into ONE scratch
+proof, then coordinator build + vision gate.

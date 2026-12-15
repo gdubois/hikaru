@@ -150,16 +150,15 @@
   index updated (45 tools). Repo check 385 passed / 8 skipped.
 
 ## In progress
-- **In flight (2026-12-15)**: 168s-B LANDED the map (CapTrace, work/gfx/p168sB/REPORT.md): input
-  gate lifts (0x0801AA4E/0x0801AC82 #3->#7, 0x0801AC8C #4->#8) but the real cap is the dispatch
-  blob const-5 churn (cycle head 0x082CEB9C, stage-5 gates 0x082CEC3C/C6C/C84/CB4); full stack
-  (cap+dispatch+creation force) = 8 commits, 8 glyphs at 16 px (5 on plate + 3 spill), scene alive;
-  OK-confirm at 8 chars REBOOTS (pass-166 signature) - FreezeBisect owns freeze + reboot.
-  168s-C assigned to CapTrace: narrow the band pitch so 8 glyphs fit the 80 px plate. 168s-D
-  (queued, coordinator): integrate freeze + pitch + cap into ONE scratch proof before a build.
-  168r facts stand: writer 0x2B58 re-writes rec[0x18] every frame from the picker's length
-  (0x08000D10-D38, committed count at 0x0200B144+0xF NOT read); blob widen dead (entry:
-  `docs/passes/pass-168-*.md` 168r + 168s-B sections).
+- **In flight (2026-12-15)**: 168s-B map + 168s-A mechanism landed. Cap: input gates
+  (0x0801AA4E/0x0801AC82 #3->#7, 0x0801AC8C #4->#8) + dispatch-blob const-5 churn (0x082CEB9C
+  head). "Reboot" is NOT a reset: state-8 finalize chain (bl 0x8009470/0x8021220/0x801788C off
+  0x1ACDE; machine 0x1A988-0x1AE10) runs a corrupting teardown that shows splash tiles; stall
+  patch 0x1ACDC `09d9`->`0ae0` isolates it (work/gfx/p168sA/). 168s-C (CapTrace): narrow pitch so
+  8 glyphs fit the 80 px plate. 168s-E (FreezeBisect): wire the clean exit at slot 8 (finalize
+  bounds + 0x1ADA4 blank-scan lift). 168s-D (coordinator): integrate into ONE scratch proof, then
+  build + vision gate. 168r facts stand: writer 0x2B58 re-writes rec[0x18] every frame from the
+  picker's length (0x08000D10-D38; committed count 0x0200B144+0xF NOT read); widen dead.
   COMPLETE this week: MarkerWord (167/167b - pass-167 entry: trace + collide verdict, ruling-42
   limitation stands), Live8Stack (166 - pass-166 entry: CLOSED UNWIRED, input lands / display clips
   at the 5-cell band plate / 7th commit reboots on the stack, committed baseline clean), RowFields
