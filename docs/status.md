@@ -152,8 +152,9 @@
   index updated (45 tools). Repo check 385 passed / 8 skipped.
 
 ## In progress
-- **In flight (2026-12-15)**: none - every slice closed or walled; the only open leads are the
-  p7-crash pin and the band-plate 5->8 decision (reland gates for the 8-char stack only).
+- **In flight (2026-12-15)**: BandPlate (168) - measurement-first feasibility probe for the name
+  band plate 5->8 cell widen (the 8-char reland gate): band-row cell map, plate tile indices + ROM
+  source range, fit test for 3 more cells, surgery shape if go. Scratch ROM only.
   COMPLETE this week: MarkerWord (167/167b - pass-167 entry: trace + collide verdict, ruling-42
   limitation stands), Live8Stack (166 - pass-166 entry: CLOSED UNWIRED, input lands / display clips
   at the 5-cell band plate / 7th commit reboots on the stack, committed baseline clean), RowFields
