@@ -445,9 +445,22 @@ that length 8 flows end-to-end at 10 px pitch; in-match/record row clips stay do
   column profile periodic at 10 with 8 glyph groups starting x83..153 - the 8-glyph-at-10px
   claim reproduces outside CapTrace's run.
 
+## 168s-D-prep (CapTrace): integration.tsv - 15 rows/139 B, 5 sources; collisions resolved as intentional layering (decision 45)
+
+- `work/gfx/p168sD/integration.tsv`: cap8 gate-lift 3x1B; dispatch 4 rows/7B (0x2CEC34-0x2CEDEF);
+  creation-force 5 rows/47B (0x725BE-0x72627); C3 pitch-10 2 rows/80B (hook 0x5E18 + cave/pool
+  0x72628 as one span row); stall 0x1ACDC optional-flagged. Old bytes re-verified vs scratch_base.
+- Collisions: union-internal CLEAN (force-end 0x72628 = cave start, adjacent disjoint); text2
+  region CLEAN (max row end 0x72674); 2 hits vs `nameentry_reorder_hook.tsv` row 0x725B8+68 =
+  INTENTIONAL LAYERING (pass-160 CR-2 cave vs creation-force trampoline, same creator + tail-jump)
+  -> decision 45: accept, integration rows apply last after every GFX_STAGES row.
+- Lineage note: `patches/nameentry_8char.tsv` + `tests/test_nameentry_8char.py` were purged from
+  the tree and never committed; the pass-143 draft lineage lives under `work/gfx/p143/` and is
+  what `tests/test_gfx_nameentry8.py` reads.
+
 ## Next
 
-168s-F3 (FreezeBisect): consumer probes to conclusion or clean stop (§13.4: readers of
-0x0200D1D4, room-hub init via 0x0200B05C, save-flush name copy); clean verdict = ship cap<=7 +
-document 8-char limitation. 168s-D (coordinator): integrate cap + dispatch + creation force +
-C3 cave + exit stance into ONE scratch proof, then build + vision gate.
+168s-F4 (FreezeBisect): write-watchpoint / handler-bound consumer experiment, budget-bounded;
+clean-stop verdict = ship cap<=7 + documented 8-char limitation. 168s-D (coordinator): apply
+integration.tsv into ONE scratch (stall per F4's stance), proof + build + vision gate; stage rows
+last (decision 45).
