@@ -12,6 +12,18 @@ def test_shipped_stages_do_not_collide():
     assert overlaps() == 0
 
 
+def test_ordered_chain_is_legal_and_wrong_order_collides():
+    # a hook retargeting the bl cave its parent stage installs: legal iff the hook
+    # runs later AND its old hex equals the parent's new hex over the intersection
+    chain = [("a.tsv", 0x10, "ff", "ee"), ("b.tsv", 0x10, "ee", "dd")]
+    assert overlaps(rows=chain, order=["a.tsv", "b.tsv"]) == 0
+    assert overlaps(rows=chain, order=["b.tsv", "a.tsv"]) == 1
+    assert overlaps(rows=[("a.tsv", 0x10, "ff", "ee"), ("b.tsv", 0x10, "11", "dd")],
+                    order=["a.tsv", "b.tsv"]) == 1
+    assert overlaps(rows=[("a.tsv", 0x10, "ff", "ee"), ("a.tsv", 0x10, "ee", "dd")],
+                    order=["a.tsv"]) == 1
+
+
 def test_adjacent_records_merge_into_one_span():
     assert merge([(0x4EB8D4, 0x4EBAD4), (0x4EB854, 0x4EB8D4)]) == [[0x4EB854, 0x4EBAD4]]
     assert merge([(20, 30), (0, 10)]) == [[0, 10], [20, 30]]

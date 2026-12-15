@@ -1,0 +1,13 @@
+# pass-174 beginner-page OAM slot 12-15 X pin, code-hook stage.
+# Retargets the pass-168s C3 `bl cave` (0x08005E18) to a free-space trampoline
+# (0x08072674) that calls the cave unchanged, then -- gated on the beginner scene
+# word (0x02007D5E == 4) and the stride-10 fallback fingerprint (X position == 79+10*k,
+# k = (r4-0x02005FD8)>>3 in [4,7]) -- rewrites OAM slots 12-15 X to JP's static
+# halfwords 0x403b/0x801b/0xc002/0xc000 (positions 59/27/2/0), keeping Y and attr.
+# Ring page (scene word 0) is untouched: the trampoline's scene gate never fires there.
+# ORDER: must run AFTER patches/nameentry_cap7_hook.tsv (that stage installs the
+# 6cf006fc `bl cave` this stage's first row matches as old bytes).
+# 3-column apply_tsv form: DECIMAL rom_offset, old_hex, new_hex. Old hook bytes read
+# off the nameentry_cap7_hook output; old trampoline bytes are the zero free run.
+24088	6cf006fc	6cf02cfc
+468596	000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000	1fb5fff7d7ff1348008804281cd11249621ad208042a17d3072a15d823681b0c9b059b0d1046c000510040184f3083420ad10a49121f52008a18108823681b041b0c0004184320601fbd00003b401b8002c000c05e7d0002d85f0002c0260708

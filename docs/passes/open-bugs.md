@@ -2,9 +2,13 @@
 
 2026-12-15 (pass 172, beginner_page, pre-existing - present in pre-fix shots): three drawn-text
 defects on the beginner setup page, measured but not fixed:
-1. Stray garble fragment at screen ~(137-161, 101-107) (above the black stone, left of OFF).
-   Not inside any gfx_begpage RECORDS box; unknown object or tile aliasing - next step: locate the
-   OAM entry whose box contains it (OAM dump parse in mgba_run needs the entry layout pinned).
+1. Stray garble fragment at screen ~(137-161, 101-107) (above the black stone, left of OFF) -
+   CLOSED 2026-12-15 (pass 174): not tile aliasing; the pass-168s C3 cave applies the ring's
+   stride-10 X layout (79+10*k) to the staging table without a scene gate, so the beg page
+   inherited 119/129/139/149 in OAM slots 12-15 instead of JP's static 59/27/2/0 and the
+   canvas objects landed shifted. Code hook patches/beg_oam_hook.tsv (trampoline after the
+   cave, gated on scene word 0x02007D5E == 4 + the stride-10 fingerprint) pins the X halves;
+   the fragment is gone on the f13400 battery shot (beginner_page_pair.png, vision-read).
 2. WARNING word (canvas 0x4EF3A4, box x208 y72 32x64, 3 px cap set) - CLOSED STALE 2026-12-15
    (pass 175 live re-identification, no repaint landed): the overlapping stack is not on the
    current build. Frame sweep f12000-f14500 step 500 (work/gfx/p175/shots/, four distinct frames;
@@ -18,8 +22,12 @@ defects on the beginner setup page, measured but not fixed:
    box" arithmetic never described shipped art. No overlapping stack in any swept frame or
    anywhere on the page (full-frame eyeball, four distinct frames). Artifacts:
    work/gfx/p175/warn_crop_s*.png, oam_1*.bin, vram_1*.bin, warn_canvas_decode.txt.
-3. JP left-edge vertical column (x~3-18, y~96-158) is erased on the built ROM with no EN replacement
-   - verify whether the word belongs to a canvas the begpage stage clears, then repaint or restore.
+3. JP left-edge vertical column (x~3-18, y~96-158) erased on the built ROM with no EN replacement -
+   CLOSED 2026-12-15 (pass 174): same root cause as item 1, not a gfx-stage clear - the hint
+   canvas object was misplaced by the same stride-10 slots. The hook restores JP slot positions
+   (scratch parse: beg f13400 slots 12-15 X = 59/27/2/0 byte-identical to JP); the EN page reads
+   complete with the horizontal HINT NONE label in place of JP's vertical column (pair vision-read).
+   Ring regression: f9000 build == JP byte-identical (md5 b59138449085fb8fb6e961f18442a508).
 
 2026-12-15 (pass 172 probe, same three bugs): VRAM upload bases at f13400 (built ROM, linear
 payload upload assumption, base = vram_hit - payload_slice_offset): 初心 0x12a00, 設定 0x11000

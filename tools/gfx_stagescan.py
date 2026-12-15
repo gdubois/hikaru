@@ -1,8 +1,11 @@
 #!/usr/bin/env python3
 """gfx_stagescan.py - two byte-exact checks on the painted tile-art stages.
 
-`overlaps`  no two hex rows in any patches/*.tsv declare ROM spans that collide
-            (a shared range means two painters overwrite each other silently).
+`overlaps`  no two hex rows in any patches/*.tsv declare ROM spans that collide,
+            except an ordered chain: stage B applied after stage A in build.py's
+            GFX_STAGES may overwrite A's bytes iff B's old hex equals A's new hex
+            over the intersection (the drift assert re-checks this at build time;
+            the scan catches a wrong order or a broken chain without a build).
 `diff BASE SCRATCH`
             every byte the scratch changes against the JP base must fall inside one
             declared row - the proof that a painter touched its cells and nothing else
@@ -18,8 +21,8 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
-def rows():
-    """(file, offset, length) for every hex-payload row in every stage."""
+def stage_rows():
+    """(file, offset, old_hex, new_hex) for every hex-payload row in every stage."""
     out = []
     for path in sorted(glob.glob(os.path.join(ROOT, "patches", "*.tsv"))):
         for ln in open(path, encoding="utf-8"):
@@ -29,17 +32,39 @@ def rows():
             if len(f) < 3:
                 continue
             try:
-                out.append((os.path.basename(path), int(f[0]), len(bytes.fromhex(f[1]))))
+                out.append((os.path.basename(path), int(f[0]), f[1], f[2]))
             except ValueError:  # not a hex payload row
                 continue
     return out
 
 
-def overlaps():
-    spans = sorted(((o, o + n, p) for p, o, n in rows()), key=lambda s: (s[0], s[1]))
+def stage_order():
+    """GFX_STAGES application order, ast-read from build.py (the one stage list)."""
+    import ast
+    src = open(os.path.join(ROOT, "build.py"), encoding="utf-8").read()
+    for node in ast.walk(ast.parse(src)):
+        if isinstance(node, ast.Assign) and getattr(node.targets[0], "id", "") == "GFX_STAGES":
+            return [ast.literal_eval(e).replace("patches/", "").replace("\\", "/").split("/")[-1]
+                    for e in node.value.elts]
+    raise SystemExit("build.py defines no GFX_STAGES tuple")
+
+
+def overlaps(rows=None, order=None):
+    src_rows = rows if rows is not None else stage_rows()
+    spans = sorted(((o, o + len(bytes.fromhex(new)), p, old, new)
+                    for p, o, old, new in src_rows), key=lambda s: (s[0], s[1]))
+    order = order or stage_order()
     bad = 0
-    for (a0, a1, pa), (b0, b1, pb) in zip(spans, spans[1:]):
-        if b0 < a1:
+    for (a0, a1, pa, ao, an), (b0, b1, pb, bo, bn) in zip(spans, spans[1:]):
+        if b0 >= a1:
+            continue
+        lo, hi = max(a0, b0), min(a1, b1)
+        n = (hi - lo) * 2
+        aold, anew = ao[(lo - a0) * 2:][:n], an[(lo - a0) * 2:][:n]
+        bold, bnew = bo[(lo - b0) * 2:][:n], bn[(lo - b0) * 2:][:n]
+        ia, ib = order.index(pa), order.index(pb)
+        chained = (ia < ib and bold == anew) or (ib < ia and aold == bnew)
+        if not chained:
             print("OVERLAP %s:%06X-%06X  vs  %s:%06X-%06X" % (pa, a0, a1, pb, b0, b1))
             bad += 1
     print("%d stage rows, %d collisions" % (len(spans), bad))
@@ -82,7 +107,7 @@ def diff(base_path, scratch_path):
     base, scratch = open(base_path, "rb").read(), open(scratch_path, "rb").read()
     if len(base) != len(scratch):
         raise SystemExit("different sizes: %d vs %d" % (len(base), len(scratch)))
-    merged = merge((o, o + n) for p, o, n in rows())
+    merged = merge((o, o + len(bytes.fromhex(new))) for p, o, old, new in stage_rows())
     runs, outside_runs = outside(base, scratch, merged)
     changed = sum(1 for a, b in zip(base, scratch) if a != b)
     print("%d changed runs (%d bytes); %d fall outside a declared stage row"

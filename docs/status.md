@@ -1,17 +1,21 @@
 # Status
 
-## Resume here (2026-12-15, pass 173 committed: big-OFF kept-jp; bug 2 closed stale pass 175; BegPageX hook in flight)
+## Resume here (2026-12-15, pass 174 landed: beg-page OAM hook closes bugs 1+3; wave complete - release gate awaits user)
 - **Pass 173 slice committed (52708ad890)**: BigOffCanvas - the big-OFF blanking was the pass-67
   scale-1 cap row on gfx_begpage.tsv (off 5185420), not intentional twins; row dropped, JP serif
-  OFF pixels kept (kept-jp), scratch VRAM byte-identical to JP (ink 289 == 289). On-screen absence
-  remains the runtime OAM X misplacement until BegPageX's hook lands. Entry:
+  OFF pixels kept (kept-jp), scratch VRAM byte-identical to JP (ink 289 == 289). The on-screen
+  absence was the runtime OAM X misplacement, closed by the pass-174 hook below. Entry:
   docs/passes/pass-173-2026-12-15-big-off-canvas-kept-as-jp-row-drop.md.
-- **In flight (2026-12-15)**: **BegPageX** only - code-hook stage (cave trampoline, pass 160/169
-  precedent) forcing OAM slots 12-15 X to 59/27/2/0 on the begpage scene, gated off the ring page
-  where the stride-10 family is correct; closes bugs 1+3; was pinning the e4-e7 X writer via RAM
-  writepoint. **Bug 2 closed stale (pass 175, WarnCanvas)**: legible WARNING in every swept frame;
-  OAM slot 6 (208,72) tile 0x840 reads VRAM 0x10800 == ROM 0x4EF3A4 verbatim; no repaint landed.
-  Coordinator owns integrate + build + battery + vision gate + commits; subagents never commit.
+- **Pass 174 slice landed (build fc8eadb7)**: BegPageX - the beg-page defects were placement, not
+  art: the pass-168s C3 cave applies the ring stride-10 X layout without a scene gate, so slots
+  12-15 inherited 119/129/139/149. `patches/beg_oam_hook.tsv` (trampoline after the cave, gated
+  scene word == 4 + stride-10 fingerprint) pins X to JP 59/27/2/0; closes open-bugs 1+3. On-screen:
+  beg pair vision-clean, ring f9000 build == JP byte-identical. Entry:
+  docs/passes/pass-174-2026-12-15-beginner-page-oam-slot-12-15-x-pin-code-hook.md.
+- **In flight (2026-12-15)**: none - wave complete. Next: release decision (user go-ahead);
+  v0.7.12 candidate = current tree (8-char name entry cap-7, big-OFF kept-jp, beg OAM hook,
+  WARNING closed stale, build.py --scratch). Build sha1 fc8eadb7bf9f38e274fa7ca2f12c6ba0d91e0cf3;
+  battery 21 rows kana-match; smoke green (WSL); check green at commit.
 - **build.py --scratch - LANDED (2026-12-15)**: `resolve_out(argv)` seam + guarded `main()`;
   `--scratch PATH` (or `--scratch=PATH`) redirects the output so trial runs never write build/,
   the battery's provenance dir. Build 2.2 s, sha-identical f1a26cb0 after the refactor. Tests:
@@ -656,4 +660,5 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-171-2026-12-15-b09-b11-fold-lands-the-gap-rows-decision-50-rules-slots-vs-drift-the-token-stray-fix.md
 - docs/passes/pass-172-2026-12-15-the-normal-cell-tile-index-collision-and-the-crlf-stage-trap.md
 - docs/passes/pass-173-2026-12-15-big-off-canvas-kept-as-jp-row-drop.md
+- docs/passes/pass-174-2026-12-15-beginner-page-oam-slot-12-15-x-pin-code-hook.md
 - docs/passes/pass-175-2026-12-15-warning-stack-closed-stale-live-reidentification.md
