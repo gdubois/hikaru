@@ -1,4 +1,4 @@
-# Pass 168 (2026-12-15): band-plate widen GO - record table resolved at 0x0200551C stride 24, span is template-driven, trial pending
+## Pass 168 (2026-12-15): band-plate widen GO geometrically but the template plan is falsified - the display band is row2 and the cell-count source is the next pin
 
 The 8-char reland gate: the name band plate is 5 cells (80 px, purple #39107B, screen x81-159) and
 clips glyphs 6-8 on the grey. This entry consolidates the four-turn probe chain (168 -> 168d); the
@@ -11,6 +11,9 @@ build.py / build/ / qa_shots.
 empty-cell bracket markers - no non-band art occupies the widen span (x160-208). The glyph writer
 already places glyphs 6-8 (they render on the grey today with the input stack applied); the clip is
 purely the plate art. The surgery is template-level, not tilemap edits and not a ruling-44 repaint.
+[168f correction: the template plan is FALSIFIED by scratch trial - the template feeds staging row1
+only; the visible band is row2 @0x60000080, composed by the entry-loop path. Geometric GO stands;
+the widen target is the row2 cell-count source. See Continuation (168f).]
 
 ## Band-row cell map (168, re-measured 168c)
 
@@ -58,6 +61,8 @@ purely the plate art. The surgery is template-level, not tilemap edits and not a
 
 ## Surgery shape (pending 168e)
 
+[168f: superseded - see Continuation (168f); the template is not the widen lever.]
+
 1. Widen band template 0x37F004 5->8 cell groups (+3x `43 12 11 11`, +12 B; 12+32+12 = 56 <= 64,
    8 B padding left - arithmetic GO). [168e: origin pinned - in-place patch of the static ROM chunk
    is option B (preferred); option A = repoint ROM word 0x080FFFAC to a new T. Chrome-margin
@@ -97,8 +102,33 @@ purely the plate art. The surgery is template-level, not tilemap edits and not a
   pos 36/40) suggests the structure may be subtler than chrome+groups+chrome; exact byte surgery
   needs composer-decode confirm or an empirical scratch trial.
 
+## Continuation (168f): scratch trial falsifies the template plan; the display band is row2
+
+- The deferred trials ran on the live-8 scratch (`work/gfx/p168b/scratch.gba`, sha1 `36bca247…`),
+  route `p166_4char`, f5450, artifacts under `work/gfx/p168e/`:
+  1. Template widened 5->8 groups: **pixel-identical** to baseline; plate still 5 cells.
+  2. Template zeroed (64 zero bytes at 0x37F004): full-frame diff 0, yet VRAM diff = exactly
+     64 bytes at 0x0040-0x007F (staging row1) -> zero; tile data 0x1280 and everything else unchanged.
+- Reading: the composer's row-loop DMA copies the template verbatim into staging **row1**
+  (0x60000040), but the **visible band is row2** (0x60000080), written per-cell by a different
+  composer path (entry loop 0x080041A2 / art-record source), not the template DMA. Row1 is not
+  displayed; the template is irrelevant to the plate.
+- FALSIFIED: 168d's "span is template-driven" and 168e's options A (repoint 0x0FFFAC) and B
+  (in-place 0x37F004). Dead leads preserved: template-widen lever; template-as-display-source;
+  the template->row1 DMA copy is real but dead for the band.
+- Display-row tilemap (BG0 staging, stride 0x40, 32 u16 cols): row2 =
+  `333 333 044 044 222 022 | 111 021 x5 | 243 111 x8` (left chrome / 5 glyph cells plate-face
+  0x111 + glyph 0x21 / bracket markers 0x243 on grey). The overflow markers are engine-drawn
+  tilemap entries (vanish when cells fill), not fixed art.
+- Geometric fit stands GO: right of the plate on the band row is grey chrome + the band's own
+  overflow markers only; no non-band art at x160-208.
+- New surgery shape: pin the row2 cell-count source (ramwp write-watch on 0x06000080 at scene init
+  f4550-4600 -> writer pc/lr + source; entry-loop count param r5 origin at 0x080041A2; rec[0x18]=5
+  with the rec0[0x18]/rec1[0x00] overlap caution), patch 5->8, widen the plate face tile run
+  (0x1280 authoring + DMA length), markers learn 8; glyph side unchanged (168c proof).
+
 ## Next
 
-168f: composer-decode the 64 B template (resolve the margin asymmetry; pin any separate face-run /
-DMA-length / marker-count constants), then option-B in-place widen on a fresh scratch + the
-8-commit / 4-char / RENAME shoots with vision reads; option A (repoint 0x0FFFAC) as fallback.
+168g: row2 count-source pin (write-watch + r5 origin + rec[0x18] check), then the scratch trial +
+8-commit / 4-char / RENAME shoots with vision reads; the marker decision (suppression vs on-plate)
+in the same pass.

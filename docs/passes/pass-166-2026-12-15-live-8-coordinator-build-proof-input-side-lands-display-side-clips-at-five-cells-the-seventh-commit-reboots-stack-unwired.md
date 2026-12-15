@@ -1,4 +1,4 @@
-# Pass 166 (2026-12-15): live-8 coordinator build proof — input side lands, display side clips at five cells, the seventh commit reboots; stack unwired
+## Pass 166 (2026-12-15): live-8 coordinator build proof — input side lands, display side clips at five cells, the seventh commit reboots; stack unwired
 
 ## What was proven
 

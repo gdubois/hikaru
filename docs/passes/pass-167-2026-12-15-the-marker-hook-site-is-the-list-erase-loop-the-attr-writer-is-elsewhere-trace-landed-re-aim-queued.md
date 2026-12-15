@@ -1,4 +1,4 @@
-# Pass 167 (2026-12-15): the marker hook site is the list-erase loop — the attr writer is elsewhere; trace landed, re-aim queued
+## Pass 167 (2026-12-15): the marker hook site is the list-erase loop — the attr writer is elsewhere; trace landed, re-aim queued
 
 ## What was traced (verified this session)
 
