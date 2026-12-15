@@ -11,5 +11,16 @@ defects on the beginner setup page, measured but not fixed:
 3. JP left-edge vertical column (x~3-18, y~96-158) is erased on the built ROM with no EN replacement
    - verify whether the word belongs to a canvas the begpage stage clears, then repaint or restore.
 
+2026-12-15 (pass 172 probe, same three bugs): VRAM upload bases at f13400 (built ROM, linear
+payload upload assumption, base = vram_hit - payload_slice_offset): 初心 0x12a00, 設定 0x11000
+(+0x11500/0x12900 copies), 目算 0x13600, ヒント 0x11780, 無 0x11680, 警告 0x10800, マル 0x10200,
+表示 0x13000, 待 0x10c80, 有 0x10c00, 対局 0x11100, ON 0x12800, OFF 0x10700 (+0x13400 copy).
+Suspicion for bugs 1 and 3: 警告's span 0x400 from 0x10800 overlaps OFF's span 0x400 from 0x10700
+(0x10800-0x10b00 shared) - if the scene uploads both, the later upload clobbers the earlier's
+tiles, which is exactly the class of defect that leaves one object garbled (fragment) or blank
+(erased column). Next step: pin the OAM entry layout, list every object window box for the scene,
+and match the fragment box and the erased column box to the record whose upload overlaps theirs;
+confirm by dumping VRAM at two frames or by poking one upload off.
+
 2026-11-21: review map live: text/script.tsv (3519 JP=>EN rows) — edit `en` column, rebuild; see docs/re/text.md §Script review. Generator tools/scriptmap.py; staleness gated by tests/test_scriptmap.py.
 
