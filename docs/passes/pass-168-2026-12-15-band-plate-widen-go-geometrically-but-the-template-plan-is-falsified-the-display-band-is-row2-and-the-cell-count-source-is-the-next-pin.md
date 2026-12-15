@@ -127,8 +127,22 @@ the widen target is the row2 cell-count source. See Continuation (168f).]
   with the rec0[0x18]/rec1[0x00] overlap caution), patch 5->8, widen the plate face tile run
   (0x1280 authoring + DMA length), markers learn 8; glyph side unchanged (168c proof).
 
+## Continuation (168g): rec[0x18] ruled out as the count; the count rides entry-loop param1
+
+- rec[0x18]=5 is NOT the glyph-cell count: the composer bound `r6 = (rec[0x18] + 0xFF) >> 8` gives
+  r6=1, not 5; rec[0x18] is the row bound per 168d. (168d's candidate #3 closed.)
+- The count flows through the entry-loop param1: fn `0x08004158` prologue `0x415E` copies r1 -> r5.
+  Its origin - the fn-0x4158 / wrapper-0x3474 caller that supplies param1=5 - is UNTRACED. This is
+  the gating blocker for the surgery.
+- 168b's "plate authoring loop" correction: `0x443C` is `ands r0,r7` in the DMA busy path - the
+  0x1280 write is the DMA DAD, not authoring. Dead as an authoring-loop pin; the real writer (or
+  the DMA length + source range) is what the widen must touch.
+- Surgery shape unchanged but gated on the count source; the band-row source table/template are
+  exclusive (168e), so the change is band-safe. Fit test GO stands.
+- Dead leads added: rec[0x18] as glyph count; 0x43F8/0x443C region as plate authoring loop.
+
 ## Next
 
-168g: row2 count-source pin (write-watch + r5 origin + rec[0x18] check), then the scratch trial +
-8-commit / 4-char / RENAME shoots with vision reads; the marker decision (suppression vs on-plate)
-in the same pass.
+168h: trace the fn-0x4158 param1=5 caller (static xref + runtime breakpoint cross-check), verify
+exclusivity, then the scratch trial + 8-commit / 4-char / RENAME shoots with vision reads; the
+marker decision (suppression vs on-plate) in the same pass.
