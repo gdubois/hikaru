@@ -1,4 +1,4 @@
-# Pass 166 (2026-12-15): live-8 coordinator build proof — input side lands, display side clips at five cells, confirm reboots to title; stack unwired
+# Pass 166 (2026-12-15): live-8 coordinator build proof — input side lands, display side clips at five cells, the seventh commit reboots; stack unwired
 
 ## What was proven
 
@@ -19,10 +19,15 @@ new-game route):
   The 4-char route shows 4 glyphs + cursor bracket at cell 5 and no spill; the new-game route shows
   the cursor bracket at cell 1. So the band wall is the **name band plate width (5 cells)**, a
   different surface from the in-match panel row wall of pass 165.
-* **Confirm reboots.** The route's OK press at ~f5950 is followed by the KONAMI boot splash at f6100
-  and f6500 and the title screen at f12500: a full reboot after name confirm. The agent's own
-  `shots_force/scratch_force_gba_f006100.png` is the same splash on the same bytes, so this is not a
-  rebuild artifact either. Undiagnosed — it blocks shipping on its own, band wall or no band wall.
+* **The seventh commit reboots.** Route cadence puts p7 at f5980: the f5950 shot is scene-alive
+  (5 glyphs + brackets), f6040 is a faded KONAMI splash and f6120 the full splash (`work/gfx/p166/
+  pin_reboot/`): the reboot lands in (f5950, f6040], on the p7 commit. The route's OK press at
+  ~f6200 lands on the already-rebooted game, and the f12500 title is the post-reboot boot sequence
+  finishing — an earlier draft of this entry misattributed the reboot to confirm.
+* **Committed baseline is clean.** The same route on the committed build (cap 4) never reboots:
+  presses 1-4 commit, the auto-snap puts the cursor on OK, press 5 at f5780 confirms, and the
+  bedroom story scene is up by f6100 (`work/gfx/p166/pin_base/`). Base flow healthy; the reboot is
+  stack-induced, not base behavior.
 
 ## Verdict and what was reverted
 
@@ -40,10 +45,10 @@ live-8 stays **unwired**; the shipped behavior remains the committed HEAD build 
 
 ## Next
 
-1. **Reboot baseline**: run the 4-char flow (and a no-type confirm) on the committed build and see
-   whether confirm -> title is base behavior or stack-induced. Until that is known, no confirm-path
-   claim can be trusted either way.
+1. **Pin the seventh-commit crash**: the reboot lands on p7 while the band tilemap is five cells
+   wide — suspect the overflow write (cell-6+ marker/glyph collision) corrupting scene state. The
+   stack is unwired, so this only gates a future reland.
 2. **Band plate width**: if 8-char display is still wanted, the name band plate must grow 5 -> 8
    cells (tilemap + background art), distinct from the pass-165 in-match row ruling.
 3. The pass-153/156 livelock finding on the commit path still stands; the force gate bypasses it on
-   the input side but not on any confirm-path side effect.
+   the input side but not on the commit-path side effect the reboot exposes.
