@@ -67,5 +67,14 @@ fallback value or the beg-page scene. No gfx-stage fix exists: the mu/hint canva
 painted in place (VRAM ink verified), blanking them would remove NONE/HINT everywhere, and the
 window X is runtime OAM, so repointing upload bases cannot move the objects. Bug 2 unchanged.
 
+2026-12-15 (coordinator inline probe, bug 2 - description stale vs post-172 art): on the current
+build (post pass 172) the beg_page f13400 shot shows WARNING as a legible condensed white-on-black
+word at ~(209,101)-(237,114), not the described overlapping stack at (208,72); the JP base draws
+警告 as two stacked kanji. And the ROM offset 0x4EF3A4 decodes in the BUILT rom (chunky, 4x8 tile
+grid) to a solid white band with no lettering - it is not the word canvas there. Before dispatching
+a repaint slice: re-identify the canvas on a live run (ROM offset + VRAM base + OAM window box),
+re-shoot the current build, and confirm the squashed stack still exists; if the art is already
+correct, close bug 2 as stale.
+
 2026-11-21: review map live: text/script.tsv (3519 JP=>EN rows) — edit `en` column, rebuild; see docs/re/text.md §Script review. Generator tools/scriptmap.py; staleness gated by tests/test_scriptmap.py.
 

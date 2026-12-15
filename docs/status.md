@@ -1,6 +1,20 @@
 # Status
 
-## Resume here (2026-12-15, pass 172 committed: NORMAL cell tile-index collision fixed - gates green; three beginner-page open bugs logged)
+## Resume here (2026-12-15, begpage fix wave in flight: OAM X-hook + big-OFF canvas; OAM-pin probe committed 43fd9144)
+- **In flight (2026-12-15)**: two scratch-proof slices on the beginner page, dispatched after the
+  OAM-pin probe (committed 43fd9144): **BegPageX** - code-hook stage (cave trampoline, pass 160/169
+  precedent) forcing OAM slots 12-15 X to 59/27/2/0 on the begpage scene, gated off the ring page
+  where the stride-10 family is correct; closes bugs 1+3. **BigOffCanvas** - forensics on which gfx
+  stage row blanked the big-OFF canvas 0x13200-0x13400 (64 ink B vs JP 289 on the validated f13400
+  dumps; shared-record / two-base upload is the leading suspicion), then painter-first repaint;
+  restores the erased big serif OFF. The per-record upload-base table was never persisted outside
+  open-bugs.md - BigOffCanvas recomputes it. Coordinator owns integrate + build + battery + vision
+  gate + commit on their reports; neither subagent commits. Bug 2 (squashed WARNING stack) stays
+  open, unchanged.
+- **Queued (bug 2, 2026-12-15)**: measurement-first slice - the open-bugs addendum records that the
+  squashed-WARNING description does not match post-172 art (legible condensed word in the f13400
+  shot; 0x4EF3A4 decodes to a blank band in the built ROM). Re-identify the canvas live, then
+  either close as stale or dispatch a repaint. Dispatch when a subagent slot frees (cap 2).
 - **Pass 172 (2026-12-15) beginner-page NORMAL cell fixed**: the マル RECORDS row's second block
   started at tile index 16 over the first block's 0..31 while the span holds 40 tiles - indices
   32..39 stranded JP brush ink on screen and 16..23 double-drew NORMAL mid-word. Start index is
