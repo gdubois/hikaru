@@ -65,7 +65,8 @@ Hard limit of 2 subagents at a time
 - Never push/publish without the user's say-so.
 - Max 2 subagents running at once; queue further slices in `docs/status.md` and dispatch as slots free.
 - A live subagent never runs `build.py`, never writes `build/`, never runs `tools/qa_shots.py` - it proves
-  its work on a scratch ROM (`--scratch work/gfx/pNN/scratch.gba`) and on-screen shots through `mgba_run.py`.
+  its work on a scratch ROM - a replica pipeline writing only `work/gfx/pNNN/scratch.gba`, since build.py
+  has NO `--scratch` flag (hardcoded OUT; trap in `docs/skill-gotchas.md`) - and on-screen shots through `mgba_run.py`.
   The coordinator owns the build, the battery, smoke and the BPS, so no build ever mixes proven and
   unproven stages. A **stage-TSV change** needs the coordinator to run `build.py` from the subagent's
   worktree *before* it commits - `test_no_stage_row_matches_neither_side_of_the_built_rom` reads the

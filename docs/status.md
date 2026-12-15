@@ -15,6 +15,10 @@
   squashed-WARNING description does not match post-172 art (legible condensed word in the f13400
   shot; 0x4EF3A4 decodes to a blank band in the built ROM). Re-identify the canvas live, then
   either close as stale or dispatch a repaint. Dispatch when a subagent slot frees (cap 2).
+- **Queued (build.py --scratch, 2026-12-15)**: the flag named in the AGENTS.md scratch line does not
+  exist (build.py hardcodes OUT, no argv); a verbatim contract run clobbered build/ mid-wave. Land
+  `--scratch PATH` + a pytest catching a scratch run clobbering build/, or correct the AGENTS.md
+  line. Trap recorded in docs/skill-gotchas.md. Post-wave, coordinator-owned.
 - **Pass 172 (2026-12-15) beginner-page NORMAL cell fixed**: the マル RECORDS row's second block
   started at tile index 16 over the first block's 0..31 while the span holds 40 tiles - indices
   32..39 stranded JP brush ink on screen and 16..23 double-drew NORMAL mid-word. Start index is
