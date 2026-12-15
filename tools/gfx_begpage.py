@@ -33,10 +33,17 @@ of the value cell beside them (docs/decisions.md). The page's Latin ON/OFF canva
 as drawn by pass 47; ruling 26 re-letters them in this cap family (body 7 / edge 1), because
 the JP drew them in its own hand and they jar against the capitals beside them. objmap on the
 JP frame pins every byte-identical copy: big ON 0x4F26EC (box (32,20)) with twin 0x4EAFEC;
-big OFF 0x4F1F8C (box (0,58), 64x32); small OFF 0x4EF7A4 (box (176,100), the WARNING value)
-with four more copies - two here (0x4F2BEC, padstone-table 0x7F0F68) and two on the ring/menu
-(0x4EAEBC, 0x4EB2EC -> tools/gfx_matchlabels.py). 有 has a byte-identical copy at 0x7F18C8
-inside the padstone table - both get the same canvas (the 置 rule; tools/objfind.py --dupes).
+small OFF 0x4EF7A4 (box (176,100), the WARNING value) with four more copies - two here
+(0x4F2BEC, padstone-table 0x7F0F68) and two on the ring/menu (0x4EAEBC, 0x4EB2EC ->
+tools/gfx_matchlabels.py). The 64x32 big OFF (0x4F1F8C, box (0,58)) is the exception: kept
+as drawn (kept-jp, no row). Ruling 26 re-lettered it and ruling 35 capped that to scale 1,
+but the cap was twin collateral - the ON / small OFF canvases above have byte-identical twins
+whose caps must match, this one has none (a ROM sweep finds the span exactly once) - and
+scale 1 left 48 ink bytes in the cell: the 2026-12-15 addendum (docs/passes/open-bugs.md)
+flagged the near-blank canvas (JP 289 ink bytes) as a defect. The JP art is already English
+lettering (a serif OFF), so the cell keeps JP's pixels. 有 has a byte-identical copy at
+0x7F18C8 inside the padstone table - both get the same canvas (the 置 rule;
+tools/objfind.py --dupes).
 
     python3 tools/gfx_begpage.py "rom/Hikaru no Go (Japan).gba" --tsv patches/gfx_begpage.tsv
     python3 tools/gfx_begpage.py "rom/Hikaru no Go (Japan).gba" --scratch work/gfx/p47/scratch.gba
@@ -93,10 +100,10 @@ RECORDS = (
     # copy is written. Ruling 35: the canvases are capped to scale 1 (rec[7]) - the big ON at
     # 0x4F26EC is byte-identical to the gfx_matchlabels ring ON (0x4EAFEC) and the small OFFs
     # to its AUTO-value OFFs, so the caps must match there (objfind --dupes); every value
-    # letters at its sibling capitals' size, the 64x32 big OFF included (the 14 px box keeps
-    # it centred in the value cell).
+    # letters at its sibling capitals' size. The 64x32 big OFF (0x4F1F8C) is NOT here: kept-jp
+    # - the scale-1 cap was twin collateral and left the cell near-blank (2026-12-15 addendum);
+    # the JP serif OFF is already English lettering. tests/test_gfx_begpage.py pins the keep.
     ("ON", 0x4F26EC, 0x100, [(0, 32, 20, 4, 2)], ("ON",), 5, (0, 0, 31, 15), 1),
-    ("OFF", 0x4F1F8C, 0x400, [(0, 0, 58, 8, 4)], ("OFF",), 5, (0, 9, 63, 22), 1),
     ("OFF", 0x4EF7A4, 0x100, [(0, 176, 100, 4, 2)], ("OFF",), 5, (0, 0, 31, 15), 1),
     ("OFF (copy)", 0x4F2BEC, 0x100, [(0, 0, 0, 4, 2)], ("OFF",), 5, (0, 0, 31, 15), 1),
     ("OFF (copy)", 0x7F0F68, 0x100, [(0, 0, 0, 4, 2)], ("OFF",), 5, (0, 0, 31, 15), 1),

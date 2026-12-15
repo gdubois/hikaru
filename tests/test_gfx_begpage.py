@@ -39,7 +39,7 @@ def rows():
 
 def test_begpage_rows_match_the_painter():
     table = rows()
-    assert len(table) == len(RECORDS) == 18
+    assert len(table) == len(RECORDS) == 17
     jp_rom = jp_rom_bytes()
     spans = []
     for k, (off, old, new) in enumerate(table):
@@ -117,6 +117,30 @@ def test_onoff_copies_are_byte_identical_in_the_jp_rom():
             "small OFF copy %06X left a stroke outside the cap family" % off
     assert table[0x4EF7A4][2] == table[0x4F2BEC][2] == table[0x7F0F68][2], \
         "the small OFF copies this stage writes were painted differently"
+
+def test_big_off_canvas_is_kept_as_jp():
+    """The 64x32 beginner big OFF (0x4F1F8C+0x400) is JP's own serif Latin - already English
+    lettering. Ruling 26 re-lettered it and ruling 35 capped that to scale 1, but the cap was
+    twin collateral (the big ON / small OFF copies have byte-identical twins whose caps must
+    match; this canvas has none - the ROM sweep finds the span exactly once) and scale 1 left
+    48 ink bytes in the cell: the 2026-12-15 addendum flagged the near-blank canvas (JP 289)
+    as a defect. kept-jp: no art stage row may write the span, and the JP art must stay a word.
+    """
+    jp = jp_rom_bytes()
+    span = jp[0x4F1F8C:0x4F1F8C + 0x400]
+    assert sum(1 for b in span if b) > 200, "the JP big OFF art is not there to keep"
+    patches = os.path.join(ROOT, "patches")
+    for name in sorted(os.listdir(patches)):
+        if not (name.startswith("gfx_") and name.endswith(".tsv")):
+            continue
+        for r in open(os.path.join(patches, name), encoding="utf-8"):
+            r = r.strip()
+            if not r or r.startswith("#"):
+                continue
+            off, n = int(r.split("\t")[0]), len(r.split("\t")[1]) // 2
+            assert not (off < 0x4F1F8C + 0x400 and off + n > 0x4F1F8C), \
+                "%s row %06X re-letters the kept-jp big OFF" % (name, off)
+
 
 def test_page_wording_matches_the_glossary():
     """the words the ring already uses must read the same here (glossary.md)."""
