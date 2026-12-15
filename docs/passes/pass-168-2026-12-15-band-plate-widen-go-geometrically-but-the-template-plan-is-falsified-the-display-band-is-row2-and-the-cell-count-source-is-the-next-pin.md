@@ -421,6 +421,8 @@ that length 8 flows end-to-end at 10 px pitch; in-match/record row clips stay do
 
 168s-C3 (CapTrace): cave-engineer the pitch transform (x halfword 0x4000|(79+10k)) via a safe
 hook outside the ruled-out region; scratch proof without pokes + 4-char regression + byte list.
-168s-F (FreezeBisect): handoff-packet consumer fix for slot==8. 168s-D (coordinator, queued):
-integrate cap + dispatch + creation force + pitch + exit into ONE scratch proof, then coordinator
-build + vision gate.
+168s-F2 (FreezeBisect): CONSUMER FIX ONLY - the repro is closed (§1-12, route8ok.txt); disassemble
+0x8021220 + template 0x082CEA60 + handlers 0x082D364/0x082D2C8 + room-hub init name read, widen/
+clamp the <8 packet/name bound, prove with route8ok.txt (no nav needed) -> clean room hub + name
+read-back. 168s-D (coordinator, queued): integrate cap + dispatch + creation force + pitch + exit
+into ONE scratch proof, then coordinator build + vision gate.
