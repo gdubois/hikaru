@@ -175,8 +175,29 @@ the widen target is the row2 cell-count source. See Continuation (168f).]
   entry printing r1/r4/lr (Thumb bp reports pc=bp+3, subtract 2).
 - Template-widen explicitly DEAD - do not ship (consistent with 168f).
 
+## Continuation (168k): fn 0x4158 falsified as the band writer - the 168h/i shape patched dead code
+
+- `s17_r4pin.py` (runtime code bp, work/gfx/p168k/): fn 0x4158 fires **0 times** across the entire
+  p166_4char route (arm=0, stop=6120). Decisive combined control in ONE run - composer bp 0x41FC
+  AND fn4158 bp armed together, f4500-4650: composer hits 3x at scene init (f4570-4571,
+  lr=0x08003474) while 0x4158 stays at 0. Harness proven live in the window -> the negative is
+  airtight, not a missed/Thumb bp. Disasm (`s17_dis.py`): fn 0x4158 is a record-table accessor
+  (stride 0x18), not the band's cell writer; its 6 BL callers (0x3708-0x3F0C) also never execute.
+  => **Do not patch fn 0x4158**; the 168h/i "widen r4 at the band caller" shape is invalid.
+- Composer data: scene init calls composer 0x41FC 3x via wrapper 0x3474 - idx0 band (r0=0x02005528,
+  **r2=5**, template 0x37F004), idx1 chrome, idx2 empty; r0 walks the record table (+0x18 stride).
+  rec[0x18]=5 already ruled out (168g); template falsified (168f) -> the 5-cell span source is
+  still OPEN; the composer's **r2=5 argument** is the next candidate.
+- Attribution correction: notes §168c/§168f attributed row2 to "the composer entry loop at
+  0x080041A2" - an address inside the never-executing fn4158 range, so suspect. The real row2
+  path must be re-derived (write-watch + composer disasm); hit pc 0x42BE (DMA busy-spin) is inside
+  the live composer body.
+- Dead leads 168k: fn4158 as band writer/surgery target; its 6 BL callers as band callers; the
+  "widen fn4158 count 5->8" surgery shape.
+
 ## Next
 
-168k: runtime bp at fn4158 entry (r1/r4/lr across f4550-4600) -> band caller + r4 derivation +
-exclusivity; then the count-8 trial (CR-2 cave trampoline if code-patched) + face-run/DMA widen +
-markers + 8-commit / 4-char / RENAME shoots with vision reads.
+168l: ramwp write-watch on row2 (0x06000080, stride 0x40, f4550-4600) + composer 0x41FC disasm ->
+the real 5-cell writer and the exact source of 5 (r2 argument / record field / template count),
+wrapper 0x3474 supply, exclusivity, corrected row2 attribution; then the count-8 trial + face/
+DMA widen + markers + 8-commit / 4-char / RENAME shoots with vision reads.
