@@ -383,8 +383,22 @@ that length 8 flows end-to-end at 10 px pitch; in-match/record row clips stay do
 
 ## Next
 
-168s-C (CapTrace): narrow the band pitch so 8 glyphs fit the 80 px plate. 168s-F (FreezeBisect):
-handoff-packet consumer fix for slot==8 (template/handler bound lift + room-hub name read), proof
-= 8-char confirm -> clean room hub + battery save. 168s-D (coordinator, queued): integrate cap +
-dispatch + creation force + pitch + exit into ONE scratch proof, then coordinator build + vision
-gate.
+## Continuation (168s-C, CapTrace): pitch-10 PROVEN via runtime pokes; OAM x lever mapped; ROM patch candidates named
+
+- Pitch lever: OAM slots 8-15 x = 0x4000|(89+16k) <- EWRAM table 0x02005FD8 <- IWRAM list
+  0x03006EE8 <- table (value-preserving fixed point; fns 0x08005D80 / 0x0800617x). No single ROM
+  constant (byte run 06005940 absent from ROM).
+- Pitch-10 SUCCESS: 16 halfword pokes at f5900 (table+list B) => 8 glyphs at 10 px pitch; ink
+  80..160 vs plate 81..159 (1 px AA kiss at both ends); persists f6000. Shots
+  shots_pitch10/scratch_full_gba_f005950.png (+f006000). Control shots_full = 5 glyphs 16 px +
+  spill.
+- ROM pitch patch candidates (undrafted): code-cave transform at 0x08005E18, or stms
+  0x08006208/0x08006214; x halfword = 0x4000|(79+10k), k=(r4-0x02005FD8)/8.
+- Clips (limit e) unreachable with 8 chars; cap patch touches neither surface.
+
+## Next
+
+168s-C2 (CapTrace): draft the ROM pitch patch (cave/stms candidates), prove on scratch WITHOUT
+pokes, 4-char regression, vision-ready shots, byte list for integration. 168s-F (FreezeBisect):
+handoff-packet consumer fix for slot==8. 168s-D (coordinator, queued): integrate cap + dispatch +
+creation force + pitch + exit into ONE scratch proof, then coordinator build + vision gate.
