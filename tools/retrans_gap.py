@@ -27,7 +27,10 @@ TEXT_RE = re.compile(r'<text pointer="([0-9a-fA-F]+)">(.*?)</text>', re.S)
 
 
 def xml_records(rom: bytes, xml_path: str):
-    """Yield (string_offset, jp, en) for every xml record whose JP string decodes."""
+    """Yield (string_offset, slot, jp, en) for every xml record whose JP decodes.
+
+    slot = the xml pointer-table address the record's ptr was read from; the
+    merge fold writes it as the ptr column of an appended corpus row."""
     xml = open(xml_path, encoding="utf-8-sig").read()
     for m in TEXT_RE.finditer(xml):
         slot = int(m.group(1), 16)
@@ -42,7 +45,7 @@ def xml_records(rom: bytes, xml_path: str):
             jp = raw.decode("cp932")  # cp932, never shift_jis: tests/test_no_shift_jis.py
         except UnicodeDecodeError:
             continue
-        yield so, jp, html.unescape(m.group(2))
+        yield so, slot, jp, html.unescape(m.group(2))
 
 
 def corpus_jp(corpus_paths, jp_col: int):
@@ -58,16 +61,20 @@ def corpus_jp(corpus_paths, jp_col: int):
     return jp
 
 
-def gap_rows(rom: bytes, xml_path: str, corpus_paths, jp_col: int = 2):
-    """Gap rows in xml order, deduplicated by string offset: (addr, jp, en)."""
+def gap_rows(rom: bytes, xml_path: str, corpus_paths, jp_col: int = 2, with_slot: bool = False):
+    """Gap rows in xml order, deduplicated by string offset.
+
+    (addr, jp, en), or with with_slot: (addr, jp, en, slot) - the slot column
+    feeds tools/retrans_merge.py --gap, which needs the ptr to append rows."""
     covered = corpus_jp(corpus_paths, jp_col)
     seen = set()
     rows = []
-    for so, jp, en in xml_records(rom, xml_path):
+    for so, slot, jp, en in xml_records(rom, xml_path):
         if jp in covered or so in seen:
             continue
         seen.add(so)
-        rows.append(("0x%x" % so, jp, en))
+        row = ("0x%x" % so, jp, en)
+        rows.append(row + ("0x%x" % slot,) if with_slot else row)
     return rows
 
 
@@ -78,10 +85,12 @@ def main(argv=None):
     ap.add_argument("--corpus", action="append", required=True)
     ap.add_argument("--out", required=True)
     ap.add_argument("--jp-col", type=int, default=2)
+    ap.add_argument("--with-slot", action="store_true",
+                    help="emit a fourth column: the xml pointer slot, for retrans_merge --gap")
     args = ap.parse_args(argv)
 
     rom = open(args.rom, "rb").read()
-    rows = gap_rows(rom, args.xml, args.corpus, args.jp_col)
+    rows = gap_rows(rom, args.xml, args.corpus, args.jp_col, args.with_slot)
     with open(args.out, "w", encoding="utf-8", newline="\n") as fh:
         for row in rows:
             fh.write("\t".join(row) + "\n")
