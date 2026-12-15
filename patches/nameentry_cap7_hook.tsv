@@ -1,0 +1,26 @@
+# pass-169 cap-7 name-entry integration, code-hook stage (stance: user 2026-12-15,
+# decision 47 - cap<=7 clean). Writes gates + cave code only, no text targets, hence the
+# _hook suffix (coverage gate exempts *_hook.tsv; docs/text-index is the text catalogue).
+# Union of the 168s byte sources (work/gfx/p168sD/integration.tsv) with the cap7 gate variant
+# (0x1AC82=06 / 0x1AC8C=07, byte-for-byte the forceE_cap7.gba gates; 0x1AA4E=07 as in every
+# forceE variant) and WITHOUT the 0x1ACDC stall row (optional col dropped: clean exit).
+# 3-column form for build.py apply_tsv: DECIMAL rom_offset, old_hex, new_hex. Old bytes read
+# off the committed HEAD build (sha1 de313304490c37794b708a7cfa2432fd88676410).
+# The 168s trampoline fold retargets (rom 468414, 468440) are NOT here: merged into the
+# nameentry_reorder_hook row so one stage owns the 0x0725B8 span (stage-scan collision).
+# Provenance: gates from work/gfx/p168sE/forceE_cap7.gba; dispatch-blob fix pass-162
+# (scratch_gd); creation-force trampoline pass-168s (scratch_full); C3 pitch-10 hook+cave
+# pass-168s (scratch_p10). Collision-checked vs every patches/*.tsv + text2 region by
+# work/gfx/p168sD/integration.tsv header; rows here are a subset (stall excluded).
+109134	03	07
+109698	03	06
+109708	04	07
+2944052	9ceb	e4ed
+2944484	00	02
+2944486	000000	01f805
+2944495	00	f0
+468476	00000000000000000000000000000000	084b02689a4209d142689a4206d1027a
+468493	00000000000000	2a03d18360c360
+468501	00000000000000000000000000000000000000	220274b5f704ff014b1847814081408b530208
+24088	20606160	6cf006fc
+468520	00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000	03b41149601a3f2818d8c0083844052814d3601ac00801b4c00002bc490008444f30402109020843014601bc0004000c09040843206002bc6160704701bc02bc2060616070470000d85f0002

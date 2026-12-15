@@ -1,14 +1,16 @@
 # Status
 
-## Resume here (2026-12-15, pass 168 closed: 8-char exit side clean-stop, stance pending user; full retranslation wave 1 out - 3,738 rows, 2 agents)
-- **8-char name entry - CLOSED clean-stop (2026-12-15)**: display side landed (10 px pitch, 8 glyphs
-  inside the 5-cell plate, guard-transparent, route8 re-shot); exit side closed after F-F7: teardown
-  zeroes the field region 0x0200D1D0 at the scene switch (pc 0x000770, chain 2->5->6->7->8->0);
-  corrupter = post-switch consumer, not a single NOP-able instruction; index hypothesis statically
-  dead; proven stopper = 0x1ACDC stall (no exit). Stance PENDING USER (ask sent): cap<=7 clean vs
-  cap8+stall vs more consumer RE. Wiring ready: work/gfx/p168sD/integration.tsv (15 rows/139 B,
-  decision 45: rows apply last).
-- **Full retranslation (decision 46)**: wave 1 out - 2 agents on b01-b05 / b06-b10 (3,738 rows:
+## Resume here (2026-12-15, pass 169 committed: cap-7 name entry landed and proven on the shipped build; retranslation wave 1 in flight)
+- **Cap-7 name entry - LANDED (2026-12-15, decision 47)**: `patches/nameentry_cap7_hook.tsv`
+  (gates 0x1AA4E=07 / 0x1AC82=06 / 0x1AC8C=07, stall row dropped) shipped as the last GFX stage;
+  the 168s fold retargets (rom 468414, 468440) merged into the pass-160 reorder-hook row so one
+  stage owns 0x0725B8 (supersedes decision 45 layering for those bytes); rebuild sha1-identical
+  `2eee2c8f299f421e5d178294129450effae1a137`. Live-input matrix on the built ROM: 4/6/7 commits
+  land at 10 px pitch inside the plate, confirm exits to a clean hub at every count; over-cap
+  presses fall through to confirm exactly as the JP base cap-4 does (control run on the JP ROM).
+  check 436/9, smoke, battery 21 green. Entry: docs/passes/pass-169-*.md. Route arithmetic for
+  future name probes: commits = presses - 2 on this scene (first two `a` are scene nav).
+- **Full retranslation (decision 46)**: wave 1 in flight - 2 agents on b01-b05 / b06-b10 (3,738 rows:
   script 3637 + untranslated 97 + compliance 4); brief docs/translator-brief.md; outputs
   work/retrans/out/bNNN.tsv; merge gates: textreview --check + JP->EN uniqueness sweep + text2
   insert + build + smoke; v0.3-only rows (upstream xml gap) swept via pointer probe and folded in.
@@ -627,3 +629,4 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-166-2026-12-15-live-8-coordinator-build-proof-input-side-lands-display-side-clips-at-five-cells-the-seventh-commit-reboots-stack-unwired.md
 - docs/passes/pass-167-2026-12-15-the-marker-hook-site-is-the-list-erase-loop-the-attr-writer-is-elsewhere-trace-landed-re-aim-queued.md
 - docs/passes/pass-168-2026-12-15-band-plate-widen-go-geometrically-but-the-template-plan-is-falsified-the-display-band-is-row2-and-the-cell-count-source-is-the-next-pin.md
+- docs/passes/pass-169-2026-12-15-cap-7-name-entry-landed-live-input-matrix-on-the-shipped-build-and-the-fold-merged-into-the-pass-160-row.md
