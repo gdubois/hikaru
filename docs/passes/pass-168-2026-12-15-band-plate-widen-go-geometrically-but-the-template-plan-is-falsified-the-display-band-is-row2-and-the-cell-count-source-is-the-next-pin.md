@@ -158,8 +158,25 @@ the widen target is the row2 cell-count source. See Continuation (168f).]
   blit loop 0x43F8-0x4452 (DAD offset [sp+0x50]=74, 74<<6=0x1280); source face bytes verbatim in
   the ROM chrome-record family 0x3DA340-0x3DA39F. Widen = widen the authoring loop + DMA length.
 
+## Continuation (168j): fit double-measured GO; surgery shape settled as a code patch
+
+- f6000 settled-scene re-verify on the COMMITTED build (`s16_zoom.py` 5x zoom + 8 px color grid)
+  confirms the cell map end-to-end: plate x80-160 with 4 glyphs, grey right, divider y25, blue text
+  y32+ - clear of the widen. Fit GO now stands on overlap analysis AND zoom/grid, not one measure.
+- Surgery shape settled: a CODE PATCH, not a tilemap edit and not a ruling-44 repaint. Count-widen
+  5->8 at the band caller's `r4`; plate face widens with it (composer authoring at f4571, DMA
+  DAD [sp+0x50]=74 -> VRAM 0x1280, source range rec[0x16]); glyph side needs NO change (168c
+  force-stack: 8 glyphs land, confirm completes, no reboot); markers learn 8 (covered-cell
+  suppression vs on-plate decided in the surgery pass; cell-9 marker at x208 stays on grey).
+- 168b correction: row2 reaches VRAM by BOTH CPU-store and DMA-blit paths (hit pc 0x42BE is the
+  DMA busy-spin); surgery shape unchanged.
+- The count-widen itself was NOT scratch-trialed (budget guard). Blockers: band-caller identity
+  among the six fn4158 callers + the r4 derivation; both resolve with ONE runtime bp at fn4158
+  entry printing r1/r4/lr (Thumb bp reports pc=bp+3, subtract 2).
+- Template-widen explicitly DEAD - do not ship (consistent with 168f).
+
 ## Next
 
-168j: band-caller pin among the six fn4158 callers + r4 derivation trace (runtime BP at 0x415E
-printing r1/r4/lr first), exclusivity, then the count-8 trial (CR-2 cave trampoline if code-patched)
-+ face-run/DMA widen + markers + 8-commit / 4-char / RENAME shoots with vision reads.
+168k: runtime bp at fn4158 entry (r1/r4/lr across f4550-4600) -> band caller + r4 derivation +
+exclusivity; then the count-8 trial (CR-2 cave trampoline if code-patched) + face-run/DMA widen +
+markers + 8-commit / 4-char / RENAME shoots with vision reads.

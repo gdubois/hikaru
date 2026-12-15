@@ -150,9 +150,10 @@
   index updated (45 tools). Repo check 385 passed / 8 skipped.
 
 ## In progress
-- **In flight (2026-12-15)**: BandPlate (168j) - 8-char reland proof. 168h/i: count = computed r4
-  (not a literal); six fn4158 callers, band caller + r4 derivation untraced; template surgery stays
-  falsified. 168j: pin both, then the widen trial + shoots. Entry: `docs/passes/pass-168-*.md`.
+- **In flight (2026-12-15)**: BandPlate (168k) - 8-char reland proof. 168j: fit double-measured GO;
+  surgery = code patch (count-widen at band caller, face+DMA widen, glyphs land 8); template dead.
+  Blockers: band-caller + r4 derivation, one runtime bp away. 168k: pin both, then trial + shoots.
+  Entry: `docs/passes/pass-168-*.md`.
   COMPLETE this week: MarkerWord (167/167b - pass-167 entry: trace + collide verdict, ruling-42
   limitation stands), Live8Stack (166 - pass-166 entry: CLOSED UNWIRED, input lands / display clips
   at the 5-cell band plate / 7th commit reboots on the stack, committed baseline clean), RowFields
