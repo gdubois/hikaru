@@ -152,9 +152,11 @@
   index updated (45 tools). Repo check 385 passed / 8 skipped.
 
 ## In progress
-- **In flight (2026-12-15)**: BandPlate (168) - measurement-first feasibility probe for the name
-  band plate 5->8 cell widen (the 8-char reland gate): band-row cell map, plate tile indices + ROM
-  source range, fit test for 3 more cells, surgery shape if go. Scratch ROM only.
+- **In flight (2026-12-15)**: BandPlate (168b/168c) - 8-char reland proof. 168 fit test GO (widen
+  covers chrome + band markers only); 168b checkpoint 1 pinned the writers: composer fn 0x080041FC,
+  span is DATA (scene-record rec[0x1A] nibble x16), display rides a per-frame DMA2 blit from row
+  builder 0x08005F08 (blit row width is the third patch site); input copy loop 0x08060DD4.
+  168c running: input stack rebuild + record/composer/blit widen + 8-commit shoot on fresh scratch.
   COMPLETE this week: MarkerWord (167/167b - pass-167 entry: trace + collide verdict, ruling-42
   limitation stands), Live8Stack (166 - pass-166 entry: CLOSED UNWIRED, input lands / display clips
   at the 5-cell band plate / 7th commit reboots on the stack, committed baseline clean), RowFields
