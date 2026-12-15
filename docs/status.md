@@ -1,43 +1,21 @@
 # Status
 
-## Resume here (2026-12-15, pass 173 committed: big-OFF kept-jp; BegPageX hook + WarnCanvas in flight)
+## Resume here (2026-12-15, pass 173 committed: big-OFF kept-jp; bug 2 closed stale pass 175; BegPageX hook in flight)
 - **Pass 173 slice committed (52708ad890)**: BigOffCanvas - the big-OFF blanking was the pass-67
   scale-1 cap row on gfx_begpage.tsv (off 5185420), not intentional twins; row dropped, JP serif
   OFF pixels kept (kept-jp), scratch VRAM byte-identical to JP (ink 289 == 289). On-screen absence
   remains the runtime OAM X misplacement until BegPageX's hook lands. Entry:
   docs/passes/pass-173-2026-12-15-big-off-canvas-kept-as-jp-row-drop.md.
-- **In flight (2026-12-15)**: **BegPageX** - code-hook stage (cave trampoline, pass 160/169
+- **In flight (2026-12-15)**: **BegPageX** only - code-hook stage (cave trampoline, pass 160/169
   precedent) forcing OAM slots 12-15 X to 59/27/2/0 on the begpage scene, gated off the ring page
-  where the stride-10 family is correct; closes bugs 1+3; ~27% at dispatch, pinning the e4-e7 X
-  writer via RAM writepoint. **WarnCanvas** - bug-2 measurement-first slice, dispatched into the
-  slot BigOffCanvas freed. Coordinator owns integrate + build + battery + vision gate + commits;
-  neither subagent commits.
-- **Queued (bug 2, 2026-12-15)**: measurement-first slice - the open-bugs addendum records that the
-  squashed-WARNING description does not match post-172 art (legible condensed word in the f13400
-  shot; 0x4EF3A4 decodes to a blank band in the built ROM). Re-identify the canvas live, then
-  either close as stale or dispatch a repaint. Dispatched as WarnCanvas when the BigOffCanvas
-  slot freed (cap 2).
+  where the stride-10 family is correct; closes bugs 1+3; was pinning the e4-e7 X writer via RAM
+  writepoint. **Bug 2 closed stale (pass 175, WarnCanvas)**: legible WARNING in every swept frame;
+  OAM slot 6 (208,72) tile 0x840 reads VRAM 0x10800 == ROM 0x4EF3A4 verbatim; no repaint landed.
+  Coordinator owns integrate + build + battery + vision gate + commits; subagents never commit.
 - **Queued (build.py --scratch, 2026-12-15)**: the flag named in the AGENTS.md scratch line does not
   exist (build.py hardcodes OUT, no argv); a verbatim contract run clobbered build/ mid-wave. Land
   `--scratch PATH` + a pytest catching a scratch run clobbering build/, or correct the AGENTS.md
   line. Trap recorded in docs/skill-gotchas.md. Post-wave, coordinator-owned.
-- **Pass 172 (2026-12-15) beginner-page NORMAL cell fixed**: the マル RECORDS row's second block
-  started at tile index 16 over the first block's 0..31 while the span holds 40 tiles - indices
-  32..39 stranded JP brush ink on screen and 16..23 double-drew NORMAL mid-word. Start index is
-  now 32 (right-to-left storage: ノ at 32..39); TSV regenerated; live cell reads NORMAL +
-  TERRITORY clean (vision). Generator also emitted CRLF stages on Windows (fails
-  test_stage_shape) - now `newline="\n"`; new test asserts block indices tile each span exactly.
-  Build `edb852ce…`; check 449/9; battery 21 rows, kana 0; smoke green. Entry:
-  docs/passes/pass-172-*.md. Open bugs logged (docs/passes/open-bugs.md): stray fragment at
-  ~(137-161,101-107), squashed WARNING stack, erased JP left vertical column with no EN.
-- **Pass 171 (2026-12-15) b11 gap fold landed**: b09-b11 fully merged; b11's 87 gapout addrs became
-  72 corpus rows (max_len 0 repoint path, ptrs = live cells scanned in the built ROM, jp column =
-  the record's bytes in the BASE JP ROM - the xml variant drops trailing punctuation and the built
-  ROM holds v0.3's in-place EN) + 15 drops (4 compliance collisions, 11 records repointed away by
-  earlier passes). v0.3 translated 85 of the 87 in place; RT3's en replaces them through the repoint
-  and orphans the v0.3 string. Build `855508c4…`; check 449/9; smoke green (WSL); textreview 0
-  binding unwaived; uniqueness sweep 18 divergent dup-jp groups, all whitelisted. Entry:
-  docs/passes/pass-171-*.md. Next release gate: battery re-run + notes before a BPS.
 - **Cap-7 name entry - LANDED (2026-12-15, decision 47)**: `patches/nameentry_cap7_hook.tsv`
   (gates 0x1AA4E=07 / 0x1AC82=06 / 0x1AC8C=07, stall row dropped) shipped as the last GFX stage;
   the 168s fold retargets (rom 468414, 468440) merged into the pass-160 reorder-hook row so one
@@ -677,3 +655,4 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-171-2026-12-15-b09-b11-fold-lands-the-gap-rows-decision-50-rules-slots-vs-drift-the-token-stray-fix.md
 - docs/passes/pass-172-2026-12-15-the-normal-cell-tile-index-collision-and-the-crlf-stage-trap.md
 - docs/passes/pass-173-2026-12-15-big-off-canvas-kept-as-jp-row-drop.md
+- docs/passes/pass-175-2026-12-15-warning-stack-closed-stale-live-reidentification.md

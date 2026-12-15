@@ -1,4 +1,4 @@
-# Pass 173 (2026-12-15): big-OFF canvas restored by row drop; kept-jp on the 64x32 span
+## Pass 173 (2026-12-15): big-OFF canvas kept as JP - row drop
 
 - **Cause**: `patches/gfx_begpage.tsv` row `("OFF", 0x4F1F8C, 0x400)` (TSV off 5185420) - the
   pass-67 (ruling 35) scale-1 cap row. The caps are intentional on the byte-identical twins

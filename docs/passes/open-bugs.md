@@ -5,9 +5,19 @@ defects on the beginner setup page, measured but not fixed:
 1. Stray garble fragment at screen ~(137-161, 101-107) (above the black stone, left of OFF).
    Not inside any gfx_begpage RECORDS box; unknown object or tile aliasing - next step: locate the
    OAM entry whose box contains it (OAM dump parse in mgba_run needs the entry layout pinned).
-2. WARNING word (canvas 0x4EF3A4, box x208 y72 32x64, 3 px cap set) renders as an overlapping
-   unreadable stack: 7 letters at the 3 px pitch are ~41 px in a 32 px box. Needs a narrower set
-   or a wider box (the box is the OBJ window; widening touches the tilemap).
+2. WARNING word (canvas 0x4EF3A4, box x208 y72 32x64, 3 px cap set) - CLOSED STALE 2026-12-15
+   (pass 175 live re-identification, no repaint landed): the overlapping stack is not on the
+   current build. Frame sweep f12000-f14500 step 500 (work/gfx/p175/shots/, four distinct frames;
+   word-region crops byte-identical, md5 27a2fe3e7ad3669dd0e5b4524af20fda) shows the legible word
+   in every frame. OAM slot 6 (208,72) tile 0x840 -> VRAM 0x10800 in all six dumps, and
+   VRAM 0x10800..0x10BFF == ROM 0x4EF3A4..0x4EF7A4 verbatim (210 ink bytes): the window reads
+   exactly the gfx_begpage WARNING canvas, so the addendum's "solid white band" read of 0x4EF3A4
+   was a misdecode. canvas() decode (row-major 4x8 chunky, tools/gfx_begpage.py) puts WARNING
+   capitals at canvas rows 29-42 = screen (209,101)-(237,114): the 3 px set at scale 1 (pitch 4,
+   27 px in the 32 px box) stretched 2x vertically, the fit pass 47 ruled; the "~41 px in a 32 px
+   box" arithmetic never described shipped art. No overlapping stack in any swept frame or
+   anywhere on the page (full-frame eyeball, four distinct frames). Artifacts:
+   work/gfx/p175/warn_crop_s*.png, oam_1*.bin, vram_1*.bin, warn_canvas_decode.txt.
 3. JP left-edge vertical column (x~3-18, y~96-158) is erased on the built ROM with no EN replacement
    - verify whether the word belongs to a canvas the begpage stage clears, then repaint or restore.
 
@@ -70,11 +80,10 @@ window X is runtime OAM, so repointing upload bases cannot move the objects. Bug
 2026-12-15 (coordinator inline probe, bug 2 - description stale vs post-172 art): on the current
 build (post pass 172) the beg_page f13400 shot shows WARNING as a legible condensed white-on-black
 word at ~(209,101)-(237,114), not the described overlapping stack at (208,72); the JP base draws
-警告 as two stacked kanji. And the ROM offset 0x4EF3A4 decodes in the BUILT rom (chunky, 4x8 tile
-grid) to a solid white band with no lettering - it is not the word canvas there. Before dispatching
-a repaint slice: re-identify the canvas on a live run (ROM offset + VRAM base + OAM window box),
-re-shoot the current build, and confirm the squashed stack still exists; if the art is already
-correct, close bug 2 as stale.
+警告 as two stacked kanji. Correction (pass 175): the first decode of 0x4EF3A4 as a "solid white
+band" was a misdecode - wrong tile-grid assumption; the span holds the word ink (210 bytes) and
+VRAM 0x10800..0x10BFF == ROM 0x4EF3A4..0x4EF7A4 verbatim in all six sweep dumps (item 2). Pass
+175 ran the re-identification this addendum asked for and closed bug 2 stale.
 
 2026-11-21: review map live: text/script.tsv (3519 JP=>EN rows) — edit `en` column, rebuild; see docs/re/text.md §Script review. Generator tools/scriptmap.py; staleness gated by tests/test_scriptmap.py.
 
