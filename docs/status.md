@@ -152,13 +152,11 @@
   index updated (45 tools). Repo check 385 passed / 8 skipped.
 
 ## In progress
-- **In flight (2026-12-15)**: BandPlate (168d) - 8-char reland proof. 168c: checkpoint 2 PASS (input
-  stack byte-identical repro; 8 commits land, NO reboot; glyphs 6-8 already render on the grey - the
-  clip is purely the plate art); fit GO; surgery reduced to ONE field (rec[0x1A] hi-nibble 5->8,
-  width chain flows to entry writer + authoring loop; blit is not the clip; no ruling-44 repaint).
-  STOPPED per brief: record location/stride unresolved (0x0200551C scans negative; ramwp GPR mask
-  kills register extraction). 168d: signature-scan + watchpoint-verify or full-width GPR trace,
-  exclusivity check, then single-field patch + 8/4-char/RENAME shoots.
+- **In flight (2026-12-15)**: BandPlate (168e) - 8-char reland proof. 168d: record table resolved
+  (EWRAM 0x0200551C stride 24, scene ptr = base+idx*24+0xC; idx0 = band, template 0x37F004) and the
+  width mechanism CORRECTED - rec[0x1A] overlaps the next record; the 5-cell span is template-driven.
+  Trial pending the template-origin pin (contents watchpoint; template is runtime-composed, not a
+  ROM literal). Entry: `docs/passes/pass-168-*.md`.
   COMPLETE this week: MarkerWord (167/167b - pass-167 entry: trace + collide verdict, ruling-42
   limitation stands), Live8Stack (166 - pass-166 entry: CLOSED UNWIRED, input lands / display clips
   at the 5-cell band plate / 7th commit reboots on the stack, committed baseline clean), RowFields
@@ -609,3 +607,4 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-165-2026-12-15-the-two-stressed-row-fields-close-as-document-not-fix-the-in-match-panel-row-cannot-fit-64px-in-its-layout-at-any-start-x-and-the-record-rows-cap-is-computed-per-frame-by-the-shared-builder-blob.md
 - docs/passes/pass-166-2026-12-15-live-8-build-proof-seed-holds-eight-words-but-the-band-plate-is-five-cells-and-the-seventh-commit-reboots-so-the-stack-is-unwired.md
 - docs/passes/pass-167-2026-12-15-the-marker-hook-site-is-the-list-erase-loop-the-attr-writer-is-elsewhere-the-trace-landed-and-the-reaim-is-queued.md
+- docs/passes/pass-168-2026-12-15-band-plate-widen-go-record-table-resolved-at-0x0200551c-stride-24-span-is-template-driven-trial-pending.md
