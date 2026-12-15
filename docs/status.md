@@ -152,18 +152,16 @@
   index updated (45 tools). Repo check 385 passed / 8 skipped.
 
 ## In progress
-- **In flight (2026-12-15)**: Live8Stack (166) - the full live-8 stack on scratch: gate lift +
-  creation measure/width force for the name row + content gate-chain extension for cells 3-7 + the
-  162 fix; the blob space survey is its feasibility gate. RowFields (165) - trace the two row builders the 8-char name
-  stresses: in-match panel name row (40 px field, F clipped mid-glyph at the panel edge) and record
-  Name/Rank row (2-glyph cap over a 73 px field, full name in DFF8, 2nd glyph unexplained); minimal
-  safe widening on scratch only, printer-path `0x285BE` trap per ruling 39 / pass 100 - CLOSED
-  document-not-fix (pass-165 entry). MarkerWord (167) - ruling 42: trace the result-card 黒/白 marker
-  OAM write, widen the cell, paint Black/White on scratch; collateral pixel-identical.
-  COMPLETE this week: RowFields (165 - pass-165 entry), Name8Live (164 - pass-164 entry: live typing
-  still capped), OpContentFix (162 - committed), Name8End (163 - pass-163 entry), SceneLoopPin
-  (153), NormalizerHunt (154), SeedClipHunt (155), LivelockHunt (156), ReorderProbe (157), CaveProof
-  (160 - staged hook committed); 154's open lead (the save-acceptance predicate) stays queued.
+- **In flight (2026-12-15)**: MarkerWord (167b) - ruling 42 re-aim: the trace falsified the hook
+  site (it is the list-erase loop); continuation = watchpoint OAM attr1 at the card frame, locate
+  the true attr1/attr2 writer, then re-point the hook and scratch-proof (widen values + paint block
+  carried over). Checkpoint 1 = writer located.
+  COMPLETE this week: Live8Stack (166 - pass-166 entry: CLOSED UNWIRED, input lands / display clips
+  at the 5-cell band plate / 7th commit reboots on the stack, committed baseline clean), RowFields
+  (165 - pass-165 entry), Name8Live (164 - pass-164 entry: live typing still capped), OpContentFix
+  (162 - committed), Name8End (163 - pass-163 entry), SceneLoopPin (153), NormalizerHunt (154),
+  SeedClipHunt (155), LivelockHunt (156), ReorderProbe (157), CaveProof (160 - staged hook
+  committed); 154's open lead (the save-acceptance predicate) stays queued.
 - **Committed (pass 125, 2026-12-10)**: DataTopBar - the stray wedge inside the ERASE DATA D is
   gone (gfx_labels.tsv row 59 zeroed; `options_data_d` predicate red/green; build f38b99e4,
   battery options row 4733->4709, all other screens byte-identical). Residual partial-D stub ->
