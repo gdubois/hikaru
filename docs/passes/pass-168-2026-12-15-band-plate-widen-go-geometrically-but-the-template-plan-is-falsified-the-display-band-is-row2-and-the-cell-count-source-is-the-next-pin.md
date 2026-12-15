@@ -369,6 +369,14 @@ that length 8 flows end-to-end at 10 px pitch; in-match/record row clips stay do
   the consumer is on the corrupting path but disabling is not the fix); room-hub init. Next pins:
   clearing pcs 0x000770/0x007458 via lr 0x0801907B/0x08021FA1; battery-save flush name copy;
   room-hub/handoff reader.
+- §16 addendum (168s-F5, CLEAN STOP on the index family): index source pinned - compare routine
+  walks an entry list (dispatch 0x08022430: [r5]=entry ptr, [r5+4]=limit; type=(word>>16)&0xff,
+  index=word&0xffff, value=[entry+4]); all 5 handlers read field[index]. Static proof decisive:
+  index is u16 -> read addr spans 0x0200D1D0-0x0202D1CE, ENTIRELY inside EWRAM -> the ldrsh @
+  0x08022498 can NEVER fault for any index; handlers read + branch only (one fixed-offset flag
+  strh [r7+0x22C]), no index-dependent write, no loop-on-index. => the slot==8 index divergence
+  CANNOT be the crash cause; a clip-index fix would NOT stop the splash. Cap 8 needs the
+  post-switch consumer fix, NOT an index fix. Proven no-exit stopper remains 0x1ACDC.
 - FF-buffer fill is a DMA teardown (CPU watchpoint 0x200DFF8:16 = 0 hits f5960-6100).
 - State machine pinned 0x1A988-0x1AE10 THUMB, struct r5: state[0], tick[8], row[0xd], col[0xe],
   slot[0xf], buf[0x10]. Lifted slot cap lets slot reach 8 -> cursor auto-jump to OK (0x1AC90);
