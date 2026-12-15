@@ -12,10 +12,11 @@
   writepoint. **Bug 2 closed stale (pass 175, WarnCanvas)**: legible WARNING in every swept frame;
   OAM slot 6 (208,72) tile 0x840 reads VRAM 0x10800 == ROM 0x4EF3A4 verbatim; no repaint landed.
   Coordinator owns integrate + build + battery + vision gate + commits; subagents never commit.
-- **Queued (build.py --scratch, 2026-12-15)**: the flag named in the AGENTS.md scratch line does not
-  exist (build.py hardcodes OUT, no argv); a verbatim contract run clobbered build/ mid-wave. Land
-  `--scratch PATH` + a pytest catching a scratch run clobbering build/, or correct the AGENTS.md
-  line. Trap recorded in docs/skill-gotchas.md. Post-wave, coordinator-owned.
+- **build.py --scratch - LANDED (2026-12-15)**: `resolve_out(argv)` seam + guarded `main()`;
+  `--scratch PATH` (or `--scratch=PATH`) redirects the output so trial runs never write build/,
+  the battery's provenance dir. Build 2.2 s, sha-identical f1a26cb0 after the refactor. Tests:
+  tests/test_build_scratch.py (seam + e2e clobber guard, skips without the base ROM). Trap
+  recorded in docs/skill-gotchas.md.
 - **Cap-7 name entry - LANDED (2026-12-15, decision 47)**: `patches/nameentry_cap7_hook.tsv`
   (gates 0x1AA4E=07 / 0x1AC82=06 / 0x1AC8C=07, stall row dropped) shipped as the last GFX stage;
   the 168s fold retargets (rom 468414, 468440) merged into the pass-160 reorder-hook row so one
