@@ -380,6 +380,12 @@ that length 8 flows end-to-end at 10 px pitch; in-match/record row clips stay do
   un-isolable by NOP). Next-pass target (168s-F): 0x8021220 list-entry handoff-packet
   construction (template 0x082CEA60; type-6/7 handlers 0x082D364/0x082D2C8) + room-hub init
   name read.
+- §11 addendum (second half): strcpy-bound DEAD LEAD - bounding the confirm-path name read
+  (0x8017D8C -> bounded copy 0x60DA0 via trampoline 0x087F1F04, capstone-verified valid) in
+  forceE_bound.gba leaves the reboot persisting => the corrupting consumer is the scene-ENTRY
+  load path, not the crash path. pc_trace re-confirms no spin (BIOS sleep throughout; single
+  brief finalize burst f6128-6137); stall patch re-verified byte-exact (0ae0 @0x1ACDC; cap
+  block 0728/0828).
 
 ## Next
 
