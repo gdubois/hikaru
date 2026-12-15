@@ -1,20 +1,22 @@
 # Status
 
-## Resume here (2026-12-15, begpage fix wave in flight: OAM X-hook + big-OFF canvas; OAM-pin probe committed 43fd9144)
-- **In flight (2026-12-15)**: two scratch-proof slices on the beginner page, dispatched after the
-  OAM-pin probe (committed 43fd9144): **BegPageX** - code-hook stage (cave trampoline, pass 160/169
+## Resume here (2026-12-15, pass 173 committed: big-OFF kept-jp; BegPageX hook + WarnCanvas in flight)
+- **Pass 173 slice committed (52708ad890)**: BigOffCanvas - the big-OFF blanking was the pass-67
+  scale-1 cap row on gfx_begpage.tsv (off 5185420), not intentional twins; row dropped, JP serif
+  OFF pixels kept (kept-jp), scratch VRAM byte-identical to JP (ink 289 == 289). On-screen absence
+  remains the runtime OAM X misplacement until BegPageX's hook lands. Entry:
+  docs/passes/pass-173-2026-12-15-big-off-canvas-kept-as-jp-row-drop.md.
+- **In flight (2026-12-15)**: **BegPageX** - code-hook stage (cave trampoline, pass 160/169
   precedent) forcing OAM slots 12-15 X to 59/27/2/0 on the begpage scene, gated off the ring page
-  where the stride-10 family is correct; closes bugs 1+3. **BigOffCanvas** - forensics on which gfx
-  stage row blanked the big-OFF canvas 0x13200-0x13400 (64 ink B vs JP 289 on the validated f13400
-  dumps; shared-record / two-base upload is the leading suspicion), then painter-first repaint;
-  restores the erased big serif OFF. The per-record upload-base table was never persisted outside
-  open-bugs.md - BigOffCanvas recomputes it. Coordinator owns integrate + build + battery + vision
-  gate + commit on their reports; neither subagent commits. Bug 2 (squashed WARNING stack) stays
-  open, unchanged.
+  where the stride-10 family is correct; closes bugs 1+3; ~27% at dispatch, pinning the e4-e7 X
+  writer via RAM writepoint. **WarnCanvas** - bug-2 measurement-first slice, dispatched into the
+  slot BigOffCanvas freed. Coordinator owns integrate + build + battery + vision gate + commits;
+  neither subagent commits.
 - **Queued (bug 2, 2026-12-15)**: measurement-first slice - the open-bugs addendum records that the
   squashed-WARNING description does not match post-172 art (legible condensed word in the f13400
   shot; 0x4EF3A4 decodes to a blank band in the built ROM). Re-identify the canvas live, then
-  either close as stale or dispatch a repaint. Dispatch when a subagent slot frees (cap 2).
+  either close as stale or dispatch a repaint. Dispatched as WarnCanvas when the BigOffCanvas
+  slot freed (cap 2).
 - **Queued (build.py --scratch, 2026-12-15)**: the flag named in the AGENTS.md scratch line does not
   exist (build.py hardcodes OUT, no argv); a verbatim contract run clobbered build/ mid-wave. Land
   `--scratch PATH` + a pytest catching a scratch run clobbering build/, or correct the AGENTS.md
@@ -674,3 +676,4 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-170-2026-12-15-compliance-wave-24-groups-swept-15-rows-unified-the-rest-whitelisted.md
 - docs/passes/pass-171-2026-12-15-b09-b11-fold-lands-the-gap-rows-decision-50-rules-slots-vs-drift-the-token-stray-fix.md
 - docs/passes/pass-172-2026-12-15-the-normal-cell-tile-index-collision-and-the-crlf-stage-trap.md
+- docs/passes/pass-173-2026-12-15-big-off-canvas-kept-as-jp-row-drop.md
