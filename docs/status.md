@@ -152,11 +152,13 @@
   index updated (45 tools). Repo check 385 passed / 8 skipped.
 
 ## In progress
-- **In flight (2026-12-15)**: BandPlate (168b/168c) - 8-char reland proof. 168 fit test GO (widen
-  covers chrome + band markers only); 168b checkpoint 1 pinned the writers: composer fn 0x080041FC,
-  span is DATA (scene-record rec[0x1A] nibble x16), display rides a per-frame DMA2 blit from row
-  builder 0x08005F08 (blit row width is the third patch site); input copy loop 0x08060DD4.
-  168c running: input stack rebuild + record/composer/blit widen + 8-commit shoot on fresh scratch.
+- **In flight (2026-12-15)**: BandPlate (168d) - 8-char reland proof. 168c: checkpoint 2 PASS (input
+  stack byte-identical repro; 8 commits land, NO reboot; glyphs 6-8 already render on the grey - the
+  clip is purely the plate art); fit GO; surgery reduced to ONE field (rec[0x1A] hi-nibble 5->8,
+  width chain flows to entry writer + authoring loop; blit is not the clip; no ruling-44 repaint).
+  STOPPED per brief: record location/stride unresolved (0x0200551C scans negative; ramwp GPR mask
+  kills register extraction). 168d: signature-scan + watchpoint-verify or full-width GPR trace,
+  exclusivity check, then single-field patch + 8/4-char/RENAME shoots.
   COMPLETE this week: MarkerWord (167/167b - pass-167 entry: trace + collide verdict, ruling-42
   limitation stands), Live8Stack (166 - pass-166 entry: CLOSED UNWIRED, input lands / display clips
   at the 5-cell band plate / 7th commit reboots on the stack, committed baseline clean), RowFields
