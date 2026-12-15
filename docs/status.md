@@ -152,11 +152,10 @@
   index updated (45 tools). Repo check 385 passed / 8 skipped.
 
 ## In progress
-- **In flight (2026-12-15)**: BandPlate (168e) - 8-char reland proof. 168d: record table resolved
-  (EWRAM 0x0200551C stride 24, scene ptr = base+idx*24+0xC; idx0 = band, template 0x37F004) and the
-  width mechanism CORRECTED - rec[0x1A] overlaps the next record; the 5-cell span is template-driven.
-  Trial pending the template-origin pin (contents watchpoint; template is runtime-composed, not a
-  ROM literal). Entry: `docs/passes/pass-168-*.md`.
+- **In flight (2026-12-15)**: BandPlate (168f) - 8-char reland proof. 168e: template origin pinned -
+  static ROM 0x0837F004, T literal at 0x080FFFAC, band-exclusive, fit 56<=64; corrections recorded
+  in the entry. Trial pending the composer-decode of the 64 B template (margin-asymmetry caveat).
+  Entry: `docs/passes/pass-168-*.md`.
   COMPLETE this week: MarkerWord (167/167b - pass-167 entry: trace + collide verdict, ruling-42
   limitation stands), Live8Stack (166 - pass-166 entry: CLOSED UNWIRED, input lands / display clips
   at the 5-cell band plate / 7th commit reboots on the stack, committed baseline clean), RowFields

@@ -49,16 +49,19 @@ purely the plate art. The surgery is template-level, not tilemap edits and not a
 - Width-mechanism correction: `rec[0x1A]` (offset 26) reads 2 bytes past the 24-byte record = the
   next record's [0x02] (records overlap, hand-packed). 168b's "(rec[0x1A]>>4)*16 = 5->80" does not
   apply to the band - idx0 skips the width loop. **The 5-cell span is template-driven.**
-- Template pointer is not a ROM literal (abs/offset scans zero hits) -> scene-builder runtime data.
+- Template pointer is not a ROM literal (abs/offset scans zero hits). [168e correction: the template
+  CONTENT is static ROM 0x0837F004; the zero-hit scan was for the pointer (computed T+0x10, never
+  stored). T = 0x0837EFF4 (template-0x10) IS a ROM literal at 0x080FFFAC, read by the scene-
+  descriptor writer ~0x0802641A into descriptor S[1] (0x0200F738).]
 - Plate face is code/DMA-authored at scene init (word `0xFFFFE1E5` reaches VRAM 0x1280-0x1300 via the
   DMA blit loop; source tile base = rec[0x16]<<6). No ruling-44 repaint needed.
 
 ## Surgery shape (pending 168e)
 
-1. Widen band template 0x37F004 5->8 cell groups (+3x `43 12 11 11`, +12 B; row is 64 B and full -
-   reclaim trailing `0x11x20` padding slack or restructure margins). Pin the template load via a
-   contents watchpoint (ramwp GPR prints mask &0xFFFFFF, killing pointer extraction); exclusivity
-   rides the same watch.
+1. Widen band template 0x37F004 5->8 cell groups (+3x `43 12 11 11`, +12 B; 12+32+12 = 56 <= 64,
+   8 B padding left - arithmetic GO). [168e: origin pinned - in-place patch of the static ROM chunk
+   is option B (preferred); option A = repoint ROM word 0x080FFFAC to a new T. Chrome-margin
+   asymmetry needs composer-decode confirm or an empirical scratch trial.]
 2. Widen the staged face run + DMA length so 8 cells of face reach 0x1280.
 3. Glyph side: no change - the force stack already writes 8.
 4. Markers: marker cell count must learn 8; covered-cell suppression vs draw-on-plate decided in the
@@ -75,7 +78,27 @@ purely the plate art. The surgery is template-level, not tilemap edits and not a
   bp+3 (masked bp+2). DISPCNT per-BG disable diff; identical-run map scan; 8bpp uniform theory; OAM
   near band (zero objects); bgmap palette-window attribution (contradictory, open).
 
+## Continuation (168e): template origin pinned - static ROM, band-exclusive
+
+- Checkpoint 1 pinned: band template = static ROM chunk 0x0837F004 (64 B; runtime content ==
+  composed row). The descriptor writer ~0x0802641A-0x08026436 (called f4568) stores
+  T = 0x0837EFF4 (= template - 0x10) into descriptor S[1] (0x0200F738), reading T from ROM word
+  0x080FFFAC; S[2] from 0x080FFFB0. Template = T + 0x10 reaches the composer as arg3 via wrapper
+  0x3474.
+- Exclusivity confirmed: table base 0x080FFFA8 has exactly 1 ROM reference (writer pool @0x080264AC);
+  T appears only at 0x0FFFAC; the template pointer itself has 0 literal hits (computed, never
+  stored). In-place patch or T-word repoint is band-exclusive - safe.
+- Fit reconfirmed on template bytes: 64 B row = 12 B lead chrome + 5 groups (20 B) + 12 B trail +
+  20 B padding (0x11 x 20, pos 44-63). 8 groups = 32 B -> 12+32+12 = 56 <= 64, 8 B padding left.
+- Corrections: the template is NOT runtime-composed (168d's claim superseded); the content
+  watchpoint proposal was structurally empty (ROM read-only) - the correct watch target was S[1];
+  168d's "dead as static repoint target" was too pessimistic (T at 0x0FFFAC is the target).
+- Caveat: chrome-margin asymmetry (lead 43-prefixed 44/22 units at pos 4/8 vs trail bare 44/22 at
+  pos 36/40) suggests the structure may be subtler than chrome+groups+chrome; exact byte surgery
+  needs composer-decode confirm or an empirical scratch trial.
+
 ## Next
 
-168e: template-origin pin (contents watchpoint at scene init) + exclusivity, then the scratch trial
-and the 8-commit / 4-char / RENAME shoots with vision reads.
+168f: composer-decode the 64 B template (resolve the margin asymmetry; pin any separate face-run /
+DMA-length / marker-count constants), then option-B in-place widen on a fresh scratch + the
+8-commit / 4-char / RENAME shoots with vision reads; option A (repoint 0x0FFFAC) as fallback.
