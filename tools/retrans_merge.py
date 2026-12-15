@@ -8,11 +8,9 @@ Two mechanisms, because the batches come in two kinds:
   untouched, so build.py's `text2.py insert` keeps repointing through the same
   ptr and the fitting ladder keeps measuring the same jp.
 - Gap rows (b11): discovered by tools/retrans_gap.py as xml records the corpus
-  never carried, so no row exists to edit. Each gap row is APPENDED to the
-  first corpus as a fresh 5-column row (addr, len=jp byte length in cp932, jp,
-  en_new, ptr=the xml pointer slot) so `text2.py insert` writes it like any
-  other row. The slot is read from the gap batch's fourth column
-  (addr, jp, en_current, slot), emitted by retrans_gap.py --with-slot.
+  never carried. They are NOT folded here: tools/gapfold.py owns that fold,
+  because a gap record's JP address and xml pointer slot are both stale in the
+  built ROM wherever an earlier pass repointed the record.
 
 Any addr that is missing, duplicated across batches, or duplicated inside the
 corpus is a hard error: a silently skipped row ships the v0.3 English next to
@@ -23,8 +21,7 @@ Usage:
         --corpus text/script.tsv --corpus text/untranslated.tsv \
         --corpus text/compliance.tsv \
         work/retrans/out/b01.tsv work/retrans/out/b02.tsv [--dry-run]
-    # plus the gap fold:
-        --gap work/retrans/batches/b11_full.tsv work/retrans/out/b11.tsv
+    # the gap fold is a separate tool: tools/gapfold.py --rom ROM --batch ...
 """
 import argparse
 import sys
@@ -109,45 +106,15 @@ def write_corpus(path, raw, rows):
     open(path, "w", encoding="utf-8", newline="\n").write(out)
 
 
-def fold_gap(corpus_path, gap_batch, gap_out, dry=False):
-    """Append gap rows (addr, len, jp, en_new, ptr=slot) to the corpus."""
-    raw, rows = read_corpus(corpus_path)
-    have = {f[0] for _, f in rows}
-    slots = {f[0]: (f[1], f[3]) for f in read_batch(gap_batch, 4)}  # addr -> (jp, slot)
-    added = []
-    for fields in read_batch(gap_out, 2):
-        addr, en_new = fields
-        if addr not in slots:
-            raise SystemExit("%s: gap addr %s not in gap batch %s" % (gap_out, addr, gap_batch))
-        if addr in have:
-            raise SystemExit("gap addr %s already a corpus row in %s" % (addr, corpus_path))
-        jp, slot = slots[addr]
-        added.append([addr, str(len(jp.encode("cp932"))), jp, en_new, slot])
-        have.add(addr)
-    if not dry:
-        trailing = raw.endswith("\n")
-        lines = raw.split("\n")
-        if trailing:
-            lines = lines[:-1]
-        lines.extend("\t".join(f) for f in added)
-        out = "\n".join(lines)
-        if trailing:
-            out += "\n"
-        open(corpus_path, "w", encoding="utf-8", newline="\n").write(out)
-    return len(added)
-
-
 def main(argv):
     ap = argparse.ArgumentParser(add_help=False)
     ap.add_argument("--corpus", action="append", required=True)
-    ap.add_argument("--gap", nargs=2, metavar=("BATCH", "OUT"), help="gap batch (4 cols) + gap out (2 cols)")
     ap.add_argument("batches", nargs="*")
     ap.add_argument("--dry-run", action="store_true")
     args = ap.parse_args(argv)
     dry = args.dry_run
     n = fold_corpora(args.corpus, args.batches, dry) if args.batches else 0
-    g = fold_gap(args.corpus[0], args.gap[0], args.gap[1], dry) if args.gap else 0
-    print("replaced %d corpus en rows, appended %d gap rows%s" % (n, g, " (dry-run)" if dry else ""))
+    print("replaced %d corpus en rows%s" % (n, " (dry-run)" if dry else ""))
     return 0
 
 

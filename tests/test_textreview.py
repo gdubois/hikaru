@@ -86,6 +86,16 @@ def test_check_ignores_report_only_families(tmp_path):
     assert r.returncode == 0
 
 
+def test_token_markup_does_not_invent_stray_spaces():
+    # @NAME@ and friends are visible glyphs: stripping them to a space made
+    # "amazing, @NAME@!" read as "amazing,  !" and fire stray on clean dialog
+    rows = rows_of([("0x100", "Hikaru \"You're amazing, @NAME@!"),
+                    ("0x110", "Press @BBUTTON@: Return to title."),
+                    ("0x120", "a  b real double space")])
+    found = TR.scan(rows)
+    assert {n for n, _, _ in found["stray"]} == {4}
+
+
 def test_waiver_clears_a_binding_finding(tmp_path):
     corpus = tmp_path / "text"
     corpus.mkdir()

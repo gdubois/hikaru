@@ -78,7 +78,9 @@ def rows(path):
 def strip_tokens(s):
     for code, token in GLYPHS.items():
         s = s.replace(code, token)
-    return TOKEN.sub(" ", s)
+    # tokens are visible glyphs (the name, a button icon), not whitespace:
+    # substituting a space invented double spaces around @NAME@ in dialog rows
+    return TOKEN.sub(lambda m: m.group(1), s)
 
 
 def scan(en_rows):

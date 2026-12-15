@@ -1,6 +1,14 @@
 # Status
 
-## Resume here (2026-12-15, pass 170 committed: compliance wave landed - fold + sweep + 15 unified rows; b09-b11 merge next)
+## Resume here (2026-12-15, pass 171 committed: b09-b11 retranslation fold complete - gap rows landed, gates green)
+- **Pass 171 (2026-12-15) b11 gap fold landed**: b09-b11 fully merged; b11's 87 gapout addrs became
+  72 corpus rows (max_len 0 repoint path, ptrs = live cells scanned in the built ROM, jp column =
+  the record's bytes in the BASE JP ROM - the xml variant drops trailing punctuation and the built
+  ROM holds v0.3's in-place EN) + 15 drops (4 compliance collisions, 11 records repointed away by
+  earlier passes). v0.3 translated 85 of the 87 in place; RT3's en replaces them through the repoint
+  and orphans the v0.3 string. Build `855508c4…`; check 449/9; smoke green (WSL); textreview 0
+  binding unwaived; uniqueness sweep 18 divergent dup-jp groups, all whitelisted. Entry:
+  docs/passes/pass-171-*.md. Next release gate: battery re-run + notes before a BPS.
 - **Pass 170 (2026-12-15) compliance wave**: b01-b08 fold landed in `text/script.tsv` (3232 en rows);
   JP->EN uniqueness sweep flagged 24 divergent duplicate-JP groups - 15 rows unified (punctuation,
   closing quotes, contraction/majority style), 9 groups whitelisted as sanctioned display splits
@@ -8,8 +16,7 @@
   unwaived; win card shot f43099 proves `Black +Res.`. Dead measurement: auditing a stale build
   against a post-edit corpus misaligns every gap row (2483 findings, 12-min spin) - rebuild first.
   Entry: docs/passes/pass-170-*.md. Emulator stack (smoke/battery/shots) runs through WSL, gotchas
-  corrected. b09 (405) + b10 (101) delivered, merge pending rulings (0x7fc730 keeps `Kishimoto`;
-  にぎる pair retranslated post-merge); RT3 b11 (471) running.
+  corrected.
 - **Cap-7 name entry - LANDED (2026-12-15, decision 47)**: `patches/nameentry_cap7_hook.tsv`
   (gates 0x1AA4E=07 / 0x1AC82=06 / 0x1AC8C=07, stall row dropped) shipped as the last GFX stage;
   the 168s fold retargets (rom 468414, 468440) merged into the pass-160 reorder-hook row so one
@@ -19,11 +26,10 @@
   presses fall through to confirm exactly as the JP base cap-4 does (control run on the JP ROM).
   check 436/9, smoke, battery 21 green. Entry: docs/passes/pass-169-*.md. Route arithmetic for
   future name probes: commits = presses - 2 on this scene (first two `a` are scene nav).
-- **Full retranslation (decision 46)**: b01-b08 folded and committed (pass 170); b09 (405) +
-  b10 (101) delivered by RT2b and structurally verified, merge pending rulings (0x7fc730 keeps the
-  corpus `Kishimoto` rung; にぎる pair 0x7fb17c/0x7fb194 retranslated post-merge as `I'll take it.`
-  / `Let me take it.`); b11 (471 gap rows) running on RT3. Merge order when b11 lands: fold ->
-  textreview --check -> uniqueness sweep -> build -> audit -> smoke/battery (WSL) -> notes. Glossary gained the wave's terms (欠け眼 false eye + Go-term rows,
+- **Full retranslation (decision 46) - FOLDED (pass 171)**: b01-b11 all merged; rulings landed
+  (0x7fc730 keeps the corpus `Kishimoto` rung; にぎる pair 0x7fb17c/0x7fb194 = `I'll take it.` /
+  `Let me take it.`; 急所 = key point, decision 50). Merge order that landed: fold -> textreview
+  --check -> uniqueness sweep -> build -> audit -> smoke (WSL). Glossary gained the wave's terms (欠け眼 false eye + Go-term rows,
   glossary.md 64-69). The v0.3-gap sweep (tools/retrans_gap.py, fixture-tested) found 471 live
   xml-only rows - tutorial/rules prose the v0.3 patch translated and our extraction missed (185 of
   them carry the Ⅱ/Ⅲ/Ⅰ emphasis tokens shift_jis cannot decode, so the first sweep under-counted),
@@ -32,7 +38,6 @@
   --check + JP->EN uniqueness sweep + text2 insert + build + smoke; b11 folds the gap into the
   same merge. Wave-1 report facts: 0x68438 W = win stats (not
   White), GAME OVER title anim spaces intentional; b06 cut one spurious EN line with no JP source.
-- **Pass 167 (2026-12-15) MarkerWord trace landed, re-aim queued**: the ruling-42 marker hook site is wrong - the hooked loop 0x08005F44-5A bl's into COPY 0x08007460, which with r1=0 ERASES the working-list entry (consume); it is not the OAM attr writer. True OAM slots #34/#35 = hardware 0x07000110/0x07000118; flush fn 0x08005F08; the status's "0xbee84/0xe7f04" corrected to ROM art offsets. Scratch proof NOT achieved (frozen runs; harness proven clean by a pixel-perfect committed-ROM run at f040000). Widen geometry (32x32 cell, 0xC01E/0x0DF0/0x0E00) + paint block remain sound; draft TSV `work/gfx/p167/p167_marker_word.tsv` superseded. Continuation (167b) CLOSED COLLIDE: slots reassigned per frame; the per-frame OBJ char-window upload wipes runtime paints; the 32x32 widen overruns the dense 128 B atlas (no zero-run >=32 B at the marker base) and fetches neighbour tiles; no in-engine word route at acceptable collateral; the draft hook's gate never matches (zero-loop misread). Ruling-42 JP markers stand as the shipped limitation; decisions.md row 42 corrected (0x0BEE84/0x0E7F04 are ROM tile sources, not OAM addresses). Entry: `docs/passes/pass-167-*.md`.
 - **Live-8 display stack (passes 166-167) - UNWIRED**: rebuilt wired tree == `work/gfx/p166/scratch_force.gba` (0 diff bytes / 16 MiB). p164_type8 on it: seed `0x0200DFF8` = `0x8260` x8 at f5950 (input side lands all 8), band shows 5 glyphs in the 80 px purple plate + 4 empty-bracket markers on grey past it (display wall = name-band plate width, 5 cells - distinct from pass 165's in-match row). The 7th commit reboots: alive f5950, faded splash f6040, full splash f6120, title f12500 - the route's confirm press at ~f6200 lands post-reboot (an earlier draft misattributed it to confirm). Committed baseline on the same route is clean: presses 1-4 + auto-snap + press-5 confirm -> bedroom story scene by f6100 (`work/gfx/p166/pin_base/`). Unwired: build.py stage line dropped, reorder_hook.tsv restored to HEAD (fold copy `work/gfx/p166/reorder_hook_live8_fold.tsv`), block TSV moved to `work/gfx/p166/` (test_stage_shape requires every patches/*.tsv wired). Rebuild sha1 `de313304…` == committed HEAD build; check 436 passed / 9 skipped. Battery re-run on `de313304` (2026-12-15, first since the pass-160 reorder stage): 21 screens, 5 SAME / 16 DIFF translation surfaces, kana counts match; smoke ok. Entry: `docs/passes/pass-166-*.md`. Next: pin the p7 crash mechanism (reland gate only), then band-plate 5->8 surgery decision.
 - **Released 2026-12-13** as GitHub `v0.7.11` on tag `v0.7.11`: `dist/hikago_en_gfx_addendum_v0.7.11.bps` (267,769 bytes, self-verifying, result crc32 `AF91E58B`), body `dist/notes-v0.7.11.md`. Build sha1 `191f5280aa5d5bc40dfc76ae1112759e6b3158a8`; check 428 passed / 9 skipped; smoke (WSL) green; textreview 0 binding unwaived (3738 strings); battery 21 screens re-run green. Content since v0.7.10 = pass 146 dialogue sweep only - **no gfx stage changed**, so drawn text is identical to v0.7.10. **Base convention verified**: every addendum since v0.7.2 is cut against the **bare** JP dump (trailer source crc32 `5A6C7537`; v0.7.11 re-applied to bare JP reproduces the build byte-for-byte) and applied in one step - the v0.7.10 notes + old README's two-step "apply v0.3 first" instruction was wrong (a v0.3-patched ROM fails the source-CRC check); README install + release notes now say apply the file to the bare dump. Supersedes v0.7.10. Release URL: https://github.com/gdubois/hikaru/releases/tag/v0.7.11
 - **Testing directive (user, 2026-12-11, priority)**: every tool created or improved in this work must ship a pytest test catching a plausible user-visible bug - no tautologies, "does not raise", wiring echoes or length-grew checks - and be run GREEN before commit. Relayed to MapPin (agent://MapPin); the coordinator verifies MapPin's tools identically before committing them, and applies the same rule to any tool the fix itself adds.
@@ -648,3 +653,4 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-168-2026-12-15-band-plate-widen-go-geometrically-but-the-template-plan-is-falsified-the-display-band-is-row2-and-the-cell-count-source-is-the-next-pin.md
 - docs/passes/pass-169-2026-12-15-cap-7-name-entry-landed-live-input-matrix-on-the-shipped-build-and-the-fold-merged-into-the-pass-160-row.md
 - docs/passes/pass-170-2026-12-15-compliance-wave-24-groups-swept-15-rows-unified-the-rest-whitelisted.md
+- docs/passes/pass-171-2026-12-15-b09-b11-fold-lands-the-gap-rows-decision-50-rules-slots-vs-drift-the-token-stray-fix.md

@@ -1,8 +1,7 @@
 """The fold must replace exactly the en column of addressed corpus rows and leave
 addr/len/jp/ptr byte-identical - a tool that shifts columns or silently skips an
 addr ships v0.3 English next to retranslated lines, or corrupts the ptr the insert
-stage repoints through. Gap folds must append a well-formed 5-column row whose
-ptr is the xml slot, so an overflowed gap string repoints instead of dying."""
+stage repoints through. Gap folds live in tools/gapfold.py (tests/test_gapfold.py)."""
 import os
 import sys
 
@@ -55,15 +54,6 @@ def test_fold_duplicate_addr_across_batches_is_hard_error(tmp_path):
         raise AssertionError("one addr in two batches must abort")
     except SystemExit:
         pass
-
-
-def test_gap_fold_appends_slot_ptr_row(tmp_path):
-    corpus, _, gap_batch, gap_out = setup(tmp_path)
-    retrans_merge.main(["--corpus", str(corpus), "--gap", str(gap_batch), str(gap_out)])
-    lines = corpus.read_text(encoding="utf-8").split("\n")
-    # か = 2 bytes cp932; ptr column = the xml slot so overflow repoints
-    assert lines[2] == "0x300\t2\tか\tKana retranslated\t0x908"
-    assert lines[0].startswith("0x100\t6\tあ\tApple")
 
 
 def test_dry_run_writes_nothing(tmp_path):

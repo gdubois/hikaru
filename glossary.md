@@ -62,6 +62,8 @@ max = pixel-width budget of the drawn label in pixels; the target's address rang
 | bar words (パス 終局確認 投了 中断 待った 初心者設定変更) | PASS / END GAME / RESIGN / PAUSE / UNDO / BEGINNER SETTINGS | 112 px | in-match SELECT-bar word strips, six 0x380 blocks at 0x4F5D4C+0x380k - one line, no stacking needed; words per ruling 10 | "PS", "KIFU" |
 | 名前変更 | RENAME | 96 px | options-screen label (BG atlas tiles, `docs/re/graphics.md` §Options labels) | "RENAME GAME" |
 | 欠け眼 | false eye | n/a (text table) | standard English Go term (rule 6 domain vocabulary); applied to all 14 欠け眼 rows in the retranslation wave (RT1 report 2026-12-15); v0.3's "fake eye" is non-standard, "fade eye" a typo | "fake eye", "fade eye" |
+| 急所 | key point | n/a (text table) | shipped majority form (`Correct. It's a key point.` family, 0x2a08xx/0x7fc1xx rows); decision 50 rejected the b11 proposal `vital point` for term consistency | "vital point" |
+| b11 wave-2 terms | true eye / tsumego / title match / cheat / warm up / count / divine move / Review Mode | n/a (text table) | RT3 b11 report 2026-12-15; true eye pairs with 欠け眼 false eye; 急所 stays key point per decision 50 | ad-hoc variants |
 | Go terms, text table | ko / seki / ladder / net / snapback / oiotoshi / tsugi / atari / moku / yose / hane-connect | n/a | romanisation matches the shipped v0.3 corpus (text/script.tsv); binding across the whole retranslation wave (RT2 report 2026-12-15) | ad-hoc variants |
 | 先手 / 後手 | sente / gote | n/a | as shipped (script.tsv: 17/10 rows) | "first move" etc. as term translations |
 | 三々 / 星 / 小目 | 3-3 / star / 3-4 | n/a | as shipped (script.tsv) | "hoshi" etc. |
