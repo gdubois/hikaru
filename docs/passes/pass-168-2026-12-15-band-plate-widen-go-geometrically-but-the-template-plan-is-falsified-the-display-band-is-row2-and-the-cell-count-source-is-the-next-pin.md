@@ -377,6 +377,12 @@ that length 8 flows end-to-end at 10 px pitch; in-match/record row clips stay do
   strh [r7+0x22C]), no index-dependent write, no loop-on-index. => the slot==8 index divergence
   CANNOT be the crash cause; a clip-index fix would NOT stop the splash. Cap 8 needs the
   post-switch consumer fix, NOT an index fix. Proven no-exit stopper remains 0x1ACDC.
+- §17 addendum (168s-F6): stride-12 name loop 0x08021220 RULED OUT - bound-clamped at 0x2133E
+  (a0 68 -> 05 20) leaves the reboot unchanged; the loop runs pre-switch in state-8 finalize
+  (call @0x1ACEA precedes the switch dispatch @0x1ACEE) and corruption is post-switch.
+  nop1788c re-confirms §7 (NOP 0x1788C = black + 8 residual glyphs, soft-lock). The published-
+  slot clamp (F6 spec steps 1-3: saturate the field[2] publish at writer 0x08022CC8's source)
+  was NOT executed -> re-scoped as 168s-F7.
 - FF-buffer fill is a DMA teardown (CPU watchpoint 0x200DFF8:16 = 0 hits f5960-6100).
 - State machine pinned 0x1A988-0x1AE10 THUMB, struct r5: state[0], tick[8], row[0xd], col[0xe],
   slot[0xf], buf[0x10]. Lifted slot cap lets slot reach 8 -> cursor auto-jump to OK (0x1AC90);
@@ -475,7 +481,9 @@ that length 8 flows end-to-end at 10 px pitch; in-match/record row clips stay do
 
 ## Next
 
-168s-F4 (FreezeBisect): write-watchpoint / handler-bound consumer experiment, budget-bounded;
-clean-stop verdict = ship cap<=7 + documented 8-char limitation. 168s-D (coordinator): apply
-integration.tsv into ONE scratch (stall per F4's stance), proof + build + vision gate; stage rows
-last (decision 45).
+168s-F7 (FreezeBisect): published-slot clamp - disasm writer 0x08022CC8, find the source of the
+field[2]=8 publish, saturate it to <=7 at the cheapest point on scratch (no stall), route8ok
+proof + save/read-back documentation (does the 8th char survive?). Then 168s-D (coordinator):
+clamp clean -> ONE scratch with integration.tsv + clamp bytes (rows last, decision 45), proof +
+build + battery + vision gate; clean stop -> ship stance (cap<=7 clean vs cap8+no-exit stall vs
+more consumer RE) goes to the user.
