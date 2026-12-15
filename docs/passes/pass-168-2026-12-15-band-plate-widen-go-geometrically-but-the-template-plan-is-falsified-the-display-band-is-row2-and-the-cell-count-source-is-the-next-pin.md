@@ -212,9 +212,21 @@ the widen target is the row2 cell-count source. See Continuation (168f).]
   pc 0x42BE); (3) reinterpret rec[0x16]/rec[0x18] as the span source.
 - Dead leads 168l: static-tilemap / ruling-44 framing; composer row loops as the span count.
 
+## Continuation (168m): the static ROM 8-group cell run is NOT the display source; write-watch still owed
+
+- New fact: the committed ROM already carries an **8-group `43 12 11 11` cell run at
+  0x37F064-0x37F083** (vs the 5-group band template at 0x37F010) - a ready-made 8-cell layout
+  candidate in the data, unconfirmed as display source. A 12-byte patch at 0x37F064 -> display
+  **byte-identical** (md5 match): static ROM cell runs / template are NOT the display source.
+- Fit GO re-confirmed (step-2 checkpoint passed); surgery shape unchanged (code-authoring widen;
+  glyphs land 8; markers learn 8).
+- Open blocker unchanged: the real 5-cell writer is not pinned. fn4158 dead (168k); template
+  falsified (168f); composer row loops dead (168l); static runs dead (168m). The write-watch
+  measurement (row2 store pc) has been deferred and is the next slice's FIRST action.
+- Dead leads 168m: "edit/widen static ROM cell runs widens display".
+
 ## Next
 
-168m: static read of the disasm artifacts (two-loop check: per-cell map-store loop + its bound;
-wrapper r2=5 supply) then ramwp write-watch + code bp at the store pc -> pinned writer + exact
-source of 5 + exclusivity; then the count-8 trial + face/DMA widen + markers + 8-commit / 4-char /
-RENAME shoots with vision reads.
+168n: write-watch FIRST (row2 cols 12-21, f4550-4600; widen to whole row2 if silent; DMA-source
+fallback) -> store pc -> unmasked code-bp dump -> bound source of 5 + exclusivity; trial ONLY if
+pinned; hard stop-if-unpinned budget.
