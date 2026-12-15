@@ -77,7 +77,7 @@ RECORDS = (
     # 警告: same, in the OFF value row (y100..115 -> rows 28..43); 7 letters will not fit
     # 32 px in 5x7, so the 3 px set.
     ("警告", 0x4EF3A4, 0x400, [(0, 208, 72, 4, 8)], ("WARNING",), 3, (0, 28, 31, 43)),
-    ("ーマル", 0x4EDBD4, 0x500, [(0, 176, 2, 8, 4), (16, 160, 2, 2, 4)], ("NORMAL",)),
+    ("ーマル", 0x4EDBD4, 0x500, [(0, 176, 2, 8, 4), (32, 160, 2, 2, 4)], ("NORMAL",)),
     ("表示", 0x4ED07C, 0x200, [(0, 192, 24, 4, 2), (8, 160, 24, 4, 2)], ("TERRITORY",)),
     # 待った: 待 is 32x32 but only った's band (y142..157 -> rows 16..31) is tiled in both.
     ("待", 0x4EFC7C, 0x300, [(0, 174, 142, 4, 2), (8, 142, 126, 4, 4)], ("UNDO",), 5,
@@ -219,7 +219,7 @@ def main():
         rows.append("%d\t%s\t%s" % (off, old.hex(), new.hex()))
         rom[off:off + span] = new
     if a.tsv:
-        with open(a.tsv, "w", encoding="utf-8") as f:
+        with open(a.tsv, "w", encoding="utf-8", newline="\n") as f:
             f.write("# rom_offset\told_hex\tnew_hex - 初心者設定 (beginner setup) page OBJ "
                     "canvases (English drawn in place, whole cell cleared). Regenerate from "
                     "the unstaged image, see the module docstring (tools/gfx_begpage.py)\n")

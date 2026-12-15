@@ -1,6 +1,15 @@
 # Status
 
-## Resume here (2026-12-15, pass 171 committed: b09-b11 retranslation fold complete - gap rows landed, gates green)
+## Resume here (2026-12-15, pass 172 committed: NORMAL cell tile-index collision fixed - gates green; three beginner-page open bugs logged)
+- **Pass 172 (2026-12-15) beginner-page NORMAL cell fixed**: the マル RECORDS row's second block
+  started at tile index 16 over the first block's 0..31 while the span holds 40 tiles - indices
+  32..39 stranded JP brush ink on screen and 16..23 double-drew NORMAL mid-word. Start index is
+  now 32 (right-to-left storage: ノ at 32..39); TSV regenerated; live cell reads NORMAL +
+  TERRITORY clean (vision). Generator also emitted CRLF stages on Windows (fails
+  test_stage_shape) - now `newline="\n"`; new test asserts block indices tile each span exactly.
+  Build `edb852ce…`; check 449/9; battery 21 rows, kana 0; smoke green. Entry:
+  docs/passes/pass-172-*.md. Open bugs logged (docs/passes/open-bugs.md): stray fragment at
+  ~(137-161,101-107), squashed WARNING stack, erased JP left vertical column with no EN.
 - **Pass 171 (2026-12-15) b11 gap fold landed**: b09-b11 fully merged; b11's 87 gapout addrs became
   72 corpus rows (max_len 0 repoint path, ptrs = live cells scanned in the built ROM, jp column =
   the record's bytes in the BASE JP ROM - the xml variant drops trailing punctuation and the built
@@ -9,14 +18,6 @@
   and orphans the v0.3 string. Build `855508c4…`; check 449/9; smoke green (WSL); textreview 0
   binding unwaived; uniqueness sweep 18 divergent dup-jp groups, all whitelisted. Entry:
   docs/passes/pass-171-*.md. Next release gate: battery re-run + notes before a BPS.
-- **Pass 170 (2026-12-15) compliance wave**: b01-b08 fold landed in `text/script.tsv` (3232 en rows);
-  JP->EN uniqueness sweep flagged 24 divergent duplicate-JP groups - 15 rows unified (punctuation,
-  closing quotes, contraction/majority style), 9 groups whitelisted as sanctioned display splits
-  (decision 49); sweep re-run 0 unwhitelisted. Build `a75409a1…`; check 443/9; textreview 0 binding
-  unwaived; win card shot f43099 proves `Black +Res.`. Dead measurement: auditing a stale build
-  against a post-edit corpus misaligns every gap row (2483 findings, 12-min spin) - rebuild first.
-  Entry: docs/passes/pass-170-*.md. Emulator stack (smoke/battery/shots) runs through WSL, gotchas
-  corrected.
 - **Cap-7 name entry - LANDED (2026-12-15, decision 47)**: `patches/nameentry_cap7_hook.tsv`
   (gates 0x1AA4E=07 / 0x1AC82=06 / 0x1AC8C=07, stall row dropped) shipped as the last GFX stage;
   the 168s fold retargets (rom 468414, 468440) merged into the pass-160 reorder-hook row so one
@@ -654,3 +655,4 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-169-2026-12-15-cap-7-name-entry-landed-live-input-matrix-on-the-shipped-build-and-the-fold-merged-into-the-pass-160-row.md
 - docs/passes/pass-170-2026-12-15-compliance-wave-24-groups-swept-15-rows-unified-the-rest-whitelisted.md
 - docs/passes/pass-171-2026-12-15-b09-b11-fold-lands-the-gap-rows-decision-50-rules-slots-vs-drift-the-token-stray-fix.md
+- docs/passes/pass-172-2026-12-15-the-normal-cell-tile-index-collision-and-the-crlf-stage-trap.md

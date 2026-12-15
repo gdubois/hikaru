@@ -79,6 +79,18 @@ def test_english_stays_in_its_canvas_and_on_screen():
         for _, x, y, tw, th in rec[3]:
             assert 0 <= x and x + 8 * tw <= 240 and 0 <= y and y + 8 * th <= 160, \
                 "%r: cell %s off-screen" % (rec[0], (x, y))
+        # tile indices must tile the span exactly: a block whose start index collides with an
+        # earlier one (or leaves holes) strands the JP bytes the tilemap still reads - the
+        # ーマル record shipped that way (ノ at 16 over ーマル's 0..31) and the live cell showed
+        # JP brush ink beside the English.
+        n_tiles = rec[2] // TILE
+        taken = []
+        for start, _, _, tw, th in rec[3]:
+            taken += list(range(start, start + tw * th))
+        assert len(set(taken)) == len(taken), "%r: two blocks share a tile index" % rec[0]
+        assert sorted(taken) == list(range(n_tiles)), \
+            "%r: indices cover %d of %d tiles, holes strand JP ink" % (
+                rec[0], len(set(taken)), n_tiles)
 
 
 def test_undoyes_twin_is_written_at_both_offsets():
