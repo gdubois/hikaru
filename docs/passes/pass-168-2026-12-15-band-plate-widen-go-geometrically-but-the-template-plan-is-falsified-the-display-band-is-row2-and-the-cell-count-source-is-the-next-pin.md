@@ -344,6 +344,12 @@ that length 8 flows end-to-end at 10 px pitch; in-match/record row clips stay do
 - Trigger table: 8 commits idle = stable (8 glyphs, 4 in plate); confirms without nav = no-op at
   every length on the force stack; fade+splash+FF-buffer need a confirm-family press AFTER cursor
   nav with the slot field at 7-8 (routes r_navc, type8).
+- §12 correction: nav is NOT a precondition - at slot==8 the cap-8 block (0x1AC90-0x1AC98)
+  auto-jumps the cursor to OK (row13/col5, live-confirmed in the f5950 struct), so ANY
+  confirm-family press fires state7->8; the old "confirms without nav never fire" reading was an
+  artifact of route_c8direct.txt having no confirm press. No-nav repro: route8ok.txt (8 commits +
+  confirm @f6000) -> KONAMI splash f6400, struct 0x0200B144 zeroed. scratch_full.gba (p168sF) ==
+  force.gba byte-identical (sha1 36bca247, 0 diffs/16 MiB).
 - FF-buffer fill is a DMA teardown (CPU watchpoint 0x200DFF8:16 = 0 hits f5960-6100).
 - State machine pinned 0x1A988-0x1AE10 THUMB, struct r5: state[0], tick[8], row[0xd], col[0xe],
   slot[0xf], buf[0x10]. Lifted slot cap lets slot reach 8 -> cursor auto-jump to OK (0x1AC90);
