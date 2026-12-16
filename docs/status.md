@@ -1,10 +1,21 @@
 # Status
 
-## Resume here (2026-12-16, vision-gate JOIN complete: 21/21 screens pass on the current build; LabelWrapProducer closed by falsification)
+## Resume here (2026-12-16, pass 186 folded: cross-stage free-zone reservation landed; gates green on 80357213; release still held by user)
+- **User wave 2 (2026-12-16)**: three bugs from user shots (`build/only_4_chars.ss0`,
+  `build/name_render.ss0`, `build/hyphenation.ss0`) ledgered in `docs/passes/open-bugs.md`:
   U1 name band 5-cell wall vs the proven cap-7 input - CLOSED pass-185: plate art innocent (widen
   stays falsified); root cause was the pass-180 beg-gate skip sink assembled right after the gate
   push, killing the five compares + pitch-10 cave (16 px engine layout = the wall); gate reorder +
   scratch live 7-char proof + reachability pytest; U2 dialog speaker name draws full-width wide-pitch while body is half-width
+  (fix slice DlgNameFont, colour untouched); U3 mid-word dialog wraps - the en cells carry no line
+  feed, the cut is the engine auto-wrap at the writer capacity, fix = forced breaks at word
+  boundaries + a wrap-simulation gate (coordinator).
+- **Code review 089739f0ed...62e9926 (2026-12-16)**: two-axis review (Standards S1-S7, Spec P1-P6)
+  ledgered with dispositions in `docs/passes/open-bugs.md`. Fixes in flight: S1 stale --scratch
+  contract docs, S2 tools/README tool-map lines, S3/S4/S5 shared helpers, S6 beg-oam builder into
+  tools/, S7 resolve_out bare-`--scratch` guard + cosmetics, P1 uniqueness-sweep gate tool+test,
+  P4 superseding ruling for the stopgap `N`, P5 the にぎる pair rows; P3 (--scratch, splitstatus cap)
+  accepted and recorded.
 - **Vision-gate join landed (2026-12-16)**: battery re-shot on WSL against build
   `f33bb0ae2ac50e9fbcf2694ffd8096cfccf805c0` (21 rows, kana-match); shot-sha diff vs the 11:32 pin
   = 11 changed screens re-judged with fresh vision, 10 unchanged carried; `multiplayer` (byte-identical
@@ -22,14 +33,12 @@
   font tables (shared with JP), not a stage-editable field. No stage-TSV fix exists; stopgap `N` stays
   shipped, undo to `Name` deferred; a real fix needs a code cave into `0x0802561c`. Probes kept in
   `work/gfx/p183/`; entry docs/passes/pass-181-*.md (closing section).
-- **Pass 179 slice (SetupSlotGarble) closed by falsification, chain landed**: the OAM gate chain is
-  NOT the cause of the 7 garble screens - EN pre-fix vs post-gate pixel diff is 0 px on mt/fp/mp/hv
-  and the OAM dumps are byte-identical; the chip repaints are inert for them. What DID land and is
-  build-verified: the cap7 -> beg -> ring fold chain over the site word 0x5E18
-  (`patches/nameentry_cap7_hook.tsv` + `beg_oam_hook.tsv` + `ring_oam_hook.tsv`, each adjacent link
-  folds); build from this tree: site `bl #0x8072700`, ring D1 `6160` / D2 `1fbd`, dead pad zero;
-  tests/test_ring_oam_hook.py 7 passed. Entry: docs/passes/pass-179-*.md. The family screens are now
-  re-judged clean in the join (above) - the family slice queue is discharged by the re-judgement.
+- **Pass 186 (fold, 2026-12-16)**: the free zone is shared - `text2.py insert` takes
+  `--reserve` sibling TSVs and build.py passes them to all three insert stages; the stage-1 chain
+  no longer lands inside the script stage's in-place RELOC spans (audit 4 -> 0 findings, frontier
+  0x7FFD52 == audit sim). Regression: tests/test_text2_reserve.py (negative control replays the
+  cut). Same fold: max-column repair (tools/fix_tsv_max.py + test_scriptmap sync gate), P5 にぎる
+  pair rows landed, 3 button-B waivers, pass-184 heading slug. Entry: docs/passes/pass-186-*.md.
 - **Join blemishes ledgered (2026-12-16)**: beginner page WARNING label wraps mid-word WARN/ING in
   the 32px vertical label cell - legible, no overlap/clipping (bug 2 already closed stale at pass
   175); kept as a cosmetic fit blemish, no fix queued. name_entry marquee shows a mid-scroll window
@@ -39,7 +48,8 @@
   the legal 3-link fold chain; it now clusters intersecting rows and checks consecutive links in
   GFX_STAGES order (transitive folds legal, wrong order or a broken link still collides). Tests:
   tests/test_gfx_stagescan.py 6 passed incl. the shipped-chain shape.
-- **Check green on the current tree (2026-12-16)**: 482 passed / 10 skipped; build sha1 dab08fa4.
+- **Check green on the current tree (2026-12-16)**: check + audit + smoke + battery green on build
+  sha1 80357213 (pass 186 gate run; counts in the pass entry).
 - **Release gate (2026-12-16): release held by user** - main pushed to origin (089739f..fe240ee);
   no BPS cut, no tag, no GitHub release.
   v0.7.12 candidate = current tree (8-char name entry cap-7, big-OFF kept-jp, beg OAM hook,
