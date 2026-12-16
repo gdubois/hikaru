@@ -147,3 +147,41 @@ proof cannot land until the scene renders on the shipping chain. (2) Class A: ne
 pinning the BG0 char base properly and diffing EN-vs-JP atlas tiles at the header indices to
 name the repaint stage (data-patch surface), or leave class A open per the earlier call.
 No code/TSV changes this session; nothing committed.
+
+## Addendum (2026-12-16, RecordSpeakerGarble, closing): both classes pinned on the shipping chain
+
+Baseline correction: the battery PNGs (11:32, `fda05d7`) predate the c30ff16 hook chain; the
+current `build/Hikaru no Go (English).gba` (14:16) is the proof baseline. `work/gfx/p182/
+scratchbuild.py` (stage order read from build.py, hook stages skip-able via `--stage`)
+rebuilds the shipping lineage in-worktree; `exp/e41.gba` (replica + beg + ring hooks) is
+byte-identical to the build ROM except the 4 banner bytes of `text/script.tsv` row 0x68418.
+
+**Class B (freeplay speaker smear) - FIXED upstream, verdict stale.** Reproduced exactly:
+`exp/e42.gba` = replica + the pre-c30ff16 `beg_oam_hook.tsv` (`git show fda05d7:patches/
+beg_oam_hook.tsv`, saved `exp/beg_old.tsv`) renders `tools/routes/freeplay.txt` f13850 - the
+battery's shot frame, not 13400 - with the ~2px speaker smear, the crushed fourth tab plus
+stacked garbage, and the squashed portrait (`exp/e42f/e42_gba_f013850_3x.png`). The shipping
+chain renders the same frame clean: build ROM `exp/fpb2_3x.png` and e41 both show six clean
+tabs, restored portrait, legible band zone, no smear (3824-3844 px vs the battery frame, all
+of it the defect itself). The old beg-hook blob's OAM ladder squashed the speaker/portrait/
+tab rows; the c30ff16 beg rewrite + ring chain (SSG D1/D2 fix) is what clears it. No new fix
+needed; re-judgement of `freeplay` on a fresh battery should pass.
+
+**Class A (records header) - two surfaces, one shipped string fix.** (1) The per-glyph
+scatter over `/Rank`, `Total` and the digit cells is the staging-cave ladder: it returns in
+full on any hook-less replica (`exp/sweep_hdr.png` bands vs `exp/e41rec`), and is gone on the
+shipping chain - same upstream fix as class B. (2) The residual shipping-chain garble is the
+line-1 label slot alone: it draws EN one glyph per line, so `Name ` renders `N` on line 1
+with a stray `a` above `Total` (`exp/crecb/..._f009500_3x.png`). Candidate sweep on the
+shipping replica (`exp/sw_*`, contact sheet `exp/sweep_hdr.png`): `Name`, `Nam`, `Nm.`,
+`N.` all wrap (the rule-3 final period never fits the slot); only a single glyph renders on
+one line (`exp/e41rec/..._f009500_3x.png`, header `N` / `/Rank` / `Total 0W 0L 0D` /
+`Tsum. 0 Comp. 0%`, single-line and clean; diff vs build ROM confined to the label cell,
+50 px at x13-20 y58-66). Shipped: `text/script.tsv` 0x68418 EN `Name ` -> `N`, the ladder's
+rung-3 leading letters with the final period dropped because the slot cannot hold it -
+flagged here and in the dictionary note for the engine-side widen (re-slot the line-1 label
+box to the JP two-kanji width, then undo to `Name`). Body rows and line 2/3 headers render
+clean from the same stage on the shipping chain.
+
+Working tree at hand-back: `text/script.tsv` row 0x68418 + this entry. Commit-point ping sent
+to Main; commit not taken until the reply lands.

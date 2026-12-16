@@ -49,6 +49,7 @@ max = pixel-width budget of the drawn label in pixels; the target's address rang
 | 個別データ | DETAILS | 64 px | archive button, per-opponent stats (0x4FF7B4+0x4FF6B4) | "STATS" |
 | 棋譜 | GAMES | 32 px | archive button, saved game-record list (0x4FF8CC) | "KIFU", "REPLAY" |
 | 終了 | END | 32 px | archive button, leaves the archive (0x4FF9E4) - matches v0.3 text `End` | "EXIT", "QUIT" |
+| 名前 (record banner line-1 label) | N | 1 glyph line | record banner header (script.tsv 0x68418): the runtime label slot draws EN one glyph per line, so rung-3 letters fit only one and the rule-3 final period wraps to the next line; deviation flagged in pass-180, undo to `Name` when the engine-side slot widen lands | "Name " (wraps: N line 1, stray `a` line 2), "N." (period wraps) |
 | 平仮名 | HIRA / GANA | 32 px | name-entry mode button, stacked two lines (label band y145-156) | "HIRAG.", "kana" |
 | 片仮名 | KATA / KANA | 32 px | name-entry mode button, stacked two lines | "KATAK.", "kata" |
 | 英数字 | A-Z / 0-9 | 32 px | name-entry mode button, stacked two lines - rephrased, "ALNUM" does not read at 5 px | "ALNUM", " alphanumeric" |
