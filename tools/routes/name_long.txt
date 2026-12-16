@@ -1,5 +1,8 @@
 # name_long.txt - save-present boot into the RECORDS panel with a LONG profile name,
 # to measure the Name/Rank row's 5-cell clip (pass 36) with a real 11-char string.
+# SUPERSEDED in its cap facts (2026-12-15): the typed-name cap below is the pre-cap-7
+# 4-pair state; pass 169 (ruling 47) shipped the 7-char half-width entry. The row-clip
+# conclusion (source can never exceed four chars through the f6011 copy) is unchanged.
 # Typed names cannot get there: the WRAM name copy at 0x0200B154 is four BE-SJIS pairs
 # (the slot counter at +0xF saturates at 4 with the buffer full - work/gfx/p92/
 # namecap_w.bin), so a typed name caps at 4 chars. The long form therefore comes from

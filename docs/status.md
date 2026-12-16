@@ -404,11 +404,11 @@
   finished as the pass-139 bottom repoint + pass-140 seven-row family repaint, options
   vision-clean, shipped since v0.7.9. The four dead routes in the pass-118 entry stand as
   measured; the planned probes (DMA trace, BG fetch windows) never became needed.
-- **OPEN BUG (user report 2026-11-28): softlock when changing a setting in the freeplay
-  setup. NOT reproduced on the English build** (pass 74): `tools/routes/p74_all.txt` changes EVERY
-  value (handicap, komi, board, FX, each committed), starts the match - live game at f30000,
-  SELECT opens, Cancel works (`work/qa/p75soft/strip.png`). Awaiting the user's exact steps
-  (which value, which mode) before any engine/text hunt continues.
+- **CLOSED per user (2026-12-16): freeplay-setup softlock (report 2026-11-28)** - never
+  reproduced on the English build (pass 74: `tools/routes/p74_all.txt` changes EVERY value -
+  handicap, komi, board, FX, each committed - live game at f30000, SELECT opens, Cancel works,
+  `work/qa/p75soft/strip.png`); no fix ever went in, user considers it fixed. If it ever
+  reappears, the pass-74 tour is the control run.
 - Ruling 36 (name keypad): DONE - engine slice pass 70, dead plates dropped pass 71, confirm cell
   lettered `OK` pass 75, plates blanked flat on the record grid pass 76.
 - **Name-plate cap watch (game 2 pass 84, 2026-11-29)**: game 2's name plates draw NOTHING past 10
