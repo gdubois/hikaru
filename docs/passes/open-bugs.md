@@ -1,5 +1,29 @@
 ## Open bugs
 
+2026-12-16 (vision-gate wave): first full `tools/vision_gate.py` run - 21 screens recorded, verdicts
+from `work/qa/vision/verdicts.json` (model omp-main-vision-2026-12-16) merged; gate FAILs 11 on
+`garble`, 10 pass. Zoom evidence in `work/qa/p178/judge/`. Four classes:
+A. Records stats header stacks per character (crt_record, record_details; the record_games shot is
+   byte-identical - that route never advances). Header columns read "N/a/tal" plus "am l t" /
+   "ODm+t" / "t al" fragments; body rows (Tsum. 0, Comp. 0%) clean. The header words are absent
+   from every text/*.tsv (coordinator grep 2026-12-16) -> source unpinned. Owner RecordSpeakerGarble
+   (pass 180).
+B. Crushed white glyph run above the BOARD label - same slot on match_setup, komi_values,
+   hcap_values. Owner SetupSlotGarble (pass 179).
+C. Overlapping double-drawn label slots: match_tabs tab 4; freeplay tab 4; beginner_page
+   bottom-left GAME SETUP (overlap read AMBIGUOUS at 8x - runtime confirm owned by the slice);
+   multiplayer "A"-slot run ("Raak"+ghost); hcap_values PRISONERS; komi_values CAPTURE plus a
+   vertical K/I/MI column. Owner SetupSlotGarble. freeplay_panel GAME header was DROPPED from this
+   class 2026-12-16: 8x zoom (fp_head.png) shows it single-drawn and clean - the 1x "GAMIE" read
+   was a misread and the verdict flipped to pass. Separately, the beginner_page WARNING is a WRONG
+   GLYPH, not a crush: 4th glyph drawn as H instead of N ("WARHING") at 8x (beg_warning.png); pass
+   175's stale-close did not check glyph-by-glyph. Fix = canvas repaint (gfx_begpage, ROM
+   0x4EF3A4, canvas rows 29-42), owned by SetupSlotGarble.
+D. Freeplay speaker-name band above the dialog bubble smears to ~2 px (fp_speaker.png zoom).
+   Owner RecordSpeakerGarble.
+Route weaknesses (separate from garble): `record_games.txt` and `credits.txt` never reach their
+screens - shots byte-identical to crt_record / kifu_saved. Route tuning queued.
+
 2026-12-16 (user-reported wave, three bugs from save-state shots; evidence crops live in the user's
 `wrong_rendering.ss0` / `@name@.ss0` Mesen saves, frames not in any routed tour):
 1. Teacher classroom dialog garble - OPEN for fix; diagnosis closed 2026-12-16 (DlgWrap, pass-177):

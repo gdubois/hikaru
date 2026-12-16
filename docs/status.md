@@ -1,6 +1,14 @@
 # Status
 
-## Resume here (2026-12-16, wave closed; main pushed, release held by user - no BPS/tag)
+## Resume here (2026-12-16, vision-gate wave: 21 verdicts pinned, 11 garble fails, fix slices running)
+- **Vision gate first full run (2026-12-16)**: `tools/vision_gate.py record` pinned the 21 battery
+  shots; 21 LLM verdicts (model omp-main-vision-2026-12-16, `work/qa/vision/verdicts.json`) merged;
+  gate FAILs 11 screens on `garble`, 10 pass. Defect classes A-D + route weaknesses documented in
+  `docs/passes/open-bugs.md`; zoom evidence `work/qa/p178/judge/`. Fix slices running:
+  SetupSlotGarble (pass 179, classes B+C) and RecordSpeakerGarble (pass 180, classes A+D).
+  After fixes land: re-shoot battery, `vision_gate.py record`, re-judge the changed screens, re-merge;
+  check stays red by design until then. Verdicts are pinned to current build bytes - any string or
+  stage edit stales the pins and forces the re-judgement.
 - **Pass 173 slice committed (52708ad890)**: BigOffCanvas - the big-OFF blanking was the pass-67
   scale-1 cap row on gfx_begpage.tsv (off 5185420), not intentional twins; row dropped, JP serif
   OFF pixels kept (kept-jp), scratch VRAM byte-identical to JP (ink 289 == 289). The on-screen
