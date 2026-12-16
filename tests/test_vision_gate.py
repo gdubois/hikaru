@@ -4,6 +4,7 @@ judge would have caught (a literal token shipped in en, kana left in en), the ve
 merge must not pass a half-answered judgment, and a stale render pin or a PENDING
 row must fail `check` - a verdict taken on old tables must not keep passing.
 """
+import hashlib
 import json
 import os
 import sys
@@ -100,3 +101,83 @@ def test_check_passes_when_judged_and_fresh(monkeypatch, tmp_path):
 
 def test_shipped_tables_have_no_tokens_or_kana():
     assert vision_gate.audit_texts(vision_gate.TEXT_TSVS) == []
+
+
+# --- known_open: the one escape hatch, for garble that is a ledgered open bug ---
+
+def _one_screen_manifest(monkeypatch, tmp_path, rows):
+    monkeypatch.setattr(vision_gate, "MANIFEST", str(tmp_path / "m.tsv"))
+    monkeypatch.setattr(vision_gate, "render_inputs_sha", lambda: "pin1")
+    monkeypatch.setattr(vision_gate, "tour_screens",
+                        lambda: [(r[0], "r.txt", ["s.png"]) for r in rows])
+    monkeypatch.setattr(vision_gate, "SHOTS", str(tmp_path))
+    shots = {}
+    for i, r in enumerate(rows):
+        p = tmp_path / ("shot%d.png" % i)
+        p.write_bytes(b"png-%d" % i)
+        shots[i] = (str(p), hashlib.sha1(p.read_bytes()).hexdigest())
+    full = [[r[0], r[1], shots[i][0], shots[i][1]] + r[4:] for i, r in enumerate(rows)]
+    vision_gate.write_manifest("pin1", full)
+    return full
+
+
+def _merge(monkeypatch, tmp_path, answers, known_open):
+    vjson = tmp_path / "v.json"
+    v = {"answers": answers, "model": "m"}
+    if known_open is not None:
+        v["known_open"] = known_open
+    vjson.write_text(json.dumps({"scr": v}), encoding="utf-8")
+    return vision_gate.main(["verdicts", str(vjson)])
+
+
+def test_merge_refuses_known_open_ref_not_in_ledger(monkeypatch, tmp_path):
+    _one_screen_manifest(monkeypatch, tmp_path,
+                         [["scr", "r.txt", "s.png", "h", "PENDING", "", "", ""]])
+    garbled = dict(vision_gate.REQUIRED_ANSWERS, garble="yes")
+    with pytest.raises(SystemExit):
+        _merge(monkeypatch, tmp_path, garbled, {"bug": "no-such-entry", "note": "why"})
+
+
+def test_merge_refuses_known_open_without_note(monkeypatch, tmp_path):
+    _one_screen_manifest(monkeypatch, tmp_path,
+                         [["scr", "r.txt", "s.png", "h", "PENDING", "", "", ""]])
+    garbled = dict(vision_gate.REQUIRED_ANSWERS, garble="yes")
+    with pytest.raises(SystemExit):
+        _merge(monkeypatch, tmp_path, garbled, {"bug": "Class A", "note": "  "})
+
+
+def test_merge_accepts_ledgered_exception_and_carries_ref(monkeypatch, tmp_path):
+    _one_screen_manifest(monkeypatch, tmp_path,
+                         [["scr", "r.txt", "s.png", "h", "PENDING", "", "", ""]])
+    garbled = dict(vision_gate.REQUIRED_ANSWERS, garble="yes")
+    assert _merge(monkeypatch, tmp_path, garbled,
+                  {"bug": "Class A", "note": "engine slot layout, open"}) == 0
+    _, rows = vision_gate.read_manifest()
+    assert rows[0][4] == "fail" and rows[0][7] == "Class A"
+
+
+def _check_args():
+    return vision_gate.argparse.Namespace(rom=None)
+
+
+def test_check_excepts_ledgered_garble_but_not_the_rest(monkeypatch, tmp_path):
+    rows = [["scr", "r.txt", "s.png", "h", "PENDING", "", "", ""]]
+    _one_screen_manifest(monkeypatch, tmp_path, rows)
+    garbled = dict(vision_gate.REQUIRED_ANSWERS, garble="yes")
+    assert _merge(monkeypatch, tmp_path, garbled,
+                  {"bug": "Class A", "note": "engine slot layout, open"}) == 0
+    monkeypatch.setattr(vision_gate, "render_inputs_sha", lambda: "pin1")
+    assert vision_gate.cmd_check(_check_args()) == 0
+    # same garble without the exception fails the gate
+    _one_screen_manifest(monkeypatch, tmp_path, rows)
+    assert _merge(monkeypatch, tmp_path, garbled, None) == 0
+    assert vision_gate.cmd_check(_check_args()) == 1
+
+
+def test_check_refuses_stale_exception_on_a_passing_screen(monkeypatch, tmp_path):
+    rows = [["scr", "r.txt", "s.png", "h", "PENDING", "", "", ""]]
+    _one_screen_manifest(monkeypatch, tmp_path, rows)
+    assert _merge(monkeypatch, tmp_path, vision_gate.REQUIRED_ANSWERS,
+                  {"bug": "Class A", "note": "stale"}) == 0
+    monkeypatch.setattr(vision_gate, "render_inputs_sha", lambda: "pin1")
+    assert vision_gate.cmd_check(_check_args()) == 1

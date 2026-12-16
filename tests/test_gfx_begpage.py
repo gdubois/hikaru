@@ -149,3 +149,36 @@ def test_page_wording_matches_the_glossary():
     assert words["初心"][0].startswith("BEGINNER") and words["設定"][0] == "SETUP"
     assert words["待"] == ("UNDO",) and words["無"] == ("NONE",)
     assert all("".join(rec[4]).strip() for rec in RECORDS), "a row paints no word"
+
+
+def test_warning_reads_as_two_stacked_lines():
+    """The WARNING chip (32x16 at (208,72)) must not be a stretched 3px sliver: the vision
+    gate's 2026-12-16 crop read one-line 3px WARNING as crushed (12 px tall thin glyphs,
+    N not tellable from H). The 4 px set stacks WARN/ING: two ink bands of <=7 px cap
+    height, a gap row between them, 1 px letter gaps the outline can sit in, and no ink
+    on the chip's edge columns."""
+    jp = jp_rom_bytes()
+    rec = next(r for r in RECORDS if r[1] == 0x4EF3A4)
+    table = {int(r[0]): r for r in rows()}
+    en = nibbles(bytes.fromhex(table[0x4EF3A4][2]), rec)
+    ink_rows = [y for y in range(64)
+                if any(en.get((x, y)) == WHITE for x in range(32))]
+    runs = []
+    for y in ink_rows:
+        if runs and runs[-1][1] == y - 1:
+            runs[-1][1] = y
+        else:
+            runs.append([y, y])
+    assert len(runs) == 2, "WARNING is %d ink bands, not the stacked WARN/ING pair" % len(runs)
+    for lo, hi in runs:
+        assert hi - lo + 1 <= 7, "an ink band is %d px tall: glyphs stretched" % (hi - lo + 1)
+        xs = [x for y in range(lo, hi + 1) for x in range(32) if en.get((x, y)) == WHITE]
+        assert 12 <= max(xs) - min(xs) + 1 <= 32, "a WARNING line is the wrong width"
+    assert runs[1][0] - runs[0][1] >= 1, "the two WARNING lines touch"
+    for x in range(32):
+        run = 0
+        for y in range(64):
+            run = run + 1 if en.get((x, y)) == WHITE else 0
+            assert run <= 7, "a %d px vertical white sliver at x=%d: stretched glyphs" % (run, x)
+    assert not any(en.get((x, y)) == WHITE for y in range(64) for x in (0, 31)), \
+        "WARNING ink clips the chip edge"

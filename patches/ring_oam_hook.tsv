@@ -1,0 +1,11 @@
+# ring_oam_hook.tsv - pass-179 gate trampoline at 0x08072700: on a corrupted w1
+# staging word (RANGES in work/gfx/p179/build_ring_oam_hook.py) restore the cave
+# call site's two OAM stores from the pushed r0/r1; otherwise restore r0-r3 and
+# bl 0x08072790 (RecordSpeakerGarble trampoline, Main arbitration 2026-12-16).
+# Both paths end in pop {r0-r4,pc} (six pushed words, pc = saved lr); the miss
+# path's ldr r0-r3 stays: it restores the site's regs before the RSG chain -
+# redundant with the pop but harmless (Main review 2026-12-16, decision kept).
+# Apply AFTER patches/beg_oam_hook.tsv and patches/nameentry_cap7_hook.tsv:
+# row 2's old bytes 6cf02cfc are beg row1's new word, so beg must run first.
+468736	000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000	1fb545f6d870c0f20020221ad208072a22d847f65e50c0f20020008804281bd004f10401088842f26671c0f607010a884b88b0eb0200984200d208e001f1040142f28a72c0f607029142f0d304e000980199206061601fbd00980199029a039b00f016f81fbd08010700803201004098010080981500a099090080a83100a0a90900e01a0100a0e14900
+24088	6cf02cfc	6cf072fc

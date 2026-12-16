@@ -1,13 +1,19 @@
-# pass-174 beginner-page OAM slot 12-15 X pin, code-hook stage.
-# Retargets the pass-168s C3 `bl cave` (0x08005E18) to a free-space trampoline
-# (0x08072674) that calls the cave unchanged, then -- gated on the beginner scene
-# word (0x02007D5E == 4) and the stride-10 fallback fingerprint (X position == 79+10*k,
-# k = (r4-0x02005FD8)>>3 in [4,7]) -- rewrites OAM slots 12-15 X to JP's static
-# halfwords 0x403b/0x801b/0xc002/0xc000 (positions 59/27/2/0), keeping Y and attr.
-# Ring page (scene word 0) is untouched: the trampoline's scene gate never fires there.
-# ORDER: must run AFTER patches/nameentry_cap7_hook.tsv (that stage installs the
-# 6cf006fc `bl cave` this stage's first row matches as old bytes).
+# pass-174 beginner-page OAM slot 12-15 X pin + pass-180 freeplay panel skip,
+# code-hook stage, relocated 2026-12-16 (Main+SSG arbitration, Main rule 1): entry
+# 0x08072790. Row 1 retargets the pass-168s C3 `bl cave` (0x08005E18) to dead pad
+# 0x08072674; ring_oam_hook.tsv row 1 (old 6cf02cfc = this row's new word) then
+# chains the site to 0x08072700, whose miss bls 0x08072790 into this gate. ORDER:
+# nameentry_cap7_hook -> beg_oam_hook (this file) -> ring_oam_hook. Per-entry gate
+# on the staging tilemap word (w1 at r4+4): freeplay rows w1 0xEC0-0xED4,
+# 0x8010-0x8024, 0xE1A0-0xE1E8 and singletons 0x3280/0xB06C skip the cave and get
+# the site's original two stores (restores the in-match panel/tab layout and the
+# speaker band); every other entry keeps the shipped cave behaviour. Beginner page:
+# scene word 0x02007D5E == 4 and stride-10 fingerprint (X == 79+10*k, k in [4,7])
+# -> OAM slots 12-15 X rewritten to JP static 0x403b/0x801b/0xc002/0xc000.
+# Miss path: bl 0x08072628 (original cave body), exactly as the pre-rewrite
+# trampoline. Blob 164 bytes at 0x08072790..0x08072834, verified zero on the
+# pre-gfx base; 0x08072674..0x080726F8 is zero there too, so no padding rows ship.
 # 3-column apply_tsv form: DECIMAL rom_offset, old_hex, new_hex. Old hook bytes read
 # off the nameentry_cap7_hook output; old trampoline bytes are the zero free run.
 24088	6cf006fc	6cf02cfc
-468596	000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000	1fb5fff7d7ff1348008804281cd11249621ad208042a17d3072a15d823681b0c9b059b0d1046c000510040184f3083420ad10a49121f52008a18108823681b041b0c0004184320601fbd00003b401b8002c000c05e7d0002d85f0002c0260708
+468880	0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000	3fb52060616037e06568214bea1a142af7d3204bea1a142af3d31f4bea1a492aefd31e4bea1a012aebd31d4bea1a012ae7d3fff731ff1348008804281cd11249621ad208042a17d3072a15d823681b0c9b059b0d1046c000510040184f3083420ad10a49121f52008a18108823681b041b0c0004184320603fbd00003b401b8002c000c05e7d0002d85f00020c280708c00e000010800000a0e10000803200006cb00000

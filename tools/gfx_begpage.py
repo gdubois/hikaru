@@ -56,7 +56,7 @@ import sys
 TOOLS = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, TOOLS)
 sys.path.insert(0, os.path.join(TOOLS, "shared", "tools"))
-from gfx_font import FONT3, GLYPHS # noqa: E402
+from gfx_font import FONT3, FONT4, GLYPHS # noqa: E402
 
 TILE = 0x20
 FILL = 0 # index 0: transparent, the metal-panel BG shows through
@@ -81,9 +81,11 @@ RECORDS = (
     # the box is pushed right so NONE starts 6 px clear of HINT - it still fits the 32 px
     # cell, its end outlines clip at the cell edge.
     ("無", 0x4F122C, 0x100, [(0, 27, 99, 4, 2)], ("NONE",), 5, (9, 0, 31, 15)),
-    # 警告: same, in the OFF value row (y100..115 -> rows 28..43); 7 letters will not fit
-    # 32 px in 5x7, so the 3 px set.
-    ("警告", 0x4EF3A4, 0x400, [(0, 208, 72, 4, 8)], ("WARNING",), 3, (0, 28, 31, 43)),
+    # 警告: same, in the OFF value row (y100..115 -> rows 28..43); 7 letters in one run
+    # will not fit 32 px at a readable pitch (the 3 px set stretched to 12 px read as
+    # crushed slivers and its N is H-shaped), so the 4 px caps stack WARN/ING: 19 px
+    # wide, 14 px tall, 1 px gaps the outline can sit in.
+    ("警告", 0x4EF3A4, 0x400, [(0, 208, 72, 4, 8)], ("WARN", "ING"), 4, (0, 28, 31, 43)),
     ("ーマル", 0x4EDBD4, 0x500, [(0, 176, 2, 8, 4), (32, 160, 2, 2, 4)], ("NORMAL",)),
     ("表示", 0x4ED07C, 0x200, [(0, 192, 24, 4, 2), (8, 160, 24, 4, 2)], ("TERRITORY",)),
     # 待った: 待 is 32x32 but only った's band (y142..157 -> rows 16..31) is tiled in both.
@@ -140,7 +142,8 @@ def block(rom, rec):
     """span bytes: the canvas with its Japanese cleared and the English centred in it,
     body index 7 and a 1 px outline at index 1 (the JP's own ink indices)."""
     jp, pay, span, blocks, lines = rec[:5]
-    glyphs, gw = (FONT3, 3) if len(rec) > 5 and rec[5] == 3 else (GLYPHS, 5)
+    glyphs, gw = ((FONT3, 3) if len(rec) > 5 and rec[5] == 3 else
+                  (FONT4, 4) if len(rec) > 5 and rec[5] == 4 else (GLYPHS, 5))
     gh = len(next(iter(glyphs.values())))
     cv, xy, ox, oy = canvas(rom, rec)
     ex0, ey0, ex1, ey1 = rec[6] if len(rec) > 6 else (0, 0, len(cv[0]) - 1, len(cv) - 1)

@@ -74,7 +74,7 @@ import sys
 TOOLS = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, TOOLS)
 sys.path.insert(0, os.path.join(TOOLS, "shared", "tools"))
-from gfx_font import FONT3, GLYPHS  # noqa: E402
+from gfx_font import FONT3, FONT4, GLYPHS  # noqa: E402
 
 TILE = 0x20
 FILL = 0      # index 0: transparent, the BG panel shows through
@@ -155,9 +155,12 @@ RECORDS = (
      (2, 2, 62, 31), (16,), ("BEGINNER",), 5, (2, 16, 62, 31)),
     ("設定", 0x4E95DC, 0x100, [(0, 66, 142, 4, 2)], (0, 0, 31, 15), (0,),
      ("SETUP",)),
+    # 9 letters at 5 px would need gap 0 in the 48 px chip (the outline then fuses the
+    # word into one black band = the komi/hcap "crushed run"); 4 px caps fit at 39 px
+    # with 1 px gaps, 6 px tall like the sibling strip labels.
     ("置き石", 0x4E9434, 0x180,
      [(0, 188, 142, 2, 2), (4, 172, 142, 2, 2), (8, 156, 142, 2, 2)],
-     (0, 0, 47, 15), (0,), ("HANDICAP",)),
+     (0, 0, 47, 15), (0,), ("HANDICAP",), 4),
     ("無", 0x4E9234, 0x200, [(0, 204, 126, 4, 4)], (1, 2, 29, 30), (2,),
      ("NONE",)),
     # The handicap ring value cell (172,126) 32x32 = one canvas per committed number,
@@ -341,7 +344,8 @@ def block(rom, rec):
     # rec[8] = box the English sits in when that is not the whole canvas,
     # rec[10] = max scale (ruling 35: ON/OFF letter at its sibling label's size,
     # not the biggest the cell takes).
-    glyphs, gw = (FONT3, 3) if len(rec) > 7 and rec[7] == 3 else (GLYPHS, 5)
+    glyphs, gw = ((FONT3, 3) if len(rec) > 7 and rec[7] == 3 else
+                  (FONT4, 4) if len(rec) > 7 and rec[7] == 4 else (GLYPHS, 5))
     gh = len(next(iter(glyphs.values())))
     cv, xy, ox, oy = canvas(rom, rec)
     ex0, ey0, ex1, ey1 = rec[8] if len(rec) > 8 else (0, 0, len(cv[0]) - 1, len(cv) - 1)

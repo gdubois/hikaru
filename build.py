@@ -29,7 +29,8 @@ GFX_STAGES = ("patches/gfx_labels.tsv", "patches/gfx_platedrop.tsv",
               "patches/gfx_options_pass142.tsv",
               "patches/nameentry_reorder_hook.tsv",
               "patches/nameentry_cap7_hook.tsv",
-              "patches/beg_oam_hook.tsv")
+              "patches/beg_oam_hook.tsv",
+              "patches/ring_oam_hook.tsv")
 
 
 def resolve_out(argv):

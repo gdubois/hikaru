@@ -2,10 +2,13 @@
 """gfx_stagescan.py - two byte-exact checks on the painted tile-art stages.
 
 `overlaps`  no two hex rows in any patches/*.tsv declare ROM spans that collide,
-            except an ordered chain: stage B applied after stage A in build.py's
-            GFX_STAGES may overwrite A's bytes iff B's old hex equals A's new hex
-            over the intersection (the drift assert re-checks this at build time;
-            the scan catches a wrong order or a broken chain without a build).
+            except an ordered fold chain: stages applied after A in build.py's
+            GFX_STAGES may overwrite the bytes of an earlier stage iff each
+            consecutive pair folds (B's old hex equals A's new hex over their
+            intersection). Chains are transitive - cap7 -> beg -> ring all fold
+            over the same word is legal when every adjacent link folds (the drift
+            assert re-checks this at build time; the scan catches a wrong order or
+            a broken link without a build).
 `diff BASE SCRATCH`
             every byte the scratch changes against the JP base must fall inside one
             declared row - the proof that a painter touched its cells and nothing else
@@ -54,19 +57,29 @@ def overlaps(rows=None, order=None):
     spans = sorted(((o, o + len(bytes.fromhex(new)), p, old, new)
                     for p, o, old, new in src_rows), key=lambda s: (s[0], s[1]))
     order = order or stage_order()
+    idx = {p: i for i, p in enumerate(order)}
+    clusters = []
+    for s in spans:
+        if clusters and s[0] < clusters[-1][1]:
+            clusters[-1][0].append(s)
+            clusters[-1][1] = max(clusters[-1][1], s[1])
+        else:
+            clusters.append([[s], s[1]])
     bad = 0
-    for (a0, a1, pa, ao, an), (b0, b1, pb, bo, bn) in zip(spans, spans[1:]):
-        if b0 >= a1:
+    for members, _end in clusters:
+        if len(members) < 2:
             continue
-        lo, hi = max(a0, b0), min(a1, b1)
-        n = (hi - lo) * 2
-        aold, anew = ao[(lo - a0) * 2:][:n], an[(lo - a0) * 2:][:n]
-        bold, bnew = bo[(lo - b0) * 2:][:n], bn[(lo - b0) * 2:][:n]
-        ia, ib = order.index(pa), order.index(pb)
-        chained = (ia < ib and bold == anew) or (ib < ia and aold == bnew)
-        if not chained:
-            print("OVERLAP %s:%06X-%06X  vs  %s:%06X-%06X" % (pa, a0, a1, pb, b0, b1))
-            bad += 1
+        members.sort(key=lambda s: (idx[s[2]], s[0], s[1]))
+        for (a0, a1, pa, ao, an), (b0, b1, pb, bo, bn) in zip(members, members[1:]):
+            if b0 >= a1:
+                continue
+            lo, hi = max(a0, b0), min(a1, b1)
+            n = (hi - lo) * 2
+            anew = an[(lo - a0) * 2:][:n]
+            bold = bo[(lo - b0) * 2:][:n]
+            if not (idx[pa] < idx[pb] and bold == anew):
+                print("OVERLAP %s:%06X-%06X  vs  %s:%06X-%06X" % (pa, a0, a1, pb, b0, b1))
+                bad += 1
     print("%d stage rows, %d collisions" % (len(spans), bad))
     return bad
 

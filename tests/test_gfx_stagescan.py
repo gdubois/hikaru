@@ -24,6 +24,17 @@ def test_ordered_chain_is_legal_and_wrong_order_collides():
                     order=["a.tsv"]) == 1
 
 
+def test_three_link_fold_chain_is_legal_in_order_and_breaks_on_wrong_order():
+    chain = [("a.tsv", 0x10, "ff", "ee"), ("b.tsv", 0x10, "ee", "dd"),
+             ("c.tsv", 0x10, "dd", "cc")]
+    # cap7 -> beg -> ring at 0x5E18 is this shape: every adjacent link folds
+    assert overlaps(rows=chain, order=["a.tsv", "b.tsv", "c.tsv"]) == 0
+    assert overlaps(rows=chain, order=["c.tsv", "b.tsv", "a.tsv"]) == 2
+    broken = [("a.tsv", 0x10, "ff", "ee"), ("b.tsv", 0x10, "11", "dd"),
+              ("c.tsv", 0x10, "dd", "cc")]
+    assert overlaps(rows=broken, order=["a.tsv", "b.tsv", "c.tsv"]) == 1
+
+
 def test_adjacent_records_merge_into_one_span():
     assert merge([(0x4EB8D4, 0x4EBAD4), (0x4EB854, 0x4EB8D4)]) == [[0x4EB854, 0x4EBAD4]]
     assert merge([(20, 30), (0, 10)]) == [[0, 10], [20, 30]]

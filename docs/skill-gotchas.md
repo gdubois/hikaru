@@ -150,3 +150,39 @@
   slot buffer 0x0200E154 - proven written by an EWRAM dump - also reports 0 hits over f8000-f9800
   (write and rw). Treat a zero-hit ramwp run as uninformative, not as evidence; pin writers by
   EWRAM dump-diff plus static disasm instead (pass-177).
+- `hikaru/build.py` has no argument validation: an unknown flag (e.g. `--help`) is silently
+  ignored and the script runs a FULL build, writing `build/` (2026-12-16, pass-179). Read the
+  flag list in the source before invoking it with anything untested.
+- (emulator-qa) `mgba_run.py` under WSL takes a route **file path** (`tools/routes/freeplay.txt`),
+  not a bare route name; a name silently resolves to nothing and the run boots past the window
+  (pass 180). keystone SRC for a hook builder must define **every** label it references - one
+  missing label aborts assembly with KS_ERR_ASM_SYMBOL_MISSING after partial emit, so diff the
+  label set against the SRC text before trusting a blob.
+- (platform-gba) After any trampoline layout change, recompute the capstone gate indices in
+  `tests/test_gfx_beg_oam_hook.py`: a skip-block-first layout shifts **every** index, and a test
+  that still reads the old offsets validates the wrong instructions while passing (pass 180).
+- (platform-gba) A hand-emitted thumb hook blob can drift from its own spec silently: the pass-179
+  ring blob shipped `str r1,[r4,#0x20]` instead of `[r4,#4]` and `add sp,#0x18; pop {pc}` epilogues
+  (pop the caller's stack word, not the saved LR) while the builder's spec said otherwise - the
+  chained proof then regressed the beginner page full-frame and two unrelated routes shared one
+  shot md5 (garbage PC). Before trusting any hook blob: capstone-disasm it and check push/pop
+  balance, every store offset, and every `bl`/branch target against the design doc (pass 180,
+  Main trace 2026-12-16).
+- (platform-gba) A hook audit that disassembles one stage tsv in isolation invents phantom
+  dead-pad branches: a row's new word can be another row's old anchor (beg_oam_hook row 24088
+  emits `6cf02cfc` = bl dead pad, ring_oam_hook row 24088 folds it to `6cf072fc` = bl ring gate
+  in apply order), so fold old->new across every stage tsv in apply order - and read the tsv
+  header, which carries the chain - before judging any branch target (pass 180, Main trace
+  2026-12-16; the shipped build word at 0x5e18 was correct all along).
+- `tools/shared/tools/blockcopy.py` writes the WHOLE src ROM over dst (then copies the listed
+  ranges src->dst); it is not an in-place range patch of dst. Piping "build rom -> proof rom"
+  through it silently replaces the proof ROM with the build rom. Patch rows in place from the
+  stage TSV instead. (pass-179, 2026-12-16)
+- A code-hook proof ROM whose MISS chain `bl`s into a slot the sibling hook has not landed in
+  yet renders every route frame black (PC into zeros). Build proof ROMs with the builder's
+  `--proof-stub` (writes a stub `bl` at the MISS entry) until the sibling's tsv lands.
+  (pass-179, 2026-12-16)
+- `tools/bgmap.py --band` takes `x0,y0,w,h` comma-separated, not a range like `28-76`; and a
+- JP-vs-EN `bgmap` run over the same route/frame is the cheap way to prove a garble defect is
+- NOT in the tilemap slot layout: identical tile-index rows on both ROMs move the hunt to the
+- char-block pattern mapping (font atlas stage) instead. (pass-180, 2026-12-16)

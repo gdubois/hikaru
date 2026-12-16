@@ -40,6 +40,7 @@ TOOLS = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(TOOLS)
 SHOTS = os.path.join(ROOT, "work", "qa", "shots")
 MANIFEST = os.path.join(ROOT, "work", "qa", "vision", "manifest.tsv")
+OPENBUGS = os.path.join(ROOT, "docs", "passes", "open-bugs.md")
 TEXT_TSVS = ("text/script.tsv", "text/compliance.tsv", "text/untranslated.tsv")
 
 REQUIRED_ANSWERS = {"kana": "no", "token": "no", "garble": "no", "style": "yes"}
@@ -125,6 +126,35 @@ def verdict_from_answers(answers):
     return "pass" if all(answers.get(k) == v for k, v in REQUIRED_ANSWERS.items()) else "fail"
 
 
+def parse_known_open(v):
+    """Validate a verdict's optional known_open block, return the bug ref or ''.
+
+    An exception is for a screen whose garble is a documented open bug (engine
+    layout, not shippable art): it must name an entry that exists verbatim in
+    docs/passes/open-bugs.md and say why in a note. No escape hatch for
+    unreviewed garble - a ref that is not in the ledger is a merge error.
+    """
+    ko = v.get("known_open")
+    if not ko:
+        return ""
+    if not isinstance(ko, dict):
+        raise ValueError("known_open must be an object with bug and note")
+    bug = str(ko.get("bug", "")).strip()
+    note = str(ko.get("note", "")).strip()
+    if not bug:
+        raise ValueError("known_open.bug must name the open-bugs entry")
+    if not note:
+        raise ValueError("known_open.note must say why the screen ships garbled")
+    if bug not in open(OPENBUGS, encoding="utf-8").read():
+        raise ValueError("known_open.bug %r is not an open-bugs.md entry" % bug)
+    return bug
+
+
+def row_bug(r):
+    """The known_open bug ref carried by a manifest row, '' when none."""
+    return r[7] if len(r) > 7 else ""
+
+
 def read_manifest():
     if not os.path.exists(MANIFEST):
         return None, []
@@ -148,7 +178,7 @@ def write_manifest(render, rows):
     os.makedirs(os.path.dirname(MANIFEST), exist_ok=True)
     with open(MANIFEST, "w", encoding="utf-8") as f:
         f.write("#render\t%s\n" % render)
-        f.write("screen\troute\tshot\tshot_sha1\tverdict\tmodel\tjudged_at\n")
+        f.write("screen\troute\tshot\tshot_sha1\tverdict\tmodel\tjudged_at\tknown_open\n")
         for r in rows:
             f.write("\t".join(r) + "\n")
 
@@ -180,9 +210,16 @@ def cmd_verdicts(args):
         if not v:
             continue
         hit.add(r[0])
+        try:
+            bug = parse_known_open(v)
+        except ValueError as e:
+            sys.exit("verdicts: %s: %s" % (r[0], e))
+        while len(r) < 8:
+            r.append("")
         r[4] = verdict_from_answers(v.get("answers", {}))
         r[5] = v.get("model", "")
         r[6] = now
+        r[7] = bug
     missing = sorted(set(x[0] for x in rows) - hit)
     write_manifest(render, rows)
     print("merged %d verdicts" % len(hit))
@@ -194,6 +231,10 @@ def cmd_verdicts(args):
 def cmd_check(args):
     fails = []
     fails += ["text: " + b for b in audit_texts(TEXT_TSVS)]
+    try:
+        openbugs = open(OPENBUGS, encoding="utf-8").read()
+    except OSError:
+        openbugs = ""
     render, rows = read_manifest()
     try:
         screens = [n for n, _r, _s in tour_screens()]
@@ -223,7 +264,17 @@ def cmd_check(args):
                 if r[4] == "PENDING":
                     fails.append("vision: %s has no verdict yet" % r[0])
                 elif r[4] != "pass":
-                    fails.append("vision: %s verdict %s (model %s)" % (r[0], r[4], r[5]))
+                    bug = row_bug(r)
+                    if bug and bug in openbugs:
+                        print("WARN vision: %s excepted open bug %s" % (r[0], bug))
+                    elif bug:
+                        fails.append("vision: %s excepts bug ref %r which is not in "
+                                     "open-bugs.md" % (r[0], bug))
+                    else:
+                        fails.append("vision: %s verdict %s (model %s)" % (r[0], r[4], r[5]))
+                elif row_bug(r):
+                    fails.append("vision: %s carries known_open %r but its verdict is "
+                                 "pass - drop the exception" % (r[0], row_bug(r)))
     if args.rom:
         if not os.path.exists(args.rom):
             fails.append("rom: %s missing" % args.rom)

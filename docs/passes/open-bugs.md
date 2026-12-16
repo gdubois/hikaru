@@ -1,5 +1,26 @@
 ## Open bugs
 
+2026-12-16 (wave-2 fixes in flight, coordinator): classes B/C/D root-caused to the ungated
+pass-168s pitch-10 OAM cave (pass 179 source map). Fix = two gates chained on the cave chain:
+site 0x08005E18 bl -> 0x08072700 (ring gate, the 9 measured (lo,span) pairs of pass 179 §2,
+miss bl 0x08072790) -> 0x08072790 (beg/speaker gate, ranges 0xEC0/0x8010/0xE1A0/0x3280/0xB06C,
+miss = original cave body). Arbitration 2026-12-16: RSG's 158-160 B gate does not fit the 132 B
+cap at 0x08072674, so its entry moved to 0x08072790; 0x08072674..0x080726F8 becomes unused
+zero padding; stage order beg_oam_hook before ring_oam_hook holds (build.py GFX_STAGES).
+Non-OAM repaints in the same wave: beginner WARNING glyph-4 cell copied from the glyph-6 N
+(gfx_begpage row 5174180, canvas 0x4EF3A4+0x400); komi PRISONERS chip repaint via
+tools/gfx_matchlabels.py (row 5149748) so 9 glyphs sit on the 40 px chip. Class A (records
+header) stays OPEN: source pinned to text/script.tsv 0x68418-0x68440 header words; the overlap is
+NOT tilemap slot layout - `tools/bgmap.py` over the header band returns identical tile-index rows
+on JP and EN - the header cells are static JP-art geometry the runtime draw never overwrites, and
+the EN atlas repack lands wrong glyphs into those JP cells (pass-180 addendum, RSG 2026-12-16).
+Clean fix class: engine-side runtime redraw of the header cells from the WRAM row buffer
+(0x0200E000), hook class, mirroring what makes body rows clean; pin the draw routine's
+header-vs-body distinction first. Blocker at open time: the record scene renders black on any
+new-chain artifact until the ring D1/D2 fix is re-proven (stale build carries the old ring);
+string-side abbreviation is out per TRANSLATION-RULES, glyph-scatter cave hook out per Main. Commit order: one integrated build, then
+SSG commit, then RSG; then battery re-shoot, re-record pins, re-judge changed screens, green check.
+
 2026-12-16 (vision-gate wave): first full `tools/vision_gate.py` run - 21 screens recorded, verdicts
 from `work/qa/vision/verdicts.json` (model omp-main-vision-2026-12-16) merged; gate FAILs 11 on
 `garble`, 10 pass. Zoom evidence in `work/qa/p178/judge/`. Four classes:
@@ -12,8 +33,11 @@ B. Crushed white glyph run above the BOARD label - same slot on match_setup, kom
    hcap_values. Owner SetupSlotGarble (pass 179).
 C. Overlapping double-drawn label slots: match_tabs tab 4; freeplay tab 4; beginner_page
    bottom-left GAME SETUP (overlap read AMBIGUOUS at 8x - runtime confirm owned by the slice);
-   multiplayer "A"-slot run ("Raak"+ghost); hcap_values PRISONERS; komi_values CAPTURE plus a
-   vertical K/I/MI column. Owner SetupSlotGarble. freeplay_panel GAME header was DROPPED from this
+   multiplayer "A"-slot run ("Raak"+ghost); hcap_values PRISONERS (glyphs overlap each other, confirmed at 8x); komi_values PRISONERS chip
+   clipped by its 40 px chip box (the 1x "CAPTURE" read was the wrong word); the komi K/I/MI
+   column and the match_tabs tab-4 tail are NOT confirmed at 8x (komi_kimi.png shows bare grid;
+   mt_tab4.png shows the tab-label tail adjacent to the JP brush-icon art) - the slice must
+   runtime-confirm before any repaint. Owner SetupSlotGarble. freeplay_panel GAME header was DROPPED from this
    class 2026-12-16: 8x zoom (fp_head.png) shows it single-drawn and clean - the 1x "GAMIE" read
    was a misread and the verdict flipped to pass. Separately, the beginner_page WARNING is a WRONG
    GLYPH, not a crush: 4th glyph drawn as H instead of N ("WARHING") at 8x (beg_warning.png); pass

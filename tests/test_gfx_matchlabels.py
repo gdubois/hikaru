@@ -167,3 +167,28 @@ def test_short_words_are_blown_up():
         rom[j] = 0x11
     body = sum(1 for v in nibbles(block(rom, rec), rec).values() if v == WHITE)
     assert body > 2 * 5 * 7, "the 9 digit is not scaled up to fill its cell"
+
+
+def test_handicap_chip_keeps_its_letter_gaps():
+    """The 48x16 chip beside the stone (komi/hcap screens) carried HANDICAP at gap 0: the
+    outline then fused the word into one black band (vision gate 2026-12-16, "crushed
+    run"). 4 px caps fit 39 px, so every letter pair keeps a 1 px gap column, the word
+    stays one <=7 px band, and nothing clips the chip edges."""
+    jp = jp_rom_bytes()
+    rec = next(r for r in RECORDS if r[1] == 0x4E9434)
+    rows = [r.rstrip("\n").split("\t") for r in open(TSV, encoding="utf-8")
+            if r.strip() and not r.startswith("#")]
+    new = next(r[2] for r in rows if int(r[0]) == 0x4E9434)
+    en = nibbles(bytes.fromhex(new), rec)
+    ys = [y for y in range(16) if any(en.get((x, y)) == WHITE for x in range(48))]
+    assert len(ys) <= 7, "HANDICAP is %d px tall: glyphs stretched" % len(ys)
+    xs = [x for x in range(48) if any(en.get((x, y)) == WHITE for y in ys)]
+    w = max(xs) - min(xs) + 1
+    assert 36 <= w <= 44, "HANDICAP ink spans %d px" % w
+    px0 = (48 - (8 * 5 - 1)) // 2  # 4 px caps, 1 px gaps, centred in the chip
+    for i in range(7):
+        g = px0 + (i + 1) * 5 - 1
+        assert not any(en.get((g, y)) == WHITE for y in range(16)), \
+            "letters %d-%d fused: gap column %d is white" % (i, i + 1, g)
+    assert not any(en.get((x, y)) == WHITE for y in range(16) for x in (0, 47)), \
+        "HANDICAP clips the chip edge"

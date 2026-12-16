@@ -1,25 +1,28 @@
 # Status
 
-## Resume here (2026-12-16, vision-gate wave: 21 verdicts pinned, 11 garble fails, fix slices running)
+## Resume here (2026-12-16, vision-gate wave: gate pinned, ring chain landed + build-verified, 7-screen family slice running)
 - **Vision gate first full run (2026-12-16)**: `tools/vision_gate.py record` pinned the 21 battery
   shots; 21 LLM verdicts (model omp-main-vision-2026-12-16, `work/qa/vision/verdicts.json`) merged;
   gate FAILs 11 screens on `garble`, 10 pass. Defect classes A-D + route weaknesses documented in
-  `docs/passes/open-bugs.md`; zoom evidence `work/qa/p178/judge/`. Fix slices running:
-  SetupSlotGarble (pass 179, classes B+C) and RecordSpeakerGarble (pass 180, classes A+D).
-  After fixes land: re-shoot battery, `vision_gate.py record`, re-judge the changed screens, re-merge;
-  check stays red by design until then. Verdicts are pinned to current build bytes - any string or
-  stage edit stales the pins and forces the re-judgement.
-- **Pass 173 slice committed (52708ad890)**: BigOffCanvas - the big-OFF blanking was the pass-67
-  scale-1 cap row on gfx_begpage.tsv (off 5185420), not intentional twins; row dropped, JP serif
-  OFF pixels kept (kept-jp), scratch VRAM byte-identical to JP (ink 289 == 289). The on-screen
-  absence was the runtime OAM X misplacement, closed by the pass-174 hook below. Entry:
-  docs/passes/pass-173-2026-12-15-big-off-canvas-kept-as-jp-row-drop.md.
-- **Pass 174 slice landed (build fc8eadb7)**: BegPageX - the beg-page defects were placement, not
-  art: the pass-168s C3 cave applies the ring stride-10 X layout without a scene gate, so slots
-  12-15 inherited 119/129/139/149. `patches/beg_oam_hook.tsv` (trampoline after the cave, gated
-  scene word == 4 + stride-10 fingerprint) pins X to JP 59/27/2/0; closes open-bugs 1+3. On-screen:
-  beg pair vision-clean, ring f9000 build == JP byte-identical. Entry:
-  docs/passes/pass-174-2026-12-15-beginner-page-oam-slot-12-15-x-pin-code-hook.md.
+  `docs/passes/open-bugs.md`; zoom evidence `work/qa/p178/judge/`. Verdicts are pinned to current
+  build bytes - any string or stage edit stales the pins and forces the re-judgement. After the
+  family fix lands: re-shoot battery, `vision_gate.py record`, re-judge the changed screens, re-merge.
+- **Pass 179 slice (SetupSlotGarble) closed by falsification, chain landed**: the OAM gate chain is
+  NOT the cause of the 7 garble screens - EN pre-fix vs post-gate pixel diff is 0 px on mt/fp/mp/hv
+  and the OAM dumps are byte-identical; the chip repaints are inert for them. True mechanism: the
+  label tilemap rows / tile sources - missing or double-drawn EN label rows, one family across all
+  seven. What DID land and is build-verified: the cap7 -> beg -> ring fold chain over the site word
+  0x5E18 (`patches/nameentry_cap7_hook.tsv` + `beg_oam_hook.tsv` + `ring_oam_hook.tsv`, each adjacent
+  link folds); build from this tree: site `bl #0x8072700`, ring D1 `6160` / D2 `1fbd`, dead pad
+  zero, sha1 `dab08fa4ded2cbb1de7127c3573979683edbc12d`; tests/test_ring_oam_hook.py 7 passed.
+  Entry: docs/passes/pass-179-*.md. The seven screens stay garbled - RSG (pass 180 worker) now runs
+  the family slice (zero-fill sweep -> corrected stage rows) on that mechanism; class A (record
+  header) stays ledgered open: static JP geometry, runtime draw never overwrites it.
+- **gfx_stagescan overlaps generalized (2026-12-16)**: the collision scan was pairwise and flagged
+  the legal 3-link fold chain; it now clusters intersecting rows and checks consecutive links in
+  GFX_STAGES order (transitive folds legal, wrong order or a broken link still collides). Tests:
+  tests/test_gfx_stagescan.py 6 passed incl. the shipped-chain shape.
+- **Check green on the current tree (2026-12-16)**: 482 passed / 10 skipped; build sha1 dab08fa4.
 - **Release gate (2026-12-16): release held by user** - main pushed to origin (089739f..fe240ee);
   no BPS cut, no tag, no GitHub release.
   v0.7.12 candidate = current tree (8-char name entry cap-7, big-OFF kept-jp, beg OAM hook,
@@ -682,3 +685,5 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-176-2026-12-16-name-token-bytes-restored-and-the-audit-sim-must-mirror-insert-idempotence.md
 - docs/passes/pass-177-2026-12-16-bug-1-dialog-splitter-pins-and-falsification.md
 - docs/passes/pass-178-2026-12-16-the-display-wall-was-already-closed-by-the-shipped-pitch-10-cave-and-the-widen-slice-is-falsified-by-measurement.md
+- docs/passes/pass-179-2026-12-16-setup-slot-garble-source-map-and-oam-gate-chain.md
+- docs/passes/pass-180-2026-12-16-record-speaker-garble-source-map-and-fp-speaker-gate-fix.md
