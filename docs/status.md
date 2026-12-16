@@ -1,6 +1,6 @@
 # Status
 
-## Resume here (2026-12-15, pass 174 landed: beg-page OAM hook closes bugs 1+3; wave complete - release gate awaits user)
+## Resume here (2026-12-16, wave closed; release held by user - tree local, no BPS/push)
 - **Pass 173 slice committed (52708ad890)**: BigOffCanvas - the big-OFF blanking was the pass-67
   scale-1 cap row on gfx_begpage.tsv (off 5185420), not intentional twins; row dropped, JP serif
   OFF pixels kept (kept-jp), scratch VRAM byte-identical to JP (ink 289 == 289). The on-screen
@@ -12,7 +12,7 @@
   scene word == 4 + stride-10 fingerprint) pins X to JP 59/27/2/0; closes open-bugs 1+3. On-screen:
   beg pair vision-clean, ring f9000 build == JP byte-identical. Entry:
   docs/passes/pass-174-2026-12-15-beginner-page-oam-slot-12-15-x-pin-code-hook.md.
-- **In flight (2026-12-15)**: none - wave complete. Next: release decision (user go-ahead);
+- **Release gate (2026-12-16): held by user** - commits stay local; no BPS, no push, no tag.
   v0.7.12 candidate = current tree (8-char name entry cap-7, big-OFF kept-jp, beg OAM hook,
   WARNING closed stale, build.py --scratch). Build sha1 fc8eadb7bf9f38e274fa7ca2f12c6ba0d91e0cf3;
   battery 21 rows kana-match; smoke green (WSL); check green at commit.
@@ -189,7 +189,7 @@
   index updated (45 tools). Repo check 385 passed / 8 skipped.
 
 ## In progress
-- **In flight (2026-12-15)**: 168s-B/A/E landed. Cap: input gates (0x0801AA4E/0x0801AC82
+- **Landed (pass 169, 2026-12-15; ruling 47 closed the cap)**: 168s-B/A/E landed. Cap: input gates (0x0801AA4E/0x0801AC82
   #3->#7, 0x0801AC8C #4->#8) + dispatch-blob const-5 churn (0x082CEB9C head). Exit is clean at
   slot 4-7, corrupt ONLY at slot==8; corrupter = post-switch handoff-packet reader (bound <8),
   no minimal NOP patch isolates it (work/gfx/p168sA/). Stall patch 0x1ACDC `09d9`->`0ae0` =
@@ -199,10 +199,10 @@
   head survives) - 168s-C3 LANDED: bl 0x08072628 at 0x08005E18 + 72-byte all-16-bit cave + pool
   0x02005FD8 (80 diff bytes, builder work/gfx/p168sC3/build_cave.py) - 8 glyphs @10.0px ink
   84..159 in plate 81..159 zero spill; 4-char band pixel-identical to gd (guard-transparent).
-  168s-F3 (FreezeBisect): consumer probes (§13.4: readers of 0x0200D1D4, room-hub init, save-flush
-  copy) to conclusion or clean stop; clean verdict = cap<=7 + documented limitation. 168s-D
-  (coordinator): integrate cap + dispatch + creation force + C3 cave + exit stance into ONE scratch
-  proof, then build + vision gate. 168r facts stand: writer 0x2B58 re-writes rec[0x18] every frame from the
+  168s-F3 (FreezeBisect): consumer-probe question closed by ruling 47 (user 2026-12-15): cap<=7,
+  stall row dropped, more consumer RE declined. 168s-D (coordinator) integrated as pass 169: cap-7
+  landed on the shipped build (live-input matrix 4/6/7 commits at 10 px pitch; battery + smoke
+  green). 168r facts stand: writer 0x2B58 re-writes rec[0x18] every frame from the
   picker's length (0x08000D10-D38; committed count 0x0200B144+0xF NOT read); widen dead.
   COMPLETE this week: MarkerWord (167/167b - pass-167 entry: trace + collide verdict, ruling-42
   limitation stands), Live8Stack (166 - pass-166 entry: CLOSED UNWIRED, input lands / display clips
@@ -318,9 +318,10 @@
   kifu card, shipped in v0.7.11. (b) Double name entry 4 -> 8 chars: verdict in
   `docs/re/name-entry.md` §"Doubling the entry limit" - the half-width route (8 chars = 8 bytes =
   the existing `0x154-0x15B` buffer, no relocation; save = 9 bytes inside the proven >=12-byte
-  field; the record printer already has a half-width stride-32 table) lands with the glyph patch;
-  the full-width route stays blocked (16 bytes clobber the live scene object at `0x0200B160`; the
-  4-cell entry composer cannot hold 88 px of full-width glyphs). After 0.7.9 per the user.
+  field; the record printer already has a half-width stride-32 table) landed as pass 169's cap-7
+  (ruling 47, user 2026-12-15: cap<=7 - slot 8 corrupts, documented limitation); the full-width
+  route stays blocked (16 bytes clobber the live scene object at `0x0200B160`; the 4-cell entry
+  composer cannot hold 88 px of full-width glyphs). Closed 2026-12-15.
 - **Potential improvements (user ack 2026-12-06, not started unless noted)**: (1) route the
   unverified screens: credits and the save-present kifu list have battery rows since pass 96
   (`credits` f46500, `kifu_saved` f33000/43500) - **vision-verified 2026-12-14**: EN sides clean,
@@ -331,8 +332,8 @@
   `tools/routes/p100_marquee.txt` tries b/start/select/a/double-a/held-b/start-again with ten
   byte-identical shots, on top of pass 96's three variants: `docs/re/ending-marquee.md` records
   it as dormant art with no known tile range, so no battery row and no text-index row until some
-  flow reaches it; (2) end-to-end long custom name through the 5-cell Name/Rank row (pass 92 in
-  flight);
+  flow reaches it; (2) end-to-end long custom name through the 5-cell Name/Rank row - closed
+  pass 165 as document-not-fix;
   (3) adopt the shared `gfx_canvas` preview in the repaint loop - landed as `tools/gfx_preview.py`
   this session; (4) tone review of shipped dialog against `glossary.md` and TRANSLATION-RULES -
   **done, pass 103** (25 finding groups, 85 rows);
@@ -361,7 +362,8 @@
 - Slice status: underline RE delivered pass 102 (hook-only); the hook build landed as
   `patches/gfx_options_underline_hook.tsv`, wired in build.py's GFX_STAGES (RENAME/END widened
   to the 152 px of ERASE DATA, procedural bar fill); shipped 2026-12-08 with the v0.7 cut.
-- **Open defect (pass 96, still open in v0.5): the kifu summary's name row shows given names only**
+- **Documented limitation (ruling 39; engine route closed negative passes 100/104): the kifu
+  summary's name row shows given names only**
   (EN "Akari" where JP reads the full name). Mechanism corrected 2026-12-07 (pass 98): the row draws
   ONE NUL-terminated string - the EN copy in place at the JP slot `0x679f8` - through the record
   pointer at `0x67888` (repoint proof: a relocated string moves the drawn name,
@@ -396,12 +398,11 @@
   too-dark lines are one ink byte (52) inside the shared plate sheet `0x5E90C0-0x5EC080`;
   `patches/gfx_plategrid.tsv` rewrites them per tile to that tile's majority face byte, keeping
   each tile's gradient step. The 8 px plate texture is the game's art and stays.
-- **OPEN BUG (user report 2026-12-08, still open at v0.7.6): options DATA / ERASE DATA - the
-  top row of the A is missing.** inkcheck proves the missing ink objectively; four fix routes
-  died on measurement (pass 118 entry: no cell map in circulation contains the apex cell, the
-  boot-probe sweep sees no JP↔build ink above y65, the marker scratch shows no marker rows at
-  the cell grid, and a fresh vramfull holds the staged word tiles with zero map/OAM refs).
-  Next probes: boot DMA trace of the word tiles, per-frame BG fetch windows, finish atlasgrid.
+- **RESOLVED (passes 120/127/139/140): options DATA / ERASE DATA word defects** - the missing
+  A apex was pass-80's hand speck-clear still sitting in gfx_labels.tsv (pass 120); the row
+  finished as the pass-139 bottom repoint + pass-140 seven-row family repaint, options
+  vision-clean, shipped since v0.7.9. The four dead routes in the pass-118 entry stand as
+  measured; the planned probes (DMA trace, BG fetch windows) never became needed.
 - **OPEN BUG (user report 2026-11-28): softlock when changing a setting in the freeplay
   setup. NOT reproduced on the English build** (pass 74): `tools/routes/p74_all.txt` changes EVERY
   value (handicap, komi, board, FX, each committed), starts the match - live game at f30000,
