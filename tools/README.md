@@ -184,6 +184,9 @@ seam of the shared tool package - rulings 29-31 in `docs/decisions.md`, contract
 - `tbl_validate.py` - decode and check every text pointer entry named by `text/script.tsv`
 - `relocate_proof.py` - relocate one script.tsv row's string to free space and prove its pointers
 - `drophon.py` - strip honorific suffixes from the English column of the text TSVs
+- `retrans_gap.py` - sweep the upstream v0.3 xml for JP strings the shipped corpus never picked up (retranslation gap candidates)
+- `retrans_merge.py` - fold retranslation batches into the shipped corpus TSVs
+- `gapfold.py` - fold gap rows into a corpus TSV in the row shape text2.py insert honours (live pointer cells scanned from the built ROM; max_len 0 forces the repoint path)
 
 ## QA
 - `qa_tour.py`, `qa_shots.py` - route tours + shots; a DIFF row also writes `<screen>_pair.png` (package `shotpair`); `smoke.py` does the boot gate
@@ -191,6 +194,7 @@ seam of the shared tool package - rulings 29-31 in `docs/decisions.md`, contract
 - `splitstatus.py` - keep `docs/status.md` to the standing state: move the pass log into `docs/passes/` (one file per entry) and check the split is still complete
 - `romdiff.py` - what a patch changed, by region
 - `audit.py` - whole-build byte audit: every changed byte must be a declared write (record span, pointer slot, free area or gfx run), no text record overlaps another or the free area, no gfx run lands on a text record, all pointers and in-place records decode to their EN. Gated by `tests/test_audit.py`.
+- `vision_gate.py` - pin battery screen shots to the bytes they were taken on and merge a per-screen LLM vision verdict; turns "vision-checked" into a checkable gate
 
 Pre-rename names (used in older docs): `p6_gfx`->`gbagfx`, `p6_labels`->`gfx_labels`,
 `p6_sheet`->`gfxpatch`, `p6_labels/gfx5x7`->`gfx_font`, `p12_labelpaint`->`gfx_labelpaint`,

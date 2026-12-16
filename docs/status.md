@@ -93,9 +93,9 @@
 - **Traps**: `docs/skill-gotchas.md` owns the paid-for list (tile_xy range collisions, palette:0:1024,
   mGBA >= 0.11 quick saves are PNGs, record tail sweeps, bus-address greps, luminance ink masks, red-palette
   roles(), dispatch confirmation, savestate shots, history-sweep).
-- **Free zone is FULL**: relocation frontier `0x7FFFF8`, 8 bytes to `0x800000`. Any future
- relocation needs a new free region first; the win card and every routed screen prove the
- shipped set.
+- **Free zone**: stage-1 chain frontier `0x7FFD52` (headroom to `0x800000`); the pool stage
+  chains past `0x800000` in the 16 MB extension (pass 110: the 8 MB free zone was FULL at
+  `0x7FFFF8`). Future relocations need headroom in both regions.
 - HEAD: the commit that last rewrote this block - `git log -1 --format=%H` on `main`; treat this block as
   current only while `git status --porcelain` is empty.
 - **Open, blocked on the user**: the freeplay softlock (not reproducible on the EN build; needs
@@ -705,4 +705,6 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-179-2026-12-16-setup-slot-garble-source-map-and-oam-gate-chain.md
 - docs/passes/pass-180-2026-12-16-record-speaker-garble-source-map-and-fp-speaker-gate-fix.md
 - docs/passes/pass-181-2026-12-16-record-header-label-wrap-source-map-stager-advance-horizontal-reslot-deferred.md
+- docs/passes/pass-184-2026-12-16-name-width-hook-cave-runs-but-the-live-pair-word-defeats-the-lead-gate.md
 - docs/passes/pass-185-2026-12-16-the-name-band-wall-was-the-dead-beg-gate-skip-sink-not-the-plate-art.md
+- docs/passes/pass-186-2026-12-16-the-free-zone-is-shared-every-stage-must-reserve-the-siblings-rekeyed-spans.md

@@ -1,4 +1,4 @@
-"""pass-174 gate for work/gfx/p174/build_beg_oam_hook.py (the beginner-page OAM
+"""pass-174 gate for tools/build_beg_oam_hook.py (the beginner-page OAM
 slot 12-15 X pin).
 
 The hook stage retargets the pass-168s C3 ``bl cave`` at 0x08005E18 to a
@@ -39,7 +39,7 @@ import pytest
 from capstone import Cs, CS_ARCH_ARM, CS_MODE_THUMB
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-BUILDER = os.path.join(ROOT, "work", "gfx", "p174", "build_beg_oam_hook.py")
+BUILDER = os.path.join(ROOT, "tools", "build_beg_oam_hook.py")
 TSV = os.path.join(ROOT, "patches", "beg_oam_hook.tsv")
 
 HOOK_OFF = 0x08005E18 - 0x08000000   # 24088: the pass-168s C3 bl-cave site
@@ -55,14 +55,12 @@ JP_X = (59, 27, 2, 0)                # JP static X positions, OAM slots 12-15
 
 @pytest.fixture(scope="module", autouse=True)
 def _regen():
-    """Regenerate patches/beg_oam_hook.tsv from the builder when the (gitignored)
-    builder is present, so the gate also exercises the generator and keeps builder
-    and artifact in sync. The builder is deterministic, so in a correct tree this
-    leaves the committed file byte-identical. When the builder is absent (fresh
-    clone), the committed TSV is verified as-is."""
-    if os.path.exists(BUILDER):
-        subprocess.run([sys.executable, "-X", "utf8", BUILDER],
-                       check=True, capture_output=True)
+    """Regenerate patches/beg_oam_hook.tsv from the committed builder
+    (tools/build_beg_oam_hook.py), so the gate exercises the generator and keeps
+    builder and artifact in sync. The builder is deterministic, so in a correct
+    tree this leaves the committed file byte-identical."""
+    subprocess.run([sys.executable, "-X", "utf8", BUILDER],
+                   check=True, capture_output=True)
 
 
 def _rows():

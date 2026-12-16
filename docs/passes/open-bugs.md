@@ -1,4 +1,7 @@
 ## Open bugs
+2026-12-16 (user wave 2 + code review of 089739f0ed...62e9926): ledger opened for three user bugs
+(U1-U3; shots build/only_4_chars.ss0, build/name_render.ss0, build/hyphenation.ss0) and the two-axis
+review findings (S1-S7 standards, P1-P6 spec). Dispositions inline; fix tracking lives in docs/status.md.
 - U1 CLOSED (pass-185): name-entry cap-7 input proven (pass 169 live-input matrix,
 work/qa/p176/bed_sheet.png) but the display band plate art is 5 cells; chars 6-7 render past the
 plate as empty-bracket markers on grey (docs/re/name-entry.md display-wall section; status Next
@@ -10,6 +13,50 @@ were dead code, band stayed on the 16 px engine layout. Fix = gate reorder in
 tools/build_beg_oam_hook.py (sink after pin body; TSV regenerated), scratch live 7-char proof
 (work/gfx/p185/shots7b) + reachability pytest; plate art and cap7 hook untouched. See
 docs/passes/pass-185-*.md.
+- U2 OPEN (pass-184 hook in tree uncommitted): dialog sentence-start speaker name draws full-width wide-pitch
+  (build/name_render.ss0: "B o b b." with wide inter-glyph gaps) while body dialog text is half-width
+  narrow; the cyan colour is correct per user ruling. Fix = width/pitch match on the name-segment
+  draw path, colour untouched.
+- U3 OPEN (coordinator fix): mid-word dialog wraps (build/hyphenation.ss0: "anythin" / "g.").
+  script.tsv 0x2706ff en carries no line feed - the cut is the engine auto-wrap at the writer
+  capacity (pass-177 pins code 0x08027000-0x0802726x, capacity constants at 0x080270ee/0x080270ac);
+  JP rows carry the down-arrow forced-break control where the box needs one and the EN retranslation
+  rows lack it. Fix = decode the capacity, insert forced breaks at word boundaries across affected
+  cells, gate test simulating the wrap.
+- S1 HARD stale contract: AGENTS.md lines 68-69 + docs/skill-gotchas.md line 140 claim build.py has
+  NO --scratch flag and a hardcoded OUT; build.py resolve_out + main(argv) shipped in 16058fc.
+  Fix: correct both docs.
+- S2 HARD tool map: tools/README.md has zero mentions of gapfold.py, retrans_gap.py, retrans_merge.py
+  and vision_gate.py (coding-standards: second use promotes a helper into tools/ with one README
+  line). Fix: add the lines.
+- S3 smell Duplicated Code: the GFX_STAGES ast-parse is duplicated in tools/audit.py gfx_stages()
+  and tools/gfx_stagescan.py stage_order(). Fix: one shared helper.
+- S4 smell Duplicated Code: the TSV comment/skip/width-check loop is duplicated in gapfold.read_cols,
+  retrans_gap.corpus_jp and retrans_merge.read_corpus. Fix: one shared reader.
+- S5 smell Primitive Obsession: the font-pick ternary (FONT3,3)/(FONT4,4)/(GLYPHS,5) keyed on rec[5]
+  is duplicated in gfx_begpage.py and gfx_matchlabels.py. Fix: named-field helper.
+- S6 probe rule: tests/test_gfx_beg_oam_hook.py::_regen runs the gitignored
+  work/gfx/p174/build_beg_oam_hook.py; a fresh clone cannot regenerate patches/beg_oam_hook.tsv.
+  Fix: commit the builder under tools/.
+- S7 minor: resolve_out falls through to build/ when --scratch is the last argv (the docstring
+  promises a scratch run never writes there); gapfold.py carries a triple blank line and a dead
+  return in a generator; ~8 new files lack trailing newlines. Fix: error on bare --scratch + cosmetics.
+- P1 spec missing: decision 46's gates include the JP->EN uniqueness sweep and decision 48's
+  whitelist, but no committed tool/test implements them (prose only; decision 48's eleven addresses
+  live only in prose). Fix: commit the sweep as tool + test.
+- P2 spec partial: equals U1; the plate widen closes it.
+- P3 scope creep ACCEPTED + recorded: build.py --scratch redirect and the splitstatus Resume-cap
+  extension were never asked for; QA/doc hygiene, both tested. Disposition: accept, recorded here.
+- P4 spec wrong: the stopgap `N` at script.tsv 0x68418 overrides decision 50 ("Name " trailing
+  space kept) with no superseding ruling; the undo is deferred until a code cave into 0x0802561c
+  lands (pass-181 falsification). Fix: superseding decision row recording the stopgap and the
+  undo condition.
+- P5 spec unexecuted: the pass-170 carried ruling - the にぎる pair at 0x7fb17c/0x7fb194, shipped as
+  "nigiri", retranslated post-merge as "I'll take it." / "Let me take it." - was never applied;
+  HEAD still ships "nigiri". Fix: apply the two rows.
+- P6 spec gate miss: the @NAME@ placeholder shipped to users before any gate caught it (pass 176
+  closed the data side). Fix: verify the token-stray gate covers the class; add a regression test
+  if it does not.
 
 2026-12-16 (wave-2 fixes in flight, coordinator): classes B/C/D root-caused to the ungated
 pass-168s pitch-10 OAM cave (pass 179 source map). Fix = two gates chained on the cave chain:

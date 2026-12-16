@@ -103,6 +103,10 @@ def scan(en_rows):
         if toks and not set(toks) <= {"DPAD", "ABUTTON", "BBUTTON", "LBUTTON",
                                       "RBUTTON", "SELECTBUTTON", "STARTBUTTON", "STARTICON"}:
             found["token"].append((lineno, en, "mixed button/color tokens: %s" % sorted(toks)))
+        if "NAME" in TOKEN.findall(en):
+            # pass 176: "@NAME@" was our own placeholder, never an engine token -
+            # the printer ships it verbatim, so a literal one is a user-visible leak.
+            found["token"].append((lineno, en, "shipped @NAME@ placeholder - pass 176 engine token bytes"))
         words = re.findall(r"[A-Za-z]{4,}", plain)
         if words and all(w.isupper() for w in words):
             found["case"].append((lineno, en, "ALL-CAPS class - consistent with other caps UI?"))

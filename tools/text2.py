@@ -88,15 +88,22 @@ def read_tsv(tsv):
     return rows
 
 
-def insert(built, tsv, out, pool=0):
+def insert(built, tsv, out, pool=0, reserve_tsvs=()):
     rom = bytearray(open(built, "rb").read())
     limit = len(rom)  # the cart as handed in: a write past it grows the image silently
     free = max(free_at(rom), pool)
     rows = read_tsv(tsv)
     # Rekeyed records live in the free zone with live pointers into them: the
-    # overflow chain skips past their spans instead of chaining onto them
+    # overflow chain skips past their spans instead of chaining onto them.
+    # Every stage chains into the same free zone, so the sibling stages' rekeyed
+    # spans are reserved too (audit.py mirrors this: resv is all rows) - a chain
+    # landing inside a sibling's in-place RELOC span gets cut mid-string.
     reserved = sorted((int(o, 16), int(o, 16) + int(m))
                       for o, m, *_ in rows if int(o, 16) >= RELOC_FLOOR)
+    for rt in reserve_tsvs:
+        reserved += sorted((int(o, 16), int(o, 16) + int(m))
+                           for o, m, *_ in read_tsv(rt) if int(o, 16) >= RELOC_FLOOR)
+    reserved.sort()
     for off_s, max_s, jp, en, ptrs_s in rows:
         off, max_len = int(off_s, 16), int(max_s)
         if not en.strip():
@@ -184,13 +191,15 @@ if __name__ == "__main__":
     if cmd == "extract":
         extract(sys.argv[2], sys.argv[3], sys.argv[4])
     elif cmd == "insert":
-        pool, args = 0, []
+        pool, reserve, args = 0, (), []
         for a in sys.argv[2:]:
             if a.startswith("--pool="):
                 pool = int(a.split("=", 1)[1], 0)
+            elif a.startswith("--reserve="):
+                reserve = tuple(a.split("=", 1)[1].split(","))
             else:
                 args.append(a)
-        insert(args[0], args[1], args[2], pool)
+        insert(args[0], args[1], args[2], pool, reserve)
     elif cmd == "extend":
         extend(sys.argv[2], int(sys.argv[3], 0))
     elif cmd == "selftest":

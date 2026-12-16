@@ -17,18 +17,25 @@ over the first stage's strings. This checks the chain from the outside:
 Usage: python -X utf8 tools/audit.py [-v]
 Exit 0 with no findings, 1 with findings (tests/test_audit.py gates this).
 """
-import ast
 import os
 import re
 import subprocess
 import sys
 import tempfile
 
+# Findings quote en bytes (arrows, CJK); a cp1252 console must not crash the gate.
+for _stream in (sys.stdout, sys.stderr):
+    try:
+        _stream.reconfigure(encoding="utf-8", errors="replace")
+    except (AttributeError, ValueError):
+        pass
+
 import numpy as np
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, ROOT)
 import text2  # noqa: E402
+from buildstages import stage_paths  # noqa: E402
 
 BASE = os.path.join(ROOT, "..", "rom", "Hikaru no Go (Japan).gba")
 BUILT = os.path.join(ROOT, "..", "build", "Hikaru no Go (English).gba")
@@ -62,11 +69,7 @@ def text_rows():
 
 def gfx_stages():
     """build.py's own GFX_STAGES tuple - one list, no second copy to drift."""
-    src = open(os.path.join(ROOT, "..", "build.py"), encoding="utf-8").read()
-    for node in ast.parse(src).body:
-        if isinstance(node, ast.Assign) and getattr(node.targets[0], "id", "") == "GFX_STAGES":
-            return tuple(ast.literal_eval(node.value))
-    raise AssertionError("build.py defines no GFX_STAGES tuple")
+    return stage_paths()
 
 
 def gfx_runs():
@@ -268,7 +271,7 @@ def main(verbose=False, built_path=None):
     print("audit: %d text rows, %d gfx runs, %d changed ranges, free area from 0x%X"
           % (len(rows), len(runs), len(changed), free_start))
     if verbose:
-        for stage in GFX_STAGES:
+        for stage in gfx_stages():
             print("  %-34s %d runs" % (stage, sum(1 for s, _n, _a, _b in runs if s == stage)))
         print("  free-area strings: %d, used to 0x%X" % (len(placed), chain_end))
     for p in problems:

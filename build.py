@@ -30,14 +30,17 @@ GFX_STAGES = ("patches/gfx_labels.tsv", "patches/gfx_platedrop.tsv",
               "patches/nameentry_reorder_hook.tsv",
               "patches/nameentry_cap7_hook.tsv",
               "patches/beg_oam_hook.tsv",
-              "patches/ring_oam_hook.tsv")
+              "patches/ring_oam_hook.tsv",
+              )
 
 
 def resolve_out(argv):
     """--scratch PATH (or --scratch=PATH) redirects the build output; without it the
     default is build/, and a scratch run must never write there."""
     for i, a in enumerate(argv):
-        if a == "--scratch" and i + 1 < len(argv):
+        if a == "--scratch":
+            if i + 1 >= len(argv):
+                raise SystemExit("build.py: --scratch needs a PATH argument")
             return argv[i + 1]
         if a.startswith("--scratch="):
             return a[len("--scratch="):]
@@ -55,9 +58,12 @@ def main(argv):
     subprocess.run([sys.executable, "tools/shared/tools/bps.py", "apply", BASE, TEXT_PATCH, out], check=True)
 
     subprocess.run([sys.executable, "tools/text2.py", "extend", out, "0x1000000"], check=True)
-    subprocess.run([sys.executable, "tools/text2.py", "insert", out, "text/untranslated.tsv", out], check=True)
-    subprocess.run([sys.executable, "tools/text2.py", "insert", out, "text/script.tsv", out, "--pool=0x800000"], check=True)
-    subprocess.run([sys.executable, "tools/text2.py", "insert", out, "text/compliance.tsv", out], check=True)
+    subprocess.run([sys.executable, "tools/text2.py", "insert", out, "text/untranslated.tsv", out,
+                    "--reserve=text/script.tsv,text/compliance.tsv"], check=True)
+    subprocess.run([sys.executable, "tools/text2.py", "insert", out, "text/script.tsv", out, "--pool=0x800000",
+                    "--reserve=text/untranslated.tsv,text/compliance.tsv"], check=True)
+    subprocess.run([sys.executable, "tools/text2.py", "insert", out, "text/compliance.tsv", out,
+                    "--reserve=text/untranslated.tsv,text/script.tsv"], check=True)
 
     # Drawn-label stages: tile-byte swaps in the post-text ROM.
     # Regenerate with tools/gfx_labels.py, tools/gfx_labelpaint.py and tools/gfx_platedrop.py

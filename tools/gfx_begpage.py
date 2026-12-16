@@ -56,7 +56,7 @@ import sys
 TOOLS = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, TOOLS)
 sys.path.insert(0, os.path.join(TOOLS, "shared", "tools"))
-from gfx_font import FONT3, FONT4, GLYPHS # noqa: E402
+from gfx_font import face_for  # noqa: E402
 
 TILE = 0x20
 FILL = 0 # index 0: transparent, the metal-panel BG shows through
@@ -142,8 +142,7 @@ def block(rom, rec):
     """span bytes: the canvas with its Japanese cleared and the English centred in it,
     body index 7 and a 1 px outline at index 1 (the JP's own ink indices)."""
     jp, pay, span, blocks, lines = rec[:5]
-    glyphs, gw = ((FONT3, 3) if len(rec) > 5 and rec[5] == 3 else
-                  (FONT4, 4) if len(rec) > 5 and rec[5] == 4 else (GLYPHS, 5))
+    glyphs, gw = face_for(rec[5] if len(rec) > 5 else None)
     gh = len(next(iter(glyphs.values())))
     cv, xy, ox, oy = canvas(rom, rec)
     ex0, ey0, ex1, ey1 = rec[6] if len(rec) > 6 else (0, 0, len(cv[0]) - 1, len(cv) - 1)

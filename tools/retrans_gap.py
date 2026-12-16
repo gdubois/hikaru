@@ -19,9 +19,14 @@ addr, len, jp, en, ptr). Comment lines (`#`) and blank lines are skipped.
 """
 import argparse
 import html
+import os
 import re
 import struct
 import sys
+
+TOOLS = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(TOOLS, "shared", "tools"))
+from tsvread import read_rows  # noqa: E402
 
 TEXT_RE = re.compile(r'<text pointer="([0-9a-fA-F]+)">(.*?)</text>', re.S)
 
@@ -51,13 +56,9 @@ def xml_records(rom: bytes, xml_path: str):
 def corpus_jp(corpus_paths, jp_col: int):
     jp = set()
     for path in corpus_paths:
-        with open(path, encoding="utf-8") as fh:
-            for line in fh:
-                if line.startswith("#") or not line.strip():
-                    continue
-                fields = line.rstrip("\n").split("\t")
-                if len(fields) > jp_col and fields[jp_col].strip():
-                    jp.add(fields[jp_col].strip())
+        for _lineno, fields in read_rows(path):
+            if len(fields) > jp_col and fields[jp_col].strip():
+                jp.add(fields[jp_col].strip())
     return jp
 
 

@@ -24,24 +24,23 @@ Usage:
     # the gap fold is a separate tool: tools/gapfold.py --rom ROM --batch ...
 """
 import argparse
+import os
 import sys
+
+TOOLS = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(TOOLS, "shared", "tools"))
+from tsvread import read_rows  # noqa: E402
 
 NCOL = 5
 EN_COL = 3
 
 
 def read_corpus(path):
-    """(raw_text, [(lineno, fields), ...]) for the 5-column data rows."""
+    """(raw_text, [(lineno, fields), ...]) for the 5-column data rows;
+    lineno is the 0-based index into raw.split("\\n"), the index write_corpus
+    replaces fields at."""
     raw = open(path, encoding="utf-8").read()
-    rows = []
-    for i, line in enumerate(raw.split("\n")):
-        if not line.strip() or line.startswith("#"):
-            continue
-        fields = line.split("\t")
-        if len(fields) != NCOL:
-            raise SystemExit("%s line %d: %d columns, expected %d" % (path, i + 1, len(fields), NCOL))
-        rows.append((i, fields))
-    return raw, rows
+    return raw, [(ln - 1, f) for ln, f in read_rows(path, NCOL)]
 
 
 def read_batch(path, ncol):

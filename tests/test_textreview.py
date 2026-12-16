@@ -96,6 +96,12 @@ def test_token_markup_does_not_invent_stray_spaces():
     assert {n for n, _, _ in found["stray"]} == {4}
 
 
+def test_literal_name_placeholder_is_a_leak():
+    rows = [(1, "Hey @NAME@, ready to play?", [])]
+    found = TR.scan(rows)
+    assert any("@NAME@" in note for _ln, _en, note in found["token"])
+
+
 def test_waiver_clears_a_binding_finding(tmp_path):
     corpus = tmp_path / "text"
     corpus.mkdir()

@@ -44,3 +44,22 @@ def test_unedited_script_insert_is_noop():
     out = "work/script_noop_check.gba"
     subprocess.run([sys.executable, "tools/text2.py", "insert", BUILD, TSV, out], check=True)
     assert open(out, "rb").read() == open(BUILD, "rb").read()
+
+def test_max_column_matches_record_spacing():
+    """extract() measures max_len from the record start to the first non-zero byte after
+    it, so max_len can never exceed the distance to the next record (whose first byte is
+    non-zero); it can be shorter when interleaved data sits in between. An inflated max
+    (wave-2 refit, e.g. 0x272ded 65 -> 105) makes insert write in place past the slot and
+    clobber the neighbouring record. Repair: tools/fix_tsv_max.py."""
+    rows = []
+    with open(TSV, encoding="utf-8") as f:
+        for ln in f:
+            if ln.startswith("#") or not ln.strip():
+                continue
+            c = ln.split("\t")
+            rows.append((int(c[0], 16), int(c[1])))
+    rows.sort()
+    for (a, ma), (b, _mb) in zip(rows, rows[1:]):
+        sp = b - a
+        if 0 < sp <= 0x800:
+            assert ma <= sp, f"row {a:#x} max_len {ma} > record spacing {sp}"

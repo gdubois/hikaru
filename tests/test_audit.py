@@ -15,7 +15,8 @@ def test_build_audit():
     if not os.path.exists(os.path.join(ROOT, "build", "Hikaru no Go (English).gba")):
         pytest.skip("built ROM not present (run build.py)")
     r = subprocess.run([sys.executable, os.path.join(ROOT, "tools", "audit.py")],
-                       capture_output=True, text=True, cwd=ROOT)
+                       capture_output=True, text=True, encoding="utf-8",
+                       errors="replace", cwd=ROOT)
     assert r.returncode == 0, r.stdout + r.stderr
     assert "findings: 0" in r.stdout, r.stdout
 

@@ -29,6 +29,13 @@ def test_scratch_flag_redirects():
     assert build.resolve_out(["--scratch", "work/x.gba"]) != DEFAULT
 
 
+def test_bare_scratch_errors_instead_of_clobbering_build():
+    # a trailing --scratch with no path must not fall through to the default:
+    # that is the clobber-the-battery-provenance bug the redirect exists to stop.
+    with pytest.raises(SystemExit):
+        build.resolve_out(["--scratch"])
+
+
 @pytest.mark.skipif(
     not (os.path.exists(os.path.join(ROOT, build.BASE))
          and os.path.exists(os.path.join(ROOT, DEFAULT + ".sha1"))),

@@ -74,7 +74,7 @@ import sys
 TOOLS = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, TOOLS)
 sys.path.insert(0, os.path.join(TOOLS, "shared", "tools"))
-from gfx_font import FONT3, FONT4, GLYPHS  # noqa: E402
+from gfx_font import face_for  # noqa: E402
 
 TILE = 0x20
 FILL = 0      # index 0: transparent, the BG panel shows through
@@ -344,8 +344,7 @@ def block(rom, rec):
     # rec[8] = box the English sits in when that is not the whole canvas,
     # rec[10] = max scale (ruling 35: ON/OFF letter at its sibling label's size,
     # not the biggest the cell takes).
-    glyphs, gw = ((FONT3, 3) if len(rec) > 7 and rec[7] == 3 else
-                  (FONT4, 4) if len(rec) > 7 and rec[7] == 4 else (GLYPHS, 5))
+    glyphs, gw = face_for(rec[7] if len(rec) > 7 else None)
     gh = len(next(iter(glyphs.values())))
     cv, xy, ox, oy = canvas(rom, rec)
     ex0, ey0, ex1, ey1 = rec[8] if len(rec) > 8 else (0, 0, len(cv[0]) - 1, len(cv) - 1)

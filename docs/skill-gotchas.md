@@ -137,14 +137,15 @@
   bindings are `lib.linux-x86_64-cpython-314` only, so `import mgba` dies natively too: the whole
   emulator stack (`tools/smoke.py`, `tools/qa_shots.py` battery, `tools/mgba_run.py` shots) runs
   through WSL Ubuntu (`wsl.exe -e python3 ...`); probe kept at `work/probe_mgba.py`.
-- `build.py` has NO `--scratch` flag and parses no argv at all - `OUT` is hardcoded (line 10). The
-  AGENTS.md scratch-ROM line (`--scratch work/gfx/pNN/scratch.gba`) is stale: a verbatim run of the
-  contract overwrote the canonical `build/` image mid-wave (pass 173, 2026-12-15 20:31Z; build/ is
-  gitignored, the pre-fix image was unrecoverable). Until the flag lands: prove on a replica
-  pipeline that writes only `work/gfx/pNNN/scratch.gba` (same stage order read out of build.py), or
-  from a detached clean worktree with the untracked inputs (`rom/`, `patches/hikago_v0.3_text.bps`)
-  copied in. The coordinator rebuilds + re-batteries `build/` at integration; a subagent never
-  invokes build.py.
+- `build.py` takes `--scratch PATH` (or `--scratch=PATH`) since 16058fc: `resolve_out(argv)` redirects
+  OUT, a bare trailing `--scratch` with no path errors out, and an unknown flag is still ignored
+  silently. History of the trap this replaced: before the flag, OUT was hardcoded and a verbatim run
+  of the AGENTS.md scratch-ROM line overwrote the canonical `build/` image mid-wave (pass 173,
+  2026-12-15 20:31Z; build/ is gitignored, the pre-fix image was unrecoverable). Interim workaround
+  while the flag was missing: prove on a replica pipeline that writes only `work/gfx/pNNN/scratch.gba`
+  (same stage order read out of build.py), or from a detached clean worktree with the untracked
+  inputs (`rom/`, `patches/hikago_v0.3_text.bps`) copied in. The coordinator rebuilds + re-batteries
+  `build/` at integration; a subagent never invokes build.py plain.
 - `tools/shared/tools/ramwp.py` mGBA write-watchpoints false-negative in this environment: its own
   documented example address (0x02008788) reports 0 hits over a busy window, and the live dialog
   slot buffer 0x0200E154 - proven written by an EWRAM dump - also reports 0 hits over f8000-f9800

@@ -42,19 +42,12 @@ import struct
 import sys
 
 TOOLS = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(TOOLS, "shared", "tools"))
+from tsvread import read_rows  # noqa: E402
 
 
 def read_cols(path, n):
-    rows = []
-    with open(path, encoding="utf-8") as fh:
-        for line in fh:
-            if line.startswith("#") or not line.strip():
-                continue
-            fields = line.rstrip("\n").split("\t")
-            if len(fields) != n:
-                raise SystemExit("%s: expected %d columns, got %r" % (path, n, fields))
-            rows.append(fields)
-    return rows
+    return [fields for _lineno, fields in read_rows(path, n)]
 
 
 def live_cells(rom, off):
@@ -66,8 +59,6 @@ def live_cells(rom, off):
         cells.append(i)
         i = rom.find(target, i + 1)
     return cells
-
-
 
 
 def string_at(rom, addr):
@@ -102,7 +93,6 @@ def gap_rows(rom, base, gapout, compliance=()):
         note = ""
         ptrs = " ".join("0x%x" % c for c in cells)
         yield [f[0], "0", jp, f[1], ptrs], note
-    return
 
 
 def main(argv=None):

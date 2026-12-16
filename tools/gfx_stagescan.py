@@ -42,14 +42,9 @@ def stage_rows():
 
 
 def stage_order():
-    """GFX_STAGES application order, ast-read from build.py (the one stage list)."""
-    import ast
-    src = open(os.path.join(ROOT, "build.py"), encoding="utf-8").read()
-    for node in ast.walk(ast.parse(src)):
-        if isinstance(node, ast.Assign) and getattr(node.targets[0], "id", "") == "GFX_STAGES":
-            return [ast.literal_eval(e).replace("patches/", "").replace("\\", "/").split("/")[-1]
-                    for e in node.value.elts]
-    raise SystemExit("build.py defines no GFX_STAGES tuple")
+    """GFX_STAGES application order, basenames of buildstages.stage_paths()."""
+    import buildstages
+    return [os.path.basename(p) for p in buildstages.stage_paths()]
 
 
 def overlaps(rows=None, order=None):
