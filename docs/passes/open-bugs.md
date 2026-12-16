@@ -13,7 +13,18 @@
    continuation lines from glyph 5 (crushed pixels match no VRAM char tile). The Teacher frame is
    unreachable by every route (r1-r16 incl. classroom_speaker); the same writer reproduces on the
    door box (route work/gfx/p176diag/r4.txt, f9500). Fix-slice ladder L1/L2 unclosed in budget -
-   nothing shipped; pins, dead leads and falsification in pass-177.
+   nothing shipped; pins, dead leads and falsification in pass-177. Final slice (2026-12-16) closed
+   diagnosis with a finite consumer pin set from a literal-pool scan of 0x08027000-0x08028740:
+   flag 0x0200E150 at 0x0802719e/0x080271bc, splitobj 0x0200E104 at 0x080271dc/0x080271fc/
+   0x0802722c/0x0802729a/0x080272f4/0x08027332; row-table base 0x02010838 referenced only inside
+   the 0x08028424/0x08028590 trio, cross-checking the trio's idleness on the door scene (row table
+   slot00 fl=0x10 at f9500). Last slice: per-chunk draw caller pinned (BL sites 0x080267a8/0x08026840/
+   0x080268f2/0x0802698e/0x08026a0e; chunk loop 0x0802688e-0x0802696e; line advance 0x080267f8-
+   0x08026812), but the "stale splitobj+0xc mode bit consumed by the blitter" mask-match premise is
+   falsified - the blitter reads no +0xc; its width selector is the r2 arg (0x08028c50 lookup result)
+   plus an r6==3 branch switching 64-byte vs 32-byte tile copies on a 32-byte cell stride. Open
+   range bounded to 0x080267f8-0x0802696e + 0x08027344-0x08027446; JP live diff blocked by the
+   EN-tuned r4 route. Still OPEN for fix; no further slices - falsification paragraphs in pass-177.
 2. Literal `@NAME@` on screen - CLOSED 2026-12-16 (pass 176): `@NAME@` was our own placeholder,
    never an engine token; the printer ships it verbatim. 48 en cells in `text/script.tsv` now carry
    the engine's name-token bytes (`Ⅲ①Ⅰ`, cp932 `87 56 87 40 87 54`), length-neutral per cell.

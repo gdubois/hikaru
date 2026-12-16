@@ -1,0 +1,31 @@
+# 7-char name-entry display proof (pass 178): ten 'a' presses -> seven commits (the cap-7
+# guard swallows 8-10), so the band fills to its cap while the screen is still open.
+# Shape proven by work/qa/p169/routes/r7c.txt on the cap-7 stack; boot nav matches
+# tools/routes/name_entry.txt. Display shots land at f5950/f6100/f6200: seven glyphs at
+# 10 px pitch inside the 80 px purple plate (ink x82-151 vs plate x81-159).
+900 -
+20 a
+3600 -
+20 start
+300 -
+20 a
+300 -
+20 a
+100 -
+20 a
+100 -
+20 a
+100 -
+20 a
+100 -
+20 a
+100 -
+100 -
+100 -
+20 a
+100 -
+20 a
+60 down
+40 right
+20 a
+800 -

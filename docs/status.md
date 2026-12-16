@@ -673,3 +673,4 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-175-2026-12-15-warning-stack-closed-stale-live-reidentification.md
 - docs/passes/pass-176-2026-12-16-name-token-bytes-restored-and-the-audit-sim-must-mirror-insert-idempotence.md
 - docs/passes/pass-177-2026-12-16-bug-1-dialog-splitter-pins-and-falsification.md
+- docs/passes/pass-178-2026-12-16-the-display-wall-was-already-closed-by-the-shipped-pitch-10-cave-and-the-widen-slice-is-falsified-by-measurement.md

@@ -76,3 +76,74 @@ fill init); 0x08027012-0x0802706c (punct fill+3 semantics); renderer entry (unad
 `work/gfx/p176diag/`: scratch.gba, r4.txt, r4/ f9300-f9600 shots, r15/ and r16/ bedroom shots,
 ewram_r4.bin, vram_r4_9500.bin, disasm_writer_bug1.txt, r4_box4x/box12x/top8x crops.
 User crops: `work/qa/p176/wrong_rendering_4x.png`, `work/qa/p176/wrong_garble12x.png`.
+`work/gfx/p176diag/`: `disasm_printer_pass149.txt` (0x28424-0x28C00 trio), `disasm_consumer_27000.txt`
+(0x27000-0x27400), `ewram_jp_r4.bin`, `jpsweep/` f9500-f13000, `r4_jp_9500.png`.
+
+## Closing paragraph (final slice 2026-12-16, DlgWrap): consumer pin + falsification
+
+Literal-pool reference scan over 0x08027000-0x08028740 (per-instruction `ldr [pc,#imm]` pool
+resolution, backward-search per pool word) yields a finite consumer list, not a window scan:
+flag 0x0200E150 referenced at 0x0802719e and 0x080271bc (the writer's flag stores, matching the
+pass-177 pins); splitobj 0x0200E104 at 0x080271dc, 0x080271fc, 0x0802722c, 0x0802729a, 0x080272f4,
+0x08027332. Cross-check: row-table base 0x02010838 is referenced only at 0x080283b4, 0x080283e6,
+0x08028436, 0x0802859c, 0x08028678 - all inside the 0x08028424/0x08028590 trio - and nowhere in the
+consumer window; combined with the f9500 EWRAM dump (row table 0x02010894 holds one inactive
+slot00, fl=0x10, cap=8, 0xF3 filler) this closes the void result: the door box is not rendered by
+the trio, and the trio cannot be diffed EN-vs-JP on this scene.
+Pipeline shape now pinned: splitter cell writer 0x08027000-0x080271d6 stores one byte per cell to
+r8+0x50 (slot 0x0200E154), line stride 0x20, wrap when the cell counter passes 0x1b (28 cells/line),
+line counter capped at 2 (three lines), splitobj+0x30/+0x34 = current-line cell count / line index,
++0x38 vs +0x3c sets flag 0x40, then +0xc &= ~0x3e, +0x40/+0x44 zeroed, flag 0x0200E150 |= 1.
+Mode-bit setters for splitobj+0xc at 0x080271dc (clears 0x11, sets bit 2) and 0x080271fc (clears
+0x05, sets bit 4). Window/pos writer 0x0802721c (gated on splitobj+0xc != 0; three halfwords at a
+6-byte stride from splitobj+pool; bl 0x800540c; +0x4c bit ops). Slot clearer 0x08027294 (0x10-byte
+memset via 0x8007420). Palette/flag setter 0x080272f0 (+0x48 = arg, +0x4c |= 0x80, bl 0x8008ad0 on
+[splitobj+8]). Glyph blitter 0x08027324-0x080274c0: cell-index arithmetic with an r6==3 special
+branch, glyph tile pointer via 0x8028bc0 (the same glyph table the trio's 0x08028ac8 reads), dest =
+pool-base + row<<8 + 0x110 + cell<<5, tile copy via 0x80274c0 with a palette arg - the same
+copy-width-vs-glyph-table-stride geometry that produces the observed squeeze when the width selector
+is stale.
+NOT CLOSED in budget (task 2 of the bounded plan): which splitobj+0xc mode bit the r6==3 vs else
+branch of the glyph blitter consumes as the copy-width selector, and why chunks 2+ keep chunk 1's
+selector after the first four clean cells. Unclosed range: the branch select inside
+0x08027324-0x080274c0 plus the caller that feeds its r1/r2/r3 per chunk (caller lies before
+0x08027000, outside every disasm window taken). No hook was derived, nothing shipped, and per the
+plan this paragraph is the falsification close: bug 1 stays OPEN for fix with the consumer site
+list above as the standing pin set. JP live state diff blocked: route r4 tuned on the EN name
+keyboard never completes JP name entry (JP base bedroom at f9500 through f13000, `jpsweep/`); a
+JP-tuned route is prerequisite. Tooling notes for the next probe: capstone op_str wraps register
+operands in quotes (`ldr 'r3, [pc, #0x18]'`), and Python binds `& ~3 + n` as `& (~3 + n)` - pool
+resolution must parenthesize `((addr + 4) & ~3) + n`.
+
+## Final falsification paragraph (last slice 2026-12-16, DlgWrap): caller scan + mask-match table
+
+Caller scan (task 1, CLOSED): BL/BLX from 0x08026800-0x08027000 into [0x08027000, 0x08027500) =
+exactly five sites, all `bl 0x08027324` (the glyph blitter): 0x080267a8 (chunk-body blit),
+0x08026840 (row-tail fill loop), 0x080268f2 (per-chunk cell loop), 0x0802698e and 0x08026a0e
+(cursor/marker draws). The per-chunk draw caller is the loop 0x0802688e-0x0802696e around 0x080268f2:
+per cell it reads the slot row byte (two bytes combined when the 0x08028c50 lookup returns nonzero),
+calls 0x08028c50 on slot[line*32 + x] for the width class into r2, calls the blitter with
+(r0 = {x, line} struct at sp+0xa8, r1 = cell code, r2 = width class, r3 = palette byte), then advances
+x by 2 or 1 per the class and compares against the box width words at [r7+0x20]/[r7+0x24]
+([r7+0x28]/[r7+0x2c] for the second loop). Chunk head / line advance pinned at 0x080267f8-0x08026812:
+when the line counter [r8+4] <= 1 it is incremented and the cell counter [r8] reset to 0 - the same
+three-line cap the splitter writes (line counter capped at 2).
+
+Mask-match table (task 2, premise FALSIFIED): setters write splitobj+0xc mode bits - 0x080271dc
+(ands ~0x11, orr bit 2), 0x080271fc (ands ~0x05, orr bit 4); consumers of +0xc are gates only:
+window/pos writer 0x0802721c (`ldr r0,[r4,#0xc]; cmp #0; bne`), slot clearer 0x0802729c (same gate).
+The glyph blitter 0x08027324-0x08027512 contains ZERO reads of `[reg, #0xc]` and zero ands/orrs
+masks matching any setter constant; its copy-width selection is the r2 argument (nonzero = glyph
+present, 0x08027356) plus an `r6 == 3` branch (0x080273d0) that switches the tile copy between the
+16-byte (64-byte via 0x080274c0, 4 batches at +0x20/+0x40/+0x60 over a +0x60 head) and 8-byte
+(32-byte) paths - the geometry that halves visible pitch when a 64-byte copy lands on a 32-byte
+cell stride. The caller's own flag ops (0x08026a12-0x08026a4c: ands ~9, ~3, ~2, 0xc4) target the
+window struct flag byte at r10, not splitobj+0xc. So no mask in the blitter matches any setter
+constant: the "stale +0xc mode bit consumed by the blitter" hypothesis is dead for this path. The
+true per-cell width selector is the 0x08028c50 lookup result; why continuation chunks take the
+half-pitch copy path (r6 value at 0x080273d0, and what feeds the {x, line} struct at the chunk head)
+stays open, with its range now bounded to 0x080267f8-0x0802696e + 0x08027344-0x08027446.
+
+No hook derived (task 3 gated on 1+2 closing; 2's premise falsified), nothing shipped, no string-side
+dodge. Bug 1 final state: diagnosis fully falsified-to-bounds, fix slice still open with the caller
+list, gate list, and bounded open range above as the standing pin set.

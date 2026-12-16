@@ -459,8 +459,20 @@ The user's "only 4-5 chars enter" report splits into two facts, measured apart:
   cap-4 base does (control run on the JP ROM). On-screen proof of 7 chars: `AAAAAAA` in the
   entry plate, `work/qa/p176/bed_sheet.png` (untracked scratch area), rows 1-3 of the sheet.
   The 4-5 char wall the user saw predates the hook (v0.7.11 and earlier ships the JP cap-4).
-- **Display wall (open slice, NOT the cap)**: while typing, the purple name band is 5 cells wide
-  of plate art; a 6th/7th char renders past it as empty-bracket markers on grey
-  (`work/qa/p176/bed_sheet.png` row 1-2). The 8-char display stack (passes 166-167) is measured
-  but UNWIRED; widening the band is a plate-art redraw slice, queued in `docs/status.md` Next.
+- **Display wall (CLOSED by the shipped stack, pass 178 falsified the widen slice)**: the wall as
+  written ("the purple name band is 5 cells wide of plate art; a 6th/7th char renders past it as
+  empty-bracket markers on grey") described the pre-cave live-8 stack at 16 px glyph pitch, not
+  the shipped tree. Pass 178 re-measured on a scratch ROM built from the current tree
+  (`work/gfx/nameband/scratch_before.gba`, route `tools/routes/name_entry_7char.txt`, shots
+  `work/qa/p178/`): the plate spans x81-159 (80 px = 8 cells at the shipped 10 px glyph pitch),
+  6 glyphs ink x82-141 at f5950 and 7 glyphs ink x82-151 at f6000 - fully inside the plate with
+  an 8 px right margin - and the band row carries zero dark pixels right of the plate (x160-239)
+  or left of it (x0-80): no empty-bracket markers at any count while typing. Vision-read of the
+  6x crops `work/qa/p178/band_f005950_6x.png` / `band_f006000_6x.png`: 6 and 7 clean A glyphs on
+  solid purple, no overlap, no kana-era ink. The widen-to-7-8-16px-cells plate redraw is
+  falsified: at the shipped 10 px pitch a 112-128 px slab would hold 70 px of ink with 40-50 px
+  of empty purple, overwrite the grey scene chrome at x160-208 (168 fit-GO: no band art lives
+  there), and the face run is code-authored at scene init (DMA blit loop, pass 168i), so widening
+  is authoring-loop/DMA code surgery whose lever history is falsified (168 f-k, g, h/i, k, l, m,
+  n, o, p, r). No stage shipped; see `docs/passes/pass-178-*.md`.
   In-match panel and record-row name clipping stay document-not-fix per pass 165 / Known limits.
