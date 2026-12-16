@@ -1,6 +1,10 @@
 # Status
 
 ## Resume here (2026-12-16, vision-gate JOIN complete: 21/21 screens pass on the current build; LabelWrapProducer closed by falsification)
+  U1 name band 5-cell wall vs the proven cap-7 input - CLOSED pass-185: plate art innocent (widen
+  stays falsified); root cause was the pass-180 beg-gate skip sink assembled right after the gate
+  push, killing the five compares + pitch-10 cave (16 px engine layout = the wall); gate reorder +
+  scratch live 7-char proof + reachability pytest; U2 dialog speaker name draws full-width wide-pitch while body is half-width
 - **Vision-gate join landed (2026-12-16)**: battery re-shot on WSL against build
   `f33bb0ae2ac50e9fbcf2694ffd8096cfccf805c0` (21 rows, kana-match); shot-sha diff vs the 11:32 pin
   = 11 changed screens re-judged with fresh vision, 10 unchanged carried; `multiplayer` (byte-identical
@@ -701,3 +705,4 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-179-2026-12-16-setup-slot-garble-source-map-and-oam-gate-chain.md
 - docs/passes/pass-180-2026-12-16-record-speaker-garble-source-map-and-fp-speaker-gate-fix.md
 - docs/passes/pass-181-2026-12-16-record-header-label-wrap-source-map-stager-advance-horizontal-reslot-deferred.md
+- docs/passes/pass-185-2026-12-16-the-name-band-wall-was-the-dead-beg-gate-skip-sink-not-the-plate-art.md

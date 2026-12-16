@@ -102,17 +102,18 @@ def test_fp_rows_skip_cave_with_original_stores():
     assert int(bl.op_str.lstrip("#"), 0) == CAVE, \
         "first bl is not the cave call: %s" % bl.op_str
     gate = ins[:ins.index(bl)]
-    # skip block first (w1 loaded once into r5), then five checks:
-    # ldr const, subs, cmp #span, blo skip
+    # w1 loaded once into r5 right after the push, then five checks:
+    # ldr const, subs, cmp #span, blo skip. The skip sink must NOT sit between
+    # the push and the first check: that dead-gate layout (pass-185, ledger U1)
+    # ran the site's original stores and returned before the compares.
     assert [i.mnemonic for i in gate] == \
-        ["push", "str", "str", "b", "ldr"] + ["ldr", "subs", "cmp", "blo"] * 5, \
+        ["push", "ldr"] + ["ldr", "subs", "cmp", "blo"] * 5, \
         "cave call is not preceded by the five freeplay range gates: %s" % \
         [(i.mnemonic, i.op_str) for i in gate]
-    skip_addrs = {int(gate[i].op_str.lstrip("#"), 0) for i in (8, 12, 16, 20, 24)}
+    skip_addrs = {int(gate[i].op_str.lstrip("#"), 0) for i in (5, 9, 13, 17, 21)}
     assert len(skip_addrs) == 1, \
         "range gates branch to different skip targets: %s" % sorted(skip_addrs)
     addr = skip_addrs.pop()
-    assert addr < bl.address, "skip block must sit before the bl cave"
     pair = [(by_addr[addr].mnemonic, by_addr[addr].op_str),
             (by_addr[addr + 2].mnemonic, by_addr[addr + 2].op_str)]
     assert pair == [("str", "r0, [r4]"), ("str", "r1, [r4, #4]")], \
@@ -123,17 +124,67 @@ def test_fp_rows_skip_cave_with_original_stores():
     want = (TRAMP + pool + 12, TRAMP + pool + 16)   # FP_LO, FP_TAB words
     got = tuple((gate[i].address + 4 & ~3) +
                 int(gate[i].op_str.split("[pc, ")[1].rstrip("]").lstrip("#"), 0)
-                for i in (5, 9))
+                for i in (2, 6))
     assert got == want, "gate constants load %#x/%#x, expected pool words %#x/%#x" % \
         (got + want)
     fp_lo, fp_tab = struct.unpack("<II", blob[pool + 12:pool + 20])
     assert fp_lo == FP_PANEL_LO and fp_tab == FP_TAB_LO, \
         "pool ranges %#x/%#x, expected %#x and %#x" % (fp_lo, fp_tab, FP_PANEL_LO, FP_TAB_LO)
     # the span each gate accepts must cover the measured row words
-    spans = tuple(gate[i].op_str for i in (7, 11, 15, 19, 23))
+    spans = tuple(gate[i].op_str for i in (4, 8, 12, 16, 20))
     assert spans == ("r2, #0x14", "r2, #0x14", "r2, #0x49", "r2, #1", "r2, #1"), \
         "gate span wrong: %s" % (spans,)
     assert FP_PANEL_HI - FP_PANEL_LO == 0x14 and FP_TAB_HI - FP_TAB_LO == 0x14
+
+
+COND_BRANCHES = ("blo", "bhi", "bne", "beq", "bcs", "bcc", "bmi", "bpl")
+
+
+def test_gate_entry_reaches_compares_and_cave():
+    """pass-185 (ledger U1): every entry to the gate must fall through the five
+    freeplay range compares into the bl cave. When the skip sink (the site's
+    original two stores) was assembled right after the push, the entry fell into
+    it and returned: the compares and the cave were dead code, the name-entry
+    band never got the pitch-10 ladder, and 7-char input ran past the 5-cell
+    plate onto grey. Walk the control flow from the entry and require the
+    compares, the cave call and the skip sink reachable, and the sink not
+    fallthrough-adjacent to the push."""
+    _, blob = _rows()[TRAMP_OFF]
+    md = Cs(CS_ARCH_ARM, CS_MODE_THUMB)
+    ins = list(md.disasm(blob, TRAMP))
+    code_end = TRAMP + 124          # pad-free code region; literal pool follows
+    by_addr = {i.address: i for i in ins if i.address < code_end}
+    seen, stack = set(), [TRAMP]
+    while stack:
+        a = stack.pop()
+        if a in seen or a not in by_addr:
+            continue
+        seen.add(a)
+        i = by_addr[a]
+        nxt = a + i.size
+        if i.mnemonic == "b":
+            stack.append(int(i.op_str.lstrip("#"), 0))
+        elif i.mnemonic in COND_BRANCHES:
+            stack.append(int(i.op_str.lstrip("#"), 0))
+            stack.append(nxt)
+        else:
+            stack.append(nxt)
+    checks = [a for a, i in by_addr.items() if i.op_str == "r2, r5, r3"]
+    assert len(checks) == 5 and all(a in seen for a in checks), \
+        ("range compares unreachable from the gate entry: dead gate, the cave "
+         "never runs and the name band keeps the 16px pitch wall")
+    caves = [a for a, i in by_addr.items()
+             if i.mnemonic == "bl" and int(i.op_str.lstrip("#"), 0) == CAVE]
+    assert caves and caves[0] in seen, "bl cave unreachable from the gate entry"
+    sink = [a for a, i in by_addr.items()
+            if (i.mnemonic, i.op_str) == ("str", "r0, [r4]")
+            and a + 2 in by_addr
+            and (by_addr[a + 2].mnemonic, by_addr[a + 2].op_str)
+            == ("str", "r1, [r4, #4]")]
+    assert len(sink) == 1 and sink[0] in seen, \
+        "skip sink missing or unreachable: freeplay rows lose their stores"
+    assert by_addr[TRAMP + 2].mnemonic == "ldr", \
+        "entry falls straight into the skip sink: compares and cave dead (U1)"
 
 
 def test_pool_carries_scene_and_staging_base():

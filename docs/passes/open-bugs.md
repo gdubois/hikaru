@@ -1,4 +1,15 @@
 ## Open bugs
+- U1 CLOSED (pass-185): name-entry cap-7 input proven (pass 169 live-input matrix,
+work/qa/p176/bed_sheet.png) but the display band plate art is 5 cells; chars 6-7 render past the
+plate as empty-bracket markers on grey (docs/re/name-entry.md display-wall section; status Next
+queue). The user shot reads as a 4-char limit. Fix = plate-art widen to 7 cells + live 7-char proof.
+Disposition: widen falsified (plate is 8 cells at the shipped 10 px pitch, pass 178) - the wall on
+the current tree was the pass-180 beg-gate skip sink assembled right after the gate push: every
+entry fell into the site's original stores and returned, the five range compares + pitch-10 cave
+were dead code, band stayed on the 16 px engine layout. Fix = gate reorder in
+tools/build_beg_oam_hook.py (sink after pin body; TSV regenerated), scratch live 7-char proof
+(work/gfx/p185/shots7b) + reachability pytest; plate art and cap7 hook untouched. See
+docs/passes/pass-185-*.md.
 
 2026-12-16 (wave-2 fixes in flight, coordinator): classes B/C/D root-caused to the ungated
 pass-168s pitch-10 OAM cave (pass 179 source map). Fix = two gates chained on the cave chain:

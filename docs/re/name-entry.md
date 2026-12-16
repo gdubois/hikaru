@@ -476,3 +476,12 @@ The user's "only 4-5 chars enter" report splits into two facts, measured apart:
   is authoring-loop/DMA code surgery whose lever history is falsified (168 f-k, g, h/i, k, l, m,
   n, o, p, r). No stage shipped; see `docs/passes/pass-178-*.md`.
   In-match panel and record-row name clipping stay document-not-fix per pass 165 / Known limits.
+- **Pass 185 reopened and closed the wall (2026-12-16)**: pass 178's scratch predates the
+  pass-179/180 fold chain (c30ff16); on the current tree the wall was real again, root cause = the
+  pass-180 freeplay skip sink assembled right after the gate push made the five range compares and
+  the pitch-10 cave dead code (16 px engine layout = 5-cell plate, chars 6-7 on grey). Fix =
+  reorder the sink after the pin body in `tools/build_beg_oam_hook.py` (TSV regenerated; plate art
+  and cap7 hook untouched). Proof: scratch `work/gfx/p185/` shots7b 10 px ladder inside plate
+  81-159 at 4/6/7 chars + vision (no grey brackets), beg_page/freeplay sanity clean,
+  reachability pytest mutation-checked against the dead bytes. See
+  `docs/passes/pass-185-*.md`.
