@@ -1,6 +1,6 @@
 # Status
 
-## Resume here (2026-12-16, vision-gate JOIN complete: 21/21 screens pass on the current build; LabelWrapProducer slice running)
+## Resume here (2026-12-16, vision-gate JOIN complete: 21/21 screens pass on the current build; LabelWrapProducer closed by falsification)
 - **Vision-gate join landed (2026-12-16)**: battery re-shot on WSL against build
   `f33bb0ae2ac50e9fbcf2694ffd8096cfccf805c0` (21 rows, kana-match); shot-sha diff vs the 11:32 pin
   = 11 changed screens re-judged with fresh vision, 10 unchanged carried; `multiplayer` (byte-identical
@@ -10,14 +10,14 @@
   The 7-screen family garble is empirically gone on the current build (all seven re-judged clean on
   changed shots); class A record header is clean on the stopgap `N`. Baseline + pre-wave verdicts kept
   in `work/qa/p181/join/` (baseline_shas.txt, verdicts_pre.json, manifest_pre.tsv).
-- **Pass 181 (LabelBoxReSlot) source map landed, reslot deferred; LabelWrapProducer running**: the
-  records line-1 label row (`0x02010894`, fields +0xc/+0xe tilemap put, +0x12 cap, +0x16 lim,
-  +0x1a flags) is laid out HORIZONTALLY by the stager at `0x08028590` (advance = flag bit3 ? Y : X;
-  live bit3 clear), and the row fields differ EN vs JP only in glyph-count scaling - the per-glyph-line
-  wrap producer is NOT the stager advance nor the pass-174 cave gate (OAM/row dumps byte-identical
-  base vs hooked); candidate = the tilemap pass `0x08028758` / cave consumer of the put entries.
-  Stopgap `N` stays; undo to `Name` deferred to the pass that lands the reslot. A final focused slice
-  (LabelWrapProducer) pins the producer or falsifies; entry docs/passes/pass-181-*.md.
+- **Pass 181 (LabelBoxReSlot + LabelWrapProducer) closed by falsification**: the records line-1 label
+  row (`0x02010894`) is staged+blitted ONCE per screen entry (live `+0x1a`=0x00 at f9500; f9490 pokes
+  to put-y/cap/lim leave the f9500 frame byte-identical x3), and the tilemap pass `0x08028758` is a
+  pure flag dispatcher whose BG blit `0x0802561c` carries ONE put y per row (row +0xe, mirrored to
+  puttab +0x86) - the wrapped glyph's line-2 y is emergent arithmetic in the blit loop over the ROM
+  font tables (shared with JP), not a stage-editable field. No stage-TSV fix exists; stopgap `N` stays
+  shipped, undo to `Name` deferred; a real fix needs a code cave into `0x0802561c`. Probes kept in
+  `work/gfx/p183/`; entry docs/passes/pass-181-*.md (closing section).
 - **Pass 179 slice (SetupSlotGarble) closed by falsification, chain landed**: the OAM gate chain is
   NOT the cause of the 7 garble screens - EN pre-fix vs post-gate pixel diff is 0 px on mt/fp/mp/hv
   and the OAM dumps are byte-identical; the chip repaints are inert for them. What DID land and is

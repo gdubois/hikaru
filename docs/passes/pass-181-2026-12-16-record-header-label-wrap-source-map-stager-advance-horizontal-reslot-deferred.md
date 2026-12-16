@@ -62,3 +62,41 @@ stays shipped, the undo to `Name` is deferred to the pass that lands the reslot.
   (tilemap pass / cave consumer of `+0xc/+0xe`), then reslot to the JP two-kanji width and undo.
 - `work/gfx/p181/make_label_slot_tsv.py` stride rewrite reverted; `patches/p181_record_label_slot.tsv`
   removed (unlanded experiment). Tree otherwise clean at hand-back.
+
+## Closing section (2026-12-16, LabelWrapProducer): wrap producer falsified as stage-TSV fixable - no field/table entry in the tilemap-pass surface carries the second line's y; stopgap `N` stays
+### Poke battery (scratch ROM `work/gfx/p183/scratch_name.gba`, route crt_record, shot f9500)
+Pokes applied at f9490 (one frame before the shot), each a full route run:
+- P2 `+0x16` lim (0x020108aa) 8 -> 32; P3 `+0x12` cap (0x020108a6) 2 -> 5; P4 put-y `+0xe` (0x020108a2) 37 -> 58.
+All three f9500 frames are **byte-identical** to the un-poked scratch baseline (`shots_scratch/` vs
+`shots_p2|p3|p4/`, PIL diff bbox `None` x3). The row is not read at f9500.
+### Why the pokes are inert (dump + disasm evidence)
+- Live row entry 0 `+0x1a` flags at f9500 = `0x00`: both blit bits (bit0 OAM, bit1 BG) are CONSUMED.
+  The producer (`0x08028424`, sets `|= 0x13` at `0x08028532`) stages the row once at screen entry; the
+  tilemap pass `0x08028758` consumes and clears the bits on that single draw frame. Later frames skip
+  the row entirely - hence field pokes one frame before the shot cannot move anything.
+- The tilemap pass is a pure dispatcher: per row, bit0 -> OAM blit (`0x08028798` `bl 0x4c7c`,
+  `0x080287aa` `bl 0x503c`), clear bit0 (`0x080287e2`); bit1 -> BG blit `bl 0x561c` (`0x080287d6`)
+  with args (staged buf, `{+0xc,+0xe}` as the coord pair), clear bit1 (`0x080287e4`). There is NO
+  width-limit compare and NO second-line y arithmetic anywhere in `0x08028758` (full disasm in
+  `work/gfx/p183/`, this session).
+- The BG blit `0x0802561c` mirrors the SAME single put y into the puttab entry (`strh` x at +0x84
+  `0x08025650`, `strb` y at +0x86 `0x08025658`) - one y per row in, one y per row out of the mirror.
+  Its per-glyph layout loop (`0x080256b4`-`0x08025830`) synthesizes glyph positions from the ROM font
+  metric tables (per-glyph attribute entry `idx*8`, width/offset tables at the `+0xe80`-offset pool,
+  helpers `0x08027380`/`0x08027398`) - tables shared byte-identical with JP, NOT per-row stage fields.
+- The cap/lim fields are not a clean function of the label string either: producer `0x080284a8`
+  `bl 0x28a64` counts (double / single / all) over the measured string give `+0x12 = A+B+C`,
+  `+0x16 = 4A+2B+C`; live values EN (2, 8) and JP (7, 28) solve to A=2,B=0,C=0 / A=7,B=0,C=0, which
+  match NO count mode over the row strings (EN `Name ｱｱ` = 2 double + 5 single; JP `名前 ｱｱ` =
+  4 double + 1 single). The wrap limit is therefore not a row field a stage TSV can edit.
+### Conclusion
+The wrapped glyph's line-2 y is placed by NO field or table entry in the structures the tilemap pass
+consumes (row entry carries one y; puttab mirror carries the same one y); it is emergent arithmetic in
+the BG blit loop over the shared ROM font tables, fixed at the single screen-entry draw frame. A
+stage-TSV field edit cannot lift the EN label to one line; a fix would require a code cave into the
+`0x0802561c` layout loop. Falsified per the assignment's stop clause: stopgap `N` stays shipped, the
+undo to `Name` stays deferred, `text/script.tsv` 0x68418 untouched.
+### Probe inventory kept (AGENTS.md: probes answer, never delete)
+`work/gfx/p183/`: `scratchbuild.py`, `scratch_name.gba`, `pools.py`, `shots_scratch|shots_p2|p3|p4|
+shots_en|shots_jp/`, `wram_scratch.bin`, `wram_scr6000.bin`, `wram_en.bin`, `wram_jp.bin`,
+`crops/hdr_{sc,en,jp,p2,p3,p4}8x.png`.
