@@ -96,8 +96,9 @@ def stage_pools():
     return pools
 
 
-def main(verbose=False):
-    for p in (BASE, BUILT):
+def main(verbose=False, built_path=None):
+    built_path = built_path or BUILT
+    for p in (BASE, built_path):
         if not os.path.exists(p):
             print("audit skipped: %s missing" % p)
             return 0
@@ -110,7 +111,7 @@ def main(verbose=False):
         v03 = open(v03path, "rb").read()
     finally:
         os.unlink(v03path)
-    built = open(BUILT, "rb").read()
+    built = open(built_path, "rb").read()
     rows, runs = text_rows(), gfx_runs()
     free_start = text2.free_at(v03)
     # the cart grew past the v0.3 image: diff over the whole built image, the
@@ -169,6 +170,7 @@ def main(verbose=False):
                   if off >= text2.RELOC_FLOOR)
     pools = stage_pools()
     placed = []
+    skipped = []
     for tsv in TEXT_TSVS:
         free = max(text2.free_at(sim), pools.get(os.path.basename(tsv), 0))
         for tsv2, off, max_len, en, ptrs, ip in rows:
@@ -178,6 +180,21 @@ def main(verbose=False):
             if ip or len(data) + 1 <= max_len:
                 sim[off:off + max_len] = data + b"\0" * (max_len - len(data))
                 continue
+            # insert()'s idempotence, mirrored: when every pointer already lands
+            # on this exact string (a token edit can make en byte-identical to
+            # the v0.3 in-place copy), insert() skips the row and leaves the
+            # pointers alone - the chain must not place it or advance past it
+            if ptrs:
+                span = len(data) + 1
+                done = True
+                for p in ptrs:
+                    c = int.from_bytes(sim[p:p + 4], "little") - 0x08000000
+                    if not (0 <= c < len(sim)) or sim[c:c + span] != data + b"\0":
+                        done = False
+                        break
+                if done:
+                    skipped.append((tsv, off, en, ptrs))
+                    continue
             data += b"\0"
             new, moved = free, True
             while moved:
@@ -192,6 +209,16 @@ def main(verbose=False):
             sim[off:off + max_len] = b"\0" * max_len
             free = new + len(data)
             placed.append((tsv, off, en, new, data, ptrs))
+    for tsv, off, en, ptrs in skipped:
+        for p in ptrs:
+            tgt = int.from_bytes(built[p:p + 4], "little") - 0x08000000
+            if not (0 <= tgt < len(built)):
+                problems.append("pointer %06X -> %s outside the cart" % (p, hex(tgt)))
+                continue
+            got = built[tgt:built.index(b"\0", tgt)].decode("cp932", "replace")
+            if got != en:
+                problems.append("idempotent row %s %06X: pointer %06X reads %r, expected %r"
+                                % (tsv, off, p, got, en))
     for tsv, off, en, at, data, ptrs in placed:
         if built[at:at + len(data)] != data:
             problems.append("free string not where the chain says: %s %06X at 0x%X: %r"

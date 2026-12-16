@@ -323,6 +323,13 @@
   (ruling 47, user 2026-12-15: cap<=7 - slot 8 corrupts, documented limitation); the full-width
   route stays blocked (16 bytes clobber the live scene object at `0x0200B160`; the 4-cell entry
   composer cannot hold 88 px of full-width glyphs). Closed 2026-12-15.
+- **Queued 2026-12-16 (user bug 3 display half): widen the entry-time name band.** Cap-7 entry is
+  landed and proven, but while typing the purple name band shows 5 cells of plate art and chars 6-7
+  render past it as empty-bracket markers on grey (`work/qa/p176/bed_sheet.png`); the 8-char display
+  stack (passes 166-167) is measured but unwired. Widening the band = plate-art redraw slice (new
+  tile rows + tilemap cells for the 80 px band), not a code hook; facts in `docs/re/name-entry.md`
+  §"Cap-7 entry landed + the entry-time display wall". In-match panel / record-row clipping stay
+  document-not-fix (pass 165).
 - **Potential improvements (user ack 2026-12-06, not started unless noted)**: (1) route the
   unverified screens: credits and the save-present kifu list have battery rows since pass 96
   (`credits` f46500, `kifu_saved` f33000/43500) - **vision-verified 2026-12-14**: EN sides clean,
@@ -664,3 +671,5 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-173-2026-12-15-big-off-canvas-kept-as-jp-row-drop.md
 - docs/passes/pass-174-2026-12-15-beginner-page-oam-slot-12-15-x-pin-code-hook.md
 - docs/passes/pass-175-2026-12-15-warning-stack-closed-stale-live-reidentification.md
+- docs/passes/pass-176-2026-12-16-name-token-bytes-restored-and-the-audit-sim-must-mirror-insert-idempotence.md
+- docs/passes/pass-177-2026-12-16-bug-1-dialog-splitter-pins-and-falsification.md

@@ -450,3 +450,17 @@ only because the boot-load normalizer flattens the name to four `81 40` filler p
 row is created at scene init f4570; its address is still unlocated (SJIS-immediate scans = zero
 hits). Full disasm, hook iteration history, dead leads and open leads:
 `docs/passes/pass-152-2026-12-14-8-char-name-cap-is-the-seed-glyph-count-forced-cap-hook-falsified-unsafe-normalizer-unlocated.md`.
+
+### Cap-7 entry landed + the entry-time display wall (evidence, 2026-12-16, pass 169/166-167)
+The user's "only 4-5 chars enter" report splits into two facts, measured apart:
+- **Entry cap**: cap-7 hook LANDED (pass 169, decision 47, `patches/nameentry_cap7_hook.tsv`):
+  live-input matrix on the built ROM - 4/6/7-char commits land at 10 px pitch inside the plate,
+  confirm exits clean at every count, over-cap presses fall through to confirm exactly as the JP
+  cap-4 base does (control run on the JP ROM). On-screen proof of 7 chars: `AAAAAAA` in the
+  entry plate, `work/qa/p176/bed_sheet.png` (untracked scratch area), rows 1-3 of the sheet.
+  The 4-5 char wall the user saw predates the hook (v0.7.11 and earlier ships the JP cap-4).
+- **Display wall (open slice, NOT the cap)**: while typing, the purple name band is 5 cells wide
+  of plate art; a 6th/7th char renders past it as empty-bracket markers on grey
+  (`work/qa/p176/bed_sheet.png` row 1-2). The 8-char display stack (passes 166-167) is measured
+  but UNWIRED; widening the band is a plate-art redraw slice, queued in `docs/status.md` Next.
+  In-match panel and record-row name clipping stay document-not-fix per pass 165 / Known limits.

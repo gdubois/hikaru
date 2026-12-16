@@ -145,3 +145,8 @@
   from a detached clean worktree with the untracked inputs (`rom/`, `patches/hikago_v0.3_text.bps`)
   copied in. The coordinator rebuilds + re-batteries `build/` at integration; a subagent never
   invokes build.py.
+- `tools/shared/tools/ramwp.py` mGBA write-watchpoints false-negative in this environment: its own
+  documented example address (0x02008788) reports 0 hits over a busy window, and the live dialog
+  slot buffer 0x0200E154 - proven written by an EWRAM dump - also reports 0 hits over f8000-f9800
+  (write and rw). Treat a zero-hit ramwp run as uninformative, not as evidence; pin writers by
+  EWRAM dump-diff plus static disasm instead (pass-177).

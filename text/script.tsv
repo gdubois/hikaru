@@ -2953,7 +2953,7 @@
 0x3130b7	31	ヒカル「よぉし、おねがいしまっす！	ⅢHikaruⅠ "Alright, please treat me well!	0x313e44
 0x3130da	22	ヒカル「ちぇーっ。負けちまった。	ⅢHikaruⅠ "Aw, man. I lost.	0x313ea4
 0x3130fb	21	でも碁ってさ、オモシレーな！	But man, Go is fun!	0x313eec
-0x313118	21		Hikaru "You're amazing, @NAME@!	0x313f1c
+0x313118	21		Hikaru "You're amazing, Ⅲ①Ⅰ!	0x313f1c
 0x313142	50	ヒカル「くそっ！もっと打ちたい！もっと強くなりたい！	ⅢHikaruⅠ "Damn! I wanna play more!↓I wanna get stronger!	0x313fa0
 0x313177	47	ヒカル「あそこがあーで、ここがこーなら・・・あっそっか	ⅢHikaruⅠ "If that's over there and this is over here... oh, I get it!	0x313fd0
 0x3131ae	27	よーし！この次は負けねーぞ！	Alright! I won't lose next time!	0x314018
@@ -3522,31 +3522,31 @@
 0x7ffcf5	14	地合表示	Show Territory	0x161d0
 0x2711a0	28	ヒカル「Ⅲ①Ⅰ、よく来たな。	ⅢHikaruⅠ "Ⅲ①Ⅰ, welcome.	0x271460
 0x271a10	22	ヒカル「おっ、Ⅲ①Ⅰじゃん。	ⅢHikaruⅠ "Hi Ⅲ①Ⅰ.	0x271bcc
-0x2723d0	71	あかり「こんにちは！あれ、あなた学校でヒカルと話してた↓・・・Ⅲ①Ⅰくんよね。	Akari "Hello! Oh, it's @NAME@ - you were talking with Hikaru at school, ↓weren't you?	0x2725a0
+0x2723d0	71	あかり「こんにちは！あれ、あなた学校でヒカルと話してた↓・・・Ⅲ①Ⅰくんよね。	Akari "Hello! Oh, it's Ⅲ①Ⅰ - you were talking with Hikaru at school, ↓weren't you?	0x2725a0
 0x2726a0	48	あかり「あっ、Ⅲ①Ⅰくん。↓また私と対局してくれる？	ⅢAkariⅠ "Hi Ⅲ①Ⅰ. Wanna↓play with me again?	0x2727cc
-0x272d78	56	あかり「そうそう、こちらは↓Ⅲ①Ⅰくん、ヒカルと碁を打っているのよ。	Akari "Oh right, and this is ↓@NAME@ - he plays go with Hikaru.	0x273224
+0x272d78	56	あかり「そうそう、こちらは↓Ⅲ①Ⅰくん、ヒカルと碁を打っているのよ。	Akari "Oh right, and this is ↓Ⅲ①Ⅰ - he plays go with Hikaru.	0x273224
 0x272e63	50	あかり「でも、ヒカルがⅢ①Ⅰくんは素質があるって言ってたわよ。	ⅢAkariⅠ "But, Hikaru says↓Ⅲ①Ⅰ has potential.	0x273354
 0x273a3a	45	佐為「ねえヒカル！Ⅲ①Ⅰと一局打ってみれば？	ⅢSaiⅠ "Hikaru! How about a↓game with Ⅲ①Ⅰ?	0x273e64
-0x273a67	64	ヒカル「そうだな・・・↓よしっ、Ⅲ①Ⅰ、今からオレと一局打とうぜ！	Hikaru "That's right! ↓@NAME@, let's play a game right now!	0x273edc
+0x273a67	64	ヒカル「そうだな・・・↓よしっ、Ⅲ①Ⅰ、今からオレと一局打とうぜ！	Hikaru "That's right! ↓Ⅲ①Ⅰ, let's play a game right now!	0x273edc
 0x273aaa	61	佐為「ヒカル、Ⅲ①Ⅰは初めて自分ひとりで対局するわけですから	ⅢSaiⅠ "Hikaru, since it's↓Ⅲ①Ⅰ's first game on↓their own,	0x273f54
 0x274100	55	ヒカル「ようⅢ①Ⅰ！↓今ヒマしてない？↓一局打っていかないか？	ⅢHikaruⅠ "Yo Ⅲ①Ⅰ! Are you↓free? How about a game?	0x2742a8
 0x274875	63	佐為「それは名案です。Ⅲ①Ⅰは鍛えればますます強くなりますよ。	ⅢSaiⅠ "Good idea. Ⅲ①Ⅰ can↓practice to get even↓stronger.	0x274b8c
-0x275670	65	筒井「Ⅲ①Ⅰくん、一人見つかったんだって？！↓よしっ、あと一人だね。	Tsutsui "@NAME@, you found one already?! ↓Nice, one more to go.	0x2759c0
+0x275670	65	筒井「Ⅲ①Ⅰくん、一人見つかったんだって？！↓よしっ、あと一人だね。	Tsutsui "Ⅲ①Ⅰ, you found one already?! ↓Nice, one more to go.	0x2759c0
 0x275e10	50	ヒカル「Ⅲ①Ⅰ！加賀に勝ったんだって？おまえけっこうやるじゃん！	ⅢHikaruⅠ "Ⅲ①Ⅰ! You↓defeated Kaga? Great job!	0x27627c
-0x275ffa	51	筒井「そんなことないよ。↓だってⅢ①Ⅰくんはキミたち２人に勝ったんだよ。	Tsutsui "That's not true. ↓After all, @NAME@ beat both of you.	0x2765e4
-0x2760bd	75	佐為「Ⅲ①Ⅰなら大丈夫。今までやってきたことを出し切れば、きっと勝てます。	Sai "@NAME@ will be fine. If you put everything you've learned so far into it, you'll surely win.	0x2766e8
-0x276a29	73	筒井「そうだね。そういうわけだからⅢ①Ⅰくんが出てくれると、すごく助かるな。	Tsutsui "Right. That's why it would be a huge help if @NAME@ entered the match.	0x277144
-0x276b57	64	ヒカル「こうなったら、なにがなんでもⅢ①Ⅰに試合に出てもらわなきゃな。	Hikaru "Then, @NAME@, no matter what, we've got to get you into that match.	0x27734c
+0x275ffa	51	筒井「そんなことないよ。↓だってⅢ①Ⅰくんはキミたち２人に勝ったんだよ。	Tsutsui "That's not true. ↓After all, Ⅲ①Ⅰ beat both of you.	0x2765e4
+0x2760bd	75	佐為「Ⅲ①Ⅰなら大丈夫。今までやってきたことを出し切れば、きっと勝てます。	Sai "Ⅲ①Ⅰ will be fine. If you put everything you've learned so far into it, you'll surely win.	0x2766e8
+0x276a29	73	筒井「そうだね。そういうわけだからⅢ①Ⅰくんが出てくれると、すごく助かるな。	Tsutsui "Right. That's why it would be a huge help if Ⅲ①Ⅰ entered the match.	0x277144
+0x276b57	64	ヒカル「こうなったら、なにがなんでもⅢ①Ⅰに試合に出てもらわなきゃな。	Hikaru "Then, Ⅲ①Ⅰ, no matter what, we've got to get you into that match.	0x27734c
 0x279382	57	佐為「大丈夫。今のⅢ①Ⅰなら負けませんよ。さあ、自信を持って。	ⅢSaiⅠ "It's all right.↓Ⅲ①Ⅰ won't lose. Have↓faith.	0x279794
 0x27ac44	23	佐為「Ⅲ①Ⅰ、冷静に。	ⅢSaiⅠ "Ⅲ①Ⅰ, chill.	0x27af64
 0x27b560	49	加賀「おう、Ⅲ①Ⅰ！↓将棋部に入部する気にでもなったのか？	ⅢKagaⅠ "Hey Ⅲ①Ⅰ! Wanna↓join the shogi club?	0x27b740
-0x27b90b	70	佐為「すごい！勝ちましたね。Ⅲ①Ⅰの意志が伝わってくるすばらしい一局でした。	Sai "Amazing! You won. What a wonderful game - I could feel @NAME@'s will in every move.	0x27bb50
-0x27c907	62	ヒカル「塔矢、そんなことないぜ。Ⅲ①Ⅰはすごくいい碁を打つからな。	Hikaru "That's not true, Akira. @NAME@ plays some really strong go.	0x27ccd8
+0x27b90b	70	佐為「すごい！勝ちましたね。Ⅲ①Ⅰの意志が伝わってくるすばらしい一局でした。	Sai "Amazing! You won. What a wonderful game - I could feel Ⅲ①Ⅰ's will in every move.	0x27bb50
+0x27c907	62	ヒカル「塔矢、そんなことないぜ。Ⅲ①Ⅰはすごくいい碁を打つからな。	Hikaru "That's not true, Akira. Ⅲ①Ⅰ plays some really strong go.	0x27ccd8
 0x27ca76	48	佐為「Ⅲ①Ⅰ、きっと勝てます。気持ちを落ち着けて！	ⅢSaiⅠ "Ⅲ①Ⅰ, you can do↓it. Just stay calm!	0x27ced8
 0x27d237	40	佐為「Ⅲ①Ⅰ、あなたはとても強くなりました。	ⅢSaiⅠ "Ⅲ①Ⅰ, you have↓grown strong.	0x27d960
 0x27ecf0	40	金子「あっ、Ⅲ①Ⅰじゃない。どうしたの？	ⅢKanekoⅠ "Hey it's Ⅲ①Ⅰ.↓What's up?	0x27ef0c
 0x2802dc	61	佐為「この者、すさまじき気迫です。Ⅲ①Ⅰ、心して挑みなさい。	ⅢSaiⅠ "He has a strong aura.↓Ⅲ①Ⅰ, fight with your↓heart.	0x280504
-0x2d5664	67	ヒカル「Ⅲ①Ⅰはまだ初心者だから、九路盤から始めるのがお勧めかな。	Hikaru "Since @NAME@ is still a beginner, I'd suggest starting with 9x9.	0x2d5ab4
+0x2d5664	67	ヒカル「Ⅲ①Ⅰはまだ初心者だから、九路盤から始めるのがお勧めかな。	Hikaru "Since Ⅲ①Ⅰ is still a beginner, I'd suggest starting with 9x9.	0x2d5ab4
 0x2db4d7	80	ヒカル「ちなみに、白と黒の地の数が同じになることをⅡ持碁↓(じご)Ⅰっていうんだ。	Hikaru "By the way, when White and Black have the same territory count, it's called a ↓@RED@draw@ENDCOLOR@.	0x2dc208
 0x2dd290	55	佐為「Ⅱ着手禁止点Ⅰとは、石を打ってはいけない場所のことです。	ⅢSaiⅠ "ⅡIllegal playsⅠ are↓places you cannot play.	0x2dd8ec
 0x2dd4f4	54	佐為「すごい、ヒカル、正解ですよ！Ⅲ①Ⅰは飲み込みが早いですね。	ⅢSaiⅠ "Wow that's correct!↓Ⅲ①Ⅰ is learning fast.	0x2de3ac
@@ -3560,7 +3560,7 @@
 0x2eb190	36	佐為「ⅡオイオトシⅠという手筋を説明しましょう。	ⅢSaiⅠ "I'll explain↓ⅡoiotoshiⅠ.	0x2eb93c
 0x2ecd30	66	佐為「最後にⅡ鶴の巣ごもりⅠという、おもしろい形の手筋を紹介しましょう。	Sai "Finally, an interesting tesuji called @RED@crane's nesting@ENDCOLOR@.	0x2ed1b4
 0x2f8779	58	佐為「大ヨセが終わると、次は細かいヨセ、Ⅱ小ヨセ(こよせ)Ⅰに入ります。	Sai "After large yoses come delicate @RED@small yoses@ENDCOLOR@.	0x2f90a8 0x2fa354 0x2fa384
-0x2fa91c	67	ヒカル「こんどはⅢ①Ⅰの番。Вでカーソルを動かして、ⅡГⅠで打つんだよ。	Hikaru "Then it's @NAME@'s turn. Move the cursor with @DPAD@ and play with @ABUTTON@.	0x2fb68c
+0x2fa91c	67	ヒカル「こんどはⅢ①Ⅰの番。Вでカーソルを動かして、ⅡГⅠで打つんだよ。	Hikaru "Then it's Ⅲ①Ⅰ's turn. Move the cursor with @DPAD@ and play with @ABUTTON@.	0x2fb68c
 0x2fa9bf	56	ヒカル「ヘルプ機能には、いまお互いの地がどれくらいかを教えてくれるⅡ地合分析Ⅰと	Hikaru "One function is the @RED@territory analyzer@ENDCOLOR@.	0x2fb788
 0x2fb0b1	74	ヒカル「このメニューでⅡ終局確認Ⅰを選んで、終局しても良いかを相手に確認して	Hikaru "Choose @RED@propose endgame@ENDCOLOR@ in this menu to ask your opponent whether the game can end.	0x2fbd34
 0x2fb1bd	64	佐為「そうですね。↓Ⅱ終局確認Ⅰを使えば、相手がＯＫしなかった場合に	Sai "Right. ↓Even if you use @RED@propose endgame@ENDCOLOR@ and your opponent turns it down...	0x2fbdf8
@@ -3627,13 +3627,13 @@
 0x314c02	40	あかり「すごい！すごい！↓Ⅲ①Ⅰくんに勝った！	ⅢAkariⅠ "Yes! Yes! I defeated↓Ⅲ①Ⅰ!	0x315818
 0x315d9e	50	筒井「やるね、Ⅲ①Ⅰくん。碁がわかってきたみたいだね。	ⅢTsutsuiⅠ "Good job Ⅲ①Ⅰ.↓You are good at go.	0x316b04
 0x315f33	49	筒井「くやしいな、↓もうⅢ①Ⅰくんにはかなわないよ。	ⅢTsutsuiⅠ "What a pity. I'm↓behind Ⅲ①Ⅰ now.	0x316c0c
-0x315f68	66	筒井「Ⅲ①Ⅰくん、どんどんよくなってきているよ。これからもがんばろうね。	Tsutsui "@NAME@, you're getting better and better. Keep it up!	0x316c64
+0x315f68	66	筒井「Ⅲ①Ⅰくん、どんどんよくなってきているよ。これからもがんばろうね。	Tsutsui "Ⅲ①Ⅰ, you're getting better and better. Keep it up!	0x316c64
 0x31870d	42	加賀「Ⅲ①Ⅰか。おめぇ、きっと強くなるぜ。	ⅢKagaⅠ "Ⅲ①Ⅰ huh. You've↓become good.	0x3194b0
 0x319b80	48	アキラ「Ⅲ①Ⅰくんですね、よろしくおねがいします。	ⅢAkiraⅠ "Ⅲ①Ⅰ, I look↓forward to this game.	0x31a914
 0x319cc5	50	アキラ「Ⅲ①Ⅰくん、ボクはキミの名前を忘れない・・・	ⅢAkiraⅠ "Ⅲ①Ⅰ, I have↓remembered your name...	0x31aa44
 0x31b240	47	岸本「Ⅲ①Ⅰくんか。よろしく、お互い良い対局にしよう。	ⅢKishimotoⅠ "Ⅲ①Ⅰ. Let's↓have a good game.	0x31be5c
-0x31b353	47	岸本「Ⅲ①Ⅰくん、キミが迷惑じゃなければ、また対局してもらえるかな？　	Kishimoto "@NAME@, if it's not a bother, would you be up for another game?	0x31bef4
-0x31c614	64	平八「おぉ、ヒカルの友達の↓・・・Ⅲ①Ⅰくんか！↓さぁさぁ、打とう打とう！	Heihachi "Oho! You're Hikaru's friend - ↓@NAME@, was it! ↓Come now, let's play!	0x31d204
+0x31b353	47	岸本「Ⅲ①Ⅰくん、キミが迷惑じゃなければ、また対局してもらえるかな？　	Kishimoto "Ⅲ①Ⅰ, if it's not a bother, would you be up for another game?	0x31bef4
+0x31c614	64	平八「おぉ、ヒカルの友達の↓・・・Ⅲ①Ⅰくんか！↓さぁさぁ、打とう打とう！	Heihachi "Oho! You're Hikaru's friend - ↓Ⅲ①Ⅰ, was it! ↓Come now, let's play!	0x31d204
 0x31f0df	33	名人「Ⅲ①Ⅰ君か。覚えておこう。	ⅢMeijinⅠ "So you're Ⅲ①Ⅰ.↓I'll remember you.	0x31fea8
 0x2d5448	0	　Ⅲ操作説明Ⅰ	@YELLOW@Controls@ENDCOLOR@	0x2d52b0
 0x2d5457	0	　Ⅲ終了Ⅰ	@YELLOW@End@ENDCOLOR@	0x2d52b4
@@ -3669,41 +3669,41 @@
 0x2e6601	0	このように、シチョウを防いでくれる石のことをⅡシチョウアタリⅠと呼びます。	The stone that prevents a ladder is called a @RED@ladder-breaker@ENDCOLOR@.	0x2e6ec0
 0x2faa10	0	どこに打ったらいいのかわからないときに教えてくれる、↓ⅡヒントⅠがあるんだ。	Another is @RED@hint@ENDCOLOR@ ↓that suggests moves when you don't know where to play.	0x2fb7ac
 0x2fab25	0	ヒントの設定をⅡ三択Ⅰにしておくと、お薦めの場所を最大３ヶ所まで教えてくれるんだ。	If hint is set to @RED@choose-3@ENDCOLOR@, up to 3 suggestions will be given.	0x2fb8c0
-0x2fab78	0	３つの中からどれを選ぶかは、Ⅲ①Ⅰの自由ってわけ。	Which to choose is up to @NAME@.	0x2fb8e4
+0x2fab78	0	３つの中からどれを選ぶかは、Ⅲ①Ⅰの自由ってわけ。	Which to choose is up to Ⅲ①Ⅰ.	0x2fb8e4
 0x2fabab	0	ヒントの設定をⅡ最良手Ⅰにしておくと、いちばんお薦めの手だけを教えてくれる。	If hint is set to @RED@best@ENDCOLOR@, it only suggests the best move.	0x2fb908
 0x2fad0b	0	打つまえからだいたいの地合の変化がわかる↓Ⅱリアルタイム地合分析Ⅰと	The @RED@realtime territory analyzer@ENDCOLOR@ ↓shows how territory will shift before you even move, and	0x2fba40
 0x2fad50	0	相手の手でアタリをかけられた場所を教えてくれる、↓Ⅱアタリ警告Ⅰがあるんだ。	the @RED@atari warning@ENDCOLOR@ ↓that tells you where the opponent has you in atari.	0x2fba64
 0x2fb029	0	で、自分が終局だと思ったら、相手にⅡ終局確認Ⅰをするんだ。	And when you think the game should end, you can send your opponent a @RED@propose endgame@ENDCOLOR@.	0x2fbcb0
 0x2fb129	0	あるいは、自分と相手が連続してⅡパスⅠしたときにも、もう打つ手がないってことで	Alternatively, if you and your opponent @RED@pass@ENDCOLOR@ in a row, that also ends the game.	0x2fbd7c
 0x2fb178	0	終局になるんだけど、普通は↓Ⅱ終局確認Ⅰのほうを使った方が安心だよ。	The game ends either way, but it's usually safer to use ↓@RED@propose endgame@ENDCOLOR@.	0x2fbda0
-0x2fb22f	0	さて、Ⅲ①Ⅰもこれでひととおり対局ができるようになったことと思いますが	Now, @NAME@ should know everything needed to play a full game.	0x2fbe40
-0x27068b	0	Ⅲ①Ⅰくんです。↓みんな仲良くしてあげてくださいね。	This is @NAME@. ↓Everyone, please be kind to them.	0x270bc0
-0x2708e4	0	Ⅲ①Ⅰ、もちろん囲碁はやりますよね？	@NAME@, of course you play go, right?	0x270e48
-0x2709d7	0	でもさ、Ⅲ①Ⅰ。とっつきにくいところはあるけど、碁はおもしろいんだぜ！	But hey, @NAME@. It can be hard to get into at times, but go is really interesting!	0x270f88
-0x2747f0	0	驚くほどⅢ①Ⅰは進歩しています。	@NAME@ is improving surprisingly fast.	0x274a98
-0x2757fe	0	Ⅲ①Ⅰくん、囲碁部が試合に出られるかどうかのせとぎわだ。	@NAME@, it all comes down to whether the go club can make it to the match.	0x275c64
-0x279306	0	Ⅲ①Ⅰ、あなたの囲碁の実力を見せてあげなさい。	@NAME@, show him what you've got at go.	0x2796c4
-0x27acd9	0	Ⅲ①Ⅰと言えども、そう簡単には勝たせてもらえないでしょう。	Even for @NAME@, it won't be an easy win.	0x27b058
-0x27de69	0	結果は残念でしたけど、↓この負けは必ずⅢ①Ⅰを上達させているはずです。	The result was a sad one, but ↓this loss is surely helping @NAME@ improve.	0x27e2a0
-0x27deb0	0	勝敗はつきませんでしたが、↓この引き分けは必ずⅢ①Ⅰを上達させているはずです。	There was no winner this time, but ↓this draw is surely helping @NAME@ improve.	0x27e2dc
-0x27df7d	0	Ⅲ①Ⅰならできるはずです。	If it's @NAME@, you should be able to do it.	0x27e360
-0x27ed19	0	そういえばⅢ①Ⅰ、アンタ囲碁部に入部したんだって？私、囲碁部も兼部しているのよ。	By the way @NAME@, I heard you joined the go club? I'm in the go club too, on the side...	0x27ef30
-0x2fca6d	0	いずれも重要な場所ですからⅢ①Ⅰも早く覚えてくださいね。	These are all important places, so @NAME@, make sure to remember them quickly.	0x2fd6ac
-0x2fcbb2	0	Ⅲ①Ⅰは次にどこに打つのが良いと思いますか。	@NAME@, where do you think is the best place to play next?	0x2fd818
-0x2fd23f	0	Ⅲ①Ⅰは左下スミをうめてください。	@NAME@, please fill in the bottom-left corner.	0x2fdfbc
-0x2fd2e3	0	Ⅲ①Ⅰくんの10目半勝ち！	@NAME@ won by 10.5 moku!	0x2fe55c
-0x2ff711	0	Ⅲ①Ⅰくんの15目半勝ち！	@NAME@ won by 15.5 moku!	0x300bd4
-0x30177b	0	さて、Ⅲ①Ⅰ。このチャンスを生かすには黒はどこに打てば良いですか。	Now, @NAME@. Where should Black play to make use of this chance?	0x30243c
-0x301d08	0	Ⅲ①Ⅰくんの11目半勝ち！	@NAME@ won by 11.5 moku!	0x30307c
-0x305e4a	0	それではⅢ①Ⅰ、どこに打つのが良い手でしょう。	Now, @NAME@, where do you think is the best place to play?	0x306af4
-0x3063fe	0	Ⅲ①Ⅰくんの１目半勝ちだよ。	@NAME@ won by 1.5 moku.	0x3076f4
-0x308237	0	もちろんⅢ①Ⅰはシチョウを覚えていますよね。	Of course @NAME@ knows ladders, right?	0x308e38
-0x3088e8	0	Ⅲ①Ⅰくんの５目半勝ち！	@NAME@ won by 5.5 moku!	0x309d58
-0x30ad01	0	Ⅲ①Ⅰくんの40目半勝ち。	@NAME@ won by 40.5 moku.	0x30c178
-0x30cb5c	0	それではⅢ①Ⅰ。ウッテガエシで白石を取るにはどこに打てば良いと思いますか。	Now, @NAME@. Where do you think to play to capture White's stones with a snapback?	0x30d5bc
-0x30ce1c	0	ここでⅢ①Ⅰならどこに打ちますか？	@NAME@, where would you play here?	0x30da70
-0x30d054	0	Ⅲ①Ⅰくんの４目半勝ちだね。	@NAME@ won by 4.5 moku.	0x30e410
-0x30ee5e	0	でも今度はⅢ①Ⅰくんの石を取って防げるわ。	But this time you can prevent it by capturing @NAME@'s stone.	0x30fbc8
-0x30f5a5	0	Ⅲ①Ⅰくんの21目半勝ち！	@NAME@ won by 21.5 moku!	0x310a2c
-0x3118b6	0	Ⅲ①Ⅰくんの２目半勝ち！	@NAME@ won by 2.5 moku!	0x3128c0
-0x3118cf	0	つよいなぁ。Ⅲ①Ⅰくん。	You're really strong, @NAME@.	0x3128dc
+0x2fb22f	0	さて、Ⅲ①Ⅰもこれでひととおり対局ができるようになったことと思いますが	Now, Ⅲ①Ⅰ should know everything needed to play a full game.	0x2fbe40
+0x27068b	0	Ⅲ①Ⅰくんです。↓みんな仲良くしてあげてくださいね。	This is Ⅲ①Ⅰ. ↓Everyone, please be kind to them.	0x270bc0
+0x2708e4	0	Ⅲ①Ⅰ、もちろん囲碁はやりますよね？	Ⅲ①Ⅰ, of course you play go, right?	0x270e48
+0x2709d7	0	でもさ、Ⅲ①Ⅰ。とっつきにくいところはあるけど、碁はおもしろいんだぜ！	But hey, Ⅲ①Ⅰ. It can be hard to get into at times, but go is really interesting!	0x270f88
+0x2747f0	0	驚くほどⅢ①Ⅰは進歩しています。	Ⅲ①Ⅰ is improving surprisingly fast.	0x274a98
+0x2757fe	0	Ⅲ①Ⅰくん、囲碁部が試合に出られるかどうかのせとぎわだ。	Ⅲ①Ⅰ, it all comes down to whether the go club can make it to the match.	0x275c64
+0x279306	0	Ⅲ①Ⅰ、あなたの囲碁の実力を見せてあげなさい。	Ⅲ①Ⅰ, show him what you've got at go.	0x2796c4
+0x27acd9	0	Ⅲ①Ⅰと言えども、そう簡単には勝たせてもらえないでしょう。	Even for Ⅲ①Ⅰ, it won't be an easy win.	0x27b058
+0x27de69	0	結果は残念でしたけど、↓この負けは必ずⅢ①Ⅰを上達させているはずです。	The result was a sad one, but ↓this loss is surely helping Ⅲ①Ⅰ improve.	0x27e2a0
+0x27deb0	0	勝敗はつきませんでしたが、↓この引き分けは必ずⅢ①Ⅰを上達させているはずです。	There was no winner this time, but ↓this draw is surely helping Ⅲ①Ⅰ improve.	0x27e2dc
+0x27df7d	0	Ⅲ①Ⅰならできるはずです。	If it's Ⅲ①Ⅰ, you should be able to do it.	0x27e360
+0x27ed19	0	そういえばⅢ①Ⅰ、アンタ囲碁部に入部したんだって？私、囲碁部も兼部しているのよ。	By the way Ⅲ①Ⅰ, I heard you joined the go club? I'm in the go club too, on the side...	0x27ef30
+0x2fca6d	0	いずれも重要な場所ですからⅢ①Ⅰも早く覚えてくださいね。	These are all important places, so Ⅲ①Ⅰ, make sure to remember them quickly.	0x2fd6ac
+0x2fcbb2	0	Ⅲ①Ⅰは次にどこに打つのが良いと思いますか。	Ⅲ①Ⅰ, where do you think is the best place to play next?	0x2fd818
+0x2fd23f	0	Ⅲ①Ⅰは左下スミをうめてください。	Ⅲ①Ⅰ, please fill in the bottom-left corner.	0x2fdfbc
+0x2fd2e3	0	Ⅲ①Ⅰくんの10目半勝ち！	Ⅲ①Ⅰ won by 10.5 moku!	0x2fe55c
+0x2ff711	0	Ⅲ①Ⅰくんの15目半勝ち！	Ⅲ①Ⅰ won by 15.5 moku!	0x300bd4
+0x30177b	0	さて、Ⅲ①Ⅰ。このチャンスを生かすには黒はどこに打てば良いですか。	Now, Ⅲ①Ⅰ. Where should Black play to make use of this chance?	0x30243c
+0x301d08	0	Ⅲ①Ⅰくんの11目半勝ち！	Ⅲ①Ⅰ won by 11.5 moku!	0x30307c
+0x305e4a	0	それではⅢ①Ⅰ、どこに打つのが良い手でしょう。	Now, Ⅲ①Ⅰ, where do you think is the best place to play?	0x306af4
+0x3063fe	0	Ⅲ①Ⅰくんの１目半勝ちだよ。	Ⅲ①Ⅰ won by 1.5 moku.	0x3076f4
+0x308237	0	もちろんⅢ①Ⅰはシチョウを覚えていますよね。	Of course Ⅲ①Ⅰ knows ladders, right?	0x308e38
+0x3088e8	0	Ⅲ①Ⅰくんの５目半勝ち！	Ⅲ①Ⅰ won by 5.5 moku!	0x309d58
+0x30ad01	0	Ⅲ①Ⅰくんの40目半勝ち。	Ⅲ①Ⅰ won by 40.5 moku.	0x30c178
+0x30cb5c	0	それではⅢ①Ⅰ。ウッテガエシで白石を取るにはどこに打てば良いと思いますか。	Now, Ⅲ①Ⅰ. Where do you think to play to capture White's stones with a snapback?	0x30d5bc
+0x30ce1c	0	ここでⅢ①Ⅰならどこに打ちますか？	Ⅲ①Ⅰ, where would you play here?	0x30da70
+0x30d054	0	Ⅲ①Ⅰくんの４目半勝ちだね。	Ⅲ①Ⅰ won by 4.5 moku.	0x30e410
+0x30ee5e	0	でも今度はⅢ①Ⅰくんの石を取って防げるわ。	But this time you can prevent it by capturing Ⅲ①Ⅰ's stone.	0x30fbc8
+0x30f5a5	0	Ⅲ①Ⅰくんの21目半勝ち！	Ⅲ①Ⅰ won by 21.5 moku!	0x310a2c
+0x3118b6	0	Ⅲ①Ⅰくんの２目半勝ち！	Ⅲ①Ⅰ won by 2.5 moku!	0x3128c0
+0x3118cf	0	つよいなぁ。Ⅲ①Ⅰくん。	You're really strong, Ⅲ①Ⅰ.	0x3128dc

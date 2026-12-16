@@ -1,5 +1,32 @@
 ## Open bugs
 
+2026-12-16 (user-reported wave, three bugs from save-state shots; evidence crops live in the user's
+`wrong_rendering.ss0` / `@name@.ss0` Mesen saves, frames not in any routed tour):
+1. Teacher classroom dialog garble - OPEN for fix; diagnosis closed 2026-12-16 (DlgWrap, pass-177):
+   the intro dialog line 1 clips at the right frame edge, line 2 renders as a bare fragment at the
+   left margin, and a crushed garble fragment overlaps under line 1. Measured shape: EN line 1 is
+   48 chars ("Everyone, today I'll introduce our new student.") against JP's 38 bytes in the same
+   dialog box; the fragment's pitch reads half-width, i.e. a full-width line squeezed into narrow
+   cells. Mechanism class (b): the dialog line splitter/writer (row struct 0x0200E104, slots
+   0x0200E154, code 0x08027000-0x0802726x, 28-cell capacity constant at 0x080270ee/0x080270ac)
+   chunks at capacity with a boundary off-by-one and a 25-char truncation, and the renderer crushes
+   continuation lines from glyph 5 (crushed pixels match no VRAM char tile). The Teacher frame is
+   unreachable by every route (r1-r16 incl. classroom_speaker); the same writer reproduces on the
+   door box (route work/gfx/p176diag/r4.txt, f9500). Fix-slice ladder L1/L2 unclosed in budget -
+   nothing shipped; pins, dead leads and falsification in pass-177.
+2. Literal `@NAME@` on screen - CLOSED 2026-12-16 (pass 176): `@NAME@` was our own placeholder,
+   never an engine token; the printer ships it verbatim. 48 en cells in `text/script.tsv` now carry
+   the engine's name-token bytes (`Ⅲ①Ⅰ`, cp932 `87 56 87 40 87 54`), length-neutral per cell.
+   Side effect measured and gated: the rows became byte-identical to v0.3's in-place copies, so
+   `insert()`'s idempotence branch skips them and `tools/audit.py`'s chain sim now mirrors that skip
+   (pass 176); on-screen confirmation rides the wave's vision-gate pass.
+3. Name entry "only 4-5 chars" - split and documented 2026-12-16 in `docs/re/name-entry.md`
+   §"Cap-7 entry landed + the entry-time display wall": entry cap is 7 and proven on the built ROM
+   (pass 169 live-input matrix, `work/qa/p176/bed_sheet.png` shows 7 chars); what the user hits
+   while typing is the display band - 5 cells of plate art - which is a plate-art redraw slice
+   queued in `docs/status.md` Next, not a cap. In-match panel / record-row clipping stay
+   document-not-fix (pass 165).
+
 2026-12-15 (pass 172, beginner_page, pre-existing - present in pre-fix shots): three drawn-text
 defects on the beginner setup page, measured but not fixed:
 1. Stray garble fragment at screen ~(137-161, 101-107) (above the black stone, left of OFF) -
