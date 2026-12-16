@@ -1,6 +1,6 @@
 # Status
 
-## Resume here (2026-12-16, wave closed; release held by user - tree local, no BPS/push)
+## Resume here (2026-12-16, wave closed; main pushed, release held by user - no BPS/tag)
 - **Pass 173 slice committed (52708ad890)**: BigOffCanvas - the big-OFF blanking was the pass-67
   scale-1 cap row on gfx_begpage.tsv (off 5185420), not intentional twins; row dropped, JP serif
   OFF pixels kept (kept-jp), scratch VRAM byte-identical to JP (ink 289 == 289). The on-screen
@@ -12,7 +12,8 @@
   scene word == 4 + stride-10 fingerprint) pins X to JP 59/27/2/0; closes open-bugs 1+3. On-screen:
   beg pair vision-clean, ring f9000 build == JP byte-identical. Entry:
   docs/passes/pass-174-2026-12-15-beginner-page-oam-slot-12-15-x-pin-code-hook.md.
-- **Release gate (2026-12-16): held by user** - commits stay local; no BPS, no push, no tag.
+- **Release gate (2026-12-16): release held by user** - main pushed to origin (089739f..fe240ee);
+  no BPS cut, no tag, no GitHub release.
   v0.7.12 candidate = current tree (8-char name entry cap-7, big-OFF kept-jp, beg OAM hook,
   WARNING closed stale, build.py --scratch). Build sha1 fc8eadb7bf9f38e274fa7ca2f12c6ba0d91e0cf3;
   battery 21 rows kana-match; smoke green (WSL); check green at commit.
