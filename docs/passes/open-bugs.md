@@ -179,5 +179,15 @@ band" was a misdecode - wrong tile-grid assumption; the span holds the word ink 
 VRAM 0x10800..0x10BFF == ROM 0x4EF3A4..0x4EF7A4 verbatim in all six sweep dumps (item 2). Pass
 175 ran the re-identification this addendum asked for and closed bug 2 stale.
 
+2026-12-16 (coordinator join re-judgement): the beginner-page WARNING label (gfx.match.begwarn,
+32px vertical cell at (208,72)) renders as a legible two-line WARN/ING stack in the 8x zoom of
+work/qa/shots/beginner_page_en.png - no overlap, no clipping, so bug 2 stays closed stale per the
+2026-12-15 addendum; the mid-word wrap is kept as a cosmetic fit blemish (WARNING at the 5x7 set is
+41px against a 32px cell) with no fix queued. The same join re-judged `multiplayer` pass on a
+byte-identical shot: the grey stroke edging on the card name is the house card shadow, present in
+the JP card art too (multiplayer_jp.png 8x) - the pinned FAIL garble was a misjudge, overturned.
+The name_entry f6300 marquee window (line cut at the right edge) matches the JP base cutting the
+same scrolling line at the same frame - animation-faithful, not a defect.
+
 2026-11-21: review map live: text/script.tsv (3519 JP=>EN rows) — edit `en` column, rebuild; see docs/re/text.md §Script review. Generator tools/scriptmap.py; staleness gated by tests/test_scriptmap.py.
 

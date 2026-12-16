@@ -1,23 +1,36 @@
 # Status
 
-## Resume here (2026-12-16, vision-gate wave: gate pinned, ring chain landed + build-verified, 7-screen family slice running)
-- **Vision gate first full run (2026-12-16)**: `tools/vision_gate.py record` pinned the 21 battery
-  shots; 21 LLM verdicts (model omp-main-vision-2026-12-16, `work/qa/vision/verdicts.json`) merged;
-  gate FAILs 11 screens on `garble`, 10 pass. Defect classes A-D + route weaknesses documented in
-  `docs/passes/open-bugs.md`; zoom evidence `work/qa/p178/judge/`. Verdicts are pinned to current
-  build bytes - any string or stage edit stales the pins and forces the re-judgement. After the
-  family fix lands: re-shoot battery, `vision_gate.py record`, re-judge the changed screens, re-merge.
+## Resume here (2026-12-16, vision-gate JOIN complete: 21/21 screens pass on the current build; LabelWrapProducer slice running)
+- **Vision-gate join landed (2026-12-16)**: battery re-shot on WSL against build
+  `f33bb0ae2ac50e9fbcf2694ffd8096cfccf805c0` (21 rows, kana-match); shot-sha diff vs the 11:32 pin
+  = 11 changed screens re-judged with fresh vision, 10 unchanged carried; `multiplayer` (byte-identical
+  shot) OVERTURNS its pinned FAIL garble on a fresh 8x read - glyphs intact, grey stroke edging is the
+  house card shadow present in the JP card art too. `vision_gate.py record` re-pinned (render pin
+  `17f2f542`), 21 verdicts merged (model omp-main-vision-2026-12-16-join), gate check green.
+  The 7-screen family garble is empirically gone on the current build (all seven re-judged clean on
+  changed shots); class A record header is clean on the stopgap `N`. Baseline + pre-wave verdicts kept
+  in `work/qa/p181/join/` (baseline_shas.txt, verdicts_pre.json, manifest_pre.tsv).
+- **Pass 181 (LabelBoxReSlot) source map landed, reslot deferred; LabelWrapProducer running**: the
+  records line-1 label row (`0x02010894`, fields +0xc/+0xe tilemap put, +0x12 cap, +0x16 lim,
+  +0x1a flags) is laid out HORIZONTALLY by the stager at `0x08028590` (advance = flag bit3 ? Y : X;
+  live bit3 clear), and the row fields differ EN vs JP only in glyph-count scaling - the per-glyph-line
+  wrap producer is NOT the stager advance nor the pass-174 cave gate (OAM/row dumps byte-identical
+  base vs hooked); candidate = the tilemap pass `0x08028758` / cave consumer of the put entries.
+  Stopgap `N` stays; undo to `Name` deferred to the pass that lands the reslot. A final focused slice
+  (LabelWrapProducer) pins the producer or falsifies; entry docs/passes/pass-181-*.md.
 - **Pass 179 slice (SetupSlotGarble) closed by falsification, chain landed**: the OAM gate chain is
   NOT the cause of the 7 garble screens - EN pre-fix vs post-gate pixel diff is 0 px on mt/fp/mp/hv
-  and the OAM dumps are byte-identical; the chip repaints are inert for them. True mechanism: the
-  label tilemap rows / tile sources - missing or double-drawn EN label rows, one family across all
-  seven. What DID land and is build-verified: the cap7 -> beg -> ring fold chain over the site word
-  0x5E18 (`patches/nameentry_cap7_hook.tsv` + `beg_oam_hook.tsv` + `ring_oam_hook.tsv`, each adjacent
-  link folds); build from this tree: site `bl #0x8072700`, ring D1 `6160` / D2 `1fbd`, dead pad
-  zero, sha1 `dab08fa4ded2cbb1de7127c3573979683edbc12d`; tests/test_ring_oam_hook.py 7 passed.
-  Entry: docs/passes/pass-179-*.md. The seven screens stay garbled - RSG (pass 180 worker) now runs
-  the family slice (zero-fill sweep -> corrected stage rows) on that mechanism; class A (record
-  header) stays ledgered open: static JP geometry, runtime draw never overwrites it.
+  and the OAM dumps are byte-identical; the chip repaints are inert for them. What DID land and is
+  build-verified: the cap7 -> beg -> ring fold chain over the site word 0x5E18
+  (`patches/nameentry_cap7_hook.tsv` + `beg_oam_hook.tsv` + `ring_oam_hook.tsv`, each adjacent link
+  folds); build from this tree: site `bl #0x8072700`, ring D1 `6160` / D2 `1fbd`, dead pad zero;
+  tests/test_ring_oam_hook.py 7 passed. Entry: docs/passes/pass-179-*.md. The family screens are now
+  re-judged clean in the join (above) - the family slice queue is discharged by the re-judgement.
+- **Join blemishes ledgered (2026-12-16)**: beginner page WARNING label wraps mid-word WARN/ING in
+  the 32px vertical label cell - legible, no overlap/clipping (bug 2 already closed stale at pass
+  175); kept as a cosmetic fit blemish, no fix queued. name_entry marquee shows a mid-scroll window
+  at f6300 exactly as the JP base cuts the same line at the same frame - animation-faithful, not a
+  defect. Details: docs/passes/open-bugs.md addendum.
 - **gfx_stagescan overlaps generalized (2026-12-16)**: the collision scan was pairwise and flagged
   the legal 3-link fold chain; it now clusters intersecting rows and checks consecutive links in
   GFX_STAGES order (transitive folds legal, wrong order or a broken link still collides). Tests:
@@ -687,3 +700,4 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-178-2026-12-16-the-display-wall-was-already-closed-by-the-shipped-pitch-10-cave-and-the-widen-slice-is-falsified-by-measurement.md
 - docs/passes/pass-179-2026-12-16-setup-slot-garble-source-map-and-oam-gate-chain.md
 - docs/passes/pass-180-2026-12-16-record-speaker-garble-source-map-and-fp-speaker-gate-fix.md
+- docs/passes/pass-181-2026-12-16-record-header-label-wrap-source-map-stager-advance-horizontal-reslot-deferred.md
