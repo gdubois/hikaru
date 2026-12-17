@@ -58,10 +58,10 @@ docs/passes/pass-185-*.md.
   nominalisation sentence added. Noun rows were already on the term.
 - S1 HARD stale contract: AGENTS.md lines 68-69 + docs/skill-gotchas.md line 140 claim build.py has
   NO --scratch flag and a hardcoded OUT; build.py resolve_out + main(argv) shipped in 16058fc.
-  Fix: correct both docs.
-- S2 HARD tool map: tools/README.md has zero mentions of gapfold.py, retrans_gap.py, retrans_merge.py
-  and vision_gate.py (coding-standards: second use promotes a helper into tools/ with one README
-  line). Fix: add the lines.
+  Fix: correct both docs. CLOSED STALE 2026-12-17 (coordinator verified): AGENTS.md rulings block and
+  docs/skill-gotchas.md both carry the --scratch contract as of the current tree; no edit needed.
+- S2 tool map: re-verified 2026-12-17 - tools/README.md lines 191-193 + 201 already list retrans_gap,
+  retrans_merge, gapfold and vision_gate. CLOSED STALE, no edit needed.
 - S3 smell Duplicated Code: the GFX_STAGES ast-parse is duplicated in tools/audit.py gfx_stages()
   and tools/gfx_stagescan.py stage_order(). Fix: one shared helper.
 - S4 smell Duplicated Code: the TSV comment/skip/width-check loop is duplicated in gapfold.read_cols,
