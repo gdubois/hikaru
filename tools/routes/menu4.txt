@@ -1,6 +1,0 @@
-# title -> menu, patient
-900 -
-20 a
-760 -
-20 a
-2400 -
