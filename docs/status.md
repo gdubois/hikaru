@@ -1,17 +1,20 @@
 # Status
 
-## Resume here (2026-12-17, passes 190-192 + boot codemod landed; settled-collapse seam falsified, fix open)
+## Resume here (2026-12-17, pass 194 erase-zero fix landed; settled-collapse fix in flight)
+- **Pass 194 erase-zero fix - LANDED (2026-12-17)**: the pass-190 nop of the erase-slot store at
+  0x0801AD74 is removed from patches/nameentry_ascii_hook.tsv (JP `strb r1,[r2]` stays; the EN
+  pool 0x2000 writes 0x00 into the deleted slot so validator 0x0801ADA4's early-empty break
+  warns on an erased name - pass 190's nop left 0x20 there and the warn banner never showed).
+  Build sha1 2d7e8a43... is byte-identical to the proven scratch (work/gfx/p194/scratch_fix.gba);
+  test_namewidth_cave_dropped re-locked to 5170 + new test_erased_name_zeroes_slot_byte0
+  (emulator, name_warn route, buffer byte 0 == 0x00); battery 21 shots green on the new sha1,
+  name_warn f8400 banner vision-read. Entry: docs/passes/pass-194-wide-stride-family-pin.md.
+  Open banner cosmetics ledgered in docs/passes/open-bugs.md (yellow-vs-orange, pitch).
 - **Cave gate - LANDED (2026-12-17)**: shared `cavemap` (tools/shared/tools/cavemap.py: gap scan,
   per-stage-write attribution, overlap/reserved/chain-order validation) + repo gate
   tests/test_cave_map.py validates docs/re/caves.tsv against every *_hook stage in build.GFX_STAGES
   in apply order; a hook writing outside a registered span fails check. Register the span in
   caves.tsv before shipping a hook; `chain=a>b` declares shared-region apply order.
-- **Pass 190 ascii stage - LANDED (2026-12-17)**: patches/nameentry_ascii_hook.tsv (last GFX stage)
-  drops namewidth_hook; stride-1 half-width ASCII cells + stride-1 writer fix D1/D2/D6/D7; proof =
-  vision-read scratch shots on tools/routes/repro_pass190_fix.txt + RAM buffers 41 41 41; catalog
-  row nameentry.8char painted; namewidth artifact moved to work/namewidth_hook.tsv. D3 documented,
-  D4/D8 engine quirks JP-parity-proven, D5 mode-table fault ledgered. Entry:
-  docs/passes/pass-190-nameentry-rename-plate-defects.md.
 - **Pass 191/192 - settled-collapse: seam falsified, fifth writer pinned (2026-12-17)**: D1
   erase-confirm / D2 match-intro / D3 door-exit stay OPEN. Pass 191 falsified the data layer (WRAM
   zero-diff) and the re-layout writer 0x08027E74-0x08027EF8; pass 192 falsified the drawer/blitter
@@ -178,6 +181,12 @@
   index updated (45 tools). Repo check 385 passed / 8 skipped.
 
 ## In progress
+- **Landed (pass 190, 2026-12-17)**: patches/nameentry_ascii_hook.tsv (last GFX stage) drops
+  namewidth_hook; stride-1 half-width ASCII cells + stride-1 writer fix D1/D2/D6/D7; proof =
+  vision-read scratch shots on tools/routes/repro_pass190_fix.txt + RAM buffers 41 41 41; catalog
+  row nameentry.8char painted; namewidth artifact moved to work/namewidth_hook.tsv. D3 documented,
+  D4/D8 engine quirks JP-parity-proven, D5 mode-table fault ledgered. Entry:
+  docs/passes/pass-190-nameentry-rename-plate-defects.md.
 - **Landed (pass 169, 2026-12-15; ruling 47 closed the cap)**: 168s-B/A/E landed. Cap: input gates (0x0801AA4E/0x0801AC82
   #3->#7, 0x0801AC8C #4->#8) + dispatch-blob const-5 churn (0x082CEB9C head). Exit is clean at
   slot 4-7, corrupt ONLY at slot==8; corrupter = post-switch handoff-packet reader (bound <8),
@@ -299,10 +308,11 @@
   live in work/gfx/p191/ (vram_step.py native-buffer extension, render_tiles.py,
   disasm_mapwriter.py) - promote the reusable ones into tools/ with pytest gates per the
   keep-analysis-code rule when the fix slice starts. IN FLIGHT (SettledCollapseFix agent, pass-193).
-- **Queued (pass-188 measurement, U4)**: wide-stride family - in-match side-panel name row and
-  name_warn banner draw EN ASCII at full-width wide-pitch (WRAM probe: bytes contiguous ASCII, no
-  pairs); pin each surface's drawer stride/mode or tile-index source, fix per surface. Proof
-  surfaces routed: freeplay_panel f41000, name_warn f8400. IN FLIGHT (WideStrideU4 agent, pass-194).
+- **Resolved (pass-194, WideStrideU4)**: the U4 wide-stride premise is falsified - the name row
+  has its own art/advance and shares no stride register with the banner; the name_warn divergence
+  was the OK gate (erase-store nop), fixed and landed (Resume block). Remaining per-surface work:
+  banner drawer pitch + colour, ledgered in docs/passes/open-bugs.md, queued with the narrow
+  rendering family.
 - **Architecture review 2026-12-17 (improve-codebase-architecture; report in D:/Temp/, uncommitted)
   - disposition**: C1 boot-module collapse LANDED (6785f47). Remaining candidates, sequenced to
   avoid racing the fix wave: C4 deep glyph renderer behind the ~18 painters (Strong) next;
@@ -694,3 +704,4 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-190-nameentry-rename-plate-defects.md
 - docs/passes/pass-191-erase-dialog.md
 - docs/passes/pass-192-erase-dialog-probe.md
+- docs/passes/pass-194-wide-stride-family-pin.md

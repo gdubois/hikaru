@@ -4,9 +4,13 @@
 # so the keypad stores ONE ASCII byte per char at buffer[slot], stride 1, NUL-clean.
 # Fixes D1 (band never renders typed chars), D2 (saved name invisible on arrival),
 # D6 (committed codes garbled vs pressed cell), D7 (caret/tick artifacts). 3-col form.
+# Pass 194: the AD74 erase-slot nop (was "109940 5170 0000") is REMOVED - the store
+# stays JP strb r1,[r2]; with the EN pool literal 0x2000 at 0x0801AA9C it writes 0x00
+# into the deleted slot, so validator 0x0801ADA4 early-empty break warns on an erased
+# name (pass 190 nopped it and the warn banner never showed). Proven on scratch:
+# docs/passes/pass-194-wide-stride-family-pin.md.
 109212	40810000	00200000
 109932	5300	1300
-109940	5170	0000
 109948	7f20	2026
 109950	4042	0020
 109952	061c	0020

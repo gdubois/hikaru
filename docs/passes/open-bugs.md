@@ -285,3 +285,13 @@ falsified (pass 191). Verdicts: D1/D2/D3 OPEN - settled re-render geometry (atla
 vs 8x16 map read; r3=0x40 vs r4/r5=0x20 at 0x37E8; 0x08072628 row/attr packing); next move =
 parameter A/B + scratch cave experiments, no patches/ candidate yet. D3 trigger still unknown.
 
+2026-12-17 (pass-194 landing, erase-zero fix - ledger lines; detail in
+docs/passes/pass-194-wide-stride-family-pin.md): the warn banner on the name_warn route (f8400)
+now renders on the EN build - vision-read pair shows "NO NAME HAS BEEN ENTERED" over the alnum
+keypad, JP side the orange banner. Two cosmetic observations on that banner, OPEN, queued with
+the narrow-rendering family: (1) colour - EN glyphs render yellow while the JP banner is
+orange-red; the redraw palette picked a different entry than the JP banner index. (2) pitch -
+EN half-width ASCII draws at the banner drawer's full-width advance, so letters sit with a
+one-glyph gap between them while JP kana fill the cell; the banner drawer's stride is per-
+surface work (name row and banner share no stride register). Text fits one line; no overflow.
+

@@ -74,16 +74,17 @@ def test_row_table_is_stride1_ascii():
 
 def test_namewidth_cave_dropped():
     """The pass-184 cave is out of GFX_STAGES; the site keeps its strb r0,[r2]
-    head (no bl to 0x08070938) with the stride-2 trail store nopped by the
-    ascii hook instead."""
+    head (no bl to 0x08070938) and the AD74 trail store is RESTORED (pass 194):
+    strb r1,[r2] with the EN pool 0x2000 writes 0x00 into the deleted slot so
+    the validator's early-empty break warns on an erased name."""
     base = open(BASE, "rb").read()
     build = _rom()
     site_b = base[PAIR_SITE - 0x08000000: PAIR_SITE - 0x08000000 + 6]
     site_l = build[PAIR_SITE - 0x08000000: PAIR_SITE - 0x08000000 + 6]
     assert site_l[:2] == site_b[:2], \
         "pair-store site 0x0801AD72 head replaced (cave bl re-landed?)"
-    assert site_l[2:4] == bytes.fromhex("0000"), \
-        "stride-2 trail store at 0x0801AD74 not nopped"
+    assert site_l[2:4] == bytes.fromhex("5170"), \
+        "erase-slot store at 0x0801AD74 not restored to strb r1,[r2] (pass-194)"
     stages = open(os.path.join(ROOT, "build.py"), encoding="utf-8").read()
     assert "namewidth_hook" not in stages, "namewidth_hook back in GFX_STAGES"
     assert "nameentry_ascii_hook" in stages, "ascii hook missing from GFX_STAGES"
@@ -147,3 +148,34 @@ def test_committed_codes_are_consecutive_ascii():
     assert buf == bytes.fromhex("414141"), (
         f"committed codes {buf.hex()}: expected 41 41 41 (D6 garble or "
         f"stride-2 truncation regression)")
+
+
+def test_erased_name_zeroes_slot_byte0():
+    """Type two chars, erase both -> slot-buffer byte 0 is 0x00 so validator
+    0x0801ADA4 early-empty break warns (pass-194 erase-zero: the pass-190 nop
+    left 0x20 there and the warn banner never showed on the EN build)."""
+    try:
+        import mgba  # noqa: F401
+    except ImportError:
+        # the package dir can exist without the C extension (mgba._pylib):
+        # only a real import proves the bindings load
+        import pytest
+        pytest.skip("mGBA bindings absent (run in WSL)")
+    route = os.path.join(ROOT, "tools", "routes", "name_warn.txt")
+    dump = os.path.join(ROOT, "work", "gfx", "p194", "test_erase_buf.bin")
+    rom = os.environ.get("PLATEFIX_ROM") or (BUILD if os.path.exists(BUILD) else SCRATCH)
+    env = dict(os.environ)
+    shim = os.path.join(ROOT, "tools", "mgba-build", "mgba-shim.so")
+    if os.path.exists(shim):
+        env["LD_PRELOAD"] = shim
+    proc = subprocess.run(
+        [sys.executable, "-X", "utf8", os.path.join(ROOT, "tools", "mgba_run.py"),
+         rom, "--frames", "7600", "--route", route,
+         "--ramdump", f"7600:wram={dump}"],
+        capture_output=True, text=True, env=env, timeout=300)
+    assert proc.returncode == 0, proc.stderr[-2000:]
+    blob = open(dump, "rb").read()
+    kp = 0x0200B144 - 0x02000000  # EWRAM window offset in the dump
+    assert blob[kp + 0x10] == 0x00, (
+        f"erased-name buffer byte 0 is {blob[kp + 0x10]:#04x}: expected 0x00 "
+        f"(erase store nopped again? the warn banner cannot fire)")
