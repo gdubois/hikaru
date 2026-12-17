@@ -1,8 +1,12 @@
-# repro_door: cold boot -> hub -> walk right to the door -> A (Exit bubble) ->
-# A again opens the exit-confirm dialog; shots capture bubble + both dialog holds.
-# Prefix is hub_a.txt lines 9-24 VERBATIM through the first door A (f7820).
-# Step shots (see docs/passes/repro-189-erase-dialog.md):
-#   8800/9000 Exit bubble, 9500/10000/11000 confirm dialog hold.
+# repro_door: cold boot -> hub -> bedroom wake-up -> walk right to the door -> A (Exit
+# bubble) -> hold right past the door -> A -> walk left back -> A = exit-confirm dialog.
+# Key sequence promoted VERBATIM from work/gfx/p176diag/r4.txt (pass-177 r4 run, the only
+# route ever to open the door confirm box; shots f009500/f010000). The pre-2026-12-17 copy
+# of this file stopped at the first door A and never opened the box cold on either ROM
+# (pass-205 coordinator scan 8000-12000: bedroom only).
+# The r4 prefix is EN-tuned (4-char name entry + OK); on the JP file the box never opens
+# (pass-187 residual gap 2). Step shots: 8800/9000 Exit bubble, 9500/10000 confirm dialog
+# holds (settled by 9500: f9500 == f10000 byte-identical on a clean build).
 900 -
 20 a
 3600 -
@@ -11,15 +15,68 @@
 20 a
 300 -
 20 a
-900 -
+100 -
+20 a
+100 -
+20 a
+700 -
+60 a
+140 -
+60 a
+400 -
 120 down
 60 -
 200 right
 60 -
 20 a
+700 -
+60 right
+20 -
+60 right
+20 -
+60 right
+20 -
+60 right
+20 -
+60 right
+20 -
+60 right
+20 -
+60 right
+20 -
+60 right
+20 -
+60 right
+20 -
+60 right
+20 -
+60 right
+20 -
+60 right
+20 -
+60 right
+20 -
+60 right
+20 -
+60 right
+20 -
+20 a
 400 -
+200 left
+60 -
+200 left
+60 -
+200 left
+60 -
+200 left
+60 -
+200 left
+60 -
+200 left
+60 -
+200 left
+60 -
+200 left
+60 -
 20 a
-500 -
-20 a
-500 -
-2000 -
+800 -

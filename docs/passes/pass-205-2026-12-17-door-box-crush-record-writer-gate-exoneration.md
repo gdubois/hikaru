@@ -173,6 +173,12 @@ before and after: 5 passed (inside that 22).
   verdict rests on the slice's alternate-config shots (`shots_hook`/`shots_rerun`: base crushed
   `9b21aab...` vs hooked clean `b7a1de28...`) plus the mechanism. Open follow-up: rework the
   `repro_door` keys so the door confirm box opens on a cold run.
+- **Follow-up CLOSED (2026-12-17)**: the lost trigger was the post-door right-hold
+  + left-walk segment of `work/gfx/p176diag/r4.txt` (pass-177's r4 run, the only route that
+  ever opened the box). `tools/routes/repro_door.txt` now carries the r4 keys verbatim; cold
+  build run f9500 == f10000 == `b7a1de28ff099155b5a5157eacbc0f24ea1104cd`, pixel-identical to
+  this entry's post table, vision-read: three clean lines at full 8px pitch. The D3 clean
+  verdict now has a cold-route proof on the shipped build.
 - **Gray band row adjudicated**: vision-read of `shots_ne_base/base_gba_f006000.png` (base:
   purple name plate PLUS a duplicate gray render of the typed name below it) vs
   `shots_ne_hook/hooked_gba_f006000.png` (plate only) shows the "band" is the synth-attr

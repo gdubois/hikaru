@@ -5,7 +5,7 @@
   crushed; TSV demoted work/gfx/p204/ DO-NOT-WIRE). pass-205 fixed the door-box crush at the
   record-writer gate (0x08072638 blo->b, one byte), wired at the registry tail + caves.tsv
   chain; build 51c589b8 == hooked.gba; check 598/16; smoke ok; battery 21 rows; D1/D2 cold
-  clean, D3 not cold-reproducible either ROM (route gap, follow-up); name-band = artifact.
+  clean, D3 cold-reproducible after r4 keys promoted to repro_door; band = artifact.
 - **Decision 52 landed (2026-12-17)**: nigiri nominalised form unified across all 11 verb rows,
   glossary + rule 6; open-bugs U5 closed (commits e06a85f + 9c1fac3, submodule 08d2fe9).
   Entry: docs/passes/pass-199-2026-12-17-nigiri-family-unified-on-the-recognised-term-decision-52.md.
