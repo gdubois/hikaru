@@ -1,4 +1,4 @@
-# Pass 199 (2026-12-17): nigiri family unified on the recognised term (decision 52)
+## Pass 199 - 2026-12-17 nigiri family unified on the recognised term (decision 52)
 
 - User ruling: where a domain has a recognised term, use it. Evidence: Sensei's Library
   "Nigiri" (keywords Go term / Rules), ja.wikipedia 囲碁用語, and the game's own definition
