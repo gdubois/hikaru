@@ -1,6 +1,6 @@
 # Status
 
-## Resume here (2026-12-17, pass 194 erase-zero landed; pass 193 pins the settle writer, re-stamp probe in flight)
+## Resume here (2026-12-17, pass 194 erase-zero landed; pass 196 NOP matrix, per-class gate probe in flight)
 - **Pass 194 erase-zero fix - LANDED (2026-12-17)**: the pass-190 nop of the erase-slot store at
   0x0801AD74 is removed from patches/nameentry_ascii_hook.tsv (JP `strb r1,[r2]` stays; the EN
   pool 0x2000 writes 0x00 into the deleted slot so validator 0x0801ADA4's early-empty break
@@ -10,20 +10,19 @@
   (emulator, name_warn route, buffer byte 0 == 0x00); battery 21 shots green on the new sha1,
   name_warn f8400 banner vision-read. Entry: docs/passes/pass-194-wide-stride-family-pin.md.
   Open banner cosmetics ledgered in docs/passes/open-bugs.md (yellow-vs-orange, pitch).
-- **Pass 193 - settled-collapse root cause pinned (2026-12-17)**: the settle-time record writer
-  0x08072628 (halfword stores 0x0807265C/60/68/6A) clobbers the typed ring records' coord/attr
-  fields with mirror/attr words; the ring feeds the VRAM map at settle (native 0x18000+ block
-  rewritten wholesale, contiguous span 0x18D50-0x1954C). D1 A/B-proven: NOPing the four stores
-  renders f5400 fully clean; a dual NOP boots black (stores structurally required). D2 line-1 head
-  slots DEPEND on writer data (blanket NOP regresses them to checkerboard cells) -> the NOP is a
-  diagnostic, not shippable; D3 same writer, trigger route work/gfx/p176diag/r4.txt (the routed
-  repro_door.txt is inert - no dialog box at f9500). Shippable direction = coord-preserving
-  re-stamp (settle restarts the 0x20 stride at recs4: 0x8008+0x20k instead of continuing
-  0x8088+); next probe = per-path single NOPs. Entry:
-  docs/passes/pass-193-settled-collapse-fix-probe.md.
+- **Pass 196 - per-path NOP matrix + restamp dead (2026-12-17)**: measured matrix on the settle
+  writer 0x08072628 - nopA (A off, B on): D3 fully clean + D2 head clean, but D1 L2 lead garble
+  and D2 tail double-draw (B-on corruption); nopB (B off, A on): checkerboard D2 head (B carries
+  the head slots' legit data) + crush persists; blanket (both off): D1+D3 clean, D2 L2/L3 clean,
+  checkerboard head. Coord-preserving restamp DEAD: stride origin pinned (pool word 0x08072670 =
+  0x02005FD8, same pool as the caller gate; coord = swap16(off*8) | ((off*80+0x4F|0x4000)<<16));
+  a pool-shift -4 rec changes the pattern but D1 stays crushed; no byte-level coord-preserving
+  variant is constructible - the fix must gate the writer's stores per slot class at the caller
+  chain (0x0800717F -> 0x080093DB -> 0x08005E1D -> 0x08072765). D1/D2/D3 OPEN. Entry:
+  docs/passes/pass-196-settled-collapse-restamp.md.
 - **In flight (2026-12-17)**: BannerDrawerPin (pass-195: warn-banner drawer pitch + colour pin,
-  work/gfx/p195/); SettledCollapseFix re-dispatched for pass-196 (per-path single NOP A/B +
-  coord-preserving re-stamp candidate).
+  work/gfx/p195/); SettledCollapseFix dispatched for pass-197 (gate path B's store to head-class
+  slots on the nopA baseline; prove D1/D2/D3 on scratch).
 - **Cave gate - LANDED (2026-12-17)**: shared `cavemap` (tools/shared/tools/cavemap.py: gap scan,
   per-stage-write attribution, overlap/reserved/chain-order validation) + repo gate
   tests/test_cave_map.py validates docs/re/caves.tsv against every *_hook stage in build.GFX_STAGES
@@ -183,6 +182,14 @@
   index updated (45 tools). Repo check 385 passed / 8 skipped.
 
 ## In progress
+- **Pinned (pass 193, 2026-12-17)**: the settle-time record writer 0x08072628 (halfword stores
+  0x0807265C/60/68/6A) clobbers the typed ring records' coord/attr fields with mirror/attr words;
+  the ring feeds the VRAM map at settle (native 0x18000+ block rewritten wholesale, span
+  0x18D50-0x1954C). D1 A/B-proven under a diagnostic NOP (f5400 clean; dual NOP boots black);
+  D2 line-1 head slots depend on writer data; D3 trigger route work/gfx/p176diag/r4.txt (the
+  routed repro_door.txt is inert). Shippable direction = coord-preserving re-stamp; the per-path
+  matrix and the restamp's death are in the Resume (pass-196). Entry:
+  docs/passes/pass-193-settled-collapse-fix-probe.md.
 - **Probed (pass 191/192, 2026-12-17)**: settled-collapse seam falsified, fifth writer pinned.
   D1 erase-confirm / D2 match-intro / D3 door-exit stayed OPEN at the time. Pass 191 falsified the
   data layer (WRAM zero-diff) and the re-layout writer 0x08027E74-0x08027EF8; pass 192 falsified
@@ -316,13 +323,13 @@
   readable means a code patch (OBJ priority/position), out of text scope and a JP-visible change.
 
 ## Next
-- **Queued (pass-196, settled-collapse fix)**: D1/D2/D3 - per-path single-NOP A/B on the settle
-  record writer 0x08072628 (path A swap16 packs to [r4,#4]/[r4,#8] vs path B raw pair store into
-  the same coord field), then the coord-preserving re-stamp candidate (pin the re-stamp loop's
-  stride origin; settle restarts 0x20 at recs4). Prove on D1 f5400 / D2 f18230+f18400 / D3 via
-  work/gfx/p176diag/r4.txt. The diagnostic NOP candidate work/gfx/p193/candidate_nop_recwriter.tsv
-  is explicitly NOT shippable (D2 line-1 regression). Promote the reusable p193 probe scripts into
-  tools/ with pytest gates when the fix slice lands. IN FLIGHT (SettledCollapseFix agent, pass-196).
+- **Queued (pass-197, settled-collapse fix)**: D1/D2/D3 - on the nopA baseline (D2 head clean +
+  D3 fully clean), gate path B's store at writer 0x08072628 / the caller chain to head-class
+  slots only, so D1 L2 lead garble and D2 tail double-draw lose B's corrupting writes while the
+  head keeps its legit data; prove D1 f5400 / D2 f18230+f18400 / D3 via work/gfx/p176diag/r4.txt
+  on scratch. The diagnostic NOP candidates (work/gfx/p193/candidate_nop_recwriter.tsv, the
+  p196 matrix) are explicitly NOT shippable. Promote reusable probe scripts into tools/ with
+  pytest gates when the fix slice lands. IN FLIGHT (SettledCollapseFix agent, pass-197).
 - **Resolved (pass-194, WideStrideU4)**: the U4 wide-stride premise is falsified - the name row
   has its own art/advance and shares no stride register with the banner; the name_warn divergence
   was the OK gate (erase-store nop), fixed and landed (Resume block). Remaining per-surface work:
@@ -721,3 +728,4 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-192-erase-dialog-probe.md
 - docs/passes/pass-193-settled-collapse-fix-probe.md
 - docs/passes/pass-194-wide-stride-family-pin.md
+- docs/passes/pass-196-settled-collapse-restamp.md
