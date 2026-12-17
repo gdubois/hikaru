@@ -1,4 +1,5 @@
-# Repro 189 — ERASE DATA confirm dialog + in-game dialog surfaces (2026-12-17)
+## Repro 189 erase dialog
+ERASE DATA confirm dialog + in-game dialog surfaces (2026-12-17).
 
 REPRO ONLY (no build/, no ROM/TSV edits). Cold boots under WSL mGBA via
 `tools/mgba_run.py` on `build/Hikaru no Go (English).gba`; every step shot read with

@@ -1,4 +1,5 @@
-# Pass 189 repro: the two borked name plates (initial name entry + rename) - REPRO ONLY
+## Repro 189 nameentry rename plates
+The two borked name plates (initial name entry + rename) - REPRO ONLY.
 
 Owner: ReproPlate. 2026-12-17. Cold-boot WSL runs of `build/Hikaru no Go (English).gba`
 plus warp-looker loads of the user's two states. Every shot below was read with vision;

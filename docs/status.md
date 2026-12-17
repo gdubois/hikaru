@@ -1,69 +1,36 @@
 # Status
 
-## Resume here (2026-12-17, pass 189 repro dispatch: 3 borked user states + emulator-render rule; fixes wait on repro)
-- **User wave 3 (2026-12-17)**: three borked quicksaves (build/rename_borked.ss0,
-  build/erase data borked.ss0, build/name entry borked.ss0 - mGBA 0.11 PNG-wrapped; raw copies
-  unwrapped at work/gfx/p189/raw/). Warp-triage vision reads: erase confirm dialog middle line =
-  two strings overlapping ("Initializing the" + garble + "are you sure?"); name/rename header
-  clipped at the right screen edge; rename band shows the ' filler; user reports letter presses
-  not registering. New user rule documented and binding: AGENTS.md "VRAM is not a test" +
-  docs/coding-standards.md "Rendered-text proof" - repro and fix proof = cold-boot key route +
-  per-step emulator frames + LLM vision read of EVERY step shot; save-state warps are lookers.
-- **Pass 189 in flight**: repro slices ReproPlate (name entry + rename plates) and ReproErase
-  (erase confirm + in-game dialog) own tools/routes/repro_*.txt and docs/passes/repro-189-*.md;
-  they drive cold routes per-step and vision-read every shot. Fixes queue behind the repro docs.
-- **User wave 2 (2026-12-16)**: three bugs from user shots (`build/only_4_chars.ss0`,
-  `build/name_render.ss0`, `build/hyphenation.ss0`) ledgered in `docs/passes/open-bugs.md`:
-  U1 name band 5-cell wall vs the proven cap-7 input - CLOSED pass-185: plate art innocent (widen
-  stays falsified); root cause was the pass-180 beg-gate skip sink assembled right after the gate
-  push, killing the five compares + pitch-10 cave (16 px engine layout = the wall); gate reorder +
-  scratch live 7-char proof + reachability pytest; U2 dialog speaker name draws full-width wide-pitch
-  while body is half-width CLOSED pass-188 for the dialog/band class: namewidth cave converts the
-  handler's 82+ASCII pair to one half-width byte (gate re-pinned live: r0 = lead, r1 low byte =
-  trail; 16-bit masks, ARMv4T has no T32), RAM-proven B154 82 60 -> 60 00 + DFF8 inherits, miss
-  path byte-exact; no routed dialog prints the player name so the accept is RAM + printer pin +
-  match-intro tight speaker; U3 mid-word dialog
-  wraps CLOSED pass-187: en cells carry word-edge forced breaks (↓), wrap gate 0 offending rows,
-  on-screen proof door r4 f9500 + match intro f17800 break at the ↓ with no stray glyph; residual
-  continuation crush on door L2/L3 stays under the pass-177 open draw range, now routed-reproducible.
-- **Code review 089739f0ed...62e9926 (2026-12-16)**: two-axis review (Standards S1-S7, Spec P1-P6)
-  ledgered with dispositions in `docs/passes/open-bugs.md`. Fixes in flight: S1 stale --scratch
-  contract docs, S2 tools/README tool-map lines, S3/S4/S5 shared helpers, S6 beg-oam builder into
-  tools/, S7 resolve_out bare-`--scratch` guard + cosmetics, P1 uniqueness-sweep gate tool+test,
-  P4 superseding ruling for the stopgap `N`, P5 the にぎる pair rows; P3 (--scratch, splitstatus cap)
-  accepted and recorded.
-- **Vision-gate join landed (2026-12-16)**: battery re-shot on WSL against build
-  `f33bb0ae2ac50e9fbcf2694ffd8096cfccf805c0` (21 rows, kana-match); shot-sha diff vs the 11:32 pin
-  = 11 changed screens re-judged with fresh vision, 10 unchanged carried; `multiplayer` (byte-identical
-  shot) OVERTURNS its pinned FAIL garble on a fresh 8x read - glyphs intact, grey stroke edging is the
-  house card shadow present in the JP card art too. `vision_gate.py record` re-pinned (render pin
-  `17f2f542`), 21 verdicts merged (model omp-main-vision-2026-12-16-join), gate check green.
-  The 7-screen family garble is empirically gone on the current build (all seven re-judged clean on
-  changed shots); class A record header is clean on the stopgap `N`. Baseline + pre-wave verdicts kept
-  in `work/qa/p181/join/` (baseline_shas.txt, verdicts_pre.json, manifest_pre.tsv).
-- **Pass 181 (LabelBoxReSlot + LabelWrapProducer) closed by falsification**: the records line-1 label
-  row (`0x02010894`) is staged+blitted ONCE per screen entry (live `+0x1a`=0x00 at f9500; f9490 pokes
-  to put-y/cap/lim leave the f9500 frame byte-identical x3), and the tilemap pass `0x08028758` is a
-  pure flag dispatcher whose BG blit `0x0802561c` carries ONE put y per row (row +0xe, mirrored to
-  puttab +0x86) - the wrapped glyph's line-2 y is emergent arithmetic in the blit loop over the ROM
-  font tables (shared with JP), not a stage-editable field. No stage-TSV fix exists; stopgap `N` stays
-  shipped, undo to `Name` deferred; a real fix needs a code cave into `0x0802561c`. Probes kept in
-  `work/gfx/p183/`; entry docs/passes/pass-181-*.md (closing section).
+## Resume here (2026-12-17, pass 189: repro landed, plate + dialog fixes in flight)
+- **User wave 3 (2026-12-17)**: three borked quicksaves (build/rename_borked.ss0, erase data
+  borked.ss0, name entry borked.ss0; raw copies work/gfx/p189/raw/). Binding rule: AGENTS.md
+  "VRAM is not a test" + docs/coding-standards.md "Rendered-text proof" - repro and fix proof =
+  cold-boot key route + per-step frames + LLM vision read of EVERY step shot; warps are lookers.
+- **Pass 189 (2026-12-17): repro landed, fixes in flight**: repro docs + routes committed
+  (repro-189-nameentry-rename-plates.md, repro-189-erase-dialog.md; routes repro_nameentry/
+  repro_rename/repro_nameentry_modes/repro_erase/repro_dialog). Plate D1-D8 root-caused
+  (pass-190 doc, tests/test_nameentry_plate_rootcause.py): D1/D2/D6/D7 = hook stores SJIS trail
+  byte as ASCII + composer reads stride-1 NUL-terminated; D4 cap block forces cursor to OK at
+  slot==cap; D5 downstream; D3 header is a font/SJIS-encoded UI-bank row; D8 engine quirk.
+  PlateFix landing family + D4/D5 + D3 on scratch; EraseFix owns the settled-collapse class
+  (erase confirm 0x2d3520, match intro 0x314d34) + one door-reconstruction attempt.
+- **User wave 2 (2026-12-16): closed** - U1 name band 5-cell wall (pass-185 beg-gate skip sink),
+  U2 dialog speaker wide-pitch (pass-188 namewidth cave), U3 mid-word wraps (pass-187 word-edge
+  ↓); dispositions + residual door crush: docs/passes/open-bugs.md, entries pass-185/187/188.
+- **Code review 089739f0ed...62e9926 (2026-12-16)**: two-axis review (S1-S7, P1-P6) ledgered with
+  dispositions in docs/passes/open-bugs.md; P3 (--scratch, splitstatus cap) accepted and recorded.
+- **Vision-gate join landed (2026-12-16)**: battery re-shot on WSL, 21 rows kana-match, 11 changed
+  screens re-judged clean (multiplayer OVERTURNS its pinned FAIL), render pin 17f2f542; baseline +
+  pre-wave verdicts in work/qa/p181/join/. Pass 181 closed by falsification: entry pass-181-*.md.
 - **Pass 186 (fold, 2026-12-16)**: the free zone is shared - `text2.py insert` takes
   `--reserve` sibling TSVs and build.py passes them to all three insert stages; the stage-1 chain
   no longer lands inside the script stage's in-place RELOC spans (audit 4 -> 0 findings, frontier
   0x7FFD52 == audit sim). Regression: tests/test_text2_reserve.py (negative control replays the
   cut). Same fold: max-column repair (tools/fix_tsv_max.py + test_scriptmap sync gate), P5 にぎる
   pair rows landed, 3 button-B waivers, pass-184 heading slug. Entry: docs/passes/pass-186-*.md.
-- **Join blemishes ledgered (2026-12-16)**: beginner page WARNING label wraps mid-word WARN/ING in
-  the 32px vertical label cell - legible, no overlap/clipping (bug 2 already closed stale at pass
-  175); kept as a cosmetic fit blemish, no fix queued. name_entry marquee shows a mid-scroll window
-  at f6300 exactly as the JP base cuts the same line at the same frame - animation-faithful, not a
-  defect. Details: docs/passes/open-bugs.md addendum.
-- **gfx_stagescan overlaps generalized (2026-12-16)**: the collision scan was pairwise and flagged
-  the legal 3-link fold chain; it now clusters intersecting rows and checks consecutive links in
-  GFX_STAGES order (transitive folds legal, wrong order or a broken link still collides). Tests:
-  tests/test_gfx_stagescan.py 6 passed incl. the shipped-chain shape.
+- **Join blemishes ledgered (2026-12-16)**: beginner WARNING label mid-word wrap cosmetic; name_entry
+  marquee mid-scroll window animation-faithful. Details: docs/passes/open-bugs.md addendum.
+- **gfx_stagescan overlaps generalized (2026-12-16)**: clusters intersecting rows, checks consecutive
+  links in GFX_STAGES order; tests/test_gfx_stagescan.py 6 passed.
 - **Check green on the current tree (2026-12-16)**: check + audit + smoke + battery green on build
   sha1 80357213 (pass 186 gate run; counts in the pass entry).
 - **Release gate (2026-12-16): release held by user** - main pushed to origin (089739f..fe240ee);
@@ -71,34 +38,19 @@
   v0.7.12 candidate = current tree (8-char name entry cap-7, big-OFF kept-jp, beg OAM hook,
   WARNING closed stale, build.py --scratch). Build sha1 fc8eadb7bf9f38e274fa7ca2f12c6ba0d91e0cf3;
   battery 21 rows kana-match; smoke green (WSL); check green at commit.
-- **build.py --scratch - LANDED (2026-12-15)**: `resolve_out(argv)` seam + guarded `main()`;
-  `--scratch PATH` (or `--scratch=PATH`) redirects the output so trial runs never write build/,
-  the battery's provenance dir. Build 2.2 s, sha-identical f1a26cb0 after the refactor. Tests:
-  tests/test_build_scratch.py (seam + e2e clobber guard, skips without the base ROM). Trap
-  recorded in docs/skill-gotchas.md.
-- **Cap-7 name entry - LANDED (2026-12-15, decision 47)**: `patches/nameentry_cap7_hook.tsv`
-  (gates 0x1AA4E=07 / 0x1AC82=06 / 0x1AC8C=07, stall row dropped) shipped as the last GFX stage;
-  the 168s fold retargets (rom 468414, 468440) merged into the pass-160 reorder-hook row so one
-  stage owns 0x0725B8 (supersedes decision 45 layering for those bytes); rebuild sha1-identical
-  `2eee2c8f299f421e5d178294129450effae1a137`. Live-input matrix on the built ROM: 4/6/7 commits
-  land at 10 px pitch inside the plate, confirm exits to a clean hub at every count; over-cap
-  presses fall through to confirm exactly as the JP base cap-4 does (control run on the JP ROM).
-  check 436/9, smoke, battery 21 green. Entry: docs/passes/pass-169-*.md. Route arithmetic for
-  future name probes: commits = presses - 2 on this scene (first two `a` are scene nav).
-- **Full retranslation (decision 46) - FOLDED (pass 171)**: b01-b11 all merged; rulings landed
-  (0x7fc730 keeps the corpus `Kishimoto` rung; にぎる pair 0x7fb17c/0x7fb194 = `I'll take it.` /
-  `Let me take it.`; 急所 = key point, decision 50). Merge order that landed: fold -> textreview
-  --check -> uniqueness sweep -> build -> audit -> smoke (WSL). Glossary gained the wave's terms (欠け眼 false eye + Go-term rows,
-  glossary.md 64-69). The v0.3-gap sweep (tools/retrans_gap.py, fixture-tested) found 471 live
-  xml-only rows - tutorial/rules prose the v0.3 patch translated and our extraction missed (185 of
-  them carry the Ⅱ/Ⅲ/Ⅰ emphasis tokens shift_jis cannot decode, so the first sweep under-counted),
-  every one with an inbound ROM pointer - emitted as batch b11 (en_current = the v0.3 English).
-  Brief docs/translator-brief.md; outputs work/retrans/out/bNNN.tsv; merge gates: textreview
-  --check + JP->EN uniqueness sweep + text2 insert + build + smoke; b11 folds the gap into the
-  same merge. Wave-1 report facts: 0x68438 W = win stats (not
-  White), GAME OVER title anim spaces intentional; b06 cut one spurious EN line with no JP source.
-- **Live-8 display stack (passes 166-167) - UNWIRED**: rebuilt wired tree == `work/gfx/p166/scratch_force.gba` (0 diff bytes / 16 MiB). p164_type8 on it: seed `0x0200DFF8` = `0x8260` x8 at f5950 (input side lands all 8), band shows 5 glyphs in the 80 px purple plate + 4 empty-bracket markers on grey past it (display wall = name-band plate width, 5 cells - distinct from pass 165's in-match row). The 7th commit reboots: alive f5950, faded splash f6040, full splash f6120, title f12500 - the route's confirm press at ~f6200 lands post-reboot (an earlier draft misattributed it to confirm). Committed baseline on the same route is clean: presses 1-4 + auto-snap + press-5 confirm -> bedroom story scene by f6100 (`work/gfx/p166/pin_base/`). Unwired: build.py stage line dropped, reorder_hook.tsv restored to HEAD (fold copy `work/gfx/p166/reorder_hook_live8_fold.tsv`), block TSV moved to `work/gfx/p166/` (test_stage_shape requires every patches/*.tsv wired). Rebuild sha1 `de313304…` == committed HEAD build; check 436 passed / 9 skipped. Battery re-run on `de313304` (2026-12-15, first since the pass-160 reorder stage): 21 screens, 5 SAME / 16 DIFF translation surfaces, kana counts match; smoke ok. Entry: `docs/passes/pass-166-*.md`. Next: pin the p7 crash mechanism (reland gate only), then band-plate 5->8 surgery decision.
-- **Released 2026-12-13** as GitHub `v0.7.11` on tag `v0.7.11`: `dist/hikago_en_gfx_addendum_v0.7.11.bps` (267,769 bytes, self-verifying, result crc32 `AF91E58B`), body `dist/notes-v0.7.11.md`. Build sha1 `191f5280aa5d5bc40dfc76ae1112759e6b3158a8`; check 428 passed / 9 skipped; smoke (WSL) green; textreview 0 binding unwaived (3738 strings); battery 21 screens re-run green. Content since v0.7.10 = pass 146 dialogue sweep only - **no gfx stage changed**, so drawn text is identical to v0.7.10. **Base convention verified**: every addendum since v0.7.2 is cut against the **bare** JP dump (trailer source crc32 `5A6C7537`; v0.7.11 re-applied to bare JP reproduces the build byte-for-byte) and applied in one step - the v0.7.10 notes + old README's two-step "apply v0.3 first" instruction was wrong (a v0.3-patched ROM fails the source-CRC check); README install + release notes now say apply the file to the bare dump. Supersedes v0.7.10. Release URL: https://github.com/gdubois/hikaru/releases/tag/v0.7.11
+- **build.py --scratch - LANDED (2026-12-15)**: `--scratch PATH` redirects output so trials never
+  write build/; tests/test_build_scratch.py; trap in docs/skill-gotchas.md.
+- **Cap-7 name entry - LANDED (2026-12-15, decision 47)**: patches/nameentry_cap7_hook.tsv last
+  GFX stage; live matrix 4/6/7 commits at 10 px pitch, over-cap falls through to confirm as the JP
+  base; stall row 0x1ACDC dropped. Entry: docs/passes/pass-169-*.md.
+- **Full retranslation (decision 46) - FOLDED (pass 171)**: b01-b11 merged; glossary 64-69;
+  v0.3-gap sweep (tools/retrans_gap.py) 471 live xml-only rows as batch b11. Entry:
+  docs/passes/pass-171-*.md; glossary.md owns the wave's terms.
+- **Live-8 display stack (passes 166-167) - UNWIRED**: input lands 8, band plate clips at 5 cells,
+  7th commit reboots; committed baseline clean; wiring blocked on the pass-189 band reader.
+  Entries: docs/passes/pass-166-*.md, pass-167-*.md.
+- **Released 2026-12-13** as GitHub `v0.7.11`: dist/hikago_en_gfx_addendum_v0.7.11.bps (267,769 B,
+  crc32 AF91E58B), body dist/notes-v0.7.11.md; content since v0.7.10 = pass 146 dialogue sweep only.
 - **Testing directive (user, 2026-12-11, priority)**: every tool created or improved in this work must ship a pytest test catching a plausible user-visible bug - no tautologies, "does not raise", wiring echoes or length-grew checks - and be run GREEN before commit. Relayed to MapPin (agent://MapPin); the coordinator verifies MapPin's tools identically before committing them, and applies the same rule to any tool the fix itself adds.
 - **Release history**: v0.4.3 -> v0.7.11, GitHub tags + `dist/notes-*.md` bodies; every addendum since
   v0.7.2 is cut against the BARE JP dump in one step (v0.7.11 re-applied to bare JP reproduces the build
@@ -740,3 +692,6 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-186-2026-12-16-the-free-zone-is-shared-every-stage-must-reserve-the-siblings-rekeyed-spans.md
 - docs/passes/pass-187-2026-12-17-word-edge-forced-breaks-proven-on-screen-door-box-and-match-intro.md
 - docs/passes/pass-188-2026-12-17-name-width-hook-lands-r0-lead-r1-pair-word-the-wide-stride-family-is-a-different-class.md
+- docs/passes/repro-189-nameentry-rename-plates.md
+- docs/passes/repro-189-erase-dialog.md
+- docs/passes/pass-190-nameentry-rename-plate-defects.md
