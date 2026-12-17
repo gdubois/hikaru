@@ -20,7 +20,7 @@ import numpy as np
 from PIL import Image
 
 import _boot  # noqa: F401
-from qa_tour import tour  # noqa: E402
+from session import shot_path  # noqa: E402  (the one frame-PNG naming rule)
 import shotpair  # noqa: E402
 
 TOOLS = os.path.dirname(os.path.abspath(__file__))
@@ -35,18 +35,24 @@ def sha1(path):
     return hashlib.sha1(open(path, "rb").read()).hexdigest()
 
 
-def shot(rom, route, f, out, tmp):
+def shot(rom, route, f, out, tmp, run=subprocess.run):
+    """Cold-boot ROM to frame F through mgba_run.py and rename its shot to OUT.
+
+    RUN injects the subprocess seam the tests pin; the rename rides session.shot_path,
+    the one naming rule mgba_run's --shot writes under.
+    """
     env = dict(os.environ, LD_PRELOAD=os.path.join(TOOLS, "mgba-build", "mgba-shim.so"))
-    subprocess.run([sys.executable, os.path.join(TOOLS, "mgba_run.py"), rom,
-                    "--route", route, "--frames", str(f + 1), "--shot", str(f),
-                    "--shot-out", tmp],
-                   check=True, env=env, stdout=subprocess.DEVNULL)
-    p = os.path.join(tmp, "%s_f%06d.png" % ("".join(
-        c if c.isalnum() else "_" for c in os.path.basename(rom)), f))
-    os.replace(p, out)
+    run([sys.executable, os.path.join(TOOLS, "mgba_run.py"), rom,
+         "--route", route, "--frames", str(f + 1), "--shot", str(f),
+         "--shot-out", tmp],
+        check=True, env=env, stdout=subprocess.DEVNULL)
+    os.replace(shot_path(rom, f, tmp), out)
 
 
 def main():
+    from qa_tour import tour  # noqa: E402  (deferred: qa_tour reaches mgba_run, whose
+    # shim re-exec must not fire on a plain import; the battery rides mgba_run.py as
+    # a subprocess anyway, so the capture loop stays out of this process)
     os.makedirs(OUT, exist_ok=True)
     start = {rom: sha1(rom) for rom in (JP, EN)}
     print("ROM sha1  jp %s\n          en %s" % (start[JP], start[EN]))

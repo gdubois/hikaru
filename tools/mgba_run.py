@@ -8,15 +8,18 @@ whole route in ~2 s and lets Python read RAM/ROM directly.
         --probe 2000,4700,4900 --dump wram=work/ram.bin --dump vram=work/vram.bin
 
 --route lines are "<frames> <keys>", keys = "-" (none) or "a|b|start|right|...".
-`import mgba_env` above the bindings preloads tools/mgba-build/mgba-shim.so (stubs for the
-eReader symbols libmgba drops when it is built without PNG); the import re-execs the script once.
+The boot/step/capture machinery is tools/session.py's Session - route -> per-step
+frames, state -> warp, and the ONE per-step capture hook (on_step) this CLI rides
+for --poke/--findram/--ramdump/--probe/--shot/--find. This file stays the re-export
+seam the route-driven probes import from (Session, plan_of, KEYS, run_route,
+region_bytes, Frame, ffi, mgba); `import mgba_env` above the bindings preloads
+tools/mgba-build/mgba-shim.so (stubs for the eReader symbols libmgba drops when it
+is built without PNG); the import re-execs the script once.
 """
 from __future__ import annotations
 import argparse
 import os
 import sys
-from collections.abc import Callable, Iterator, Sequence
-from typing import NamedTuple
 
 import _boot  # noqa: F401
 from mgba_env import ensure_env, parse_pokes, poke  # noqa: E402  (the shared boot seam + poke grammar)
@@ -30,11 +33,8 @@ from PIL import Image
 
 _log.silence()  # the HLE BIOS logs one line per SWI; 8000 lines per run
 from mgba._pylib import ffi  # noqa: E402
-KEYS = {
-    "a": "KEY_A", "b": "KEY_B", "select": "KEY_SELECT", "start": "KEY_START",
-    "right": "KEY_RIGHT", "left": "KEY_LEFT", "up": "KEY_UP", "down": "KEY_DOWN",
-    "l": "KEY_L", "r": "KEY_R",
-}
+from session import Session, capture_shot, plan_of  # noqa: E402
+from session import Frame, KEYS, region_bytes, run_route, shot_path  # noqa: E402,F401  (re-export seam)
 
 # DISPCNT, BGCNT0-3, BGxOFS(4), WIN0H, WIN0V, WININ, MOSAIC, BLDCNT, BLDALPHA,
 # KEYINPUT (active low)
@@ -46,146 +46,6 @@ def ppu(core, frame):
     """Print the PPU registers at FRAME (DISPCNT, BGCNTs, windows, blend, keys)."""
     io = core.memory.io.u16
     print(f"f={frame:<5} " + " ".join(f"{r:02X}:{io[r]:04X}" for r in REGS))
-
-
-def plan_of(path):
-    """Route lines "<frames> <keys>" -> [(span, keys)]."""
-    out = []
-    for line in open(path):
-        parts = line.split()
-        if len(parts) >= 2 and not line.startswith("#"):
-            out.append((int(parts[0]), parts[1]))
-    return out
-
-
-class Frame(NamedTuple):
-    """One captured frame: the screenshot plus the memory read with it."""
-
-    number: int
-    image: Image.Image
-    memory: dict[str, bytes]
-
-
-class Session:
-    """One cold boot of a ROM, driven by a key route, screenshotted on demand.
-
-    Cold boot is the reliable view for ROM-edit experiments: the game stages code and
-    art into RAM at boot, so a save-state run can hide gfx edits (docs/re/graphics.md).
-    Save states are the other direction: STATE warps straight into a mid-game screen no
-    key route reaches (save_states/*.ss0), and frames then count from the state load.
-    """
-
-    def __init__(self, rom: str, plan: Sequence[tuple[int, str]],
-                 state: str | None = None) -> None:
-        """Load ROM with route PLAN; STATE is an mGBA .ss0 to warp into, if given.
-
-        Raises:
-            RuntimeError: if mGBA cannot load the ROM.
-        """
-        self.core = mgba.core.load_path(rom)
-        if self.core is None:
-            raise RuntimeError(f"mGBA could not load {rom}")
-        self.plan = list(plan)
-        self.state = state
-
-    def run(self, shots: Sequence[int], regions: Sequence[str] = (),
-            stop: int | None = None) -> Iterator[Frame]:
-        """Yield each frame in SHOTS after PLAN, with whole REGIONS read alongside.
-
-        Args:
-            shots: frame numbers to screenshot, counted from the boot or state load.
-            regions: mGBA memory region names (vram, palette, oam, wram, iwram).
-            stop: cap on frames run; the route's own spans bound the run if None.
-
-        Yields:
-            Frame for every requested shot, in increasing frame order.
-        """
-        left = sorted(set(shots))
-        fb = mgba.image.Image(*self.core.desired_video_dimensions())
-        self.core.set_video_buffer(fb)
-        self.core.reset()  # the software renderer binds to the core at reset
-        if self.state:
-            with open(self.state, "rb") as handle:
-                if not self.core.load_raw_state(handle.read()):
-                    raise RuntimeError(f"{self.state} is not an mGBA state for this ROM")
-        frame = 0
-        for span, keys in self.plan:
-            mask = self.mask(keys)
-            for _ in range(span):
-                if stop is not None and frame >= stop:
-                    return
-                self.core.set_keys(raw=mask)
-                self.core.run_frame()
-                frame += 1
-                if frame in left:
-                    left.remove(frame)
-                    yield Frame(frame, fb.to_pil().convert("RGB"), self.memory(regions))
-                    if not left:
-                        return
-            self.core.set_keys(raw=0)
-
-    def memory(self, regions: Sequence[str]) -> dict[str, bytes]:
-        """Read whole memory regions by name (vram, palette, oam, wram, iwram, vramfull)."""
-        return {name: region_bytes(self.core, name) for name in regions}
-
-    def save_state(self, path: str) -> None:
-        """Write the current core state; Session(..., state=PATH) warps back into it.
-
-        States freeze RAM, not the ROM: regenerate them after any code, font or gfx
-        edit, or they replay the old build's memory against the new ROM.
-        """
-        state = self.core.save_raw_state()
-        if state is None:
-            raise RuntimeError("mGBA could not save a state for this core")
-        with open(path, "wb") as handle:
-            handle.write(bytes(state))
-
-    def mask(self, keys: str) -> int:
-        """Route key names ("a|start") -> mGBA key bitmask ("-" and unknown = none)."""
-        mask = 0
-        for key in keys.split("|"):
-            if key in KEYS:
-                mask |= 1 << getattr(self.core, KEYS[key])  # KEY_* are bit indices
-        return mask
-
-
-def run_route(core, plan: Sequence[tuple[int, str]], *, stop: int | None = None,
-              on_frame: Callable[[int], None] | None = None) -> int:
-    """Run CORE through route PLAN ([(span, keys)], from plan_of), frame by frame.
-
-    ON_FRAME(FRAME), if given, runs before each frame; STOP caps the total frames run.
-    This is the plan loop the gfx watchpoint probes share - their arming hooks and
-    per-frame work hang off ON_FRAME. Returns the number of frames run.
-    """
-    frame = 0
-    for span, keys in plan:
-        if stop is not None and frame >= stop:
-            break
-        mask = 0
-        for k in keys.split("|"):
-            if k in KEYS:
-                mask |= 1 << getattr(core, KEYS[k])
-        for _ in range(span):
-            if stop is not None and frame >= stop:
-                break
-            if on_frame is not None:
-                on_frame(frame)
-            core.set_keys(raw=mask)
-            core.run_frame()
-            frame += 1
-        core.set_keys(raw=0)
-    return frame
-
-
-def region_bytes(core, name: str) -> bytes:
-    """Whole region buffer. `vramfull` is mGBA's 0x20000-byte VRAM image: the GBA's BG
-    screen maps live at 0x1C000+ in it and `core.memory.vram` (0x18000) misses them."""
-    if name == "vramfull":
-        return bytes(bytearray(ffi.buffer(core._native.video.vram, 0x20000)))
-    region = getattr(core.memory, name)
-    # region.u8[0:] stops one byte short of region.size in this libmgba, so `--dump palette:0:1024`
-    # wrote 1023 bytes and every tool reading it as u16 pairs died on an odd buffer.
-    return bytes(bytearray(region.u8[0:region.size]))
 
 
 def main():
@@ -211,7 +71,8 @@ def main():
     ap.add_argument("--save-state", help="write the raw state stream at the end of the run")
     a = ap.parse_args()
 
-    core = mgba.core.load_path(a.rom)
+    sess = Session(a.rom, [])  # the plan lands below, where the route file was read before
+    core = sess.core
     core.reset()
     if a.sav and os.path.exists(a.sav):
         # cold runs start with blank SRAM, so rank points/wins reset every run;
@@ -234,16 +95,15 @@ def main():
     vbuf = ffi.buffer(core._native.video.vram, 0x18000)
 
     plan = plan_of(a.route) if a.route else []
+    sess.plan = plan
     probes = {int(x, 0) for x in a.probe.split(",")} if a.probe else set()
     shots = {int(x, 0) for x in a.shot.split(",")} if a.shot else set()
-    fb = None
     if shots:
-        fb = mgba.image.Image(*core.desired_video_dimensions())
-        core.set_video_buffer(fb)
-        core.reset()  # the software renderer is bound to the core at reset
         os.makedirs(a.shot_out, exist_ok=True)
 
     if a.state:
+        # validate + print where the CLI has always done it; run() warps again after its
+        # own reset (the CLI's order: reset, then the state load), same bytes, same RAM
         if not core.load_raw_state(open(a.state, "rb").read()):
             sys.exit(f"{a.state} is not an mGBA state for this ROM")
         print("loaded state %s (frames count from here)" % a.state)
@@ -260,14 +120,13 @@ def main():
         region, out = rest.split("=", 1)
         dumps.setdefault(int(fr, 0), []).append((region, out))
 
+    ran = [0]
+    hit = None
 
-    frame, hit = 0, None
-
-    def step(mask):
-        nonlocal frame, hit
-        core.set_keys(raw=mask)
-        core.run_frame()
-        frame += 1
+    def step(frame):
+        """The per-step hook run() drives: pokes, RAM finds, dumps, PPU probes, --find."""
+        nonlocal hit
+        ran[0] = frame
         if frame in pokes:
             for addr, val, w in pokes[frame]:
                 poke(core, addr, val, w)
@@ -287,32 +146,18 @@ def main():
                 print("ramdump f=%d %s -> %s" % (frame, region, out))
         if frame in probes:
             ppu(core, frame)
-        if frame in shots:
-            tag = "".join(c if c.isalnum() else "_" for c in os.path.basename(a.rom))
-            p = os.path.join(a.shot_out, "%s_f%06d.png" % (tag, frame))
-            fb.to_pil().convert("RGB").save(p)
-            print("shot f=%d -> %s" % (frame, p))
         if sig and sig in vbuf[:]:
             hit = frame
+            return True
+        return None
 
-    for span, key in plan:
-        if frame >= a.frames or hit:
-            break
-        mask = 0
-        for k in key.split("|"):
-            if k in KEYS:
-                # mGBA's KEY_* are bit indices, not masks: shift before OR-ing
-                mask |= 1 << getattr(core, KEYS[k])
-        span = min(span, a.frames - frame)
-        for _ in range(span):
-            step(mask)
-        core.set_keys(raw=0)
-    while frame < a.frames and not hit:
-        step(0)
-    print("ran", frame, "frames", ("| VRAM signature hit at f=%d" % hit) if hit else "| no signature hit")
+    for frame in sess.run(shots, on_step=step, stop=a.frames, fill=True):
+        p = capture_shot(frame.image, a.rom, frame.number, a.shot_out)
+        print("shot f=%d -> %s" % (frame.number, p))
+    print("ran", ran[0], "frames", ("| VRAM signature hit at f=%d" % hit) if hit else "| no signature hit")
     if a.save_state:
         os.makedirs(os.path.dirname(a.save_state) or ".", exist_ok=True)
-        open(a.save_state, "wb").write(bytes(core.save_raw_state()))
+        sess.save_state(a.save_state)
         print("wrote state -> %s" % a.save_state)
     if a.sav:
         os.makedirs(os.path.dirname(a.sav) or ".", exist_ok=True)

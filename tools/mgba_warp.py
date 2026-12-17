@@ -12,7 +12,7 @@ from __future__ import annotations
 import argparse
 import os
 
-from mgba_run import Session, plan_of
+from session import Session, capture_shot, plan_of
 
 
 def main() -> int:
@@ -27,12 +27,10 @@ def main() -> int:
     args = ap.parse_args()
     shots = [int(x) for x in args.shot.split(",")]
     os.makedirs(args.shot_out, exist_ok=True)
-    tag = "".join(c if c.isalnum() else "_" for c in os.path.basename(args.rom))
     plan = plan_of(args.route) if args.route else [(max(shots), "-")]
     run = Session(args.rom, plan, args.state)
     for frame in run.run(shots):
-        path = os.path.join(args.shot_out, f"{tag}_f{frame.number:06d}.png")
-        frame.image.save(path)
+        path = capture_shot(frame.image, args.rom, frame.number, args.shot_out)
         print(f"shot f={frame.number} -> {path}")
     if args.save:
         run.save_state(args.save)

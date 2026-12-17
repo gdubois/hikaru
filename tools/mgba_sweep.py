@@ -23,7 +23,7 @@ import numpy as np
 from PIL import Image, ImageChops
 
 import _boot  # noqa: F401
-from mgba_run import Session, plan_of  # noqa: E402
+from session import Session, plan_of  # noqa: E402  (the session seam; mgba_run re-exports it)
 
 
 def main() -> int:
