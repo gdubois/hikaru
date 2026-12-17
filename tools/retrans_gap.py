@@ -24,7 +24,7 @@ import struct
 import sys
 
 import _boot  # noqa: F401
-from tsvread import read_rows  # noqa: E402
+from textrecord import read_rows  # noqa: E402
 
 TEXT_RE = re.compile(r'<text pointer="([0-9a-fA-F]+)">(.*?)</text>', re.S)
 
@@ -54,7 +54,7 @@ def xml_records(rom: bytes, xml_path: str):
 def corpus_jp(corpus_paths, jp_col: int):
     jp = set()
     for path in corpus_paths:
-        for _lineno, fields in read_rows(path):
+        for _lineno, fields in read_rows(path, ncols=None):
             if len(fields) > jp_col and fields[jp_col].strip():
                 jp.add(fields[jp_col].strip())
     return jp

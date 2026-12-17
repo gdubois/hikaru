@@ -176,6 +176,8 @@ seam of the shared tool package - rulings 29-31 in `docs/decisions.md`, contract
 
 ## Text engine (already translated upstream; only for fixing text bugs)
 - `text2.py`, `tbl.py`, `sjis.py`, `scriptmap.py`, `textindex.py`
+- `textrecord.py` - one record grammar for the 5-column text TSVs (row parse/serialize,
+  in-place-vs-repoint pointer math, ↓/ⅠⅡⅢ/@TOKEN@ control tokens); the five text tools adapt to it
 - `textreview.py` - rule-family scan over the shipped corpus (wb/nameorder/variants/case/sentence/
   punct/stray/token; `--check` gates, `--patterns` dumps W/B templates); `--fit` measures per wb row
   whether a White/Black reword (+4 B/token) fits its `max_len` field and the gap to the next string,

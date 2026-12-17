@@ -34,7 +34,7 @@ import numpy as np
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 import _boot  # noqa: F401
-import text2  # noqa: E402
+import textrecord  # noqa: E402
 from buildstages import stage_paths  # noqa: E402
 
 BASE = os.path.join(ROOT, "..", "rom", "Hikaru no Go (Japan).gba")
@@ -58,12 +58,12 @@ def text_rows():
     """Declared text writes: (tsv, off, max_len, en, ptrs, in_place)."""
     rows = []
     for tsv in TEXT_TSVS:
-        for off_s, max_s, _jp, en, ptrs_s in text2.read_tsv(os.path.join(ROOT, "..", tsv)):
+        for off_s, max_s, _jp, en, ptrs_s in textrecord.read_records(os.path.join(ROOT, "..", tsv)):
             if not en.strip():
                 continue
             rows.append((tsv, int(off_s, 16), int(max_s), en,
-                         [int(x, 16) for x in ptrs_s.split()],
-                         len(en.encode("cp932")) + 1 <= int(max_s)))
+                         textrecord.parse_ptrs(ptrs_s),
+                         textrecord.fits_in_place(en, int(max_s))))
     return rows
 
 
@@ -116,7 +116,7 @@ def main(verbose=False, built_path=None):
         os.unlink(v03path)
     built = open(built_path, "rb").read()
     rows, runs = text_rows(), gfx_runs()
-    free_start = text2.free_at(v03)
+    free_start = textrecord.free_at(v03)
     # the cart grew past the v0.3 image: diff over the whole built image, the
     # extension as v0.3's NULs would have been
     changed = ranges_of(v03 + b"\0" * (len(built) - len(v03)), built)
@@ -169,13 +169,12 @@ def main(verbose=False, built_path=None):
     # rekeyed span of every tsv (insert()'s reserved list is all rows)
     sim = bytearray(v03)
     sim += b"\0" * max(0, len(built) - len(sim))  # build.py pads the cart before insert
-    resv = sorted((off, off + max_len) for _t, off, max_len, _e, _p, _i in rows
-                  if off >= text2.RELOC_FLOOR)
+    resv = textrecord.reloc_spans((off, max_len) for _t, off, max_len, _e, _p, _i in rows)
     pools = stage_pools()
     placed = []
     skipped = []
     for tsv in TEXT_TSVS:
-        free = max(text2.free_at(sim), pools.get(os.path.basename(tsv), 0))
+        free = max(textrecord.free_at(sim), pools.get(os.path.basename(tsv), 0))
         for tsv2, off, max_len, en, ptrs, ip in rows:
             if tsv2 != tsv:
                 continue
@@ -187,24 +186,11 @@ def main(verbose=False, built_path=None):
             # on this exact string (a token edit can make en byte-identical to
             # the v0.3 in-place copy), insert() skips the row and leaves the
             # pointers alone - the chain must not place it or advance past it
-            if ptrs:
-                span = len(data) + 1
-                done = True
-                for p in ptrs:
-                    c = int.from_bytes(sim[p:p + 4], "little") - 0x08000000
-                    if not (0 <= c < len(sim)) or sim[c:c + span] != data + b"\0":
-                        done = False
-                        break
-                if done:
-                    skipped.append((tsv, off, en, ptrs))
-                    continue
+            if ptrs and textrecord.already_placed(sim, ptrs, data, len(sim)):
+                skipped.append((tsv, off, en, ptrs))
+                continue
             data += b"\0"
-            new, moved = free, True
-            while moved:
-                moved = False
-                for a, b in resv:
-                    if new < b and a < new + len(data):
-                        new, moved = b, True
+            new = textrecord.next_free(free, len(data), resv)
             if new + len(data) > len(sim):
                 problems.append("free area exhausted past 0x%X" % len(sim))
                 continue
@@ -248,8 +234,7 @@ def main(verbose=False, built_path=None):
     # 4. gfx runs must not land on a text record or on the insert chain; zero space
     #    above the chain is consumption territory (code hooks): report, do not fail
     chain_end = max((at + len(data) for _t, _o, _e, at, data, _p in placed), default=free_start)
-    resv_all = [(off, off + max_len) for _t, off, max_len, _e, _p, _i in rows
-                if off >= text2.RELOC_FLOOR]
+    resv_all = textrecord.reloc_spans((off, max_len) for _t, off, max_len, _e, _p, _i in rows)
     for stage, n, a, b in runs:
         if b > free_start:
             hit = [r for r, (ra, rb) in enumerate(resv_all) if a < rb and ra < b]

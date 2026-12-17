@@ -18,7 +18,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 XML = os.path.join(ROOT, "docs", "re", "hikago", "hikago.xml")
 TEXT_TSVS = ("text/untranslated.tsv", "text/script.tsv", "text/compliance.tsv")
 import _boot  # noqa: F401
-import text2  # noqa: E402
+import textrecord  # noqa: E402
 
 # (family, given) JP-order pairs from glossary.md Characters
 ORDER_PAIRS = [("Shindou", "Hikaru"), ("Shindou", "Heihachi"),
@@ -27,17 +27,13 @@ ORDER_PAIRS = [("Shindou", "Hikaru"), ("Shindou", "Heihachi"),
 AVOID = ["Toya", "Shindoh", "Tsitsui", "Kaiou", "Sa-i"]
 
 
-def norm(h):
-    return h[2:] if h.startswith("0x") else h
-
-
 def overridden_ptrs():
     """pointers (hex, no 0x) whose string one of our stages rewrites"""
     out = set()
     for tsv in TEXT_TSVS:
-        for _off_s, _m, _jp, en, ptrs_s in text2.read_tsv(os.path.join(ROOT, tsv)):
+        for _off_s, _m, _jp, en, ptrs_s in textrecord.read_records(os.path.join(ROOT, tsv)):
             if en.strip():
-                out.update(norm(p) for p in ptrs_s.split())
+                out.update("%x" % p for p in textrecord.parse_ptrs(ptrs_s))
     return out
 
 
@@ -45,7 +41,7 @@ def violations():
     probs = []
     # our stages' en columns, scanned directly
     for tsv in TEXT_TSVS:
-        for ln, (_o, _m, _jp, en, _p) in enumerate(text2.read_tsv(os.path.join(ROOT, tsv)), 1):
+        for ln, (_o, _m, _jp, en, _p) in enumerate(textrecord.read_records(os.path.join(ROOT, tsv)), 1):
             for fam, giv in ORDER_PAIRS:
                 if re.search(rf"\b{fam} {giv}\b", en):
                     probs.append(f"{tsv}:{ln}: JP name order: {fam} {giv} in {en[:60]!r}")

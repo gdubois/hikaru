@@ -26,12 +26,13 @@ import re
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-TOKEN = re.compile(r"@(NAME|NEWLINE|DPAD|ABUTTON|BBUTTON|LBUTTON|RBUTTON|"
-                   r"SELECTBUTTON|STARTBUTTON|STARTICON|RED|YELLOW|ENDCOLOR)@")
+import _boot  # noqa: F401
+import textrecord  # noqa: E402
 
-# Shift-JIS puts button-icon glyphs (docs/re/text.md: 0x8442 = @DPAD@ and neighbours)
-# in the Cyrillic zone, so a naive decode shows them as В/Г/Д; render them as tokens.
-GLYPHS = {"В": "[ctrl:8442]", "Г": "[ctrl:8443]", "Д": "[ctrl:844d]"}
+# The record grammar's token vocabulary lives in textrecord.py; these aliases
+# keep the scan's call sites reading as the rule families they feed.
+TOKEN = textrecord.TOKEN_RE
+GLYPHS = textrecord.GLYPH_TOKENS
 
 # decisions.md 33: given name first; a surname-leading full name is a rule break.
 NAMEORDER = re.compile(r"\b(Shindou|Touya|Fujisaki)\s+(Hikaru|Akira|Akari)\b")
@@ -67,20 +68,13 @@ def rows(path):
     out = []
     if not os.path.exists(path):
         return out
-    with open(path, encoding="utf-8") as fh:
-        for i, line in enumerate(fh, 1):
-            cols = line.rstrip("\n").split("\t")
-            if len(cols) >= 4 and cols[0] != "en_offset":
-                out.append((i, cols[3], cols))
+    for i, cols in textrecord.read_rows(path, ncols=None, drop_header="en_offset"):
+        if len(cols) >= 4:
+            out.append((i, cols[3], cols))
     return out
 
 
-def strip_tokens(s):
-    for code, token in GLYPHS.items():
-        s = s.replace(code, token)
-    # tokens are visible glyphs (the name, a button icon), not whitespace:
-    # substituting a space invented double spaces around @NAME@ in dialog rows
-    return TOKEN.sub(lambda m: m.group(1), s)
+strip_tokens = textrecord.strip_tokens
 
 
 def scan(en_rows):
@@ -91,19 +85,18 @@ def scan(en_rows):
         plain = strip_tokens(en)
         if re.search(r"(?<![A-Za-z/])[BW](?![A-Za-z/])", plain) or re.search(r"[BW]\d", plain):
             found["wb"].append((lineno, en, "W/B token - glossary wants White/Black"))
-        split = re.sub(r"\s*↓\s*", " ", plain)
+        split = textrecord.collapse_breaks(plain)
         if NAMEORDER.search(split):
             found["nameorder"].append((lineno, en, "surname-first full name - rules want given name first"))
         if PERSON.search(plain):
             found["person"].append((lineno, en, "person demonstrative - rules 18/19 want you/name"))
         if "  " in plain or re.search(r" [,.;:!?]", plain):
             found["stray"].append((lineno, en, "double space or space before punctuation"))
-        bad = TOKEN.findall(en)
         toks = set(TOKEN.findall(en)) - {"NAME", "NEWLINE", "RED", "YELLOW", "ENDCOLOR"}
         if toks and not set(toks) <= {"DPAD", "ABUTTON", "BBUTTON", "LBUTTON",
                                       "RBUTTON", "SELECTBUTTON", "STARTBUTTON", "STARTICON"}:
             found["token"].append((lineno, en, "mixed button/color tokens: %s" % sorted(toks)))
-        if "NAME" in TOKEN.findall(en):
+        if textrecord.token_leaks(en):
             # pass 176: "@NAME@" was our own placeholder, never an engine token -
             # the printer ships it verbatim, so a literal one is a user-visible leak.
             found["token"].append((lineno, en, "shipped @NAME@ placeholder - pass 176 engine token bytes"))

@@ -19,28 +19,20 @@ pointer in the row is repointed (values verified to reference the old string).
 Rows already rekeyed into the free zone (TSV offset >= RELOC_FLOOR) are repaired in
 place: a fresh build still points them at the pre-rekey string.
 Byte-for-byte round trip with en=jp is asserted by selftest.
+
+Row grammar - the column contract, the in-place-vs-repoint pointer math, the
+control tokens - lives in tools/textrecord.py; this file is the CLI that applies
+it to a ROM, and audit.py's chain simulation mirrors the same rules.
 """
 import re
 import struct
 import sys
 
-import numpy as np
+import _boot  # noqa: F401
+import textrecord  # noqa: E402
+from textrecord import RELOC_FLOOR, free_at
 
-TSV_COLS = 5
-FREE = 0x7FC748  # floor: 0x7FC730 + 24 = the last used record (岸本薫); ROM end is NUL from here
-RELOC_FLOOR = 0x7FC78C  # first rekeyed record (pass 103). A row at or above it lives in the
-                        # free zone; a fresh build's pointers still reference the pre-rekey
-                        # slot, so the in-place write must repair them (see insert()).
-
-
-def free_at(rom):
-    """Where the next overflow string goes: one byte past the start of the trailing NUL
-    run, so the string already there keeps its terminator, never below FREE. build.py runs
-    two insert stages over the same ROM, so the second chains past the first's overflow
-    strings - with a fixed FREE the second wrote on top of the first."""
-    a = np.frombuffer(rom, dtype=np.uint8)
-    nz = np.flatnonzero(a)
-    return max(int(nz[-1]) + 2, FREE) if nz.size else FREE
+TSV_COLS = textrecord.COLS
 
 
 def load_ptrs(path):
@@ -71,21 +63,13 @@ def extract(built, ptrs_file, tsv):
         rows.append((off, nxt - off, jp, ptrs))
     with open(tsv, "w", encoding="utf-8", newline="") as f:
         for off, m, jp, ptrs in rows:
-            f.write("\t".join([hex(off), str(m), jp, "", " ".join(hex(p) for p in ptrs)]) + "\n")
+            f.write(textrecord.format_row(off, m, jp, "", ptrs) + "\n")
     print(f"{len(rows)} rows -> {tsv}")
 
 
 def read_tsv(tsv):
-    rows = []
-    for line in open(tsv, encoding="utf-8"):
-        if line.startswith("#"):
-            continue
-        if not line.strip():
-            continue
-        parts = line.rstrip("\n").split("\t")
-        assert len(parts) == TSV_COLS, f"bad column count in {tsv}: {parts!r}"
-        rows.append(parts)
-    return rows
+    """5-column rows as field lists - textrecord's grammar."""
+    return textrecord.read_records(tsv)
 
 
 def insert(built, tsv, out, pool=0, reserve_tsvs=()):
@@ -98,52 +82,36 @@ def insert(built, tsv, out, pool=0, reserve_tsvs=()):
     # Every stage chains into the same free zone, so the sibling stages' rekeyed
     # spans are reserved too (audit.py mirrors this: resv is all rows) - a chain
     # landing inside a sibling's in-place RELOC span gets cut mid-string.
-    reserved = sorted((int(o, 16), int(o, 16) + int(m))
-                      for o, m, *_ in rows if int(o, 16) >= RELOC_FLOOR)
+    reserved = textrecord.reloc_spans((int(o, 16), int(m)) for o, m, *_ in rows)
     for rt in reserve_tsvs:
-        reserved += sorted((int(o, 16), int(o, 16) + int(m))
-                           for o, m, *_ in read_tsv(rt) if int(o, 16) >= RELOC_FLOOR)
+        reserved += textrecord.reloc_spans((int(o, 16), int(m)) for o, m, *_ in read_tsv(rt))
     reserved.sort()
-    for off_s, max_s, jp, en, ptrs_s in rows:
-        off, max_len = int(off_s, 16), int(max_s)
+    for fields in rows:
+        off, max_len, _jp, en, ptrs = textrecord.parse_row(fields)
         if not en.strip():
             continue
-        data = en.encode("cp932")
-        if len(data) + 1 <= max_len:
+        data = textrecord.en_bytes(en)
+        if textrecord.fits_in_place(en, max_len):
             rom[off:off + max_len] = data + b"\0" * (max_len - len(data))
             if off >= RELOC_FLOOR:
-                for p in [int(x, 16) for x in ptrs_s.split()]:
+                for p in ptrs:
                     struct.pack_into("<I", rom, p, 0x08000000 + off)
             continue
         # repoint: place in free area, fix every verified pointer
-        ptrs = [int(x, 16) for x in ptrs_s.split()]
         if not ptrs:
             raise SystemExit(f"0x{off:06X}: en needs {len(data)+1}B, only {max_len}B, no pointers to repoint")
         span = len(data) + 1
         # idempotence: every pointer already lands on this exact string, so the row
         # was repointed by an earlier build - inserting into a built ROM is a noop
-        done = True
-        for p in ptrs:
-            c = int.from_bytes(rom[p:p + 4], "little") - 0x08000000
-            if not (0 <= c < limit) or rom[c:c + span] != data + b"\0":
-                done = False
-                break
-        if done:
+        if textrecord.already_placed(rom, ptrs, data, limit):
             continue
         # pointers carry this row's whole history: the original slot, a relocation
         # copy at a free-area frontier, a region-gap copy, or an earlier pool copy.
         # Only an out-of-ROM pointer means the TSV column is wrong.
-        for p in ptrs:
-            c = int.from_bytes(rom[p:p + 4], "little") - 0x08000000
-            if not (0 <= c < limit):
-                raise SystemExit(f"0x{off:06X}: pointer at {hex(p)} does not reference the string")
-        new = free
-        moved = True
-        while moved:
-            moved = False
-            for a, b in reserved:
-                if new < b and a < new + span:
-                    new, moved = b, True
+        bad = textrecord.first_dangling(rom, ptrs, limit)
+        if bad is not None:
+            raise SystemExit(f"0x{off:06X}: pointer at {hex(bad)} does not reference the string")
+        new = textrecord.next_free(free, span, reserved)
         rom[new:new + span] = data + b"\0"
         free = new + span
         if free > limit:
