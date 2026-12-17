@@ -17,11 +17,17 @@
   overlap, so whole-strip byte identity is impossible there - the round-trip test asserts
   per-uniquely-claimed-tile identity instead. Remaining painter migration targets listed in
   docs/passes/pass-200-2026-12-17-c4-gfx-glyphs-deep-renderer-lands.md.
-- **Architecture in flight (2026-12-17)**: C2 dispatched (SessionSeam, emulator-session seam);
-  C5 (TextRecordGrammar) still running; C3 (stage registry) queues next under the 2-slot cap.
-  Decision 53 (real-rendering proof standard) recorded; the rule itself already lives in
-  AGENTS.md as "VRAM is not a test".
-- **Next**: collect the C2/C5 reports, verify, extend the pass log; push the accumulated
+- **C5 landed + coordinator-verified (2026-12-17)**: tools/textrecord.py - one record grammar
+  (row parse/format, pointer in-place-vs-repoint semantics, token semantics) under text2,
+  audit, textreview, retrans_gap and compliance; stdout parity byte-identical on all five
+  (work/parity/BEFORE.sha256, re-confirmed by the coordinator); tests/test_textrecord.py 9
+  green; check 557 passed / 12 skipped; commit 752c209. Entry:
+  docs/passes/pass-201-2026-12-17-c5-textrecord-grammar-lands.md.
+- **Architecture in flight (2026-12-17)**: C2 running (SessionSeam, emulator-session seam);
+  C3 dispatched (StageRegistry, stage registry as data); C4 and C5 landed. Decision 53
+  (real-rendering proof standard) recorded; the rule itself already lives in AGENTS.md as
+  "VRAM is not a test".
+- **Next**: collect the C2/C3 reports, verify, extend the pass log; push the accumulated
   commits when the user says so.
 - **Pass 198 banner ink landed (2026-12-17)**: pass-195's nibble 9->15 ruling folded into
   gfx_marquee.tsv rows 5234348-5235372 (rows 5234348/5234860 carried trailing-zero corruption
@@ -772,3 +778,4 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-198-banner-ink-landing.md
 - docs/passes/pass-199-2026-12-17-nigiri-family-unified-on-the-recognised-term-decision-52.md
 - docs/passes/pass-200-2026-12-17-c4-gfx-glyphs-deep-renderer-lands.md
+- docs/passes/pass-201-2026-12-17-c5-textrecord-grammar-lands.md
