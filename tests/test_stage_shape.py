@@ -10,7 +10,7 @@ import os
 import re
 
 import _boot # noqa: F401
-from audit import gfx_stages  # noqa: E402  (parses build.py's tuple; does not run the build)
+from stages import stage_paths  # noqa: E402  (the registry; no build, no source parsing)
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 HEX = re.compile(r"[0-9a-fA-F]+\Z")
@@ -27,7 +27,7 @@ def rows():
 def test_every_stage_file_is_applied_by_build():
     found = sorted(os.path.relpath(p, ROOT).replace(os.sep, "/")
                    for p in glob.glob(os.path.join(ROOT, "patches", "*.tsv")))
-    assert found == sorted(gfx_stages()), "a patches/*.tsv exists that build.py never applies"
+    assert found == sorted(stage_paths()), "a patches/*.tsv exists that build.py never applies"
 
 def test_no_carriage_return_in_a_stage():
     assert [f"{p}:{n}" for p, n, ln in rows() if ln.endswith("\r\n")] == []

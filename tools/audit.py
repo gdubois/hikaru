@@ -35,7 +35,7 @@ import numpy as np
 ROOT = os.path.dirname(os.path.abspath(__file__))
 import _boot  # noqa: F401
 import textrecord  # noqa: E402
-from buildstages import stage_paths  # noqa: E402
+from stages import stage_paths  # noqa: E402
 
 BASE = os.path.join(ROOT, "..", "rom", "Hikaru no Go (Japan).gba")
 BUILT = os.path.join(ROOT, "..", "build", "Hikaru no Go (English).gba")
@@ -68,7 +68,8 @@ def text_rows():
 
 
 def gfx_stages():
-    """build.py's own GFX_STAGES tuple - one list, no second copy to drift."""
+    """The stage registry's apply order (tools/stages.py) - one list, no
+    second copy to drift."""
     return stage_paths()
 
 

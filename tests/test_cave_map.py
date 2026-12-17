@@ -15,7 +15,7 @@ import os
 HERE = os.path.dirname(os.path.abspath(__file__))
 import _boot # noqa: F401,E402
 from cavemap import parse_registry, parse_stage, validate  # noqa: E402
-from audit import gfx_stages  # noqa: E402  (parses build.py's tuple; does not run the build)
+from audit import gfx_stages  # noqa: E402  (reads the stage registry; does not run the build)
 
 ROOT = os.path.dirname(HERE)
 REGISTRY = os.path.join(ROOT, "docs", "re", "caves.tsv")

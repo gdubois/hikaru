@@ -2,10 +2,10 @@
 """gfx_stagescan.py - two byte-exact checks on the painted tile-art stages.
 
 `overlaps`  no two hex rows in any patches/*.tsv declare ROM spans that collide,
-            except an ordered fold chain: stages applied after A in build.py's
-            GFX_STAGES may overwrite the bytes of an earlier stage iff each
-            consecutive pair folds (B's old hex equals A's new hex over their
-            intersection). Chains are transitive - cap7 -> beg -> ring all fold
+            except an ordered fold chain: stages applied after A in the stage
+            registry (tools/stages.py) may overwrite the bytes of an earlier
+            stage iff each consecutive pair folds (B's old hex equals A's new
+            hex over their intersection). Chains are transitive - cap7 -> beg -> ring all fold
             over the same word is legal when every adjacent link folds (the drift
             assert re-checks this at build time; the scan catches a wrong order or
             a broken link without a build).
@@ -42,9 +42,9 @@ def stage_rows():
 
 
 def stage_order():
-    """GFX_STAGES application order, basenames of buildstages.stage_paths()."""
-    import buildstages
-    return [os.path.basename(p) for p in buildstages.stage_paths()]
+    """Stage registry apply order, basenames of stages.stage_paths()."""
+    import stages
+    return [os.path.basename(p) for p in stages.stage_paths()]
 
 
 def overlaps(rows=None, order=None):

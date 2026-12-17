@@ -49,11 +49,13 @@ def test_patch_writes_the_new_bytes_and_refuses_drift(tmp_path):
 
 
 def test_every_stage_file_is_wired_into_the_build():
-    """A stage that exists in patches/ but is not in build.py's list ships nothing - that
+    """A stage that exists in patches/ but is not in the registry ships nothing - that
     is how the plate repaint silently stopped being applied."""
-    src = open(os.path.join(ROOT, "build.py"), encoding="utf-8").read()
+    import stages
+    wired = {s.path for s in stages.STAGES}
     for path in stage_files():
-        assert "patches/" + os.path.basename(path) in src, "%s not applied by build.py" % path
+        rel = os.path.relpath(path, ROOT).replace(os.sep, "/")
+        assert rel in wired, "%s not applied by build.py" % rel
 
 
 def test_no_stage_row_matches_neither_side_of_the_built_rom():

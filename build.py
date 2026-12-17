@@ -3,7 +3,7 @@
 Usage: python -X utf8 build.py [--scratch PATH]
 --scratch redirects the output so a trial run never writes build/, the QA
 battery's provenance directory."""
-import hashlib, os, subprocess, sys
+import hashlib, importlib.util, os, subprocess, sys
 import numpy as np
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
@@ -11,28 +11,20 @@ BASE = "rom/Hikaru no Go (Japan).gba"
 DEFAULT_OUT = os.path.join("build", "Hikaru no Go (English).gba")
 TEXT_PATCH = "patches/hikago_v0.3_text.bps"
 
-GFX_STAGES = ("patches/gfx_labels.tsv", "patches/gfx_platedrop.tsv",
-              "patches/gfx_tabs.tsv", "patches/gfx_barwords.tsv",
-              "patches/gfx_bubbles.tsv", "patches/gfx_marquee.tsv",
-              "patches/gfx_matchlabels.tsv", "patches/gfx_plate.tsv",
-              "patches/gfx_link_dialog.tsv", "patches/gfx_rankup.tsv",
-              "patches/gfx_rankdown.tsv", "patches/gfx_begpage.tsv",
-              "patches/gfx_panel.tsv", "patches/gfx_linkmsg.tsv",
-              "patches/gfx_linksetup.tsv", "patches/gfx_linkstartable.tsv",
-              "patches/gfx_linksaved1.tsv", "patches/gfx_linksaved2.tsv",
-              "patches/gfx_linksaved3.tsv", "patches/gfx_linkconn.tsv",
-              "patches/gfx_linkfriend.tsv", "patches/nameentry_az.tsv",
-              "patches/nameentry_keys.tsv", "patches/gfx_plategrid.tsv",
-              "patches/gfx_gridlines.tsv", "patches/gfx_okcenter.tsv",
-              "patches/gfx_kifu.tsv", "patches/gfx_crossretouch.tsv",
-              "patches/gfx_options_underline_hook.tsv",               "patches/gfx_dlgnames.tsv",
-              "patches/gfx_options_pass142.tsv",
-              "patches/nameentry_reorder_hook.tsv",
-              "patches/nameentry_cap7_hook.tsv",
-              "patches/beg_oam_hook.tsv",
-              "patches/ring_oam_hook.tsv",
-              "patches/nameentry_ascii_hook.tsv",
-              )
+
+def _load_stages():
+    """tools/stages.py loaded by path: the registry lives with the tools, and a
+    root script has no sys.path reach into tools/ (the single reach is
+    tools/_boot.py, and build.py must not hand-roll one -
+    tests/test_boot_convention.py)."""
+    spec = importlib.util.spec_from_file_location(
+        "stages", os.path.join(ROOT, "tools", "stages.py"))
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+stages = _load_stages()
 
 
 def resolve_out(argv):
@@ -46,6 +38,37 @@ def resolve_out(argv):
         if a.startswith("--scratch="):
             return a[len("--scratch="):]
     return DEFAULT_OUT
+
+
+def apply_gfx_stages(rom, stage_list):
+    """Apply stage TSVs in stage_list (repo-relative paths) to ROM (bytearray)
+    in order, in place.
+
+    Regenerate a stage with the painter tool named in tools/stages.py; offsets
+    are post-text-patch, so the drift assert catches base-ROM changes.
+    Gates: every row asserts old/new lengths are equal and its old hex still
+    matches the ROM at its offset; after the loop, every byte the stages
+    changed must sit inside a declared run - a row whose offset is wrong but
+    whose old bytes happen to match somewhere else fails here."""
+    text_only = bytes(rom)   # pre-gfx image, for the write-range gate
+    allowed = bytearray(len(rom))
+
+    def apply_tsv(path):
+        for row in open(path, encoding="utf-8"):
+            if not row.strip() or row.startswith("#"):
+                continue
+            off, old, new = row.rstrip("\n").split("\t")
+            off, old, new = int(off), bytes.fromhex(old), bytes.fromhex(new)
+            assert len(new) == len(old), f"gfx row would change ROM size at {off:#x}"
+            assert rom[off:off + len(old)] == old, f"gfx label drift at {off:#x}"
+            rom[off:off + len(new)] = new
+            allowed[off:off + len(new)] = b"\1" * len(new)
+
+    for stage in stage_list:
+        apply_tsv(stage)
+    diff = np.flatnonzero((np.frombuffer(text_only, np.uint8) != np.frombuffer(rom, np.uint8))
+                          & (np.frombuffer(allowed, np.uint8) == 0))
+    assert not diff.size, "gfx write outside declared runs at 0x%X" % diff[0]
 
 
 def main(argv):
@@ -66,34 +89,12 @@ def main(argv):
     subprocess.run([sys.executable, "tools/text2.py", "insert", out, "text/compliance.tsv", out,
                     "--reserve=text/untranslated.tsv,text/script.tsv"], check=True)
 
-    # Drawn-label stages: tile-byte swaps in the post-text ROM.
-    # Regenerate with tools/gfx_labels.py, tools/gfx_labelpaint.py and tools/gfx_platedrop.py
-    # (docs/re/graphics.md);
-    # offsets are post-patch, so the drift assert below catches base-ROM changes.
-    # The one stage list: tools/audit.py reads this tuple out of this file, so a new pass
-    # adds one line here and nowhere else.
+    # Drawn-label stages: tile-byte swaps in the post-text ROM. The stage list is
+    # tools/stages.py (one fact, one place - a new pass adds one row there); the
+    # apply loop and its gates are apply_gfx_stages above, so a parity test can
+    # drive any list through it.
     rom = bytearray(open(out, "rb").read())
-    text_only = bytes(rom)   # pre-gfx image, for the write-range gate
-    allowed = bytearray(len(rom))
-
-    def apply_tsv(path):
-        for row in open(path, encoding="utf-8"):
-            if not row.strip() or row.startswith("#"):
-                continue
-            off, old, new = row.rstrip("\n").split("\t")
-            off, old, new = int(off), bytes.fromhex(old), bytes.fromhex(new)
-            assert len(new) == len(old), f"gfx row would change ROM size at {off:#x}"
-            assert rom[off:off + len(old)] == old, f"gfx label drift at {off:#x}"
-            rom[off:off + len(new)] = new
-            allowed[off:off + len(new)] = b"\1" * len(new)
-
-    for stage in GFX_STAGES:
-        apply_tsv(stage)
-    # Every byte the gfx stages changed must sit inside a declared run: this catches a
-    # row whose offset is wrong but whose old bytes happen to match somewhere else.
-    diff = np.flatnonzero((np.frombuffer(text_only, np.uint8) != np.frombuffer(rom, np.uint8))
-                          & (np.frombuffer(allowed, np.uint8) == 0))
-    assert not diff.size, "gfx write outside declared runs at 0x%X" % diff[0]
+    apply_gfx_stages(rom, stages.stage_paths())
     open(out, "wb").write(rom)
 
     sha = hashlib.sha1(open(out, "rb").read()).hexdigest()

@@ -1,6 +1,6 @@
 """Pass-190 regression locks for the name-plate storage/reader family (D1/D2/D6/D7).
 
-The fix landed as ``patches/nameentry_ascii_hook.tsv`` (GFX_STAGES): the row
+The fix landed as ``patches/nameentry_ascii_hook.tsv`` (the stage registry): the row
 table's alnum rows become stride-1 half-width ASCII cells ``(ascii, 0x00)``
 and the handler's writer/pad set is converted to stride-1 so the buffer is
 ``ASCII ASCII ... 00`` in ``0x0200B154..``, which is exactly what the band
@@ -11,7 +11,7 @@ GFX_STAGES; these tests pin the landed state so a revert re-trips them:
   * the row table cells are half-width ASCII (``A`` = 0x41), not JIS full-width
     (0x8260) and not the cave's trail-byte assumption;
   * the namewidth cave is no longer called from the pair-store site 0x0801AD72
-    (bytes identical to base) and the hook is out of GFX_STAGES;
+    (bytes identical to base) and the hook is out of the stage registry;
   * the stride-1 writer/pad edit set is present in the built ROM;
   * the band composer still reads stride-1 NUL-terminated (unchanged engine);
   * the kana mode tables (0x080682C4 / 0x080681F0) are untouched by the build.
@@ -73,10 +73,11 @@ def test_row_table_is_stride1_ascii():
 
 
 def test_namewidth_cave_dropped():
-    """The pass-184 cave is out of GFX_STAGES; the site keeps its strb r0,[r2]
-    head (no bl to 0x08070938) and the AD74 trail store is RESTORED (pass 194):
-    strb r1,[r2] with the EN pool 0x2000 writes 0x00 into the deleted slot so
-    the validator's early-empty break warns on an erased name."""
+    """The pass-184 cave is out of the stage registry; the site keeps its
+    strb r0,[r2] head (no bl to 0x08070938) and the AD74 trail store is
+    RESTORED (pass 194): strb r1,[r2] with the EN pool 0x2000 writes 0x00 into
+    the deleted slot so the validator's early-empty break warns on an erased
+    name."""
     base = open(BASE, "rb").read()
     build = _rom()
     site_b = base[PAIR_SITE - 0x08000000: PAIR_SITE - 0x08000000 + 6]
@@ -85,9 +86,10 @@ def test_namewidth_cave_dropped():
         "pair-store site 0x0801AD72 head replaced (cave bl re-landed?)"
     assert site_l[2:4] == bytes.fromhex("5170"), \
         "erase-slot store at 0x0801AD74 not restored to strb r1,[r2] (pass-194)"
-    stages = open(os.path.join(ROOT, "build.py"), encoding="utf-8").read()
-    assert "namewidth_hook" not in stages, "namewidth_hook back in GFX_STAGES"
-    assert "nameentry_ascii_hook" in stages, "ascii hook missing from GFX_STAGES"
+    import stages
+    wired = [os.path.basename(p) for p in stages.stage_paths()]
+    assert "namewidth_hook.tsv" not in wired, "namewidth_hook back in the stage registry"
+    assert "nameentry_ascii_hook.tsv" in wired, "ascii hook missing from the stage registry"
 
 
 def test_stride1_writer_set_landed():

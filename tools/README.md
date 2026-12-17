@@ -113,6 +113,7 @@ one line each in `docs/re/vocabulary.md`.
 - `gfx_strippng.py` - strip PNG for bubble/bar canvases (shared package
   `tools/shared/tools/gfx_strippng.py`; the shim here supplies the painter search path and default)
 - `gfx_unstage.py` - rebuild a stage's "unstaged" base ROM (undo one patch) (shared package; shim here)
+- `stages.py` - the gfx stage registry: which stage TSVs apply, in which order (rows of stage path + provenance + order constraint); the one reader interface for `build.py`, `gfx_stagescan.py` and the stage gates - no source-text parsing
   - `gfx_stagescan.py` - `overlaps`: no two stage TSV rows claim the same ROM bytes; `diff BASE SCRATCH`: every byte the scratch changes falls inside the merged union of declared spans. Gated by `tests/test_gfx_stagescan.py`
 - `gfx_preview.py` - preview a repaint as an image before any byte moves: shared `gfx_canvas`
   as a CLI (`--text/--x/--y/--scale`, `--rule y,x0,x1`, `--line x0,y0,x1,y1`) printing stamped
