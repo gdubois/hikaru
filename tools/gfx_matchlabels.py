@@ -9,6 +9,8 @@ Both screens draw every readable word with OBJ tiles: baked 4 bpp chunky strips
 all swept with tools/mgba_sweep.py --step 0x20 --set 0xFF on the two routes).
 So each label repaints at equal tile count in place, same family of fix as the
 bar words (tools/gfx_barwords.py) and the bubble sentences (tools/gfx_bubbles.py).
+The glyph lookup, scale fit and 4bpp codec are tools/gfx_glyphs.py; this file
+keeps the per-label placement.
 
 Tile order (swept per 0x20 window, pinned to screen pixels with the OAM decode):
 inside one label the tiles run row-major over the OBJ cell, and a multi-cell run
@@ -72,6 +74,8 @@ import sys
 
 import _boot  # noqa: F401
 from gfx_font import face_for  # noqa: E402
+import gfx_glyphs as GG  # noqa: E402
+from gfx_glyphs import tile_xy  # noqa: E402  (gfx_strippng duck-types painters for tile_xy/TILE)
 
 TILE = 0x20
 FILL = 0      # index 0: transparent, the BG panel shows through
@@ -307,29 +311,11 @@ POSITIONS = (
     ("路盤 BOARD", 0x2C984C, (207, 0), (170, 0)),
 )
 
-def tile_xy(blocks):
-    """Tile index in the strip -> screen (x, y)."""
-    m = {}
-    for t, x, y, w, h in blocks:
-        for k in range(w * h):
-            m[t + k] = (x + 8 * (k % w), y + 8 * (k // w))
-    return m
-
-
 def canvas(rom, rec):
     """the strip decoded to canvas pixels: rows, and tile index -> canvas (x, y)."""
     pay, blocks = rec[1], rec[3]
     xy = tile_xy(blocks)
-    ox = min(x for x, _ in xy.values())
-    oy = min(y for _, y in xy.values())
-    w = max(x for x, _ in xy.values()) - ox + 8
-    h = max(y for _, y in xy.values()) - oy + 8
-    cv = [[0] * w for _ in range(h)]
-    for t, (x, y) in xy.items():
-        tile = rom[pay + t * TILE:pay + t * TILE + TILE]
-        for r in range(8):
-            for c in range(8):
-                cv[y - oy + r][x - ox + c] = (tile[r * 4 + (c >> 1)] >> ((c & 1) * 4)) & 15
+    cv, ox, oy = GG.decode_strip(rom[pay:pay + rec[2]], xy)
     return cv, xy, ox, oy
 
 
@@ -342,7 +328,7 @@ def block(rom, rec):
     # rec[10] = max scale (ruling 35: ON/OFF letter at its sibling label's size,
     # not the biggest the cell takes).
     glyphs, gw = face_for(rec[7] if len(rec) > 7 else None)
-    gh = len(next(iter(glyphs.values())))
+    gh = GG.glyph_size(glyphs)[1]
     cv, xy, ox, oy = canvas(rom, rec)
     ex0, ey0, ex1, ey1 = rec[8] if len(rec) > 8 else (0, 0, len(cv[0]) - 1, len(cv) - 1)
     for row in cv[y0:y1 + 1]:  # the whole JP word; index 0 = show the BG again
@@ -350,43 +336,18 @@ def block(rom, rec):
             row[c] = FILL
     box_w, box_h = ex1 - ex0 + 1, ey1 - ey0 + 1
     # biggest whole-number scale whose lines fit the cell, 1 px spacing preferred
-    gap = height = 0
-    sy = 1
-    maxs = rec[10] if len(rec) > 10 else 3
-    for scale in (3, 2, 1):
-        if scale > maxs:
-            continue
-        gap = next((g for g in (1, 0)
-                    if all(len(t) * (gw * scale + g) - g <= box_w for t in lines)), None)
-        if gap is None:
-            continue
-        # the 3 px set lives in 16 px-wide cells, so it stretches taller to fill them
-        sy = scale if gw != 3 else max(scale, min(2 * scale, box_h // gh))
-        height = len(lines) * gh * sy + (len(lines) - 1) * (sy + 1)
-        if height <= box_h:
-            break
-    else:
+    fit = GG.fit(lines, box_w, box_h, glyphs, rec[10] if len(rec) > 10 else 3)
+    if fit is None:
         sys.exit("%s: %r does not fit the %dx%d cell" % (jp, lines, box_w, box_h))
-    top0 = ey0 + (box_h - height) // 2
+    scale, gap, sy = fit
+    top0 = ey0 + (box_h - (len(lines) * gh * sy + (len(lines) - 1) * (sy + 1))) // 2
     body_n, edge_n = rec[9] if len(rec) > 9 else (WHITE, OUTLINE)
-    if gw == 3:  # the 3 px set lives at pitch 4: a 1 px outline fills the whole inter-letter gap and fuses the word
-        edge_n = FILL
+    edge_n = GG.edge_index(edge_n, gw, FILL)
     body = set()
     for row, text in enumerate(lines):
-        px = ex0 + (box_w - (len(text) * (gw * scale + gap) - gap)) // 2
+        px = ex0 + (box_w - GG.text_width(glyphs, text, scale, gap)) // 2
         top = top0 + row * (gh * sy + sy + 1)
-        for ch in text:
-            if ch not in glyphs:
-                sys.exit("no glyph %r in gfx_font" % ch)
-            for r in range(gh):
-                for c in range(gw):
-                    if glyphs[ch][r][c] == "#":
-                        for dy in range(sy):
-                            for dx in range(scale):
-                                body.add((px + c * scale + dx, top + r * sy + dy))
-            px += gw * scale + gap
-    for x, y in body:
-        cv[y][x] = body_n
+        body |= GG.draw(cv, text, px, top, glyphs, body_n, scale, sy, gap)
     for x, y in body:  # 1 px dark edge, dropped where the cell leaves no room
         for dy in (-1, 0, 1):
             for dx in (-1, 0, 1):

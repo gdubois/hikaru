@@ -36,7 +36,8 @@ each OBJ cell, and the cells are laid right-to-left, biggest block first:
       0-31 x131 y103 4x8 | 32-95 x67 y103 8x8 | 96-159 x3 y103 8x8
 
 Encoding is the same 4bpp chunky OBJ family as the bar words: 8x8 tiles, 8 B per
-row, low nibble = left pixel. Here the bubble interior is index 15 (white), the
+row, low nibble = left pixel; the codec itself lives in tools/gfx_glyphs.py. Here
+the bubble interior is index 15 (white), the
 Japanese stroke is index 1, indices 2-8 are the baked antialiasing and 0 is
 transparent (kept transparent, so the strips stay out of the bubble outline).
 Inside the measured text box each strip is cleared to 15 and the English is drawn
@@ -52,6 +53,8 @@ import sys
 
 import _boot  # noqa: F401
 from gfx_font import GLYPHS  # noqa: E402
+import gfx_glyphs as GG  # noqa: E402
+from gfx_glyphs import tile_xy  # noqa: E402  (gfx_strippng duck-types painters for tile_xy/TILE)
 
 TILE = 0x20
 FILL = 15  # bubble interior
@@ -89,29 +92,11 @@ RECORDS = (
 )
 
 
-def tile_xy(blocks):
-    """Tile index in the strip -> screen (x, y)."""
-    m = {}
-    for t, x, y, w, h in blocks:
-        for k in range(w * h):
-            m[t + k] = (x + 8 * (k % w), y + 8 * (k // w))
-    return m
-
-
 def block(rom, rec, ink=INK, fill=FILL):
     """span bytes: the strip with its Japanese text box cleared and the English drawn."""
     jp, pay, span, blocks, (x0, y0, x1, y1), tops, lines = rec
     xy = tile_xy(blocks)
-    ox = min(x for x, _ in xy.values())
-    oy = min(y for _, y in xy.values())
-    w = max(x for x, _ in xy.values()) - ox + 8
-    h = max(y for _, y in xy.values()) - oy + 8
-    cv = [[0] * w for _ in range(h)]
-    for t, (x, y) in xy.items():
-        tile = rom[pay + t * TILE:pay + t * TILE + TILE]
-        for r in range(8):
-            for c in range(8):
-                cv[y - oy + r][x - ox + c] = (tile[r * 4 + (c >> 1)] >> ((c & 1) * 4)) & 15
+    cv, ox, oy = GG.decode_strip(rom[pay:pay + span], xy)
     for r in range(y0, y1 + 1):  # erase; index 0 stays transparent
         for c in range(x0, x1 + 1):
             if cv[r][c]:
@@ -120,25 +105,13 @@ def block(rom, rec, ink=INK, fill=FILL):
     block_h = 7 + gap * (len(lines) - 1)
     top0 = y0 + (y1 - y0 + 1 - block_h) // 2
     for row, text in enumerate(lines):
-        px = x0 + (x1 - x0 + 1 - (6 * len(text) - 1)) // 2
+        px = x0 + (x1 - x0 + 1 - GG.text_width(GLYPHS, text)) // 2
         if px < x0:
             sys.exit("line %r does not fit the text box" % text)
         top = top0 + row * gap
-        for ch in text:
-            if ch not in GLYPHS:
-                sys.exit("no glyph %r in gfx_font" % ch)
-            for r, bitmap in enumerate(GLYPHS[ch]):
-                for c, bit in enumerate(bitmap):
-                    if bit == "#":
-                        cv[top + r][px + c] = ink
-            px += 6
+        GG.draw(cv, text, px, top, GLYPHS, ink)
     out = bytearray(rom[pay:pay + span])
-    for t, (x, y) in xy.items():
-        for r in range(8):
-            for c in range(8):
-                v = cv[y - oy + r][x - ox + c]
-                j = t * TILE + r * 4 + (c >> 1)
-                out[j] = (out[j] & (0x0F if c & 1 else 0xF0)) | (v << ((c & 1) * 4))
+    GG.encode_strip(out, cv, xy, ox, oy)
     return bytes(out)
 
 

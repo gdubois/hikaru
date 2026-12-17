@@ -14,7 +14,8 @@ row-major:
     cell D  x64  w32  -> tiles 20..27    (ROM +0x180)
 
 so the visible canvas is x64-176 (112 px) x y61-77 (16 px). Ink is 5x7 capitals
-(tools/shared/tools/gfx_font.py), index 0 transparent, index 7 = brightest stroke. Words follow
+(tools/shared/tools/gfx_font.py), index 0 transparent, index 7 = brightest stroke; glyph pitch
+and the 4bpp codec live in tools/gfx_glyphs.py. Words follow
 v0.3 prose (pass / resign / end / Pause) and glossary.md.
 
     python3 tools/gfx_barwords.py ROM --tsv patches/gfx_barwords.tsv
@@ -25,6 +26,7 @@ import sys
 
 import _boot  # noqa: F401
 from gfx_font import GLYPHS  # noqa: E402
+import gfx_glyphs as GG  # noqa: E402
 
 WORD0 = 0x4F5D4C               # first word block (パス); stride 0x380
 STRIDE = 0x380
@@ -42,36 +44,22 @@ def strip_tiles():
     return order
 
 
-TILE_OF = {(x - ORIGIN[0], y - ORIGIN[1]): i for i, (x, y) in enumerate(strip_tiles())}
+# tile index -> canvas (x, y), the shape gfx_glyphs.encode_strip takes
+TILE_OF = {i: (x - ORIGIN[0], y - ORIGIN[1]) for i, (x, y) in enumerate(strip_tiles())}
 
 
 def block(text, fg=7):
     """0x380 bytes: the strip with `text` centred on the 112x16 canvas."""
     text = text.upper()
-    width = 6 * len(text) - 1
+    width = GG.text_width(GLYPHS, text)
     if width > 112:
         sys.exit("text %r too long for the 112 px canvas" % text)
     px0 = (112 - width) // 2
     py = (16 - 7) // 2
     canvas = [[0] * 112 for _ in range(16)]
-    px = px0
-    for ch in text:
-        if ch not in GLYPHS:
-            sys.exit("no glyph %r in gfx_font" % ch)
-        for row, bits in enumerate(GLYPHS[ch]):
-            for col, bit in enumerate(bits):
-                if bit == "#":
-                    canvas[py + row][px + col] = fg
-        px += 6
+    GG.draw(canvas, text, px0, py, GLYPHS, fg)
     out = bytearray(STRIDE)
-    for (tx, ty), idx in TILE_OF.items():
-        for y in range(8):
-            for x in range(8):
-                p = idx * 0x20 + y * 4 + x // 2
-                if x & 1:
-                    out[p] |= canvas[ty + y][tx + x] << 4   # low nibble = left pixel
-                else:
-                    out[p] |= canvas[ty + y][tx + x]
+    GG.encode_strip(out, canvas, TILE_OF, 0, 0)
     return bytes(out)
 
 
