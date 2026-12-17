@@ -1,28 +1,29 @@
 # Status
 
-## Resume here (2026-12-17, pass 194 erase-zero landed; pass 196 NOP matrix, per-class gate probe in flight)
-- **Pass 194 erase-zero fix - LANDED (2026-12-17)**: the pass-190 nop of the erase-slot store at
-  0x0801AD74 is removed from patches/nameentry_ascii_hook.tsv (JP `strb r1,[r2]` stays; the EN
-  pool 0x2000 writes 0x00 into the deleted slot so validator 0x0801ADA4's early-empty break
-  warns on an erased name - pass 190's nop left 0x20 there and the warn banner never showed).
-  Build sha1 2d7e8a43... is byte-identical to the proven scratch (work/gfx/p194/scratch_fix.gba);
-  test_namewidth_cave_dropped re-locked to 5170 + new test_erased_name_zeroes_slot_byte0
-  (emulator, name_warn route, buffer byte 0 == 0x00); battery 21 shots green on the new sha1,
-  name_warn f8400 banner vision-read. Entry: docs/passes/pass-194-wide-stride-family-pin.md.
-  Open banner cosmetics ledgered in docs/passes/open-bugs.md (yellow-vs-orange, pitch).
-- **Pass 196 - per-path NOP matrix + restamp dead (2026-12-17)**: measured matrix on the settle
-  writer 0x08072628 - nopA (A off, B on): D3 fully clean + D2 head clean, but D1 L2 lead garble
-  and D2 tail double-draw (B-on corruption); nopB (B off, A on): checkerboard D2 head (B carries
-  the head slots' legit data) + crush persists; blanket (both off): D1+D3 clean, D2 L2/L3 clean,
-  checkerboard head. Coord-preserving restamp DEAD: stride origin pinned (pool word 0x08072670 =
-  0x02005FD8, same pool as the caller gate; coord = swap16(off*8) | ((off*80+0x4F|0x4000)<<16));
-  a pool-shift -4 rec changes the pattern but D1 stays crushed; no byte-level coord-preserving
-  variant is constructible - the fix must gate the writer's stores per slot class at the caller
-  chain (0x0800717F -> 0x080093DB -> 0x08005E1D -> 0x08072765). D1/D2/D3 OPEN. Entry:
-  docs/passes/pass-196-settled-collapse-restamp.md.
-- **In flight (2026-12-17)**: BannerDrawerPin (pass-195: warn-banner drawer pitch + colour pin,
-  work/gfx/p195/); SettledCollapseFix dispatched for pass-197 (gate path B's store to head-class
-  slots on the nopA baseline; prove D1/D2/D3 on scratch).
+## Resume here (2026-12-17, pass 198 banner ink landed in gfx_marquee + painter re-ruled; pass 197 gate probe ledgered open)
+- **Pass 198 banner ink landed (2026-12-17)**: pass-195's nibble 9->15 ruling folded into
+  gfx_marquee.tsv rows 5234348-5235372 (rows 5234348/5234860 carried trailing-zero corruption
+  from mis-copied whole-line edits; repaired whole-line from verbatim dumps) and the painter
+  re-ruled (tools/gfx_marquee.py MSGS B ink 15 + docstring); the separate gfx_banner_colour.tsv
+  stage demoted to work/gfx/p195/ (build.py never wired it). Build sha1 e55efce1... unchanged =
+  the proven scratch; marquee + banner tests 5 passed; name_warn f8400 vision-read orange-red
+  monoline. Entry: docs/passes/pass-198-banner-ink-landing.md.
+- **Pass 195 warn-banner colour - LANDED (2026-12-17)**: the banner drawer is gfx_marquee chunks
+  8-12 (ROM 0x4FDEAC-0x4FE2AC, 8x8 4bpp 5x7 caps); the EN redraw collapsed ink to palette base-4
+  entry 9 - JP's highlight entry, not its body (JP body = entry 15, orange-red). Ink 9->15 over
+  the five chunks: monochrome orange-red (the two-tone JP ramp needs an outline pass, ledgered in
+  open-bugs); landed in pass 198 inside gfx_marquee.tsv + the painter, the separate stage file
+  demoted (work/gfx/p195/gfx_banner_colour_dropped.tsv). Build sha1
+  e55efce1ecf9d6c3553e80b57d3f3b2471eb71d0 = the scratch proof ROM byte-for-byte; battery 21
+  shots, same rows as the pass-194 run with only name_warn's delta changing; pair vision-read:
+  orange-red monoline banner, legible, keypad and name field untouched. Pitch premise FALSIFIED:
+  column scan gives EN advance 6px / ink 5px / intra-letter gap 1px, JP a contiguous 139px kana
+  run - no full-width advance, and a full-width re-lay overflows (24x11px = 264 > 240); drawer
+  kept as-is. Entry: docs/passes/pass-195-banner-drawer-pitch-colour.md.
+- **SettledCollapse gate probe done (2026-12-17)**: pass-197 per-class gate on the nopA baseline
+  proved nothing end-to-end; D1/D2/D3 stay ledgered open, NOP matrix + dead restamp in the
+  pass-196/197 entries. BannerDrawerPin folded (passes 195/198, Resume); slot free for the
+  next queued slice.
 - **Cave gate - LANDED (2026-12-17)**: shared `cavemap` (tools/shared/tools/cavemap.py: gap scan,
   per-stage-write attribution, overlap/reserved/chain-order validation) + repo gate
   tests/test_cave_map.py validates docs/re/caves.tsv against every *_hook stage in build.GFX_STAGES
@@ -182,6 +183,13 @@
   index updated (45 tools). Repo check 385 passed / 8 skipped.
 
 ## In progress
+- **Landed (pass 194, 2026-12-17)**: the pass-190 nop of the erase-slot store at 0x0801AD74 is
+  removed from patches/nameentry_ascii_hook.tsv (JP `strb r1,[r2]` stays; the EN pool 0x2000
+  writes 0x00 into the deleted slot so validator 0x0801ADA4's early-empty break warns on an
+  erased name - pass 190's nop left 0x20 there and the warn banner never showed). Proven scratch
+  f8400 pair; test_namewidth_cave_dropped re-locked to 5170 + test_erased_name_zeroes_slot_byte0.
+  Build sha1 superseded by the pass-195 banner stage. Entry:
+  docs/passes/pass-194-wide-stride-family-pin.md.
 - **Pinned (pass 193, 2026-12-17)**: the settle-time record writer 0x08072628 (halfword stores
   0x0807265C/60/68/6A) clobbers the typed ring records' coord/attr fields with mirror/attr words;
   the ring feeds the VRAM map at settle (native 0x18000+ block rewritten wholesale, span
@@ -332,9 +340,9 @@
   pytest gates when the fix slice lands. IN FLIGHT (SettledCollapseFix agent, pass-197).
 - **Resolved (pass-194, WideStrideU4)**: the U4 wide-stride premise is falsified - the name row
   has its own art/advance and shares no stride register with the banner; the name_warn divergence
-  was the OK gate (erase-store nop), fixed and landed (Resume block). Remaining per-surface work:
-  banner drawer pitch + colour, ledgered in docs/passes/open-bugs.md, queued with the narrow
-  rendering family.
+  was the OK gate (erase-store nop), fixed and landed (pass-194, demoted to In progress). The
+  banner drawer's two cosmetics are closed: colour landed (pass 195, Resume), pitch premise
+  falsified by column scan (pass 195) - nothing left queued on that surface.
 - **Architecture review 2026-12-17 (improve-codebase-architecture; report in D:/Temp/, uncommitted)
   - disposition**: C1 boot-module collapse LANDED (6785f47). Remaining candidates, sequenced to
   avoid racing the fix wave: C4 deep glyph renderer behind the ~18 painters (Strong) next;
@@ -728,4 +736,7 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-192-erase-dialog-probe.md
 - docs/passes/pass-193-settled-collapse-fix-probe.md
 - docs/passes/pass-194-wide-stride-family-pin.md
+- docs/passes/pass-195-banner-drawer-pitch-colour.md
 - docs/passes/pass-196-settled-collapse-restamp.md
+- docs/passes/pass-197-settled-collapse-classgate.md
+- docs/passes/pass-198-banner-ink-landing.md

@@ -295,3 +295,16 @@ EN half-width ASCII draws at the banner drawer's full-width advance, so letters 
 one-glyph gap between them while JP kana fill the cell; the banner drawer's stride is per-
 surface work (name row and banner share no stride register). Text fits one line; no overflow.
 
+
+2026-12-17 (pass-195 landing, warn-banner cosmetics - ledger lines; detail in
+docs/passes/pass-195-banner-drawer-pitch-colour.md): (1) colour CLOSED FIXED - the EN redraw
+collapsed banner ink to palette base-4 entry 9 (JP's highlight entry); JP body is entry 15.
+Ink 9->15 over gfx_marquee chunks 8-12 (0x4FDEAC-0x4FE2AC) folded into gfx_marquee.tsv rows
+5234348-5235372 + the painter's ruling (tools/gfx_marquee.py, pass 198); the separate
+gfx_banner_colour.tsv stage was demoted to work/gfx/p195/ (build.py never wired it). Build sha1
+e55efce1... = the scratch proof; name_warn f8400 vision-read orange-red monoline, legible,
+keypad untouched. Remaining limitation: monochrome - JP's two-tone
+ramp (body 15 + highlight 9) needs an outline pass, not queued. (2) pitch CLOSED FALSIFIED -
+column scan: EN advance 6px, ink 5px, intra-letter gap 1px, word gap 7px; JP is a contiguous
+139px kana run. The "full-width advance / one-glyph gap" premise is false; a full-width re-lay
+overflows (24x11px = 264 > 240). Drawer kept as-is.

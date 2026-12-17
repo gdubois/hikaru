@@ -85,3 +85,49 @@ analyze_diffs.py, find_map_dest.py, probe_writers.py, probe_fifo.py, probe_settl
 vram_timeline.py, diff_regions.py, disasm_writers.py (+ .txt), lits.py, introspect.py;
 scratch copies scratch/ab_nop5550/ab_nop5554/ab_nop_mirror/ab_nop_recwriter.gba;
 shots + 3x crops under work/gfx/p193/; candidate TSV above.
+
+## Pass 198 continuation - corrected writer decode, loop counter, and the step-4 stop
+Same slice, after the promoted tracer landed (`tools/ewram_step.py` +
+`tests/test_ewram_step.py`, 6 passed under WSL). Trace: D1 `repro_erase --from 5326
+--events 30` on the unpatched `work/gfx/p191/scratch.gba`; pixel verdicts unchanged
+(settle frames D1 f5400 `L1 Initializing + crushed overlap + the; half-height crushed
+middle run; L3 are you sure? double-drawn sure`, D2 f18230 line-2 crush, D3 f9500
+L2 first-4-clean-then-crush / L3 double-draw - vision-read shots cited in the sections
+above; no new pixel claims made here).
+
+Corrections to the p196/p197 decode of 0x08072628 (traced, not disasm-guessed):
+- Stores are `str r0,[r4]` (word: u16 tile/attr + u16 coord-half) plus an r1 store:
+  the 0x08072660 path writes r1's low byte to `[r4,#4]` (events at pc 0x72660/64),
+  the 0x08072666 path writes the full r1 word to ring2 `0x02005BB8+8k` (events at pc
+  0x7266C/6E). The branch at 0x08072630/32 picks the path per record. The earlier
+  "[r4,#4]/[r4,#8] mirror pack" reading was wrong; the coord clobber is `[r4+0:4]`.
+- Caller loop counter pinned: at every F-call r7 counts DOWN 0x15->0x0A over records
+  4->15 (12 iterations), r8 = 0x15 = the initial count; r4 steps +8 (rec pointer),
+  r6 = ring2 pointer. r7 = 25 - rec index EXACTLY across the loop: the counter and the
+  rec index are a monotonic bijection, so any r7-range gate and any rec-index gate flip
+  the identical rec set. p197 measured both classes flipping together under the
+  rec-index gate; by the bijection that measurement transfers to the r7 gate verbatim.
+  Per the slice instruction (step 4): STOP, no patch; the record below is the ledger.
+- Per-rec settle words (r0/r1 at call, D1): recs 4-7 r0hi = 0x8008/0x8028/0x8048/
+  0x8068 (+0x20 step), r1lo = 0x738..0x750 (+8 step); recs 8-10 r0hi = 0x404F/0x4059/
+  0x4063 (+0x0A step), r1 = dup of r0hi (attr-only recs, no x); recs 11-15 r0hi =
+  0x406D..0x4095 (+0x0A step), r1lo = 0x770..0x790 (+8 step); r0lo u16 = 0x406C
+  (recs 4-10) / 0x407C (recs 11-15). Three y-pitch groups (0x20 / 0x0A / 0x0A) against
+  x +8 per cell: the settle re-layout's crushed / half-height / double-draw geometry;
+  the typed ring is row-major x+8 / y+0x10.
+- rec->cell mapping (recorded, partial): coord recs carry x in pixels in r1lo, so
+  col = (x - x0)/8 with x0 = 0x738 the screen col of rec4 (group-boundary alignment to
+  the vision-read rows is the one open cross-read); recs 8-10 are attr-only. Group
+  table: recs 4-7 = group A (r7 0x15..0x12), recs 8-10 = group B attr (r7 0x11..0x0F),
+  recs 11-15 = group C (r7 0x0E..0x0A).
+- Sixth settle writer found: loop at 0x08005554 (lr 0x08005517, r2 counts 0..3) rewrites
+  recs 0-3 byte 5: 07->03 BEFORE the F-calls run; not in the p192 four-loop list.
+  Attr-byte gate candidate for the L1 class, unproven.
+- Fix target restated: since no per-class gate exists at 0x08072628 (bijection + both-
+  class flip), the shippable fix is upstream - the coord builder in the arg chain
+  (0x0800717F -> 0x080093DB -> 0x08005E1D -> 0x08072765) that computes the y pitch per
+  group - or the coord-preserving re-stamp of the "Patch proposal" above. Open: disasm
+  of the coord builder's pitch constants; D2/D3 group tables (same writer per p192 pin,
+  not re-traced this slice).
+- Scripts: `tools/ewram_step.py` (promoted; tests/test_ewram_step.py) plus the p193
+  scratch probes listed above.
