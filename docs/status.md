@@ -298,11 +298,19 @@
   r4/r5=0x20 at 0x37E8; 0x08072628 row/attr packing) before any patches/ candidate. Probe scripts
   live in work/gfx/p191/ (vram_step.py native-buffer extension, render_tiles.py,
   disasm_mapwriter.py) - promote the reusable ones into tools/ with pytest gates per the
-  keep-analysis-code rule when the fix slice starts.
+  keep-analysis-code rule when the fix slice starts. IN FLIGHT (SettledCollapseFix agent, pass-193).
 - **Queued (pass-188 measurement, U4)**: wide-stride family - in-match side-panel name row and
   name_warn banner draw EN ASCII at full-width wide-pitch (WRAM probe: bytes contiguous ASCII, no
   pairs); pin each surface's drawer stride/mode or tile-index source, fix per surface. Proof
-  surfaces routed: freeplay_panel f41000, name_warn f8400.
+  surfaces routed: freeplay_panel f41000, name_warn f8400. IN FLIGHT (WideStrideU4 agent, pass-194).
+- **Architecture review 2026-12-17 (improve-codebase-architecture; report in D:/Temp/, uncommitted)
+  - disposition**: C1 boot-module collapse LANDED (6785f47). Remaining candidates, sequenced to
+  avoid racing the fix wave: C4 deep glyph renderer behind the ~18 painters (Strong) next;
+  C5 finish the text-record migration (tsvread landed 556c725, adopted by 6 tools; text2/audit/
+  textreview still split columns) - independent of the gfx wave, startable any time; C2
+  emulator-session seam (route/sweep/warp + per-step capture behind Session) and C3 stage registry
+  (GFX_STAGES tuple -> data registry read by build/stagescan/shape gate) after the wave - both
+  touch territory the current probes depend on. No user disposition recorded for C2-C5 yet.
 - **Queued (ruling 42, 2026-12-11)**: result-card 黒/白 markers ship as JP kanji, documented
   limitation: hardcoded engine-placed 16x16 OBJ glyphs (obj#34/35 @ 0xbee84/0xe7f04), the art
   slot is shared with the score row and dialogue mentions, and no font fits "Black"/"White" in
