@@ -9,13 +9,20 @@
   re-pinned. Commits e06a85f + 9c1fac3; build sha1 696539ff4f6713fcdbea881d7bbd0293f9c23653;
   check 537 passed / 12 skipped. Entry: docs/passes/pass-199-2026-12-17-nigiri-family-unified-on-the-recognised-term-decision-52.md.
   NOT pushed - push is user-gated.
-- **Architecture C4/C5 dispatched (2026-12-17)**: GlyphRenderer (deep glyph renderer behind
-  the three leak painters, byte-identity proof) + TextRecordGrammar (one record grammar
-  under the five text tools, byte-identical stdout proof). C2/C3 queue behind them under the
-  2-slot cap. Decision 53 (real-rendering proof standard) recorded; the rule itself already
-  lives in AGENTS.md as "VRAM is not a test".
-- **Next**: collect the C4/C5 reports, integrate the submodule pointers, extend the pass log;
-  push the accumulated commits when the user says so.
+- **C4 landed + coordinator-verified (2026-12-17)**: tools/gfx_glyphs.py deep glyph renderer
+  (font lookup, ink index, planar/chunky codec, nibble order, cell arithmetic behind one
+  interface); gfx_barwords / gfx_bubbles / gfx_matchlabels migrated; stage byte-identity
+  proven (`git diff -- patches/` empty); tests/test_gfx_glyphs.py 11 green; check 557 passed /
+  12 skipped; commit a7c37b1. Finding B53: the 投了します bubble's measured blocks genuinely
+  overlap, so whole-strip byte identity is impossible there - the round-trip test asserts
+  per-uniquely-claimed-tile identity instead. Remaining painter migration targets listed in
+  docs/passes/pass-200-2026-12-17-c4-gfx-glyphs-deep-renderer-lands.md.
+- **Architecture in flight (2026-12-17)**: C2 dispatched (SessionSeam, emulator-session seam);
+  C5 (TextRecordGrammar) still running; C3 (stage registry) queues next under the 2-slot cap.
+  Decision 53 (real-rendering proof standard) recorded; the rule itself already lives in
+  AGENTS.md as "VRAM is not a test".
+- **Next**: collect the C2/C5 reports, verify, extend the pass log; push the accumulated
+  commits when the user says so.
 - **Pass 198 banner ink landed (2026-12-17)**: pass-195's nibble 9->15 ruling folded into
   gfx_marquee.tsv rows 5234348-5235372 (rows 5234348/5234860 carried trailing-zero corruption
   from mis-copied whole-line edits; repaired whole-line from verbatim dumps) and the painter
@@ -764,3 +771,4 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-197-settled-collapse-classgate.md
 - docs/passes/pass-198-banner-ink-landing.md
 - docs/passes/pass-199-2026-12-17-nigiri-family-unified-on-the-recognised-term-decision-52.md
+- docs/passes/pass-200-2026-12-17-c4-gfx-glyphs-deep-renderer-lands.md
