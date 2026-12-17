@@ -337,7 +337,8 @@
   head keeps its legit data; prove D1 f5400 / D2 f18230+f18400 / D3 via work/gfx/p176diag/r4.txt
   on scratch. The diagnostic NOP candidates (work/gfx/p193/candidate_nop_recwriter.tsv, the
   p196 matrix) are explicitly NOT shippable. Promote reusable probe scripts into tools/ with
-  pytest gates when the fix slice lands. IN FLIGHT (SettledCollapseFix agent, pass-197).
+  pytest gates when the fix slice lands. pass-197 gate probe complete, nothing proved end-to-end;
+  slice re-queued, no agent in flight.
 - **Resolved (pass-194, WideStrideU4)**: the U4 wide-stride premise is falsified - the name row
   has its own art/advance and shares no stride register with the banner; the name_warn divergence
   was the OK gate (erase-store nop), fixed and landed (pass-194, demoted to In progress). The
