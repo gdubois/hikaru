@@ -351,12 +351,14 @@
   textreview still split columns) - independent of the gfx wave, startable any time; C2
   emulator-session seam (route/sweep/warp + per-step capture behind Session) and C3 stage registry
   (GFX_STAGES tuple -> data registry read by build/stagescan/shape gate) after the wave - both
-  touch territory the current probes depend on. No user disposition recorded for C2-C5 yet.
-- **Queued (2026-12-17 ledger audit)**: open-bugs U5 - the にぎる verb family ships two
-  renderings (2 rows "take it" vs 9 rows "nigiri"); tone-review "kept deliberately" predates the
-  pass-170 retranslation, so the rulings contradict. Needs a controller ruling, then one
-  width-gated batch (repoint on overflow). No routed scene proves the surface on-screen
-  (known limits (d)).
+  touch territory the current probes depend on. User disposition 2026-12-17: C4, C5, C2 and C3
+  all NOW (the probe-race sequencing risk on C2/C3 accepted by the user); C4 + C5 dispatched
+  first, C2 + C3 queued behind them under the 2-subagent cap.
+- **Resolved (2026-12-17, decision 52)**: open-bugs U5 - nigiri is a recognised Go term
+  (Sensei's Library "Nigiri", Go-term keyword; user ruling); the family unifies on the
+  nominalised "do the nigiri" form across all 11 verb rows, glossary row + rule 6
+  nominalisation sentence added. No routed scene proves the surface on-screen
+  (known limits (d)); the build + check gates carry the width.
 - **Queued (ruling 42, 2026-12-11)**: result-card 黒/白 markers ship as JP kanji, documented
   limitation: hardcoded engine-placed 16x16 OBJ glyphs (obj#34/35 @ 0xbee84/0xe7f04), the art
   slot is shared with the score row and dialogue mentions, and no font fits "Black"/"White" in

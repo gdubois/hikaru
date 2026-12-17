@@ -44,13 +44,18 @@ docs/passes/pass-185-*.md.
   NUL-terminated segments <= 28 cells split precisely on the ↓ cells; writer pins 0x08026df8-
   0x08026e20 consume the control (never drawn). Residual: the continuation-line renderer crush on
   door L2/L3 is the pass-177 open draw range, NOT a wrap failure (see item 1 addendum below).
-- U5 OPEN (2026-12-17 ledger audit): the にぎる verb family is split. 0x7fb17c/0x7fb194 ship
+- U5 CLOSED (decision 52, user ruling 2026-12-17; opened at 2026-12-17 ledger audit): the にぎる
+  verb family was split. 0x7fb17c/0x7fb194 ship
   "I'll take it." / "Let me take it." (pass-170 post-merge retranslation, P5 applied), while the
   nine remaining verb rows (0x2cbe63-0x2cbf23, 0x2d9c37) still ship "I'll nigiri." / "I will
   nigiri."; tone-review.md:325 "kept deliberately" predates that retranslation, so the two
   rulings contradict and the shipped text is inconsistent. Noun rows (0x279c7e, 0x2d9be7,
   0x2d9c10) are unruled. Fix = controller ruling, then one width-gated batch (repoint where en
   overflows max_len); no routed scene proves the surface on-screen (known limits (d)).
+  Resolution: nigiri is a recognised Go term (Sensei's Library "Nigiri", Go-term keyword); family
+  unified on the nominalised form ("I'll do the nigiri." / "Let me do the nigiri." / "I will do
+  the nigiri.") across all 11 verb rows, the 2 "take it" rows reverted; glossary row + rule 6
+  nominalisation sentence added. Noun rows were already on the term.
 - S1 HARD stale contract: AGENTS.md lines 68-69 + docs/skill-gotchas.md line 140 claim build.py has
   NO --scratch flag and a hardcoded OUT; build.py resolve_out + main(argv) shipped in 16058fc.
   Fix: correct both docs.

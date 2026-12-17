@@ -66,6 +66,7 @@ max = pixel-width budget of the drawn label in pixels; the target's address rang
 | 急所 | key point | n/a (text table) | shipped majority form (`Correct. It's a key point.` family, 0x2a08xx/0x7fc1xx rows); decision 50 rejected the b11 proposal `vital point` for term consistency | "vital point" |
 | b11 wave-2 terms | true eye / tsumego / title match / cheat / warm up / count / divine move / Review Mode | n/a (text table) | RT3 b11 report 2026-12-15; true eye pairs with 欠け眼 false eye; 急所 stays key point per decision 50 | ad-hoc variants |
 | Go terms, text table | ko / seki / ladder / net / snapback / oiotoshi / tsugi / atari / moku / yose / hane-connect | n/a | romanisation matches the shipped v0.3 corpus (text/script.tsv); binding across the whole retranslation wave (RT2 report 2026-12-15) | ad-hoc variants |
+| ニギリ / にぎる | nigiri | n/a | recognised Go term - Sensei's Library "Nigiri" (keywords Go term / Rules), ja.wikipedia 囲碁用語, defined in-game at 0x2d9b9a; keep the term (rule 6), JP verb usage nominalised: "I'll do the nigiri."; match-setup pad paints NIGIRI; user ruling 2026-12-17 (decisions 52) supersedes the P5 "take it" renderings and tone-review's verb-jargon "I'll nigiri." | "take it", "I'll nigiri." (verb use), "guess the stones" |
 | 先手 / 後手 | sente / gote | n/a | as shipped (script.tsv: 17/10 rows) | "first move" etc. as term translations |
 | 三々 / 星 / 小目 | 3-3 / star / 3-4 | n/a | as shipped (script.tsv) | "hoshi" etc. |
 | 序盤 / 中盤 / 終盤 | opening / middlegame / endgame | n/a | as shipped (script.tsv) | "early/mid/late game" |

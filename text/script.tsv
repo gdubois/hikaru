@@ -1748,14 +1748,14 @@
 0x2cbde7	33	正解されたので↓相手の黒番です。	Correct. Opponent takes↓Black.	0x2ccd0c
 0x2cbe08	27	不正解なので↓あなたの黒番です。	Incorrect. You take Black.	0x2ccd1c
 0x2cbe29	25	正解なのであなたの黒番です。	Correct. You take Black.	0x2ccd5c
-0x2cbe63	21	ヒカル「オレがにぎるぜ。	ⅢHikaruⅠ "I'll nigiri.	0x2cc918
-0x2cbe7c	20	あかり「私がにぎるね。	ⅢAkariⅠ "I'll nigiri.	0x2cc928
-0x2cbe93	23	筒井「ボクがにぎるよ。	ⅢTsutsuiⅠ "I'll nigiri.	0x2cc938
-0x2cbeaa	21	三谷「オレがにぎるぜ。	ⅢMitaniⅠ "I'll nigiri.	0x2cc948
-0x2cbec1	19	加賀「オレがにぎるぜ！	ⅢKagaⅠ "I'll nigiri!	0x2cc958
-0x2cbed8	22	アキラ「ボクがにぎりますね。	ⅢAkiraⅠ "I will nigiri.	0x2cc968
-0x2cbf0c	23	平八「ワシがにぎるぞ。	ⅢHeihachiⅠ "I'll nigiri.	0x2cc988
-0x2cbf23	21	金子「私がにぎるわよ。	ⅢKanekoⅠ "I'll nigiri.	0x2cc998
+0x2cbe63	21	ヒカル「オレがにぎるぜ。	ⅢHikaruⅠ "I'll do the nigiri.	0x2cc918
+0x2cbe7c	20	あかり「私がにぎるね。	ⅢAkariⅠ "I'll do the nigiri.	0x2cc928
+0x2cbe93	23	筒井「ボクがにぎるよ。	ⅢTsutsuiⅠ "I'll do the nigiri.	0x2cc938
+0x2cbeaa	21	三谷「オレがにぎるぜ。	ⅢMitaniⅠ "I'll do the nigiri.	0x2cc948
+0x2cbec1	19	加賀「オレがにぎるぜ！	ⅢKagaⅠ "I'll do the nigiri!	0x2cc958
+0x2cbed8	22	アキラ「ボクがにぎりますね。	ⅢAkiraⅠ "I will do the nigiri.	0x2cc968
+0x2cbf0c	23	平八「ワシがにぎるぞ。	ⅢHeihachiⅠ "I'll do the↓nigiri.	0x2cc988
+0x2cbf23	21	金子「私がにぎるわよ。	ⅢKanekoⅠ "I'll do the nigiri.	0x2cc998
 0x2cbf70	33	あかり「当たり！↓あなたが黒番ね。	ⅢAkariⅠ "Correct! You take↓Black.	0x2cca00
 0x2cbfd3	36	加賀「おっ、当たりだな。↓おまえが黒番だぜ。	ⅢKagaⅠ "Ho, correct. You take↓Black.	0x2cca30
 0x2cc000	41	アキラ「当たりですね。↓キミが黒番です。	ⅢAkiraⅠ "You are correct. You↓take Black.	0x2cca40
@@ -1882,7 +1882,7 @@
 0x2d9b9a	75	ニギリとは相手がにぎった石が奇数か偶数かを当てて手番を決めることをいいます。	Nigiri: guess if the stones↓your opponent took are odd↓or even to decide the turn.	0x2da2c4
 0x2d9be7	28	それでは実際にニギリをやってみましょう。	Let's do a nigiri for real.	0x2da2e8
 0x2d9c10	36	ヒカル、ニギリを見せてあげてください。	Hikaru, please demonstrate↓nigiri.	0x2da30c
-0x2d9c37	25	ヒカル「よし、じゃあオレがニギるぜ！	ⅢHikaruⅠ "OK, I'll nigiri!	0x2da378
+0x2d9c37	25	ヒカル「よし、じゃあオレがニギるぜ！	ⅢHikaruⅠ "OK, I'll do the↓nigiri!	0x2da378
 0x2d9c5c	25	当たり！おまえが黒番な。	Correct! You take Black.	0x2da60c
 0x2d9c75	23	はずれ！オレが黒番な。	Missed! I'll go Black.	0x2da630
 0x2d9c8c	66	佐為「こうして黒と白の手番が決まりましたが、黒石の方が有利ということもあって	Sai "Thus, Black and White's turns were decided, but ↓since Black has the ↓advantage,	0x2da6a0
@@ -3321,8 +3321,8 @@
 0x7fb151	12	岸本薫	Kaoru	0x2cd78c
 0x7fb15d	10	進藤平八	Heihachi	0x2cd7b4
 0x7fb167	21	相手の選択中です	Opponent is choosing	0x1451f8
-0x7fb17c	24	岸本「オレがにぎるよ。	ⅢKishimotoⅠ "I'll take it.	0x2cc978
-0x7fb194	24	名人「私がにぎろう。	ⅢMeijinⅠ "Let me take it.	0x2cc9a8
+0x7fb17c	24	岸本「オレがにぎるよ。	ⅢKishimotoⅠ "I'll do the↓nigiri.	0x2cc978
+0x7fb194	24	名人「私がにぎろう。	ⅢMeijinⅠ "Let me do the↓nigiri.	0x2cc9a8
 0x7fb1ac	34	ヒカル「当たり！↓おまえが黒な！	ⅢHikaruⅠ "Correct! You take↓Black!	0x2cc9f0
 0x7fb1ce	35	筒井「当たり！↓キミが黒番だね。	ⅢTsutsuiⅠ "Correct! You take↓Black.	0x2cca10
 0x7fb1f1	33	三谷「あたり。↓おまえの黒な。	ⅢMitaniⅠ "Correct. You are↓Black.	0x2cca20
