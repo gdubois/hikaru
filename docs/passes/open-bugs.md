@@ -23,13 +23,19 @@ docs/passes/pass-185-*.md.
   stated: no routed surface prints the player name in a dialog line (token absent from every WRAM
   dump; classroom unreachable), so the on-screen accept rests on the RAM dumps + the pass-149
   printer classification pin + the match-intro shot where an ASCII speaker literal draws tight.
-- U4 OPEN (pass-188 measurement): two routed surfaces draw EN text at full-width wide-pitch while
+- U4 CLOSED (pass-194/195, premise falsified; opened at pass-188 measurement): two routed
+  surfaces draw EN text at full-width wide-pitch while
   their bytes are plain ASCII - the in-match side-panel name row (freeplay_panel "A k a r i" gaps
   vs the same panel's tight PRISONERS/MOVES/OFF) and the name_warn banner. WRAM probe at f41000
   (work/gfx/p189_wram.bin): "Akari" appears ONLY as contiguous ASCII (0xa714/0xa79c/0xe154), no
   pairs, no stride-2 - the drawers force a full-width stride/mode (or wide-atlas tile indices)
   independent of byte encoding, so the B154 hook cannot touch them. Fix = pin each surface's
   drawer (row stager stride/mode or tile-index source) and fix per surface; not yet sliced.
+  Resolution (pass-194 WideStrideU4 + pass-195/198): the wide-stride premise is falsified - the
+  name row has its own art/advance and shares no stride register with the banner; the name_warn
+  divergence was the OK gate (erase-store nop), fixed and landed (pass-194); banner colour landed
+  (pass-195, ink in pass-198). The in-match panel 8-char clip stays a documented limitation
+  (known limits (e), pass 165). Line was stale-open until the 2026-12-17 ledger audit.
 - U3 CLOSED (pass-187): mid-word dialog wraps (build/hyphenation.ss0: "anythin" / "g."). The en
   cells now carry the engine's forced-break control (↓, 0x81AB) at word boundaries and the wrap
   gate (tools/dlgwrap.py + tests/test_dlgwrap.py, capacity 28 / 3 slots, menu rows unrouted) reads
@@ -38,6 +44,13 @@ docs/passes/pass-185-*.md.
   NUL-terminated segments <= 28 cells split precisely on the ↓ cells; writer pins 0x08026df8-
   0x08026e20 consume the control (never drawn). Residual: the continuation-line renderer crush on
   door L2/L3 is the pass-177 open draw range, NOT a wrap failure (see item 1 addendum below).
+- U5 OPEN (2026-12-17 ledger audit): the にぎる verb family is split. 0x7fb17c/0x7fb194 ship
+  "I'll take it." / "Let me take it." (pass-170 post-merge retranslation, P5 applied), while the
+  nine remaining verb rows (0x2cbe63-0x2cbf23, 0x2d9c37) still ship "I'll nigiri." / "I will
+  nigiri."; tone-review.md:325 "kept deliberately" predates that retranslation, so the two
+  rulings contradict and the shipped text is inconsistent. Noun rows (0x279c7e, 0x2d9be7,
+  0x2d9c10) are unruled. Fix = controller ruling, then one width-gated batch (repoint where en
+  overflows max_len); no routed scene proves the surface on-screen (known limits (d)).
 - S1 HARD stale contract: AGENTS.md lines 68-69 + docs/skill-gotchas.md line 140 claim build.py has
   NO --scratch flag and a hardcoded OUT; build.py resolve_out + main(argv) shipped in 16058fc.
   Fix: correct both docs.

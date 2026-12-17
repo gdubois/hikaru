@@ -352,6 +352,11 @@
   emulator-session seam (route/sweep/warp + per-step capture behind Session) and C3 stage registry
   (GFX_STAGES tuple -> data registry read by build/stagescan/shape gate) after the wave - both
   touch territory the current probes depend on. No user disposition recorded for C2-C5 yet.
+- **Queued (2026-12-17 ledger audit)**: open-bugs U5 - the にぎる verb family ships two
+  renderings (2 rows "take it" vs 9 rows "nigiri"); tone-review "kept deliberately" predates the
+  pass-170 retranslation, so the rulings contradict. Needs a controller ruling, then one
+  width-gated batch (repoint on overflow). No routed scene proves the surface on-screen
+  (known limits (d)).
 - **Queued (ruling 42, 2026-12-11)**: result-card 黒/白 markers ship as JP kanji, documented
   limitation: hardcoded engine-placed 16x16 OBJ glyphs (obj#34/35 @ 0xbee84/0xe7f04), the art
   slot is shared with the score row and dialogue mentions, and no font fits "Black"/"White" in
