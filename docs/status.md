@@ -1,14 +1,14 @@
 # Status
 
-## Resume here (2026-12-17, review five all landed C1-C5; push user-gated)
-- **Decision 52 landed + committed (2026-12-17)**: nigiri is a recognised Go term (user
-  ruling; Sensei's Library Go-term keyword); the family unifies on the nominalised
-  "do the nigiri" form across all 11 verb rows, the 2 P5 "take it" rows reverted; four rows
-  over the 28-cell dialog wrap get word-edge ↓ breaks; glossary row + rule 6
-  nominalisation sentence (submodule 08d2fe9); open-bugs U5 closed; carried-rulings test
-  re-pinned. Commits e06a85f + 9c1fac3; build sha1 696539ff4f6713fcdbea881d7bbd0293f9c23653;
-  check 537 passed / 12 skipped. Entry: docs/passes/pass-199-2026-12-17-nigiri-family-unified-on-the-recognised-term-decision-52.md.
-  NOT pushed - push is user-gated.
+## Resume here (2026-12-17, passes 204/205 landed: erase-collapse falsified, door-box crush fixed+verified)
+- **Landed (2026-12-17)**: pass-204 closed at falsification (hook boots clean, D1/D2 stay
+  crushed; TSV demoted work/gfx/p204/ DO-NOT-WIRE). pass-205 fixed the door-box crush at the
+  record-writer gate (0x08072638 blo->b, one byte), wired at the registry tail + caves.tsv
+  chain; build 51c589b8 == hooked.gba; check 598/16; smoke ok; battery 21 rows; D1/D2 cold
+  clean, D3 not cold-reproducible either ROM (route gap, follow-up); name-band = artifact.
+- **Decision 52 landed (2026-12-17)**: nigiri nominalised form unified across all 11 verb rows,
+  glossary + rule 6; open-bugs U5 closed (commits e06a85f + 9c1fac3, submodule 08d2fe9).
+  Entry: docs/passes/pass-199-2026-12-17-nigiri-family-unified-on-the-recognised-term-decision-52.md.
 - **C4 landed + coordinator-verified (2026-12-17)**: tools/gfx_glyphs.py deep glyph renderer
   (font lookup, ink index, planar/chunky codec, nibble order, cell arithmetic behind one
   interface); gfx_barwords / gfx_bubbles / gfx_matchlabels migrated; stage byte-identity
@@ -803,3 +803,5 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-201-2026-12-17-c5-textrecord-grammar-lands.md
 - docs/passes/pass-202-2026-12-17-c3-stage-registry-lands.md
 - docs/passes/pass-203-2026-12-17-c2-session-seam-lands.md
+- docs/passes/pass-204-2026-12-17-settle-hook-pin.md
+- docs/passes/pass-205-2026-12-17-door-box-crush-record-writer-gate-exoneration.md
