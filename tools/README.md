@@ -246,3 +246,10 @@ detector, not absence (they do render, just never in a reachable flow -
 `docs/re/graphics.md` §Rank-up banner, pass 55). `blsites.py` - every `bl` to an address with the
 instructions before it, for enumerating call sites. `vramtilewatch.py` now takes
 `--poke-each FROM:ADDR:VAL[:W]` (IWRAM/EWRAM, applied every frame from FROM on).
+
+Pass 198 promotes `ewram_step.py` - steps the CPU from a frame boundary until
+an EWRAM ring window (tile ring 0x0200E2xx / record ring 0x02005F98+) changes
+and prints pc/lr/GPRs plus the signed record index of r4 against `--recbase`;
+the settle-writer pin that work/gfx/p193/ewram_step.py started
+(`docs/passes/pass-193-settled-collapse-fix-probe.md`). Pure helpers
+`changed_windows`/`rec_index` carry tests/test_ewram_step.py.

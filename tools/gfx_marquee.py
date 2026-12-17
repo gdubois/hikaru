@@ -23,11 +23,15 @@ bubble/bar-word records). Verified against a VRAM dump at f5800 of the JP ROM.
     chunks 0-6   blue   「名前を入力し、決定ボタンを押してください」  ink ramp 1..7
     chunks 7-13  yellow 「名前が入力されていません」                  ink ramp 9..15
 
-Both use OBJ palette 5. Message A's JP stroke body is index 1; the warning's body is the ramp
-9-14 ringed by an outline of 15 (measured at f8400: 1180 of 2768 ink pixels are index 15), so
-the English capitals take the body's brightest index flat - 1 for A, 9 for B - like every other
-painted label; index 15 would render the warning in JP's outline colour (orange) instead of
-yellow. Both messages are reachable: A on `tools/routes/name_entry.txt`, B once the name field
+Both use OBJ palette 5. Message A's JP stroke body is index 1, so its English capitals take
+index 1 flat. Message B takes index 15 flat, not 9: pass 195 measured the JP warning's on-screen
+read at f8400 - body nibble 15 dominant per chunk (131-147 of 256 ink pixels), nibble 9 only
+the core highlight - so a flat 9 painted the EN banner yellow (palette entry e9) beside JP's
+orange-red (e15). A single-ink 5x7 monoline cannot carry JP's two-tone ramp; flat e15 lands in
+the JP colour family (proof: work/gfx/p195 - 353 ink pixels (231,99,24), vision-read orange-red).
+The old verdict here ("index 15 would render the warning in JP's outline colour instead of
+yellow") had the ramp backwards: 15 is the body, 9 the highlight. Both messages are reachable:
+A on `tools/routes/name_entry.txt`, B once the name field
 is emptied (B three times) and OK is pressed - `tools/routes/name_warn.txt`, where B is resident
 in the slot from f7700 and the whole sentence is on screen at f8400. The game does not re-point
 the slot: it copies the 0x700-byte slice of whichever message is up into 0x10400 (at f8400 slot
@@ -57,7 +61,7 @@ CANVAS = (224, 16)             # px per message
 PAD = 2                        # left margin of the text inside the canvas
 # (first chunk of the message, text, ink index in OBJ palette 5)
 MSGS = ((0, "ENTER A NAME AND PRESS THE OK BUTTON", 1),
-        (7, "NO NAME HAS BEEN ENTERED", 9))
+        (7, "NO NAME HAS BEEN ENTERED", 15))
 PAY = REC + 0x10 + 8 * CELLS * len(MSGS)   # payload start; payload_of() checks the header
 
 
