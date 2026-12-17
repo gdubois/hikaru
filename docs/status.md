@@ -1,6 +1,6 @@
 # Status
 
-## Resume here (2026-12-17, pass 194 erase-zero fix landed; settled-collapse fix in flight)
+## Resume here (2026-12-17, pass 194 erase-zero landed; pass 193 pins the settle writer, re-stamp probe in flight)
 - **Pass 194 erase-zero fix - LANDED (2026-12-17)**: the pass-190 nop of the erase-slot store at
   0x0801AD74 is removed from patches/nameentry_ascii_hook.tsv (JP `strb r1,[r2]` stays; the EN
   pool 0x2000 writes 0x00 into the deleted slot so validator 0x0801ADA4's early-empty break
@@ -10,23 +10,25 @@
   (emulator, name_warn route, buffer byte 0 == 0x00); battery 21 shots green on the new sha1,
   name_warn f8400 banner vision-read. Entry: docs/passes/pass-194-wide-stride-family-pin.md.
   Open banner cosmetics ledgered in docs/passes/open-bugs.md (yellow-vs-orange, pitch).
+- **Pass 193 - settled-collapse root cause pinned (2026-12-17)**: the settle-time record writer
+  0x08072628 (halfword stores 0x0807265C/60/68/6A) clobbers the typed ring records' coord/attr
+  fields with mirror/attr words; the ring feeds the VRAM map at settle (native 0x18000+ block
+  rewritten wholesale, contiguous span 0x18D50-0x1954C). D1 A/B-proven: NOPing the four stores
+  renders f5400 fully clean; a dual NOP boots black (stores structurally required). D2 line-1 head
+  slots DEPEND on writer data (blanket NOP regresses them to checkerboard cells) -> the NOP is a
+  diagnostic, not shippable; D3 same writer, trigger route work/gfx/p176diag/r4.txt (the routed
+  repro_door.txt is inert - no dialog box at f9500). Shippable direction = coord-preserving
+  re-stamp (settle restarts the 0x20 stride at recs4: 0x8008+0x20k instead of continuing
+  0x8088+); next probe = per-path single NOPs. Entry:
+  docs/passes/pass-193-settled-collapse-fix-probe.md.
+- **In flight (2026-12-17)**: BannerDrawerPin (pass-195: warn-banner drawer pitch + colour pin,
+  work/gfx/p195/); SettledCollapseFix re-dispatched for pass-196 (per-path single NOP A/B +
+  coord-preserving re-stamp candidate).
 - **Cave gate - LANDED (2026-12-17)**: shared `cavemap` (tools/shared/tools/cavemap.py: gap scan,
   per-stage-write attribution, overlap/reserved/chain-order validation) + repo gate
   tests/test_cave_map.py validates docs/re/caves.tsv against every *_hook stage in build.GFX_STAGES
   in apply order; a hook writing outside a registered span fails check. Register the span in
   caves.tsv before shipping a hook; `chain=a>b` declares shared-region apply order.
-- **Pass 191/192 - settled-collapse: seam falsified, fifth writer pinned (2026-12-17)**: D1
-  erase-confirm / D2 match-intro / D3 door-exit stay OPEN. Pass 191 falsified the data layer (WRAM
-  zero-diff) and the re-layout writer 0x08027E74-0x08027EF8; pass 192 falsified the drawer/blitter
-  seam (0x08026700-0x08026970 / 0x08027324): the stepper (extended to the native 0x20000 mGBA VRAM
-  image via mgba._pylib ffi - core.memory.vram is 0x18000-only and was map-blind) shows every
-  settle-frame VRAM write comes from four low-ROM tile loops (0x08005140/0x08002E90/0x080037A0/
-  0x08004280) plus a NEW fifth writer: the 8-byte map-record writer 0x08072628 (caller 0x080727BC,
-  chain 0x0800717F -> 0x080093DB -> 0x08005E1D -> 0x08072765; records to EWRAM 0x02006000+8k,
-  hardware-copied to the VRAM map at 0x1E000). Tile mosaics corroborate the pitch bug (glyph ink
-  top-half-only in 8x16 atlas tiles; r3=0x40 vs r4/r5=0x20 at 0x37E8). All shots vision-read;
-  verdicts + shot tables in docs/passes/pass-192-erase-dialog-probe.md; D1/D2/D3 ledger lines in
-  the 2026-12-17 block of docs/passes/open-bugs.md. Probe scripts in work/gfx/p191/.
 - **Boot codemod - LANDED (2026-12-17, 6785f47)**: tools/_boot.py single reach (tools/ +
   tools/shared/tools, idempotent, double-import safe) + root conftest.py; 151 files' 29 preamble
   shapes collapsed to `import _boot`; gate tests/test_boot_convention.py (any
@@ -181,6 +183,19 @@
   index updated (45 tools). Repo check 385 passed / 8 skipped.
 
 ## In progress
+- **Probed (pass 191/192, 2026-12-17)**: settled-collapse seam falsified, fifth writer pinned.
+  D1 erase-confirm / D2 match-intro / D3 door-exit stayed OPEN at the time. Pass 191 falsified the
+  data layer (WRAM zero-diff) and the re-layout writer 0x08027E74-0x08027EF8; pass 192 falsified
+  the drawer/blitter seam (0x08026700-0x08026970 / 0x08027324): the stepper (extended to the
+  native 0x20000 mGBA VRAM image via mgba._pylib ffi - core.memory.vram is 0x18000-only and was
+  map-blind) shows every settle-frame VRAM write comes from four low-ROM tile loops
+  (0x08005140/0x08002E90/0x080037A0/0x08004280) plus the fifth writer 0x08072628 (caller
+  0x080727BC, chain 0x0800717F -> 0x080093DB -> 0x08005E1D -> 0x08072765; records to EWRAM
+  0x02006000+8k, hardware-copied to the VRAM map at 0x1E000). Tile mosaics corroborate the pitch
+  bug (glyph ink top-half-only in 8x16 atlas tiles; r3=0x40 vs r4/r5=0x20 at 0x37E8). All shots
+  vision-read; verdicts + shot tables in docs/passes/pass-192-erase-dialog-probe.md; D1/D2/D3
+  ledger lines in the 2026-12-17 block of docs/passes/open-bugs.md. Probe scripts in
+  work/gfx/p191/. Superseded by pass-193 (writer pinned, see Resume).
 - **Landed (pass 190, 2026-12-17)**: patches/nameentry_ascii_hook.tsv (last GFX stage) drops
   namewidth_hook; stride-1 half-width ASCII cells + stride-1 writer fix D1/D2/D6/D7; proof =
   vision-read scratch shots on tools/routes/repro_pass190_fix.txt + RAM buffers 41 41 41; catalog
@@ -301,13 +316,13 @@
   readable means a code patch (OBJ priority/position), out of text scope and a JP-visible change.
 
 ## Next
-- **Queued (pass-192 next move, settled-collapse fix)**: D1/D2/D3 - parameter A/B + scratch cave
-  experiments on the five pinned settle writers (tile loops 0x08005140/0x08002E90/0x080037A0/
-  0x08004280 + map-record writer 0x08072628); decode the geometry parameter (r3=0x40 vs
-  r4/r5=0x20 at 0x37E8; 0x08072628 row/attr packing) before any patches/ candidate. Probe scripts
-  live in work/gfx/p191/ (vram_step.py native-buffer extension, render_tiles.py,
-  disasm_mapwriter.py) - promote the reusable ones into tools/ with pytest gates per the
-  keep-analysis-code rule when the fix slice starts. IN FLIGHT (SettledCollapseFix agent, pass-193).
+- **Queued (pass-196, settled-collapse fix)**: D1/D2/D3 - per-path single-NOP A/B on the settle
+  record writer 0x08072628 (path A swap16 packs to [r4,#4]/[r4,#8] vs path B raw pair store into
+  the same coord field), then the coord-preserving re-stamp candidate (pin the re-stamp loop's
+  stride origin; settle restarts 0x20 at recs4). Prove on D1 f5400 / D2 f18230+f18400 / D3 via
+  work/gfx/p176diag/r4.txt. The diagnostic NOP candidate work/gfx/p193/candidate_nop_recwriter.tsv
+  is explicitly NOT shippable (D2 line-1 regression). Promote the reusable p193 probe scripts into
+  tools/ with pytest gates when the fix slice lands. IN FLIGHT (SettledCollapseFix agent, pass-196).
 - **Resolved (pass-194, WideStrideU4)**: the U4 wide-stride premise is falsified - the name row
   has its own art/advance and shares no stride register with the banner; the name_warn divergence
   was the OK gate (erase-store nop), fixed and landed (Resume block). Remaining per-surface work:
@@ -704,4 +719,5 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-190-nameentry-rename-plate-defects.md
 - docs/passes/pass-191-erase-dialog.md
 - docs/passes/pass-192-erase-dialog-probe.md
+- docs/passes/pass-193-settled-collapse-fix-probe.md
 - docs/passes/pass-194-wide-stride-family-pin.md
