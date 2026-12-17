@@ -1,90 +1,105 @@
-"""Pass-190 root-cause lock for the name-plate storage/reader family (D1/D2/D6/D7).
+"""Pass-190 regression locks for the name-plate storage/reader family (D1/D2/D6/D7).
 
-These tests pin the MEASUREMENTS that root-cause the defect family, not the
-desired behaviour (the fix is a coordinated stride-1 + correct-mapping edit that
-is intentionally not landed yet - see
-docs/passes/pass-190-nameentry-rename-plate-defects.md). They are deterministic
-and need no mGBA bindings, so they run green in the plain suite:
+The fix landed as ``patches/nameentry_ascii_hook.tsv`` (GFX_STAGES): the row
+table's alnum rows become stride-1 half-width ASCII cells ``(ascii, 0x00)``
+and the handler's writer/pad set is converted to stride-1 so the buffer is
+``ASCII ASCII ... 00`` in ``0x0200B154..``, which is exactly what the band
+composer's stride-1 NUL-terminated copy-until-NUL read expects. The pass-184
+``namewidth_hook`` cave (stride-2 ``[SJIS trail, 0]`` writer) is dropped from
+GFX_STAGES; these tests pin the landed state so a revert re-trips them:
 
-  * the grid handler's row cells are STANDARD JIS X 0208 full-width codes
-    (``Ａ`` = 0x8260), not the custom ``(0x82, ascii)`` pairs the namewidth
-    hook's cave assumes;
-  * the hook's ``fw_latin_pair`` therefore returns the SJIS *trail* byte
-    (0x8260 -> 0x60 = backtick), not the ASCII code (0x41 = 'A'). That is
-    D6 (garbled committed codes) and the wrong-glyph half of D1/D7;
-  * the composer that draws the band name reads the buffer as a stride-1
-    NUL-terminated string (SWAR zero-search 0x060D5C + copy 0x060DA0 called
-    from 0x08025494), while the hook writes stride-2 ``[byte, 0x00]`` per
-    char - so the first 0x00 truncates the name to one char (the other half
-    of D1/D2/D7).
+  * the row table cells are half-width ASCII (``A`` = 0x41), not JIS full-width
+    (0x8260) and not the cave's trail-byte assumption;
+  * the namewidth cave is no longer called from the pair-store site 0x0801AD72
+    (bytes identical to base) and the hook is out of GFX_STAGES;
+  * the stride-1 writer/pad edit set is present in the built ROM;
+  * the band composer still reads stride-1 NUL-terminated (unchanged engine);
+  * the kana mode tables (0x080682C4 / 0x080681F0) are untouched by the build.
 
-If a future pass lands the correct mapping or the stride-1 buffer, the mapping
-assertions below are the ones to flip to the ASCII values; the row-table and
-composer assertions stay valid as long as the cells remain full-width JIS.
+The emulator-gated test drives a cold boot to the plate, commits 'A' three
+times and asserts the committed codes are consecutive ASCII bytes (catches the
+D6 garble ``A``->0x60 and the D1/D2 stride-2 truncation ``41 00``). It skips
+outside WSL where the mGBA bindings are absent.
 """
+import importlib.util
 import os
 import struct
+import subprocess
 import sys
 
 from capstone import Cs, CS_ARCH_ARM, CS_MODE_THUMB
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "tools"))
-import build_name_width_hook as hook  # noqa: E402
 
 BASE = os.path.join(ROOT, "rom", "Hikaru no Go (Japan).gba")
 BUILD = os.path.join(ROOT, "build", "Hikaru no Go (English).gba")
+SCRATCH = os.path.join(ROOT, "work", "gfx", "p190", "scratch.gba")
 
-ROW_PTR_TABLE = 0x08145190     # cell-value 0x1AD4C literal pool: row -> cell table
-ROW2_TABLE = 0x0806811C        # the row whose col0 is the full-width Ａ cell
+ROW_PTR_ARRAY = 0x08145190     # mode -> row-table pointer array (ad4c literal)
+ROW0_TABLE = 0x0806811C        # mode-0 alnum row table (ascii hook target)
+KATA_TABLE = 0x080682C4        # mode-1/2 kana tables: must stay untouched
+HALF_KATA_TABLE = 0x080681F0
+PAIR_SITE = 0x0801AD72         # handler pair store: strb/strb/movs (base form)
 COMPOSER = 0x08025494
 ZERSEARCH = 0x08060D5C
+# Landed addresses = TSV offsets + 0xA0 (builder region shift); verified by the
+# base-vs-scratch diff of the handler window.
+STRIDE1_EDITS = {              # address -> (base bytes, landed bytes)
+    0x0801AD90: (bytes.fromhex("5570"), bytes.fromhex("0000")),  # pad strb r0,[r2,#1] -> nop
+    0x0801AD92: (bytes.fromhex("0232"), bytes.fromhex("0132")),  # stride-2 store -> stride-1
+    0x0801AD94: (bytes.fromhex("0231"), bytes.fromhex("0131")),  # stride-2 store -> stride-1
+    0x0801AD80: (bytes.fromhex("061c"), bytes.fromhex("0020")),  # validator stride fix
+}
 
 
-def _rom_bytes():
-    path = BUILD if os.path.exists(BUILD) else BASE
+def _rom():
+    path = os.environ.get("PLATEFIX_ROM") or (BUILD if os.path.exists(BUILD) else SCRATCH)
     return open(path, "rb").read()
 
 
 def _rd(off, n):
-    return _rom_bytes()[off - 0x08000000: off - 0x08000000 + n]
+    return _rom()[off - 0x08000000: off - 0x08000000 + n]
 
 
-def test_row_cells_are_standard_fullwidth_jis():
-    """The grid row cells are real JIS X 0208 full-width codes, not (0x82,ascii)."""
-    ptr = struct.unpack("<I", _rd(ROW_PTR_TABLE + 8, 4))[0]
-    assert ptr == ROW2_TABLE, f"row table moved: {ptr:#x}"
-    cell_a = struct.unpack(">H", _rd(ptr, 2))[0]
-    assert cell_a == 0x8260, f"Ａ cell is {cell_a:#x}, expected 0x8260 (full-width)"
-    # A (0x82, ascii) custom pair would read 0x8241 here; it must NOT.
-    assert cell_a != 0x8241
+def test_row_table_is_stride1_ascii():
+    """The alnum row table holds half-width ASCII cells, not JIS full-width."""
+    ptr = struct.unpack("<I", _rd(ROW_PTR_ARRAY + 8, 4))[0]
+    assert ptr == ROW0_TABLE, f"mode-0 row table moved: {ptr:#x}"
+    cell_a = _rd(ROW0_TABLE, 2)
+    assert cell_a == bytes.fromhex("4100"), (
+        f"A cell is {cell_a.hex()}, expected 41 00 (half-width ASCII, NUL-clean)")
+    assert cell_a != bytes.fromhex("8260")  # full-width Ａ: pre-fix / reverted state
 
 
-def test_hook_maps_fullwidth_to_trail_byte_not_ascii():
-    """fw_latin_pair returns the SJIS trail byte - the D6 root cause."""
-    # Ａ (0x8260): hook yields 0x60 (backtick), the wrong glyph; ASCII 'A' is 0x41.
-    assert hook.fw_latin_pair(0x8260) == 0x60
-    assert hook.fw_latin_pair(0x8260) != 0x41
-    # Ｂ (0x8261) -> 0x61 ('a'), not 0x42 ('B').
-    assert hook.fw_latin_pair(0x8261) == 0x61
-    # ８ (0x8257) -> 0x57 ('W'), not 0x38 ('8').
-    assert hook.fw_latin_pair(0x8257) == 0x57
-    # A non-0x82 lead (punctuation, e.g. ！ 0x8149) is passed through raw.
-    assert hook.fw_latin_pair(0x8149) is None
+def test_namewidth_cave_dropped():
+    """The pass-184 cave is out of GFX_STAGES; the site keeps its strb r0,[r2]
+    head (no bl to 0x08070938) with the stride-2 trail store nopped by the
+    ascii hook instead."""
+    base = open(BASE, "rb").read()
+    build = _rom()
+    site_b = base[PAIR_SITE - 0x08000000: PAIR_SITE - 0x08000000 + 6]
+    site_l = build[PAIR_SITE - 0x08000000: PAIR_SITE - 0x08000000 + 6]
+    assert site_l[:2] == site_b[:2], \
+        "pair-store site 0x0801AD72 head replaced (cave bl re-landed?)"
+    assert site_l[2:4] == bytes.fromhex("0000"), \
+        "stride-2 trail store at 0x0801AD74 not nopped"
+    stages = open(os.path.join(ROOT, "build.py"), encoding="utf-8").read()
+    assert "namewidth_hook" not in stages, "namewidth_hook back in GFX_STAGES"
+    assert "nameentry_ascii_hook" in stages, "ascii hook missing from GFX_STAGES"
 
 
-def test_cave_stores_trail_and_zero_stride2():
-    """The emitted cave stores [trail, 0x00] per char (stride-2), the truncator."""
-    src = hook.SRC
-    # The convert path stores the trail register (r3) at [r2] then a zero at [r2,#1].
-    assert "strb r3, [r2]" in src
-    assert "strb r3, [r2, #1]" in src
-    # i.e. it never consults a JIS->ASCII mapping (no ASCII alnum constants).
-    assert "0x41" not in src and "0x30" not in src
+def test_stride1_writer_set_landed():
+    """The handler writer/pad edits that make storage stride-1 are present."""
+    for off, (old, new) in STRIDE1_EDITS.items():
+        got = _rd(off, len(new))
+        assert got == new, (
+            f"stride-1 edit at {off:#x} is {got.hex()}, expected {new.hex()} "
+            f"(base was {old.hex()})")
 
 
 def test_composer_reads_stride1_nul_terminated():
-    """The band composer copies until NUL (stride-1), so [byte,0x00] truncates."""
+    """The band composer copies until NUL (stride-1) - unchanged engine side."""
     md = Cs(CS_ARCH_ARM, CS_MODE_THUMB)
     code = _rd(COMPOSER, 0x90)
     targets = {i.op_str.lstrip("#") for i in md.disasm(code, COMPOSER)
@@ -92,3 +107,46 @@ def test_composer_reads_stride1_nul_terminated():
     assert f"{ZERSEARCH:#x}" in targets, (
         "composer 0x08025494 no longer calls the zero-search 0x060D5C "
         f"(bl targets: {sorted(targets)})")
+
+
+def test_kana_mode_tables_untouched():
+    """The kana tables stay JP bytes: the D5 draw regression is not table damage."""
+    base = open(BASE, "rb").read()
+    build = _rom()
+    for tbl in (KATA_TABLE, HALF_KATA_TABLE):
+        off = tbl - 0x08000000
+        assert build[off:off + 180] == base[off:off + 180], \
+            f"kana table {tbl:#x} damaged by the build"
+
+
+def test_committed_codes_are_consecutive_ascii():
+    """Cold boot -> commit 'A' x3 -> buffer holds 41 41 41 (D1/D6 user-visible)."""
+    import glob as _glob
+    for _p in _glob.glob(os.path.join(ROOT, "tools", "mgba-build", "python", "lib.*")):
+        sys.path.insert(0, _p)
+    try:
+        import mgba  # noqa: F401
+    except ImportError:
+        # the package dir can exist without the C extension (mgba._pylib):
+        # only a real import proves the bindings load
+        import pytest
+        pytest.skip("mGBA bindings absent (run in WSL)")
+    route = os.path.join(ROOT, "tools", "routes", "repro_pass190_fix.txt")
+    dump = os.path.join(ROOT, "work", "gfx", "p190", "test_fix_buf.bin")
+    rom = os.environ.get("PLATEFIX_ROM") or (BUILD if os.path.exists(BUILD) else SCRATCH)
+    env = dict(os.environ)
+    shim = os.path.join(ROOT, "tools", "mgba-build", "mgba-shim.so")
+    if os.path.exists(shim):
+        env["LD_PRELOAD"] = shim
+    proc = subprocess.run(
+        [sys.executable, "-X", "utf8", os.path.join(ROOT, "tools", "mgba_run.py"),
+         rom, "--frames", "5600", "--route", route,
+         f"--ramdump", f"5400:wram={dump}"],
+        capture_output=True, text=True, env=env, timeout=300)
+    assert proc.returncode == 0, proc.stderr[-2000:]
+    blob = open(dump, "rb").read()
+    kp = 0x0200B144 - 0x02000000  # EWRAM window offset in the dump
+    buf = blob[kp + 0x10: kp + 0x10 + 3]
+    assert buf == bytes.fromhex("414141"), (
+        f"committed codes {buf.hex()}: expected 41 41 41 (D6 garble or "
+        f"stride-2 truncation regression)")

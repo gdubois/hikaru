@@ -1,0 +1,145 @@
+# repro_rename_tail.txt - step-drive tail of repro_nameentry.txt (no nav):
+# warp-looker companion for work/gfx/p189/raw/name_entry_borked.ss0.
+# shots (frames from state load): 0,60,400,460,640,700,800,860,1022,1082,1262,1322,1422,1482,1702,2082,2142,2362,2622,2682,2772,3172
+220 -
+# s0 f5400
+10 a
+50 -
+# s1 f5460
+10 right
+30 -
+10 right
+30 -
+10 right
+30 -
+10 right
+30 -
+10 right
+30 -
+10 right
+30 -
+10 right
+30 -
+10 right
+50 -
+# s2 f5800
+10 a
+50 -
+# s3 f5860
+10 down
+30 -
+10 down
+30 -
+10 down
+30 -
+10 down
+50 -
+# s4 f6040
+10 a
+50 -
+# s5 f6100
+10 right
+30 -
+10 right
+50 -
+# s6 f6200
+10 a
+50 -
+# s7 f6260
+10 down
+30 -
+4 left
+30 -
+4 left
+30 -
+4 left
+50 -
+# s8 f6440
+10 a
+50 -
+# s9 f6500
+10 right
+30 -
+10 right
+30 -
+10 right
+30 -
+10 right
+50 -
+# s10 f6680
+10 a
+50 -
+# s11 f6740
+10 right
+30 -
+10 right
+50 -
+# s12 f6850
+10 a
+50 -
+# s13 f6910
+10 up
+30 -
+10 up
+30 -
+10 up
+30 -
+10 up
+30 -
+10 up
+50 -
+# s14 f7140
+10 left
+30 -
+10 left
+30 -
+10 left
+30 -
+10 left
+30 -
+10 left
+30 -
+10 left
+30 -
+10 left
+30 -
+10 left
+30 -
+10 left
+50 -
+# s15 f7530
+10 a
+50 -
+# s16 f7590
+10 down
+30 -
+10 down
+30 -
+10 down
+30 -
+10 down
+30 -
+10 down
+50 -
+# s17 f7820
+10 right
+30 -
+10 right
+30 -
+10 right
+30 -
+10 right
+30 -
+10 right
+30 -
+10 right
+50 -
+# s18 f8090
+10 right
+50 -
+# s19 f8150
+10 a
+80 -
+# s20 f8240
+400 -
+# s21 f8650

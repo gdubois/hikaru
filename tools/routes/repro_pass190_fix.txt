@@ -1,0 +1,18 @@
+# repro_pass190_fix.txt - PASS 190 fix proof: cold boot -> INITIAL NAME ENTRY,
+# commit 'A' three times (cursor stays on the A cell across commits), then the
+# regression test dumps the keypad buffer at f5400. Nav = tools/routes/
+# probe_open.txt preamble (title wait, A, logo wait, START, A into options,
+# A into name entry).
+900 -
+20 a
+3600 -
+20 start
+300 -
+20 a
+220 -
+10 a
+30 -
+10 a
+30 -
+10 a
+60 -

@@ -25,7 +25,7 @@ from capstone import Cs, CS_ARCH_ARM, CS_MODE_THUMB
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BUILDER = os.path.join(ROOT, "tools", "build_name_width_hook.py")
-TSV = os.path.join(ROOT, "patches", "namewidth_hook.tsv")
+TSV = os.path.join(ROOT, "work", "namewidth_hook.tsv")
 BASE = os.path.join(ROOT, "rom", "Hikaru no Go (Japan).gba")
 
 SITE = 0x0801AD72

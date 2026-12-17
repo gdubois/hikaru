@@ -1,0 +1,49 @@
+# repro_nameentry_modes.txt - PASS 189 REPRO (ReproPlate): pre-cap walk to the old
+# hiragana/katakana mode-code cells (row5 col7 = code 0x52, row5 col9 = 0x54) on the
+# INITIAL NAME ENTRY plate, press each, shoot before/after, plus rest. Proves whether
+# the mode codes still swap the plate/mode on the A-Z grid build. Nav = name_entry boot.
+900 -
+20 a
+3600 -
+20 start
+300 -
+20 a
+220 -
+10 down
+30 -
+10 down
+30 -
+10 down
+30 -
+10 down
+30 -
+10 down
+50 -
+10 right
+30 -
+10 right
+30 -
+10 right
+30 -
+10 right
+30 -
+10 right
+30 -
+10 right
+30 -
+10 right
+50 -
+# cursor row5 col7 (HIRA code cell) f5610
+10 a
+50 -
+# post-HIRA press f5670
+10 right
+30 -
+10 right
+50 -
+# cursor row5 col9 (KATA code cell) f5750
+10 a
+50 -
+# post-KATA press f5810
+200 -
+# rest f6010

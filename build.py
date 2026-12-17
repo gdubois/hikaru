@@ -31,7 +31,7 @@ GFX_STAGES = ("patches/gfx_labels.tsv", "patches/gfx_platedrop.tsv",
               "patches/nameentry_cap7_hook.tsv",
               "patches/beg_oam_hook.tsv",
               "patches/ring_oam_hook.tsv",
-              "patches/namewidth_hook.tsv",
+              "patches/nameentry_ascii_hook.tsv",
               )
 
 

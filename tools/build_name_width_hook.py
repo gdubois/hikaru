@@ -30,9 +30,10 @@ as two 16-bit garbage ops and the gate falls to miss even for in-range pairs
 therefore use 16-bit lsls #24 / lsrs #24. The 32-bit bl at the site decodes
 fine in mGBA.
 
-Emits patches/namewidth_hook.tsv (3-column apply_tsv form). Independent of the
-nameentry/beg/ring hooks (different region), appended last in build.py's
-GFX_STAGES.
+Emits work/namewidth_hook.tsv (3-column apply_tsv form). The stage was dropped
+from build.py's GFX_STAGES (pass-185 verdict: U2 pin unresolved); the TSV
+stays a measurement artifact for tests/test_name_width_hook.py, outside
+patches/ so the stage-shape gate keeps meaning "every stage ships".
 """
 import os
 import struct
@@ -121,7 +122,8 @@ def main():
     for i in md.disasm(bytes(blob), CAVE):
         print(f"  {i.address:08x}  {i.bytes.hex(' '):<16} {i.mnemonic} {i.op_str}")
 
-    tsv = os.path.join(REPO, "patches", "namewidth_hook.tsv")
+    tsv = os.path.join(REPO, "work", "namewidth_hook.tsv")
+    os.makedirs(os.path.dirname(tsv), exist_ok=True)
     with open(tsv, "w", encoding="utf-8", newline="\n") as f:
         f.write("# U2 name-width hook (pass-184 site, re-gated from live watchpoint\n"
                 "# + handler-disasm evidence): the name-entry grid handler's full-width\n"

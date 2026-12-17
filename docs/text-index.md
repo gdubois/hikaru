@@ -3,10 +3,11 @@
 Every piece of text in the patch in one place. Source of truth: `docs/text-index.tsv`, cross-checked against the shipped patch stages by `tools/textindex.py` (run from `tools/check.py`'s pytest suite).
 `RANGES` are ROM offsets in the post-text image; `*` means the whole write-set of `STAGE`. Notes are in the TSV only (`tools/textindex.py --dump ID`).
 
-## painted (82)
+## painted (83)
 
 ID | SCREEN | KIND | ENCODING | JP | EN | PALETTE | BOX | STAGE | RANGES | STATUS
 --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
+nameentry.8char | name-entry screen | keypad row-table cells | BE16 SJIS -> ASCII | Ａ-Ｚ ａ-ｚ ０-９ ．，’”！？：；／＆＃♪＊☆＠＝＜＞（）←→ and full-width space cells | half-width ASCII A-Z a-z 0-9 .,'"!?:;/&#*@=<>(), space where no glyph exists | - | - | patches/nameentry_ascii_hook.tsv | 0x6811C+0xD2 | painted
 gfx.archive.buttons | archive panel | BG tile art | 4bpp runs, 32x16 labels | 個別データ / 棋譜 / 終了 | DETAILS / GAMES / END | OBJ pal bank 0: 7 = teal (49,139,139), 6 = red (255,49,65) | archive button row | patches/gfx_labels.tsv | 0x4FF6B4+0x200,0x4FF8CC+0x100,0x4FF9E4+0x100 | painted
 gfx.options.labels | options screen | BG tile art | 4bpp, 119 BG cells | 名前変更 / バックアップ初期化 / 終了 | RENAME / ERASE DATA / END | 1,2,3 outline; 4,5 AA; 6,7 body | 0x3C2044-0x3C2F84 | patches/gfx_labels.tsv | 0x3C2044+0xF60 | painted
 gfx.namebuttons | name-entry screen | mode-button row | BG 4bpp 8x8 tiles | 平仮名 / 片仮名 / 英数字 labels + plate chrome (決定 on confirm cell) | three dead-cell plates/labels blanked; confirm cell lettered OK (house 5x7 at 2x, ink idx 15) | body 7, bg 0 | (112,142)-(239,159) | patches/gfx_platedrop.tsv | 0x3E9074+0x480 | painted
@@ -105,11 +106,10 @@ text.tutorial.nameline | story lesson panel, line under portrait thumb | engine 
 gfx.dlgname.palette | dialog box (salon/send-off scenes) | BG palette accent repainted | 16-bit BGR555 palette words | violet 0x71af (engine accent); teal 0x6308 / cyan 0x7fec (name bank) | yellow speaker names | BG pal bank 0 entries 3 and 7 (frame); dialog bank entries 8 and 9 (name stripe / body) | n/a (palette words) | patches/gfx_dlgnames.tsv | 0x323D16+0x2,0x323D1E+0x2,0x325D86+0x2,0x325D8E+0x2,0x67568+0x2,0x6756A+0x2,0x67588+0x2,0x6758A+0x2,0x675A8+0x2,0x675AA+0x2,0xFFD94+0x2,0xFFD96+0x2 | shipped
 gfx.dlgname.labelspans | classroom conversation lines | engine | cp932 label token + GBA pointer repoints | see text/script.tsv JP column | see text/script.tsv EN column (115 rows) | n/a (label span rides dialog-bank entry 9 accent) | - | text/script.tsv | file:text/script.tsv | shipped
 
-## open (3)
+## open (2)
 
 ID | SCREEN | KIND | ENCODING | JP | EN | PALETTE | BOX | STAGE | RANGES | STATUS
 --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
-nameentry.8char | name-entry screen | keypad row-table cells | BE16 SJIS -> ASCII | Ａ-Ｚ ａ-ｚ ０-９ ．，’”！？：；／＆＃♪＊☆＠＝＜＞（）←→ and full-width space cells | half-width ASCII A-Z a-z 0-9 .,'"!?:;/&#*@=<>(), space where no glyph exists | - | - | - | 0x6811C+0xD2 | open
 gfx.tutorial.rulesband | story lesson panel (build/remaining_jap_1.ss0, remaining_jap_2.ss0) | drawn header band | tile art, not text | ルール | RULES | - | - | - | - | open
 text.book.tocleftover | book TOC block at 0x2D5429 | engine text leftover | shift_jis | ール | - | - | - | - | 0x2d5431+0x4 | open
 
