@@ -1,4 +1,14 @@
 ## Open bugs
+2026-12-17 (user reopen after 0.7.11): U5 name-entry write caret advances at the engine's 16 px
+slot pitch while the EN name glyphs advance 8 px (shipped namewidth hook), so the gap after the
+last glyph grows 8 px per committed character (slot 3: glyph ink ends 112, caret starts 138;
+base JP aligned because its glyphs also advance 16 px). Reproduced on the built ROM by
+`tools/routes/name_entry_caret.txt` (shots f5220/f5400; lavender caret bbox f5220 (122-134),
+f5400 (138-150), y7-19; yellow grid cursor identical base vs build - not part of this bug).
+Writer unpinned: composer 0x25494-0x25574 and keypad machine 0x1a988-0x1ac36 carry no caret x;
+CPU watchpoint on the changing map rows 0 hits (writes are DMA or another surface); WRAM canvas
+diff, OAM scan and ROM lookup-table scan all silent. Dead-ends and next probes in
+docs/passes/pass-206-*.md. OPEN - fix not landed.
 2026-12-16 (user wave 2 + code review of 089739f0ed...62e9926): ledger opened for three user bugs
 (U1-U3; shots build/only_4_chars.ss0, build/name_render.ss0, build/hyphenation.ss0) and the two-axis
 review findings (S1-S7 standards, P1-P6 spec). Dispositions inline; fix tracking lives in docs/status.md.
