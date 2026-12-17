@@ -1,15 +1,20 @@
 # Status
 
-## Resume here (2026-12-16, pass 186 folded: cross-stage free-zone reservation landed; gates green on 80357213; release still held by user)
+## Resume here (2026-12-17, passes 187-188: U3 proven on screen, U2 hook landed and RAM-proven; U4 wide-stride family opened; release still held by user)
 - **User wave 2 (2026-12-16)**: three bugs from user shots (`build/only_4_chars.ss0`,
   `build/name_render.ss0`, `build/hyphenation.ss0`) ledgered in `docs/passes/open-bugs.md`:
   U1 name band 5-cell wall vs the proven cap-7 input - CLOSED pass-185: plate art innocent (widen
   stays falsified); root cause was the pass-180 beg-gate skip sink assembled right after the gate
   push, killing the five compares + pitch-10 cave (16 px engine layout = the wall); gate reorder +
-  scratch live 7-char proof + reachability pytest; U2 dialog speaker name draws full-width wide-pitch while body is half-width
-  (fix slice DlgNameFont, colour untouched); U3 mid-word dialog wraps - the en cells carry no line
-  feed, the cut is the engine auto-wrap at the writer capacity, fix = forced breaks at word
-  boundaries + a wrap-simulation gate (coordinator).
+  scratch live 7-char proof + reachability pytest; U2 dialog speaker name draws full-width wide-pitch
+  while body is half-width CLOSED pass-188 for the dialog/band class: namewidth cave converts the
+  handler's 82+ASCII pair to one half-width byte (gate re-pinned live: r0 = lead, r1 low byte =
+  trail; 16-bit masks, ARMv4T has no T32), RAM-proven B154 82 60 -> 60 00 + DFF8 inherits, miss
+  path byte-exact; no routed dialog prints the player name so the accept is RAM + printer pin +
+  match-intro tight speaker; U3 mid-word dialog
+  wraps CLOSED pass-187: en cells carry word-edge forced breaks (↓), wrap gate 0 offending rows,
+  on-screen proof door r4 f9500 + match intro f17800 break at the ↓ with no stray glyph; residual
+  continuation crush on door L2/L3 stays under the pass-177 open draw range, now routed-reproducible.
 - **Code review 089739f0ed...62e9926 (2026-12-16)**: two-axis review (Standards S1-S7, Spec P1-P6)
   ledgered with dispositions in `docs/passes/open-bugs.md`. Fixes in flight: S1 stale --scratch
   contract docs, S2 tools/README tool-map lines, S3/S4/S5 shared helpers, S6 beg-oam builder into
@@ -342,6 +347,10 @@
   readable means a code patch (OBJ priority/position), out of text scope and a JP-visible change.
 
 ## Next
+- **Queued (pass-188 measurement, U4)**: wide-stride family - in-match side-panel name row and
+  name_warn banner draw EN ASCII at full-width wide-pitch (WRAM probe: bytes contiguous ASCII, no
+  pairs); pin each surface's drawer stride/mode or tile-index source, fix per surface. Proof
+  surfaces routed: freeplay_panel f41000, name_warn f8400.
 - **Queued (ruling 42, 2026-12-11)**: result-card 黒/白 markers ship as JP kanji, documented
   limitation: hardcoded engine-placed 16x16 OBJ glyphs (obj#34/35 @ 0xbee84/0xe7f04), the art
   slot is shared with the score row and dialogue mentions, and no font fits "Black"/"White" in
@@ -718,3 +727,5 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-184-2026-12-16-name-width-hook-cave-runs-but-the-live-pair-word-defeats-the-lead-gate.md
 - docs/passes/pass-185-2026-12-16-the-name-band-wall-was-the-dead-beg-gate-skip-sink-not-the-plate-art.md
 - docs/passes/pass-186-2026-12-16-the-free-zone-is-shared-every-stage-must-reserve-the-siblings-rekeyed-spans.md
+- docs/passes/pass-187-2026-12-17-word-edge-forced-breaks-proven-on-screen-door-box-and-match-intro.md
+- docs/passes/pass-188-2026-12-17-name-width-hook-lands-r0-lead-r1-pair-word-the-wide-stride-family-is-a-different-class.md

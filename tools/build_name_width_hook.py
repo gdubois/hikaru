@@ -14,12 +14,21 @@ lands wide while half-width ASCII body text lands narrow.
 Fix: hook the handler's pair store (0x0801AD72 `strb r0,[r2]` /
 `strb r1,[r2,#1]`, the writer pinned by watchpoint at f4841 on the r4 route,
 work/gfx/p184) with a free-space cave that converts the custom pair to a single
-half-width ASCII byte: lead 0x82 with trail in 0x20..0x7E stores the trail byte
-at [r2] and zeroes [r2,#1] (the stride-2 slot stays NUL-clean for the handler's
-own stride-2 terminators); every other pair (real SJIS, filler 81 40) falls
-through to the site's original two stores untouched. Stride-2 indexing, the
-cap counter and the NUL position are preserved, so measure/cap logic is
-unchanged; only the stored encoding changes.
+half-width ASCII byte. Re-gated from live evidence (handler disasm at
+0x0801AD68 + the pass-184 watchpoint), not the falsified lsls/lsrs lead
+extraction: lead = r0&0xFF (r0 = r1>>8, the handler's unhooked lsrs) and
+trail = r1&0xFF; on lead 0x82 with trail in 0x20..0x7E the cave stores the
+trail byte at [r2] and zeroes [r2,#1] (the stride-2 slot stays NUL-clean for
+the handler's own stride-2 terminators); every other pair (real SJIS, filler
+81 40) falls through to the site's original two stores byte-exact. Stride-2
+indexing, the cap counter and the NUL position are preserved, so measure/cap
+logic is unchanged; only the stored encoding changes. The cave is 16-bit-only
+by necessity: the GBA CPU is ARM7TDMI (ARMv4T) with no T32 (32-bit Thumb)
+support, so a 32-bit AND-immediate mask (`ands r3, rX, #0xff`) is misdecoded
+as two 16-bit garbage ops and the gate falls to miss even for in-range pairs
+(proven by the pass-187 mGBA watchpoint matrix); the lead/trail masks
+therefore use 16-bit lsls #24 / lsrs #24. The 32-bit bl at the site decodes
+fine in mGBA.
 
 Emits patches/namewidth_hook.tsv (3-column apply_tsv form). Independent of the
 nameentry/beg/ring hooks (different region), appended last in build.py's
@@ -47,14 +56,25 @@ TRAIL_LO, TRAIL_HI = 0x20, 0x7E  # printable ASCII trail range
 ks = Ks(KS_ARCH_ARM, KS_MODE_THUMB)
 md = Cs(CS_ARCH_ARM, CS_MODE_THUMB)
 
-# r0 = lead (already computed by the site's lsrs), r1 = pair word, r2 = dst.
+# Live evidence (pass-184 watchpoint + handler disasm at 0x0801AD68, and the
+# pass-187 mGBA watchpoint matrix): the handler computes r0 = r1>>8 (lsrs at
+# 0x0801AD70, left unhooked), r1 is the pair word (lead in byte 1, trail in
+# byte 0, ldrsb sign-extension garbage above), r2 is the slot address. The
+# cave MUST be 16-bit-only: the GBA CPU is ARM7TDMI (ARMv4T), which has no T32
+# (32-bit Thumb) support, so a 32-bit `ands r3, rX, #0xff` is misdecoded as two
+# 16-bit garbage ops and the gate falls to miss even for in-range pairs (the
+# pass-187 diag runs proved this). The lead/trail masks therefore use 16-bit
+# lsls #24 / lsrs #24 (r3 = rX & 0xff); the 32-bit bl at the site decodes fine
+# in mGBA. The handler's movs r1,#0 (replaced by the site's nop pad) is
+# re-executed in the cave.
 SRC = """
 push {r3, lr}
-lsls r3, r1, #8
+lsls r3, r0, #24
 lsrs r3, r3, #24
 cmp r3, #0x82
 bne miss
-ands r3, r1, #0xFF
+lsls r3, r1, #24
+lsrs r3, r3, #24
 cmp r3, #0x20
 bmi miss
 cmp r3, #0x7E
@@ -67,6 +87,7 @@ miss:
 strb r0, [r2]
 strb r1, [r2, #1]
 done:
+movs r1, #0
 pop {r3, pc}
 """
 
@@ -100,15 +121,21 @@ def main():
     for i in md.disasm(bytes(blob), CAVE):
         print(f"  {i.address:08x}  {i.bytes.hex(' '):<16} {i.mnemonic} {i.op_str}")
 
-    tsv = os.path.join(REPO, "work", "u2", "namewidth_hook.tsv")
-    os.makedirs(os.path.dirname(tsv), exist_ok=True)
-    with open(tsv, "w", encoding="utf-8") as f:
-        f.write("# U2 name-width hook: the name-entry grid handler's full-width pair\n"
-                "# store (lead 0x82 + ASCII trail) at 0x0801AD72 becomes a bl to the\n"
-                "# free-space cave at 0x08070938, which stores a half-width ASCII byte\n"
-                "# (trail) for custom fw-Latin pairs and the site's original two stores\n"
-                "# for everything else; the handler's movs r1,#0 moves into the cave.\n"
-                "# Stride-2 indexing and the cap/NUL logic are unchanged.\n")
+    tsv = os.path.join(REPO, "patches", "namewidth_hook.tsv")
+    with open(tsv, "w", encoding="utf-8", newline="\n") as f:
+        f.write("# U2 name-width hook (pass-184 site, re-gated from live watchpoint\n"
+                "# + handler-disasm evidence): the name-entry grid handler's full-width\n"
+                "# pair store at 0x0801AD72 (strb r0,[r2] / strb r1,[r2,#1] / movs r1,#0)\n"
+                "# becomes a bl to the free-space cave at 0x08070938. The cave is\n"
+                "# 16-bit-only (ARM7TDMI has no T32): the masks use lsls #24/lsrs #24,\n"
+                "# not a 32-bit AND-immediate, which the CPU misdecodes. The cave gates on\n"
+                "# lead = r0&0xFF (r0 = r1>>8, the handler's unhooked lsrs) and trail =\n"
+                "# r1&0xFF; on a custom fw-Latin pair (lead 0x82, trail 0x20..0x7E) it\n"
+                "# stores ONE half-width ASCII byte (the trail) at [r2] and zeroes [r2,#1]\n"
+                "# (stride-2 slot kept NUL-clean); every other pair (real SJIS, filler\n"
+                "# 81 40) replays the site's original two stores byte-exact. The handler's\n"
+                "# movs r1,#0 is re-executed in the cave. Stride-2 indexing and the\n"
+                "# cap/NUL logic are unchanged. 3-column apply_tsv form.\n")
         f.write(f"{SITE - 0x08000000}\t{SITE_OLD.hex()}\t{new.hex()}\n")
         f.write(f"{CAVE - 0x08000000}\t{'00' * len(blob)}\t{blob.hex()}\n")
     print(f"wrote {tsv}")

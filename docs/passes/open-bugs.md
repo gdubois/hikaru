@@ -13,16 +13,31 @@ were dead code, band stayed on the 16 px engine layout. Fix = gate reorder in
 tools/build_beg_oam_hook.py (sink after pin body; TSV regenerated), scratch live 7-char proof
 (work/gfx/p185/shots7b) + reachability pytest; plate art and cap7 hook untouched. See
 docs/passes/pass-185-*.md.
-- U2 OPEN (pass-184 hook in tree uncommitted): dialog sentence-start speaker name draws full-width wide-pitch
-  (build/name_render.ss0: "B o b b." with wide inter-glyph gaps) while body dialog text is half-width
-  narrow; the cyan colour is correct per user ruling. Fix = width/pitch match on the name-segment
-  draw path, colour untouched.
-- U3 OPEN (coordinator fix): mid-word dialog wraps (build/hyphenation.ss0: "anythin" / "g.").
-  script.tsv 0x2706ff en carries no line feed - the cut is the engine auto-wrap at the writer
-  capacity (pass-177 pins code 0x08027000-0x0802726x, capacity constants at 0x080270ee/0x080270ac);
-  JP rows carry the down-arrow forced-break control where the box needs one and the EN retranslation
-  rows lack it. Fix = decode the capacity, insert forced breaks at word boundaries across affected
-  cells, gate test simulating the wrap.
+- U2 CLOSED for the dialog/band class (pass-188): the name-entry grid handler's custom full-width
+  pair (lead 0x82 + ASCII trail) is converted to one half-width byte by the namewidth cave
+  (patches/namewidth_hook.tsv, stage wired last). Gate re-pinned from live registers: r0 = lead
+  (unhooked lsrs at 0x0801AD70), r1 = pair word whose low byte is the trail - pass-184 masked r1
+  for the lead and hit the ldrsb garbage byte, which is why its conversion never fired; masks are
+  16-bit only (ARMv4T has no T32). RAM-proven: B154 flips 82 60 -> 60 00, DFF8 inherits; miss path
+  replays the original stores byte-exact; tests pin the cave + a T32 guard. Residual proof gap,
+  stated: no routed surface prints the player name in a dialog line (token absent from every WRAM
+  dump; classroom unreachable), so the on-screen accept rests on the RAM dumps + the pass-149
+  printer classification pin + the match-intro shot where an ASCII speaker literal draws tight.
+- U4 OPEN (pass-188 measurement): two routed surfaces draw EN text at full-width wide-pitch while
+  their bytes are plain ASCII - the in-match side-panel name row (freeplay_panel "A k a r i" gaps
+  vs the same panel's tight PRISONERS/MOVES/OFF) and the name_warn banner. WRAM probe at f41000
+  (work/gfx/p189_wram.bin): "Akari" appears ONLY as contiguous ASCII (0xa714/0xa79c/0xe154), no
+  pairs, no stride-2 - the drawers force a full-width stride/mode (or wide-atlas tile indices)
+  independent of byte encoding, so the B154 hook cannot touch them. Fix = pin each surface's
+  drawer (row stager stride/mode or tile-index source) and fix per surface; not yet sliced.
+- U3 CLOSED (pass-187): mid-word dialog wraps (build/hyphenation.ss0: "anythin" / "g."). The en
+  cells now carry the engine's forced-break control (↓, 0x81AB) at word boundaries and the wrap
+  gate (tools/dlgwrap.py + tests/test_dlgwrap.py, capacity 28 / 3 slots, menu rows unrouted) reads
+  0 offending rows. On-screen proof on scratch: door box r4 f9500 and match-start intro f17800
+  break exactly at the ↓ = word edge with no stray glyph; EWRAM slot dump at f9500 holds three
+  NUL-terminated segments <= 28 cells split precisely on the ↓ cells; writer pins 0x08026df8-
+  0x08026e20 consume the control (never drawn). Residual: the continuation-line renderer crush on
+  door L2/L3 is the pass-177 open draw range, NOT a wrap failure (see item 1 addendum below).
 - S1 HARD stale contract: AGENTS.md lines 68-69 + docs/skill-gotchas.md line 140 claim build.py has
   NO --scratch flag and a hardcoded OUT; build.py resolve_out + main(argv) shipped in 16058fc.
   Fix: correct both docs.
@@ -129,8 +144,12 @@ screens - shots byte-identical to crt_record / kifu_saved. Route tuning queued.
    0x08026812), but the "stale splitobj+0xc mode bit consumed by the blitter" mask-match premise is
    falsified - the blitter reads no +0xc; its width selector is the r2 arg (0x08028c50 lookup result)
    plus an r6==3 branch switching 64-byte vs 32-byte tile copies on a 32-byte cell stride. Open
-   range bounded to 0x080267f8-0x0802696e + 0x08027344-0x08027446; JP live diff blocked by the
-   EN-tuned r4 route. Still OPEN for fix; no further slices - falsification paragraphs in pass-177.
+  range bounded to 0x080267f8-0x0802696e + 0x08027344-0x08027446; JP live diff blocked on the
+  EN-tuned r4 route. Still OPEN for fix; no further slices - falsification paragraphs in pass-177.
+  Addendum 2026-12-17 (pass-187): the door box on the routed r4 route (f9500, EN scratch) now
+  reproduces the continuation crush on a routed screen - L2 clean for ~4-6 glyphs then half-pitch
+  crushed, L3 starting at slot-2 cell ~9 - so the open draw range has a routed proof surface
+  without waiting on the classroom. The wrap class itself closed as U3/pass-187.
 2. Literal `@NAME@` on screen - CLOSED 2026-12-16 (pass 176): `@NAME@` was our own placeholder,
    never an engine token; the printer ships it verbatim. 48 en cells in `text/script.tsv` now carry
    the engine's name-token bytes (`Ⅲ①Ⅰ`, cp932 `87 56 87 40 87 54`), length-neutral per cell.
