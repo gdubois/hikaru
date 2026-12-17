@@ -268,3 +268,20 @@ same scrolling line at the same frame - animation-faithful, not a defect.
 
 2026-11-21: review map live: text/script.tsv (3519 JP=>EN rows) — edit `en` column, rebuild; see docs/re/text.md §Script review. Generator tools/scriptmap.py; staleness gated by tests/test_scriptmap.py.
 
+2026-12-17 (pass-192 probe, D1/D2/D3 erase-dialog settled collapse - ledger lines; detail in
+docs/passes/pass-192-erase-dialog-probe.md): repro re-shot cold on scratch (sha1 d7679835...),
+every shot vision-read. D1: f5200 typed clean vs f5400/f6100 settled - crushed `the` overlap,
+half-height L2 crush, double-drawn `sure`. D2: f18230 (typing) already crushed - `+` tail garble,
+`ma +` fragment + half-height L2 run, `re important:~`; f18400 settled same. D3: f9500/f10000 -
+L1 clean, `Plea` + crush, double-drawn `to title`. Seam answer: drawer 0x08026700-0x08026970 /
+blitter 0x08027324 FALSIFIED as the settled-collapse source - stepper (extended to the native
+0x20000 mGBA image map heads 0x18000/0x1A000/0x1C000/0x1E000 via mgba._pylib ffi; core.memory.vram
+is 0x18000-only and was map-blind) shows every settle-frame VRAM write comes from the four
+low-ROM tile loops (0x08005140/0x08002E90/0x080037A0/0x08004280) plus a NEW fifth writer:
+record writer 0x08072628 (8-byte layout records to EWRAM 0x02006000+8k, caller 0x080727BC,
+chain 0x0800717F -> 0x080093DB -> 0x08005E1D -> 0x08072765; VRAM map flip at 0x1E000 via
+hardware copy). Data layer (WRAM zero diff) and re-layout writer 0x08027E74-0x08027EF8 remain
+falsified (pass 191). Verdicts: D1/D2/D3 OPEN - settled re-render geometry (atlas/glyph pitch
+vs 8x16 map read; r3=0x40 vs r4/r5=0x20 at 0x37E8; 0x08072628 row/attr packing); next move =
+parameter A/B + scratch cave experiments, no patches/ candidate yet. D3 trigger still unknown.
+

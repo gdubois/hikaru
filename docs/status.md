@@ -1,6 +1,6 @@
 # Status
 
-## Resume here (2026-12-17, pass 190 ascii stage + cave gate landed; settled-collapse ledger open)
+## Resume here (2026-12-17, passes 190-192 + boot codemod landed; settled-collapse seam falsified, fix open)
 - **Cave gate - LANDED (2026-12-17)**: shared `cavemap` (tools/shared/tools/cavemap.py: gap scan,
   per-stage-write attribution, overlap/reserved/chain-order validation) + repo gate
   tests/test_cave_map.py validates docs/re/caves.tsv against every *_hook stage in build.GFX_STAGES
@@ -12,12 +12,24 @@
   row nameentry.8char painted; namewidth artifact moved to work/namewidth_hook.tsv. D3 documented,
   D4/D8 engine quirks JP-parity-proven, D5 mode-table fault ledgered. Entry:
   docs/passes/pass-190-nameentry-rename-plate-defects.md.
-- **Pass 191 - settled-collapse ledger OPEN (2026-12-17)**: D1 erase-confirm / D2 match-intro /
-  D3 door-exit: WRAM diff typed-vs-settled = zero bytes (data layer falsified); re-layout writer
-  0x08027E74-0x08027EF8 A/B-proven not the pixel source; remaining seam = the settled draw-call
-  chain into the shared drawer 0x08026700-0x08026970 / blitter 0x08027324. Next move: hook the
-  blitter with work/gfx/p191/probe_blit.py (keystone local-label fix first). Entry:
-  docs/passes/pass-191-erase-dialog.md.
+- **Pass 191/192 - settled-collapse: seam falsified, fifth writer pinned (2026-12-17)**: D1
+  erase-confirm / D2 match-intro / D3 door-exit stay OPEN. Pass 191 falsified the data layer (WRAM
+  zero-diff) and the re-layout writer 0x08027E74-0x08027EF8; pass 192 falsified the drawer/blitter
+  seam (0x08026700-0x08026970 / 0x08027324): the stepper (extended to the native 0x20000 mGBA VRAM
+  image via mgba._pylib ffi - core.memory.vram is 0x18000-only and was map-blind) shows every
+  settle-frame VRAM write comes from four low-ROM tile loops (0x08005140/0x08002E90/0x080037A0/
+  0x08004280) plus a NEW fifth writer: the 8-byte map-record writer 0x08072628 (caller 0x080727BC,
+  chain 0x0800717F -> 0x080093DB -> 0x08005E1D -> 0x08072765; records to EWRAM 0x02006000+8k,
+  hardware-copied to the VRAM map at 0x1E000). Tile mosaics corroborate the pitch bug (glyph ink
+  top-half-only in 8x16 atlas tiles; r3=0x40 vs r4/r5=0x20 at 0x37E8). All shots vision-read;
+  verdicts + shot tables in docs/passes/pass-192-erase-dialog-probe.md; D1/D2/D3 ledger lines in
+  the 2026-12-17 block of docs/passes/open-bugs.md. Probe scripts in work/gfx/p191/.
+- **Boot codemod - LANDED (2026-12-17, 6785f47)**: tools/_boot.py single reach (tools/ +
+  tools/shared/tools, idempotent, double-import safe) + root conftest.py; 151 files' 29 preamble
+  shapes collapsed to `import _boot`; gate tests/test_boot_convention.py (any
+  sys.path.insert/append/extend in tools/*.py, tests/*.py or root outside _boot.py/conftest.py
+  fails); ruling 31's reach sentence amended in docs/decisions.md. Acceptance rg: preambles gone
+  repo-wide.
 - **Released 2026-12-13** as GitHub `v0.7.11`: dist/hikago_en_gfx_addendum_v0.7.11.bps (267,769 B,
   crc32 AF91E58B), body dist/notes-v0.7.11.md; content since v0.7.10 = pass 146 dialogue sweep only.
   Release held since by the user gate (2026-12-16): no BPS cut, no tag, no GitHub release.
@@ -280,13 +292,13 @@
   readable means a code patch (OBJ priority/position), out of text scope and a JP-visible change.
 
 ## Next
-- **Queued (grilled 2026-12-17, user-confirmed)**: boot-seam codemod - `tools/_boot.py` (side-effect
-  inserts: tools dir + shared tools dir) + root `conftest.py` (single reach, imports `_boot`);
-  tools replace the six preamble shapes with `import _boot  # noqa: F401`; submodule untouched;
-  gate `tests/test_boot_convention.py` (any `sys.path.insert` in tools/ or tests/ outside the
-  allow-list fails); ruling 31's reach sentence amended in place in the same commit. ONE commit,
-  gated by check.py, executed AFTER PlateFix + EraseFix land their commits (they own tools/ +
-  tests/ files mid-flight). Deletion test: 150 preambles collapse to one module + one conftest line.
+- **Queued (pass-192 next move, settled-collapse fix)**: D1/D2/D3 - parameter A/B + scratch cave
+  experiments on the five pinned settle writers (tile loops 0x08005140/0x08002E90/0x080037A0/
+  0x08004280 + map-record writer 0x08072628); decode the geometry parameter (r3=0x40 vs
+  r4/r5=0x20 at 0x37E8; 0x08072628 row/attr packing) before any patches/ candidate. Probe scripts
+  live in work/gfx/p191/ (vram_step.py native-buffer extension, render_tiles.py,
+  disasm_mapwriter.py) - promote the reusable ones into tools/ with pytest gates per the
+  keep-analysis-code rule when the fix slice starts.
 - **Queued (pass-188 measurement, U4)**: wide-stride family - in-match side-panel name row and
   name_warn banner draw EN ASCII at full-width wide-pitch (WRAM probe: bytes contiguous ASCII, no
   pairs); pin each surface's drawer stride/mode or tile-index source, fix per surface. Proof
@@ -673,3 +685,4 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/repro-189-erase-dialog.md
 - docs/passes/pass-190-nameentry-rename-plate-defects.md
 - docs/passes/pass-191-erase-dialog.md
+- docs/passes/pass-192-erase-dialog-probe.md
