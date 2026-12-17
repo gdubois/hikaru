@@ -24,6 +24,16 @@ calls the reviewer makes. Nothing here is a style preference the suite does not 
   sheet: the JP control shot and the EN build shot of the same frame, in `docs/re/graphics/`. A savestate
   warp freezes RAM, not ROM, so it never proves a stage.
 
+## Rendered-text proof
+
+- VRAM and byte-level checks never close a rendering bug (user rule 2026-12-17, mirrored in
+  AGENTS.md as "VRAM is not a test"). Proof = a key route that cold-boots to the surface, per-step
+  emulator frames driven through it, and an LLM vision read of EVERY step shot. A repro counts
+  only when the route drives the surface and the vision read names the broken step; a fix counts
+  only when the same route re-reads clean end to end. Save-state warps (`tools/mgba_warp.py`) are
+  triage lookers, never proof. Reviewer: a rendered-text change without a routed per-step vision
+  read is not reviewed, it is bounced.
+
 ## Python under `tools/`
 
 - No venv, no manifest, no package installs: stdlib plus numpy and PIL on the machine's interpreter, run

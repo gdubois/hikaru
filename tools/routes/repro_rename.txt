@@ -1,0 +1,34 @@
+# repro_rename.txt - PASS 189 REPRO (ReproPlate): cold boot -> OPTIONS plate -> RENAME plate,
+# then a per-step drive: arrival band, one commit, cursor probe, another commit, delete-free
+# moves, OK attempt. Run with --sav work/gfx/p189/repro_plate/user_save.sav (the user's
+# playtest save, name 'a' at SRAM 0x2A0) so the band has a saved name to show.
+# Nav = tools/routes/options.txt + work/qa/p154/r_rename.txt (proven with a save):
+# title wait, RIGHT (menu), A (options ~f4800), wait, A (RENAME row ~f5400) -> rename
+# band scene (init ~f5418, saved-name push ~f5435).
+900 -
+3800 -
+20 right
+60 -
+20 a
+200 -
+380 -
+20 a
+200 -
+300 -
+10 a
+50 -
+10 right
+30 -
+10 a
+50 -
+10 down
+30 -
+10 a
+50 -
+10 down
+30 -
+10 right
+50 -
+10 a
+50 -
+200 -

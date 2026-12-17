@@ -1,6 +1,17 @@
 # Status
 
-## Resume here (2026-12-17, passes 187-188: U3 proven on screen, U2 hook landed and RAM-proven; U4 wide-stride family opened; release still held by user)
+## Resume here (2026-12-17, pass 189 repro dispatch: 3 borked user states + emulator-render rule; fixes wait on repro)
+- **User wave 3 (2026-12-17)**: three borked quicksaves (build/rename_borked.ss0,
+  build/erase data borked.ss0, build/name entry borked.ss0 - mGBA 0.11 PNG-wrapped; raw copies
+  unwrapped at work/gfx/p189/raw/). Warp-triage vision reads: erase confirm dialog middle line =
+  two strings overlapping ("Initializing the" + garble + "are you sure?"); name/rename header
+  clipped at the right screen edge; rename band shows the ' filler; user reports letter presses
+  not registering. New user rule documented and binding: AGENTS.md "VRAM is not a test" +
+  docs/coding-standards.md "Rendered-text proof" - repro and fix proof = cold-boot key route +
+  per-step emulator frames + LLM vision read of EVERY step shot; save-state warps are lookers.
+- **Pass 189 in flight**: repro slices ReproPlate (name entry + rename plates) and ReproErase
+  (erase confirm + in-game dialog) own tools/routes/repro_*.txt and docs/passes/repro-189-*.md;
+  they drive cold routes per-step and vision-read every shot. Fixes queue behind the repro docs.
 - **User wave 2 (2026-12-16)**: three bugs from user shots (`build/only_4_chars.ss0`,
   `build/name_render.ss0`, `build/hyphenation.ss0`) ledgered in `docs/passes/open-bugs.md`:
   U1 name band 5-cell wall vs the proven cap-7 input - CLOSED pass-185: plate art innocent (widen
