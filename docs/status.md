@@ -1,6 +1,15 @@
 # Status
 
-## Resume here (2026-12-17, passes 204/205 landed: erase-collapse falsified, door-box crush fixed+verified)
+## Resume here (2026-12-17, passes 204/205 landed; cleanup + compliance re-verification landed; push pending user say-so)
+- **Landed (2026-12-17, coordinator)**: route rework + cleanup + compliance re-verification.
+  repro_door.txt carries the r4 keys verbatim (e87a25c, p205 addendum; cold f9500 == f10000 ==
+  b7a1de28, pixel-identical to the p205 clean shot). User-approved cleanup: 3 unreferenced tools
+  KEPT (gfx_nibbles / rephasemerge / tokfix), 30 unreferenced probe + stale routes deleted
+  (5b02fdd; 66 routes stand). Compliance wave re-verified: rephrase_a (70 rows) + rephrase_b
+  (69 rows) re-authored against the corpus; rephasemerge dry-run folds **0 rows** - final
+  word-edge wording shipped since pass 170 (a7edb78); spot-checks 0x2faa92 / 0x306325 /
+  0x308743 byte-identical. rephasemerge.py carried no `sys` import since the C1 codemod
+  (NameError on every run); fixed + tests/test_rephasemerge.py (5 tests); check 599 / 16.
 - **Landed (2026-12-17)**: pass-204 closed at falsification (hook boots clean, D1/D2 stay
   crushed; TSV demoted work/gfx/p204/ DO-NOT-WIRE). pass-205 fixed the door-box crush at the
   record-writer gate (0x08072638 blo->b, one byte), wired at the registry tail + caves.tsv
@@ -48,46 +57,22 @@
   0x8072674"), test_screencheck apex pass, test_nameentry byte0. Decision 53 (real-
   rendering proof standard) recorded; the rule itself already lives in AGENTS.md as
   "VRAM is not a test".
-- **Next**: no candidate dispatched - the review list is exhausted. Queued engine work
-  stays where it was (bulk compliance pass, result-card markers per decision 42). Push
-  the accumulated commits when the user says so.
-- **Pass 198 banner ink landed (2026-12-17)**: pass-195's nibble 9->15 ruling folded into
-  gfx_marquee.tsv rows 5234348-5235372 (rows 5234348/5234860 carried trailing-zero corruption
-  from mis-copied whole-line edits; repaired whole-line from verbatim dumps) and the painter
-  re-ruled (tools/gfx_marquee.py MSGS B ink 15 + docstring); the separate gfx_banner_colour.tsv
-  stage demoted to work/gfx/p195/ (build.py never wired it). Build sha1 e55efce1... unchanged =
-  the proven scratch; marquee + banner tests 5 passed; name_warn f8400 vision-read orange-red
-  monoline. Entry: docs/passes/pass-198-banner-ink-landing.md.
-- **Pass 195 warn-banner colour - LANDED (2026-12-17)**: the banner drawer is gfx_marquee chunks
-  8-12 (ROM 0x4FDEAC-0x4FE2AC, 8x8 4bpp 5x7 caps); the EN redraw collapsed ink to palette base-4
-  entry 9 - JP's highlight entry, not its body (JP body = entry 15, orange-red). Ink 9->15 over
-  the five chunks: monochrome orange-red (the two-tone JP ramp needs an outline pass, ledgered in
-  open-bugs); landed in pass 198 inside gfx_marquee.tsv + the painter, the separate stage file
-  demoted (work/gfx/p195/gfx_banner_colour_dropped.tsv). Build sha1
-  e55efce1ecf9d6c3553e80b57d3f3b2471eb71d0 = the scratch proof ROM byte-for-byte; battery 21
-  shots, same rows as the pass-194 run with only name_warn's delta changing; pair vision-read:
-  orange-red monoline banner, legible, keypad and name field untouched. Pitch premise FALSIFIED:
-  column scan gives EN advance 6px / ink 5px / intra-letter gap 1px, JP a contiguous 139px kana
-  run - no full-width advance, and a full-width re-lay overflows (24x11px = 264 > 240); drawer
-  kept as-is. Entry: docs/passes/pass-195-banner-drawer-pitch-colour.md.
-- **SettledCollapse gate probe done (2026-12-17)**: pass-197 per-class gate on the nopA baseline
-  proved nothing end-to-end; D1/D2/D3 stay ledgered open, NOP matrix + dead restamp in the
-  pass-196/197 entries. BannerDrawerPin folded (passes 195/198, Resume); slot free for the
-  next queued slice.
-- **Cave gate - LANDED (2026-12-17)**: shared `cavemap` (tools/shared/tools/cavemap.py: gap scan,
-  per-stage-write attribution, overlap/reserved/chain-order validation) + repo gate
-  tests/test_cave_map.py validates docs/re/caves.tsv against every *_hook stage in build.GFX_STAGES
-  in apply order; a hook writing outside a registered span fails check. Register the span in
-  caves.tsv before shipping a hook; `chain=a>b` declares shared-region apply order.
-- **Boot codemod - LANDED (2026-12-17, 6785f47)**: tools/_boot.py single reach (tools/ +
-  tools/shared/tools, idempotent, double-import safe) + root conftest.py; 151 files' 29 preamble
-  shapes collapsed to `import _boot`; gate tests/test_boot_convention.py (any
-  sys.path.insert/append/extend in tools/*.py, tests/*.py or root outside _boot.py/conftest.py
-  fails); ruling 31's reach sentence amended in docs/decisions.md. Acceptance rg: preambles gone
-  repo-wide.
-- **Released 2026-12-13** as GitHub `v0.7.11`: dist/hikago_en_gfx_addendum_v0.7.11.bps (267,769 B,
-  crc32 AF91E58B), body dist/notes-v0.7.11.md; content since v0.7.10 = pass 146 dialogue sweep only.
-  Release held since by the user gate (2026-12-16): no BPS cut, no tag, no GitHub release.
+- **Next**: no candidate dispatched - the review list is exhausted; the compliance wave is
+  verified complete (2026-12-17: slices A/B re-authored against the corpus, 0 rows foldable -
+  final wording shipped since pass 170). Queued engine work stays where it was (entry-time
+  name band widen; result-card markers per decision 42 documented). Push the accumulated
+  commits when the user says so.
+- **Landed (passes 195/198, 2026-12-17)**: warn-banner colour + nibble 9->15 ink ruling folded
+  into gfx_marquee.tsv + the painter; the separate stage file demoted; pitch premise falsified.
+  Entries: docs/passes/pass-195-banner-drawer-pitch-colour.md, pass-198-banner-ink-landing.md.
+- **Cave gate - LANDED (2026-12-17)**: shared `cavemap` (gap scan, per-stage-write attribution,
+  overlap/reserved/chain-order validation) + repo gate tests/test_cave_map.py validates
+  docs/re/caves.tsv against every *_hook stage in apply order. Register the span in caves.tsv
+  before shipping a hook; `chain=a>b` declares shared-region apply order.
+- **Boot codemod - LANDED (C1, 6785f47)**: tools/_boot.py single reach + root conftest.py; 151
+  files' preambles collapsed to `import _boot`; gate tests/test_boot_convention.py; ruling 31 amended.
+- **Released 2026-12-13** as GitHub `v0.7.11` (dist/hikago_en_gfx_addendum_v0.7.11.bps, 267,769 B,
+  crc32 AF91E58B). Release held since by the user gate (2026-12-16): no BPS cut, no tag, no release.
 - **Testing directive (user, 2026-12-11, priority)**: every tool created or improved in this work must ship a pytest test catching a plausible user-visible bug - no tautologies, "does not raise", wiring echoes or length-grew checks - and be run GREEN before commit. Relayed to MapPin (agent://MapPin); the coordinator verifies MapPin's tools identically before committing them, and applies the same rule to any tool the fix itself adds.
 - **Release history**: v0.4.3 -> v0.7.11, GitHub tags + `dist/notes-*.md` bodies; every addendum since
   v0.7.2 is cut against the BARE JP dump in one step (v0.7.11 re-applied to bare JP reproduces the build
@@ -381,14 +366,11 @@
   readable means a code patch (OBJ priority/position), out of text scope and a JP-visible change.
 
 ## Next
-- **Queued (pass-197, settled-collapse fix)**: D1/D2/D3 - on the nopA baseline (D2 head clean +
-  D3 fully clean), gate path B's store at writer 0x08072628 / the caller chain to head-class
-  slots only, so D1 L2 lead garble and D2 tail double-draw lose B's corrupting writes while the
-  head keeps its legit data; prove D1 f5400 / D2 f18230+f18400 / D3 via work/gfx/p176diag/r4.txt
-  on scratch. The diagnostic NOP candidates (work/gfx/p193/candidate_nop_recwriter.tsv, the
-  p196 matrix) are explicitly NOT shippable. Promote reusable probe scripts into tools/ with
-  pytest gates when the fix slice lands. pass-197 gate probe complete, nothing proved end-to-end;
-  slice re-queued, no agent in flight.
+- **Closed (2026-12-17, passes 204/205)**: the pass-197 settled-collapse slice. D1 falsified at
+  pass 204 (hook boots clean; suppression hook demoted to work/gfx/p204/ DO-NOT-WIRE); D3 door-box
+  crush fixed at the record-writer gate 0x08072638 blo->b, one byte (pass 205, wired at the
+  registry tail + caves.tsv chain; cold-reproducible via the r4 keys promoted to repro_door);
+  D1/D2 cold clean after the fix; band = artifact. Nothing re-queued on this surface.
 - **Resolved (pass-194, WideStrideU4)**: the U4 wide-stride premise is falsified - the name row
   has its own art/advance and shares no stride register with the banner; the name_warn divergence
   was the OK gate (erase-store nop), fixed and landed (pass-194, demoted to In progress). The

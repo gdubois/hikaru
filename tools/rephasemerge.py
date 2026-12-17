@@ -8,6 +8,7 @@ Unknown offsets and duplicate offsets are hard errors: a silent skip would ship 
 row that still overflows the 3-slot box.
 """
 import os
+import sys
 
 TOOLS = os.path.dirname(os.path.abspath(__file__))
 import _boot  # noqa: F401,E402
