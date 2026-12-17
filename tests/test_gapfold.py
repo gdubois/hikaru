@@ -7,11 +7,9 @@ slot. So: ptrs come from a scan of the built ROM; a record no live pointer
 reaches is not a gap (an earlier pass repointed it and its live string is
 already English) and drops; records compliance.tsv already owns drop instead
 of declaring the record twice."""
-import os
 import struct
-import sys
 
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "tools"))
+import _boot # noqa: F401
 import gapfold  # noqa: E402
 
 ROM_SIZE = 0x100

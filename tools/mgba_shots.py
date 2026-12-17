@@ -12,9 +12,8 @@ returns the previous value. mgba_snap.py is the same thing for frames you alread
 """
 import argparse
 import os
-import sys
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import _boot  # noqa: F401
 from mgba_run import Session, plan_of  # noqa: E402
 
 ap = argparse.ArgumentParser()

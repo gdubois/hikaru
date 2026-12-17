@@ -29,12 +29,11 @@ from __future__ import annotations
 
 import argparse
 import collections
-import os
 import sys
 
 from PIL import Image, ImageFont
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import _boot  # noqa: F401
 from gfx_bandtext import decode  # noqa: E402
 from gfx_labelbands import line_mask  # noqa: E402
 

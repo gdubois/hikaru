@@ -1,9 +1,6 @@
 """docs/text-index.tsv is the one catalogue of every text target in the patch; it must
 stay in step with the shipped gfx stages, and docs/text-index.md must be its current view."""
-import os
-import sys
-
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "tools"))
+import _boot # noqa: F401
 import textindex  # noqa: E402
 
 

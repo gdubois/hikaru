@@ -12,13 +12,11 @@ mechanics tests:
   so a token in en is a literal leak on screen.
 """
 import os
-import sys
 
 import pytest
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-sys.path.insert(0, os.path.join(ROOT, "tools"))
-sys.path.insert(0, os.path.join(ROOT, "tools", "shared", "tools"))
+import _boot # noqa: F401,E402
 
 import dlgwrap
 import tokfix

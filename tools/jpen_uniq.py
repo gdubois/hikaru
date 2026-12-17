@@ -13,10 +13,9 @@ Usage: python3 -X utf8 tools/jpen_uniq.py [--check]
 """
 import argparse
 import os
-import sys
 
 TOOLS = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, TOOLS)
+import _boot  # noqa: F401,E402
 import text2  # noqa: E402
 
 CORPUS = ("text/untranslated.tsv", "text/script.tsv", "text/compliance.tsv")

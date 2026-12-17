@@ -12,10 +12,9 @@ retile.tsv (rom_offset TAB old_hex TAB new_hex).
                  --pal PAL.BIN --palidx BANK --tsv TSV --png PNG [--apply]
 A label that spans two objects (the 64x32 header) is two calls sharing --stripw/--xoff.
 """
-import argparse, collections, sys
+import argparse, collections
 
-sys.path.insert(0, "tools")
-sys.path.insert(0, "tools/shared/tools")
+import _boot  # noqa: F401
 from gbagfx import decode, encode, read_pal
 
 FONT = {

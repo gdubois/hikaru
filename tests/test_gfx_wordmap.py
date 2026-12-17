@@ -6,10 +6,7 @@ mis-attributed every cell. These tests pin that order, the y/x window filter and
 the ink-only switch against a synthetic ROM, so a slip regresses here and not on
 the options plate.
 """
-import os
-import sys
-
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "tools"))
+import _boot # noqa: F401
 from gfx_wordmap import art, main, parse_sentinel  # noqa: E402
 
 

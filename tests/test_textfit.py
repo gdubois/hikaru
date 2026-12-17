@@ -1,7 +1,6 @@
 """textreview --fit: a W/B reword (+4 bytes per token) fits in place only inside the
 row's max_len field and inside the gap to the next script.tsv string."""
-import sys, os
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "tools"))
+import _boot # noqa: F401
 import textreview
 
 

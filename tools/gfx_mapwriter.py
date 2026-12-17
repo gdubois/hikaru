@@ -23,7 +23,7 @@ import os
 import sys
 
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-sys.path.insert(0, os.path.join(BASE, "tools"))
+import _boot  # noqa: F401
 from mgba_run import plan_of, run_route  # noqa: E402  (boot seam + route grammar + shared route-run loop)
 from capstone import Cs, CS_ARCH_ARM, CS_MODE_THUMB  # noqa: E402
 from mgba import log as _log  # noqa: E402

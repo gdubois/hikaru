@@ -3,13 +3,9 @@
 An origin outside --box makes every crop lookup land outside the canvas, so the pass
 keeps every source byte and still prints "patched N tiles" - game-1 pass 72 lost a
 whole clear pass to `--tile OFF:0:0` before the painter learned to refuse it."""
-import os
-import sys
-
 import pytest
 
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "tools"))
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "tools", "shared", "tools"))
+import _boot # noqa: F401
 import gfx_labelbands  # noqa: E402
 
 

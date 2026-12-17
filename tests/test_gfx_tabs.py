@@ -1,9 +1,7 @@
 """In-match tab labels (patches/gfx_tabs.tsv): table shape and the 3 px cap font."""
 import os
-import sys
 
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "tools"))
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "tools", "shared", "tools"))
+import _boot # noqa: F401
 from gfx_font import FONT3
 from gfx_tabs import LABELS, PITCH, GW
 

@@ -2,10 +2,9 @@
 addr/len/jp/ptr byte-identical - a tool that shifts columns or silently skips an
 addr ships v0.3 English next to retranslated lines, or corrupts the ptr the insert
 stage repoints through. Gap folds live in tools/gapfold.py (tests/test_gapfold.py)."""
-import os
-import sys
+import struct
 
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "tools"))
+import _boot # noqa: F401
 import retrans_merge  # noqa: E402
 
 CORPUS = "0x100\t6\tあ\tApple\t0x900\n0x200\t4\tい\tIchigo\t0x904\n"

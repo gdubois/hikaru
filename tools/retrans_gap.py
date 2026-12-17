@@ -19,13 +19,11 @@ addr, len, jp, en, ptr). Comment lines (`#`) and blank lines are skipped.
 """
 import argparse
 import html
-import os
 import re
 import struct
 import sys
 
-TOOLS = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, os.path.join(TOOLS, "shared", "tools"))
+import _boot  # noqa: F401
 from tsvread import read_rows  # noqa: E402
 
 TEXT_RE = re.compile(r'<text pointer="([0-9a-fA-F]+)">(.*?)</text>', re.S)

@@ -1,11 +1,7 @@
 """tsvread (shared reader): the comment/blank skip and width check the three
 corpus tools delegated to it. A wrong skip or a silent width pass would fold
 comment rows into the corpus or mis-index a write."""
-import os
-import sys
-
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)),
-                                "..", "tools", "shared", "tools"))
+import _boot # noqa: F401
 import pytest  # noqa: E402
 from tsvread import read_rows  # noqa: E402
 

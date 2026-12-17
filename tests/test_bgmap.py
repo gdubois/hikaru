@@ -7,10 +7,7 @@ mGBA's software renderer maps to ``vram[ScreenBase << 11]`` (video-software.c:78
 ``ScreenBase * 0x800`` - always inside VRAM, never masked to 2 bits. These are the tool's
 own constants and the hardware formula, not a game table.
 """
-import os
-import sys
-
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "tools"))
+import _boot # noqa: F401
 import bgmap  # noqa: E402  (pure unit half; the CLI half is behind main())
 
 

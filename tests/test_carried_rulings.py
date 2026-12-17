@@ -5,9 +5,8 @@ it." / "Let me take it."); the fold never applied it and HEAD shipped "nigiri"
 until the 2026-12-16 wave-2 fix. These rows pin the ruling against a repeat.
 """
 import os
-import sys
 
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "tools"))
+import _boot # noqa: F401
 import text2  # noqa: E402
 
 SCRIPT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "text", "script.tsv")

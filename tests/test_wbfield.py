@@ -1,8 +1,7 @@
 """The tightened pointer predicate in tools/wbfield.py: only words in runtime
 pointer contexts (aligned table runs, scriptmap slots, the kifu record pointer)
 block a widen. Synthetic bytes only - no ROM needed."""
-import sys, os
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "tools"))
+import _boot # noqa: F401
 import wbfield
 
 

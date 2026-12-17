@@ -1,9 +1,6 @@
 """SRAM save patching (tools/mgba_sav.py): the field widths and the end-of-save guard
 are what a seeded rank-points run depends on."""
-import os
-import sys
-
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "tools"))
+import _boot # noqa: F401
 import mgba_sav  # noqa: E402
 
 

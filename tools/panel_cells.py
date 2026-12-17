@@ -11,7 +11,7 @@ PPU register decode.
 """
 import sys
 
-sys.path.insert(0, __file__.rsplit("/", 1)[0])
+import _boot  # noqa: F401
 import mgba_run as R  # noqa: E402
 import numpy as np  # noqa: E402
 from PIL import Image  # noqa: E402

@@ -8,12 +8,9 @@ the 2026-12-16 audit caught ('Sa Black' at 0x7FC78A was the script stage's
 ' Black' at 0x7FC78C slicing the untranslated stage's chained 'Save data is
 damaged...'). The negative control below reproduces exactly that shape.
 """
-import os
 import struct
-import sys
 
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)),
-                                "..", "tools"))
+import _boot # noqa: F401
 import text2  # noqa: E402
 
 ROM_SIZE = 0x800000

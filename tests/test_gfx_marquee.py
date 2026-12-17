@@ -1,8 +1,7 @@
 """The twelve name-entry marquee chunk rows must stay in step with the painter."""
 import os
-import sys
 
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "tools"))
+import _boot # noqa: F401
 from gfx_marquee import CHUNK, PAY, chunks  # noqa: E402
 
 TSV = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),

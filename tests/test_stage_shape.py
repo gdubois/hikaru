@@ -8,9 +8,8 @@ just paint less than it claims.
 import glob
 import os
 import re
-import sys
 
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "tools"))
+import _boot # noqa: F401
 from audit import gfx_stages  # noqa: E402  (parses build.py's tuple; does not run the build)
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))

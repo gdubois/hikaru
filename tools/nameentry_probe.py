@@ -11,12 +11,8 @@ mode fields (wram 0xD1D6/0xD1D8) with the executing instruction.
 handler jump (pc 0x0802206A) so the op->handler order is visible.
 """
 import argparse
-import os
-import sys
 
-TOOLS = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, os.path.join(TOOLS, "shared", "tools"))
-sys.path.insert(0, TOOLS)
+import _boot  # noqa: F401
 from mgba_env import ensure_env  # noqa: E402
 
 ensure_env()  # sys.path + the LD_PRELOAD re-exec; must precede the bindings

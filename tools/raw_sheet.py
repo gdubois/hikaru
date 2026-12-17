@@ -14,10 +14,8 @@ dumps one per stage under work/gfx/g1hunt/survivors.*.hex.
 """
 import argparse
 import os
-import sys
 
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
-                                "tools", "shared", "tools"))
+import _boot  # noqa: F401
 from atlas_codec import dec as chunky_dec  # noqa: E402
 from PIL import Image  # noqa: E402
 

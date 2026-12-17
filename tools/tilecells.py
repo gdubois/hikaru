@@ -18,7 +18,7 @@ import sys
 
 import numpy as np
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import _boot  # noqa: F401
 
 TILE = 0x20
 INDEX = 15  # opaque sentinel nibble; plate/outline indices are lower on this layer

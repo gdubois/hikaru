@@ -2,12 +2,11 @@
 warps, and the sentinel mapper on real art. Skipped without the built ROM (rom/ is
 gitignored) or the mGBA shim, like tests/test_text_patch.py."""
 import os
-import sys
 
 import numpy as np
 import pytest
 
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "tools"))
+import _boot # noqa: F401
 
 ROM = "build/Hikaru no Go (English).gba"
 if not (os.path.exists(ROM) and "LD_PRELOAD" in os.environ):

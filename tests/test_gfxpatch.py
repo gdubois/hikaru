@@ -3,12 +3,10 @@ the `old`-column drift check and the same-length rule are the real gates - ignor
 a patch is applied against the wrong bytes while the build still looks fine."""
 import glob
 import os
-import sys
 
 import pytest
 
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "tools"))
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "tools", "shared", "tools"))
+import _boot # noqa: F401
 import gfxpatch  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))

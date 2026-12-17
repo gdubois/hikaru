@@ -15,8 +15,7 @@ import argparse
 import os
 import sys
 
-TOOLS = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, os.path.join(TOOLS, "shared", "tools"))
+import _boot  # noqa: F401
 
 
 def main():

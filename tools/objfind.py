@@ -64,7 +64,7 @@ def main():
         canvases.append((start, start + int(ln, 0), rom[start:start + int(ln, 0)],
                          name or "?"))
     if dupes:
-        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import _boot  # noqa: F401
         from textindex import stage_runs
         patches = os.path.join(os.path.dirname(os.path.dirname(
             os.path.abspath(__file__))), "patches")

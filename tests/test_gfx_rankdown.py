@@ -4,11 +4,10 @@ stroke index survives. Same chunky 4bpp row-major 8x8 block as the rank-up twin
 (docs/re/graphics.md §Rank-up banner, pass 55/56), so the round-trip assert proves the
 codec even though the scene only renders behind a scratch-ROM pointer poke."""
 import os
-import sys
 
 import pytest
 
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "tools"))
+import _boot # noqa: F401
 from gfx_labels import block_get, block_put                                  # noqa: E402
 from gfx_rankdown import BODY, H, LEFT, OBJS, RIGHT, W, kana, paint, rows, strip_get  # noqa: E402
 

@@ -7,10 +7,8 @@ read the same bytes as noise. Low nibble = left pixel, the house convention
 (atlas_codec, gfx_barwords, gfx_bandtext).
 """
 import os
-import sys
 
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)),
-                                "..", "tools"))
+import _boot # noqa: F401
 import gfx_nibbles  # noqa: E402
 
 RESTORED = ("00cd000000cd000000cd000000c0000000c00000000000110100001111000011")

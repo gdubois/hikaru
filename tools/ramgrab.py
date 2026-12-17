@@ -9,9 +9,8 @@ tools/shared/tools/ramdiff.py to find the cell behind a value that changed on sc
 """
 import argparse
 import os
-import sys
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import _boot  # noqa: F401
 import mgba_run as R  # noqa: E402
 
 ap = argparse.ArgumentParser()

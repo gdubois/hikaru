@@ -11,7 +11,7 @@ offsets that hold those exact bytes (verbatim copies) and a nibble histogram.
 import sys
 from collections import Counter
 
-sys.path.insert(0, __file__.rsplit("/", 1)[0])
+import _boot  # noqa: F401
 import mgba_run as R  # noqa: E402
 import numpy as np  # noqa: E402
 

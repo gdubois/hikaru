@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """scratch: decode the four BG maps over the free-play side panel from a warped state."""
-import os, sys
 from collections import defaultdict
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+
+import _boot  # noqa: F401
 from mgba_run import Session, ffi
 
 IO = 0x04000000

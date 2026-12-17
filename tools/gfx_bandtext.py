@@ -18,10 +18,9 @@ ROM, so they merge into patches/gfx_labels.tsv one row per offset.
 """
 import argparse
 import collections
-import os
-import sys
 from PIL import Image, ImageFont
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+
+import _boot  # noqa: F401
 from gfx_labelbands import line_mask # noqa: E402
 
 BAR_IDX = {8, 9, 10}

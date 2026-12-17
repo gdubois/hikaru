@@ -21,9 +21,7 @@ import hashlib
 import os
 import sys
 
-TOOLS = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, TOOLS)
-sys.path.insert(0, os.path.join(TOOLS, "shared", "tools"))
+import _boot  # noqa: F401
 from mgba_env import ensure_env  # noqa: E402  (the shared boot seam)
 ensure_env()  # sys.path + the LD_PRELOAD re-exec; must precede the bindings
 import mgba.core  # noqa: E402

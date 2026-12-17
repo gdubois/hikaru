@@ -6,12 +6,10 @@ row must fail `check` - a verdict taken on old tables must not keep passing.
 """
 import hashlib
 import json
-import os
-import sys
 
 import pytest
 
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "tools"))
+import _boot # noqa: F401
 import vision_gate  # noqa: E402
 
 

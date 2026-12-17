@@ -28,8 +28,7 @@ button row. The panel outlines survive every sweep tried (0x2CE900-0x2D1000,
 from collections import Counter
 import sys
 
-sys.path.insert(0, __file__.rsplit("/", 1)[0])
-sys.path.insert(0, __file__.rsplit("/", 1)[0] + "/shared/tools")
+import _boot  # noqa: F401
 
 
 # dead-cell label tiles (3 JP mode buttons, x112-208 of the button row), on the

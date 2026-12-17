@@ -9,10 +9,9 @@ the invariants are pinned at the painter's pure functions and cell maps.
 """
 import os
 import struct
-import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-sys.path.insert(0, os.path.join(ROOT, "tools"))
+import _boot # noqa: F401,E402
 import gfx_options_p142 as p142  # noqa: E402
 
 # tiles the RENAME screen shares with the word band: they stay RENAME-only, the

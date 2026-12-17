@@ -7,13 +7,11 @@ keeps the dialog frame clean under English letters.
 
 Skipped without the built ROM or the mGBA shim, like tests/test_session.py."""
 import os
-import sys
 
 import numpy as np
 import pytest
 
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "tools"))
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "tools", "shared", "tools"))
+import _boot # noqa: F401
 from atlas_codec import TILE, dec, enc  # noqa: E402
 from gfx_atlas_text import canvas, load_map, roles, tile_for  # noqa: E402
 

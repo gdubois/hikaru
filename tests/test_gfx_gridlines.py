@@ -2,9 +2,8 @@
 stray on the line ramp, a face 52 becomes the tile majority face, and the shipped stage
 keeps the 3-column tile-row contract (see docs/text-index.tsv gfx.gridlines.stray)."""
 import os
-import sys
 
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "tools"))
+import _boot # noqa: F401
 from gfx_gridlines import _interp, stray_rows, MAP_VRAM
 
 HERE = os.path.dirname(os.path.abspath(__file__))

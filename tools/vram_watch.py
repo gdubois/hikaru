@@ -11,19 +11,16 @@ ranges it touched, and the registers at its first write. PCs are printed as ROM
 file offsets (0x08000000 stripped).
 """
 import argparse
-import os
-import sys
 from capstone import CS_ARCH_ARM, CS_MODE_THUMB, Cs
 
-TOOLS = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, os.path.join(TOOLS, "shared", "tools"))
+import _boot  # noqa: F401
 from mgba_env import ensure_env  # noqa: E402  (the shared boot seam)
 ensure_env()  # sys.path + the LD_PRELOAD re-exec; must precede the bindings
 from mgba import log as _log  # noqa: E402
 import mgba.core  # noqa: E402
 
 _log.silence()
-sys.path.insert(0, TOOLS)
+import _boot  # noqa: F401
 from mgba_run import KEYS, plan_of  # noqa: E402
 
 

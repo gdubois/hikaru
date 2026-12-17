@@ -3,11 +3,9 @@ report strings the corpus already covers - a miss here ships v0.3 English next t
 retranslated lines, the exact inconsistency the full retranslation pass exists to
 remove. Fixture ROM is hand-built: pointer-table slots at 0x8/0xc/0x30, strings at
 0x10/0x20, one undecodable string at 0x3c."""
-import os
 import struct
-import sys
 
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "tools"))
+import _boot # noqa: F401
 import retrans_gap  # noqa: E402
 
 JP1 = "テスト一".encode("shift_jis")

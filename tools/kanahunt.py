@@ -55,21 +55,12 @@ import argparse
 import glob
 import os
 import struct
-import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-TOOLS = os.path.join(ROOT, "tools")
 JP = os.path.join(ROOT, "rom", "Hikaru no Go (Japan).gba")
 EN = os.path.join(ROOT, "build", "Hikaru no Go (English).gba")
 OUT = os.path.join(ROOT, "work", "gfx", "g1hunt")
 PANEL = os.path.relpath(os.path.join(ROOT, "work", "qa", "shots", "name_entry_jp.png"), ROOT)
-
-# kana_ink.py is in the tools/shared submodule; the pointer this clone has (174fb37)
-# predates it, so fall back to the sibling game repo that already carries 82d08d4.
-KANA_INK = next(p for p in (os.path.join(TOOLS, "shared", "tools", "kana_ink.py"),
-                            os.path.join(ROOT, os.pardir, "hikaru2", "tools", "shared", "tools",
-                                         "kana_ink.py"))
-                if os.path.exists(p))
 
 # Key grid read off work/qa/shots/name_entry_jp.png pixel by pixel: the key faces are the
 # 15 x 14 blocks at (16c+1, 46+16r), with dark separators on x = 16c and y = 12+16r; glyph
@@ -211,7 +202,7 @@ def main():
                        for f in os.listdir(os.path.join(ROOT, "work/qa/shots"))
                        if f.endswith("_en.png"))
 
-    sys.path.insert(0, os.path.dirname(KANA_INK))       # reuse the shipped detector
+    import _boot  # noqa: F401
     import kana_ink
 
     def keys_of(mapname, rom, fmt, classes):

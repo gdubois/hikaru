@@ -16,10 +16,9 @@ Blocks shared by several places report the union box; a 32-byte block is the
 upper or lower half of a 4bpp 8x8 tile (8x4 px of ink).
 """
 import argparse
-import os
 import sys
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import _boot  # noqa: F401
 import mgba_run as R  # noqa: E402
 from mgba import ffi  # noqa: E402
 

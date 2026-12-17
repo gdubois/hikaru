@@ -30,7 +30,7 @@ import sys
 from capstone import Cs, CS_ARCH_ARM, CS_MODE_THUMB
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-sys.path.insert(0, os.path.join(ROOT, "tools"))
+import _boot # noqa: F401,E402
 
 BASE = os.path.join(ROOT, "rom", "Hikaru no Go (Japan).gba")
 BUILD = os.path.join(ROOT, "build", "Hikaru no Go (English).gba")
@@ -121,9 +121,6 @@ def test_kana_mode_tables_untouched():
 
 def test_committed_codes_are_consecutive_ascii():
     """Cold boot -> commit 'A' x3 -> buffer holds 41 41 41 (D1/D6 user-visible)."""
-    import glob as _glob
-    for _p in _glob.glob(os.path.join(ROOT, "tools", "mgba-build", "python", "lib.*")):
-        sys.path.insert(0, _p)
     try:
         import mgba  # noqa: F401
     except ImportError:

@@ -1,9 +1,6 @@
 """Synthetic gate cases for the Resume pass-bullet cap in tools/splitstatus.py: the cap fires at
 three pass bullets and passes at two. The real-file split gate lives in tests/test_statussplit.py."""
-import os
-import sys
-
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "tools"))
+import _boot # noqa: F401
 import splitstatus  # noqa: E402
 
 

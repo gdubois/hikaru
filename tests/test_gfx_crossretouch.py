@@ -2,10 +2,7 @@
 stepped-plus outline is repainted byte-class-wise (49s and phase-52s inside
 the label panel) with the local lattice/face texture; everything else -
 labels, lattice, lower panels - must stay byte-identical."""
-import os
-import sys
-
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "tools"))
+import _boot # noqa: F401
 import numpy as np
 import gfx_crossretouch as g
 

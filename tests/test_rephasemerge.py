@@ -2,13 +2,11 @@
 rows stay byte-identical, and a patch for a row the corpus does not carry is a hard
 error (a silent skip would ship an overflowing row)."""
 import os
-import sys
 
 import pytest
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-sys.path.insert(0, os.path.join(ROOT, "tools"))
-sys.path.insert(0, os.path.join(ROOT, "tools", "shared", "tools"))
+import _boot # noqa: F401,E402
 
 import rephasemerge
 

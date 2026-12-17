@@ -13,8 +13,7 @@ from collections import Counter
 import re
 import sys
 
-sys.path.insert(0, __file__.rsplit("/", 1)[0])
-sys.path.insert(0, __file__.rsplit("/", 1)[0] + "/shared/tools")
+import _boot  # noqa: F401
 from gfx_font import FONT6
 
 TILE = re.compile(r"^(0x[0-9A-Fa-f]+) \+0x20\s+\d+ px\s+bbox \((\d+), ?(\d+), ?(\d+), ?(\d+)\)")

@@ -50,12 +50,9 @@ tools/objfind.py --dupes).
     python3 tools/gfx_begpage.py "rom/Hikaru no Go (Japan).gba" --boxes   # JP ink boxes
 """
 import argparse
-import os
 import sys
 
-TOOLS = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, TOOLS)
-sys.path.insert(0, os.path.join(TOOLS, "shared", "tools"))
+import _boot  # noqa: F401
 from gfx_font import face_for  # noqa: E402
 
 TILE = 0x20

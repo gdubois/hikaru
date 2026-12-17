@@ -5,10 +5,9 @@ exactly at the 1 MB edges. A wrong grid silently skips cells - the trace then
 reports "no writer" for a writer that exists (the pass-137 failure mode) - and
 a loose segment edge pokes the wrong memory bus instead of failing loudly."""
 import os
-import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-sys.path.insert(0, os.path.join(ROOT, "tools"))
+import _boot # noqa: F401,E402
 import gfx_tilemap_writer as tw  # pure helpers only; bindings load lazily in main()
 
 

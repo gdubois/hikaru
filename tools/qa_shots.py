@@ -19,8 +19,7 @@ import sys
 import numpy as np
 from PIL import Image
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "shared", "tools"))
+import _boot  # noqa: F401
 from qa_tour import tour  # noqa: E402
 import shotpair  # noqa: E402
 

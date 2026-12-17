@@ -33,7 +33,7 @@ for _stream in (sys.stdout, sys.stderr):
 import numpy as np
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, ROOT)
+import _boot  # noqa: F401
 import text2  # noqa: E402
 from buildstages import stage_paths  # noqa: E402
 

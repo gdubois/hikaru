@@ -3,12 +3,10 @@ dialog's live cells (`patches/gfx_link_cells.txt`, measured at f7970 by tools/ti
 a wrong pairing, a wrong tile-index rule or a moved origin all fail here."""
 import os
 import struct
-import sys
 
 import pytest
 
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "tools"))
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "tools", "shared", "tools"))
+import _boot # noqa: F401
 from atlas_codec import TILE, dec, enc  # noqa: E402
 
 import hgmap  # noqa: E402

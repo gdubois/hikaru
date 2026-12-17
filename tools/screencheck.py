@@ -50,8 +50,7 @@ import os
 import sys
 
 TOOLS = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, TOOLS)
-sys.path.insert(0, os.path.join(TOOLS, "shared", "tools"))
+import _boot  # noqa: F401,E402
 from inkcheck import ink_from_shot  # noqa: E402  (ink extraction, not reinvented here)
 
 # the three A cells of ERASE DATA / DATA, apex rows y53-55 (pass 129: the old

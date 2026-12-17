@@ -40,13 +40,9 @@ ROM must be the post-text, pre-gfx image, so `old` matches build.py's drift asse
     python3 -X utf8 tools/text2.py insert work/gfx/p58/pre_gfx.gba text/script.tsv work/gfx/p58/pre_gfx.gba
 """
 import argparse
-import os
-import sys
 from statistics import median
 
-TOOLS = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, TOOLS)
-sys.path.insert(0, os.path.join(TOOLS, "shared", "tools"))
+import _boot  # noqa: F401
 from gfx_font import FONT4, GLYPHS        # noqa: E402
 
 X0, Y0 = 176, 72                  # canvas anchor: offset 0x3AAE00 == screen (176,72)

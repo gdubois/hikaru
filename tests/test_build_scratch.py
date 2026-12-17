@@ -12,7 +12,7 @@ import sys
 import pytest
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-sys.path.insert(0, ROOT)
+import _boot # noqa: F401,E402
 import build  # noqa: E402
 
 DEFAULT = os.path.join("build", "Hikaru no Go (English).gba")

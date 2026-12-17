@@ -110,11 +110,8 @@ def test_cave_converts_fw_latin_and_passes_other_pairs_through():
 
 
 def test_fw_latin_predicate_table():
-    sys.path.insert(0, os.path.join(ROOT, "tools"))
-    try:
-        import build_name_width_hook as b
-    finally:
-        sys.path.pop(0)
+    import _boot # noqa: F401
+    import build_name_width_hook as b
     assert b.fw_latin_pair(0xFF8242) == 0x42          # 'B'
     assert b.fw_latin_pair(0xFF8220) == 0x20          # space at the low bound
     assert b.fw_latin_pair(0xFF827E) == 0x7E          # '~' at the high bound

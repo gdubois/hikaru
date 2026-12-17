@@ -10,18 +10,16 @@ frame it differs from the previous frame. Cheap way to see which code path owns 
 without stepping the CPU.
 """
 import argparse
-import os
 import sys
 
-TOOLS = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, os.path.join(TOOLS, "shared", "tools"))
+import _boot  # noqa: F401
 from mgba_env import ensure_env  # noqa: E402  (the shared boot seam)
 ensure_env()  # sys.path + the LD_PRELOAD re-exec; must precede the bindings
 import mgba.core  # noqa: E402
 from mgba import log as _log  # noqa: E402
 
 _log.silence()
-sys.path.insert(0, TOOLS)
+import _boot  # noqa: F401
 from mgba_run import KEYS, plan_of  # noqa: E402
 
 

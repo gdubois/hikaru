@@ -44,9 +44,8 @@ import bisect
 import collections
 import json
 import os
-import sys
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import _boot  # noqa: F401
 import wbreword  # sibling tool: load, blen, reword, WB, FW
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))

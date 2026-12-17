@@ -1,9 +1,8 @@
 """The beginner-page rows must stay in step with the painter."""
 import os
 import pytest
-import sys
 
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "tools"))
+import _boot # noqa: F401
 from gfx_begpage import FILL, OUTLINE, RECORDS, TILE, WHITE, block, tile_xy  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))

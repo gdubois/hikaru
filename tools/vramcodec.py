@@ -10,7 +10,7 @@ of screen art when the ROM bytes never match VRAM verbatim.
 """
 import sys
 
-sys.path.insert(0, "tools")
+import _boot  # noqa: F401
 from gbagfx import decode, encode  # noqa: E402
 
 

@@ -2,9 +2,8 @@
 import os
 import pytest
 import struct
-import sys
 
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "tools"))
+import _boot # noqa: F401
 from gfx_matchlabels import (FILL, OUTLINE, POSITIONS, RECORDS, TILE, WHITE,  # noqa: E402
                              block, tile_xy)
 

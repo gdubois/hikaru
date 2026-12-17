@@ -7,12 +7,11 @@ cannot silently misread the framing.
 """
 import os
 import struct
-import sys
 
 import pytest
 
 TOOLS = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "tools")
-sys.path.insert(0, TOOLS)
+import _boot # noqa: F401,E402
 
 import hgcontainer  # noqa: E402
 

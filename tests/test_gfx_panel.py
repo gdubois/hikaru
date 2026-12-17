@@ -4,11 +4,9 @@ The surface is an 8bpp canvas pool (one byte per screen pixel), not tiles, so th
 real risks are addressing ones: writing the same pixel twice, drifting out of the pool, or
 painting over the avatar art instead of only the two label rows."""
 import os
-import sys
 import pytest
 
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "tools"))
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "tools", "shared", "tools"))
+import _boot # noqa: F401
 from gfx_font import FONT4, GLYPHS                                                       # noqa: E402
 from gfx_panel import (INK, LABELS, POOL, W, X0, Y0, canvas, cell, newbytes,             # noqa: E402
                        paint, rcell, runs)

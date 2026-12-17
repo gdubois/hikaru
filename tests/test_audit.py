@@ -31,7 +31,7 @@ def test_idempotent_inplace_row_still_gated(tmp_path):
         pytest.skip("base ROM not present (rom/ is gitignored)")
     if not os.path.exists(built):
         pytest.skip("built ROM not present (run build.py)")
-    sys.path.insert(0, os.path.join(ROOT, "tools"))
+    import _boot # noqa: F401
     import audit
     rom = bytearray(open(built, "rb").read())
     victim = None
@@ -55,7 +55,7 @@ def test_stage_pools_mirror():
     """audit.stage_pools() regex-scrapes build.py's insert lines to mirror the --pool
     args. Pin the mirror: a reformat of build.py's command lines that the regex misses
     fails here instead of silently desyncing the audit's chain simulation."""
-    sys.path.insert(0, os.path.join(ROOT, "tools"))
+    import _boot # noqa: F401
     import audit
     assert audit.stage_pools() == {"untranslated.tsv": 0, "script.tsv": 0x800000,
                                    "compliance.tsv": 0}

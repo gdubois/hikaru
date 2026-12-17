@@ -7,11 +7,10 @@ the label's priority contest against the panel plate.
         --route tools/routes/freeplay.txt --frame 13400 --out work/qa/hud/poke
 """
 import argparse
-import os
 import struct
 import sys
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import _boot  # noqa: F401
 import mgba_run as R  # noqa: E402
 
 ap = argparse.ArgumentParser()

@@ -7,12 +7,11 @@ really leave the later file, untouched rows stay, and a broken chain exits
 without writing.
 """
 import os
-import sys
 
 import pytest
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-sys.path.insert(0, os.path.join(ROOT, "tools"))
+import _boot # noqa: F401,E402
 import gfx_supersede  # noqa: E402
 
 

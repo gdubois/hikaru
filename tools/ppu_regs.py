@@ -12,10 +12,8 @@ pixels to a register instead of decoding it, use `tools/regscan.py`.
     python3 tools/ppu_regs.py ROM --route tools/routes/room_hub.txt --frame 7000
 """
 import argparse
-import os
-import sys
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import _boot  # noqa: F401
 import mgba_run as R  # noqa: E402
 
 ap = argparse.ArgumentParser()

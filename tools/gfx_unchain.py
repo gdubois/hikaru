@@ -7,10 +7,9 @@ the same offset. This folds each group to `old` of the first row (the JP-side
 bytes, which must match the base ROM) and `new` of the last (the built bytes,
 which must match the built ROM). Usage: gfx_unchain.py ROM BUILT TABLE...
 """
-import os
 import sys
 
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "shared", "tools"))
+import _boot  # noqa: F401
 
 
 def read_rows(path):

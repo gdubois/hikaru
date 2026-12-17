@@ -16,11 +16,10 @@ OFF-x-y map (tools/gfx_bandtext.py --tiles-map format) emitted.
 from __future__ import annotations
 
 import argparse
-import os
 import re
 import sys
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import _boot  # noqa: F401
 from gfx_nibbles import decode  # noqa: E402
 
 LINE = re.compile(r"(0x[0-9A-Fa-f]+)\s+\+0x\s*(\d+)\s+(\d+)\s*px\s+bbox\s*\(([^)]*)\)")

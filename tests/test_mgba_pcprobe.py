@@ -3,12 +3,11 @@ the mGBA runner uses, a typo'd key must not silently trace nothing, and a malfor
 route line must fail loudly - a probe that spins the wrong keys reports a freeze that
 is not there."""
 import os
-import sys
 
 import pytest
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-sys.path.insert(0, os.path.join(ROOT, "tools"))
+import _boot # noqa: F401,E402
 import mgba_pcprobe as mp  # pure helpers only; bindings load lazily in main()
 
 

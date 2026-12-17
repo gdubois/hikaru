@@ -24,7 +24,7 @@ import os
 import re
 import sys
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import _boot  # noqa: F401
 import mgba_run as R  # noqa: E402
 
 ap = argparse.ArgumentParser()

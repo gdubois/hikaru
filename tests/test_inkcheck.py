@@ -2,13 +2,12 @@
 apex-class defect (ink present in the mask, absent in the shipped bitmap) and
 nothing else. Synthetic bitmaps only - no emulator, no game ROM."""
 import os
-import sys
 
 import pytest
 from PIL import Image, ImageFont
 
 TOOLS = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "tools")
-sys.path.insert(0, TOOLS)
+import _boot # noqa: F401,E402
 
 import inkcheck  # noqa: E402
 from gfx_labelbands import line_mask  # noqa: E402

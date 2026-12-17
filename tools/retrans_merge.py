@@ -24,11 +24,9 @@ Usage:
     # the gap fold is a separate tool: tools/gapfold.py --rom ROM --batch ...
 """
 import argparse
-import os
 import sys
 
-TOOLS = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, os.path.join(TOOLS, "shared", "tools"))
+import _boot  # noqa: F401
 from tsvread import read_rows  # noqa: E402
 
 NCOL = 5

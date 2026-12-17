@@ -12,7 +12,7 @@ first tile of the big block. A hit means that route loads the asset.
 import subprocess
 import sys
 
-sys.path.insert(0, "tools")
+import _boot  # noqa: F401
 from gbagfx import encode  # noqa: E402
 
 SRC = "rom/Hikaru no Go (Japan).gba"

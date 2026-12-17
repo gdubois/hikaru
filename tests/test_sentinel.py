@@ -1,11 +1,8 @@
 """Sentinel mapper (tools/sentinel.py): batch planning, nibble painting and the
 colour-to-window credit, all on synthetic data - no emulator."""
-import os
-import sys
-
 import numpy as np
 
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "tools"))
+import _boot # noqa: F401
 from sentinel import TILE, batches, color_indexes, hits, marks, paint  # noqa: E402
 
 

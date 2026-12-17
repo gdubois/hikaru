@@ -17,7 +17,6 @@ from __future__ import annotations
 import argparse
 import collections
 import os
-import sys
 
 TOOLS = os.path.dirname(os.path.abspath(__file__))
 
@@ -57,7 +56,7 @@ def main(argv=None):
 
     # Lazy: importing the bindings re-execs the process (LD_PRELOAD shim), which would
     # kill a pytest session that only wants the pure helpers above.
-    sys.path.insert(0, os.path.join(TOOLS, "shared", "tools"))
+    import _boot  # noqa: F401
     from mgba_env import ensure_env
     ensure_env()
     from mgba import log as _log

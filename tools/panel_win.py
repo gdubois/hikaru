@@ -9,7 +9,7 @@ before each poke) and reports the changed-pixel bbox.
 """
 import sys
 
-sys.path.insert(0, __file__.rsplit("/", 1)[0])
+import _boot  # noqa: F401
 import mgba_run as R  # noqa: E402  (installs the repo's mgba binding path)
 import numpy as np  # noqa: E402
 from PIL import Image  # noqa: E402

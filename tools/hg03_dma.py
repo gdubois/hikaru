@@ -9,11 +9,8 @@ store emits one job. Source and destination bytes are dumped so the transform
 (or its absence) can be checked against a VRAM dump.
 """
 import argparse
-import os
-import sys
 
-TOOLS = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, TOOLS)
+import _boot  # noqa: F401
 from hg03_trace import run  # noqa: E402
 from mgba.gba import Memory  # noqa: E402
 

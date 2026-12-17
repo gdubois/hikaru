@@ -2,13 +2,12 @@
 no emulator; the emulator-gated half runs them on the built ROM (skipped without the
 built ROM or the mGBA shim preloaded, like tests/test_atlas_codec.py)."""
 import os
-import sys
 
 import pytest
 from PIL import Image
 
 TOOLS = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "tools")
-sys.path.insert(0, TOOLS)
+import _boot # noqa: F401,E402
 import screencheck  # noqa: E402
 
 PLATE = (16, 33, 82)  # dialog-box background; the apex plate is light, painted per cell

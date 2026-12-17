@@ -1,10 +1,7 @@
 """Stage-span guards (tools/gfx_stagescan.py): no two shipped stage rows may claim
 the same ROM bytes, and a changed run may straddle the seam of two adjacent records
 (the pass-49 gotcha: 0x4EB854+0x80 / 0x4EB8D4+0x200 read as one canvas)."""
-import os
-import sys
-
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "tools"))
+import _boot # noqa: F401
 from gfx_stagescan import merge, outside, overlaps  # noqa: E402
 
 

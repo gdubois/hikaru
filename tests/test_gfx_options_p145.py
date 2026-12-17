@@ -7,10 +7,9 @@ line. The fixture is synthetic: map cells, tile bytes and the linear ROM slot
 are all built here, so nothing depends on a build image or a VRAM dump.
 """
 import os
-import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-sys.path.insert(0, os.path.join(ROOT, "tools"))
+import _boot # noqa: F401,E402
 import gfx_options_p142 as p142  # noqa: E402
 import gfx_options_p145 as p145  # noqa: E402
 

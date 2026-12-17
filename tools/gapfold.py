@@ -37,12 +37,10 @@ Usage: python3 tools/gapfold.py --rom ROM --base BASE --gapout G --corpus C
   --gapout   RT output (addr, en_new), order of the retrans_gap.py batch
 """
 import argparse
-import os
 import struct
 import sys
 
-TOOLS = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, os.path.join(TOOLS, "shared", "tools"))
+import _boot  # noqa: F401
 from tsvread import read_rows  # noqa: E402
 
 

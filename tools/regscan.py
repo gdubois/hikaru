@@ -14,10 +14,8 @@ writing 0x0000 to offset 0 blacks the screen, 0x0080 forces the display off (whi
 and writing a value back reproduces the frame.
 """
 import argparse
-import os
-import sys
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import _boot  # noqa: F401
 import mgba_run as R  # noqa: E402
 
 REGS = [("DISPCNT", 0x00), ("BG0CNT", 0x08), ("BG1CNT", 0x0A), ("BG2CNT", 0x0C),

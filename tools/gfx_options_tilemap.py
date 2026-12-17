@@ -22,11 +22,9 @@ usage: gfx_options_tilemap.py ROM [--route R] [--frame F] [--fill V]
 """
 import argparse
 import os
-import sys
 
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-sys.path.insert(0, BASE)
-sys.path.insert(0, os.path.join(BASE, "tools"))
+import _boot  # noqa: F401
 from mgba_run import plan_of, run_route  # noqa: E402  (boot seam + route grammar + shared route-run loop)
 from mgba import log as _log  # noqa: E402
 import mgba.image  # noqa: E402

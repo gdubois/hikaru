@@ -10,11 +10,9 @@ the -4 byte skewed copy the menu-chrome family uses (docs/re/graphics.md, pass 1
         --route tools/routes/multiplayer.txt --frame 7970 --bg 2 --band 0,48,240,80
 """
 import argparse
-import os
-import sys
 from collections import defaultdict
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import _boot  # noqa: F401
 
 IO = 0x04000000
 # mGBA's VRAM is 96KB (GBA SIZE_VRAM). Reading past it yields host-process heap

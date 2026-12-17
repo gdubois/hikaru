@@ -7,11 +7,9 @@ slice of the ROM window, blanks may be re-inserted, and the tile index is the lo
 bits of a cell (palette/attr bits ignored). These tests pin that against a synthetic
 ROM+VRAM so a slip regresses here, not on the options plate.
 """
-import os
 import struct
-import sys
 
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "tools"))
+import _boot # noqa: F401
 from gfx_tilemap_blob import decode_cells, find_all, longest_run, match_all, match_row  # noqa: E402
 
 MAP = 0x100

@@ -20,11 +20,10 @@ nibble 0 (always transparent in OBJ) draws magenta.
 """
 import argparse
 import os
-import sys
 
 from PIL import Image
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import _boot  # noqa: F401
 from tiles_png import decode  # noqa: E402
 
 RAMP = [(0, 0, 0)] + [(0x20 + 0x1C * i,) * 3 for i in range(1, 8)] + [(255, 0, 255)] * 8

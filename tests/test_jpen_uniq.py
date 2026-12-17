@@ -1,9 +1,6 @@
 """jpen_uniq gate (decisions 48/49): a duplicate JP string must ship one EN
 surface; divergent groups survive only on the whitelisted display slots."""
-import os
-import sys
-
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "tools"))
+import _boot # noqa: F401
 import jpen_uniq as JU  # noqa: E402
 
 

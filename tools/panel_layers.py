@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """scratch: layer isolation from a warped state (panel crop, one contact sheet)."""
-import os, sys
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from PIL import Image
+
+import _boot  # noqa: F401
 import mgba_run as R  # noqa: E402  (puts the built mgba module on sys.path)
 import mgba.core  # noqa: E402
 import mgba.image  # noqa: E402

@@ -16,9 +16,8 @@ Exit 0 even when nothing changed - a null result is the answer half the time.
 """
 import argparse
 import os
-import sys
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import _boot  # noqa: F401
 from mgba_run import Session, plan_of  # noqa: E402
 from PIL import Image  # noqa: E402
 import numpy as np  # noqa: E402

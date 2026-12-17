@@ -15,7 +15,7 @@ _s.loader.exec_module(_m)
 globals().update({k: v for k, v in vars(_m).items() if not k.startswith("__")})
 
 if __name__ == "__main__" and hasattr(_m, "main"):
-    sys.path.insert(0, _TOOLS)
+    import _boot  # noqa: F401
     if "--painter" not in sys.argv:
         sys.argv += ["--painter", "gfx_bubbles"]
     _m.main()

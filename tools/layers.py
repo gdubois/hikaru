@@ -9,10 +9,9 @@ replays are not bit-identical, so its variants show a different moment.
 """
 import argparse
 import io
-import os
 import sys
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import _boot  # noqa: F401
 import mgba_run as R  # noqa: E402
 
 ap = argparse.ArgumentParser()

@@ -11,11 +11,9 @@ The registry offsets are the hook stages' own spans measured by `cavemap.py attr
 guesses - so a stage that grows into a neighbour byte fails instead of silently colliding.
 """
 import os
-import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, os.path.join(HERE, "..", "tools"))
-sys.path.insert(0, os.path.join(HERE, "..", "tools", "shared", "tools"))
+import _boot # noqa: F401,E402
 from cavemap import parse_registry, parse_stage, validate  # noqa: E402
 from audit import gfx_stages  # noqa: E402  (parses build.py's tuple; does not run the build)
 

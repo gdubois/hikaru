@@ -24,7 +24,7 @@ Usage: python3 -X utf8 tools/gfx_nameentry8_scratch.py --groups WR_A,PAD_B
 import os, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-sys.path.insert(0, os.path.join(ROOT, "tools"))
+import _boot  # noqa: F401
 from gfx_nameentry8 import CODE_EDITS  # noqa: E402
 
 GROUPS = {

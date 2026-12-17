@@ -4,9 +4,8 @@ mapped, and the confirm cell ends up reading OK (see docs/text-index.tsv
 gfx.namebuttons)."""
 import pytest
 import os
-import sys
 
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "tools"))
+import _boot # noqa: F401
 from gfx_platedrop import LABELS, CONFIRM
 
 HERE = os.path.dirname(os.path.abspath(__file__))

@@ -4,11 +4,10 @@ stroke index survives. The block is chunky 4bpp row-major 8x8 - the round-trip a
 what proves the stage bytes are chunky-encoded, since the scene is never reached on
 screen (docs/re/graphics.md §Rank-up banner)."""
 import os
-import sys
 
 import pytest
 
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "tools"))
+import _boot # noqa: F401
 from gfx_labels import block_get, block_put                                  # noqa: E402
 from gfx_rankup import BODY, H, LEFT, OBJS, RIGHT, W, kana, paint, rows, strip_get  # noqa: E402
 

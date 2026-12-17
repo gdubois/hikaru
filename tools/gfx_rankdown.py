@@ -30,11 +30,9 @@ ROM must be the post-text, pre-gfx image, so `old` matches build.py's drift asse
     python3 -X utf8 tools/text2.py insert work/qa/pre_gfx.gba text/script.tsv work/qa/pre_gfx.gba
 """
 import argparse
-import os
-import sys
 from collections import deque
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import _boot  # noqa: F401
 from gfx_labels import block_get, block_put, blit, text_w  # noqa: E402
 
 LEFT, RIGHT = 0x500B24, 0x500724      # 64x64 left part, 32x64 right cap

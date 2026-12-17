@@ -5,8 +5,7 @@ import subprocess
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-sys.path.insert(0, os.path.join(ROOT, "tools"))
-sys.path.insert(0, os.path.join(ROOT, "tools", "shared", "tools"))
+import _boot # noqa: F401,E402
 
 import gfx_font as F  # noqa: E402
 import gfx_preview as GP  # noqa: E402

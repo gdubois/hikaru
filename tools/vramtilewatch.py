@@ -13,16 +13,14 @@ that an asset was loaded, e.g. the rank-up banner at 0x4FFF04 / 0x4FFB04.
 """
 import argparse
 import os
-import sys
 
-TOOLS = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, os.path.join(TOOLS, "shared", "tools"))
+import _boot  # noqa: F401
 from mgba_env import ensure_env, parse_pokes, poke  # noqa: E402  (the shared boot seam + poke grammar)
 ensure_env()  # sys.path + the LD_PRELOAD re-exec; must precede the bindings
 import mgba.core  # noqa: E402
 from mgba import ffi  # noqa: E402
 
-sys.path.insert(0, TOOLS)
+import _boot  # noqa: F401
 from gbagfx import decode, encode  # noqa: E402
 from mgba_run import KEYS, plan_of  # noqa: E402
 

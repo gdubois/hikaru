@@ -1,12 +1,11 @@
 """gfx_cellmap coverage: the marker write must be invertible through a shot, and
 the decoder must reject palette blocks whose colours cannot carry the marker."""
 import os
-import sys
 
 from PIL import Image
 
 TOOLS = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "tools")
-sys.path.insert(0, TOOLS)
+import _boot # noqa: F401,E402
 
 import gfx_cellmap as CM  # noqa: E402
 from gfx_bandtext import decode  # noqa: E402

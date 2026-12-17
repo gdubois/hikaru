@@ -10,9 +10,8 @@ immediate(s) passed in r0/r1 are visible.
 """
 import argparse
 import struct
-import sys
 
-sys.path.insert(0, __import__("os").path.dirname(__import__("os").path.abspath(__file__)))
+import _boot  # noqa: F401
 from capstone import Cs, CS_ARCH_ARM, CS_MODE_ARM, CS_MODE_THUMB  # noqa: E402
 
 

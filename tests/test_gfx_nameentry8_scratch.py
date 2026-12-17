@@ -3,12 +3,11 @@ that applies to the wrong offsets, or drifts silently onto a stale image, would 
 bisect to a wrong verdict. These tests pin what each group touches and that drift fails
 loudly."""
 import os
-import sys
 
 import pytest
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-sys.path.insert(0, os.path.join(ROOT, "tools"))
+import _boot # noqa: F401,E402
 import gfx_nameentry8_scratch as sc  # noqa: E402
 from gfx_nameentry8 import CODE_EDITS  # noqa: E402
 

@@ -17,7 +17,7 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 XML = os.path.join(ROOT, "docs", "re", "hikago", "hikago.xml")
 TEXT_TSVS = ("text/untranslated.tsv", "text/script.tsv", "text/compliance.tsv")
-sys.path.insert(0, os.path.join(ROOT, "tools"))
+import _boot  # noqa: F401
 import text2  # noqa: E402
 
 # (family, given) JP-order pairs from glossary.md Characters

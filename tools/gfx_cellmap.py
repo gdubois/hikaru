@@ -27,12 +27,11 @@ This tool gets the missing link empirically, in one shot:
 from __future__ import annotations
 
 import argparse
-import os
 import sys
 
 from PIL import Image
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import _boot  # noqa: F401
 from gfx_bandtext import encode  # noqa: E402
 
 

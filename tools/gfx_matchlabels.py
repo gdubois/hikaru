@@ -67,13 +67,10 @@ patches/gfx_matchlabels.tsv --out work/gfx/p23/prestage.gba
  python3 tools/gfx_matchlabels.py work/gfx/p23/prestage.gba --boxes  # JP ink boxes
 """
 import argparse
-import os
 import struct
 import sys
 
-TOOLS = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, TOOLS)
-sys.path.insert(0, os.path.join(TOOLS, "shared", "tools"))
+import _boot  # noqa: F401
 from gfx_font import face_for  # noqa: E402
 
 TILE = 0x20

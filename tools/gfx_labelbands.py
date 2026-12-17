@@ -18,7 +18,7 @@ Tile cells come from tools/atlasmap.py (binary zeroing sweep), so
 import argparse
 import sys
 
-sys.path.insert(0, "tools")
+import _boot  # noqa: F401
 from PIL import Image, ImageChops, ImageDraw, ImageFont
 
 from gbagfx import decode, encode, read_pal

@@ -17,11 +17,9 @@ instead of in a ROM shot after the build.
 from __future__ import annotations
 
 import argparse
-import os
 import sys
 
-TOOLS = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, os.path.join(TOOLS, "shared", "tools"))
+import _boot  # noqa: F401
 
 import gfx_canvas as GC  # noqa: E402
 import gfx_font as F  # noqa: E402

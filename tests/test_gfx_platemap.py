@@ -3,12 +3,9 @@ the emulator and the painter trusts it blindly. These checks catch the ways a me
 goes wrong: a byte listed twice, a pixel claimed by two bytes, blocks that are not plate
 art, or colour tags too similar to tell blocks apart (the failure that once put half of a
 repaint 8 px to the right)."""
-import os
-import sys
-
 import pytest
 
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "tools"))
+import _boot # noqa: F401
 import gfx_platemap as P  # noqa: E402
 
 

@@ -22,7 +22,7 @@ import sys
 import numpy as np
 from PIL import Image, ImageChops
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import _boot  # noqa: F401
 from mgba_run import Session, plan_of  # noqa: E402
 
 

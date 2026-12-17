@@ -16,10 +16,6 @@ Range is start:len[:step] like ramwp. A u16 cell grid needs step 2 for full cove
 """
 import argparse
 import collections
-import os
-import sys
-
-TOOLS = os.path.dirname(os.path.abspath(__file__))
 
 # Pure helpers and constants stay at module level so a pytest session can import
 # them. The mGBA/capstone bindings load lazily inside main(): importing them runs
@@ -49,7 +45,7 @@ def segment_for(addr):
 def main():
     # Lazy: importing the bindings re-execs the process (LD_PRELOAD shim), which
     # would kill a pytest session that only wants the pure helpers above.
-    sys.path.insert(0, os.path.join(TOOLS, "shared", "tools"))
+    import _boot  # noqa: F401
     from mgba_env import ensure_env, parse_pokes, KEYS, plan_of
     ensure_env()
     from capstone import Cs, CS_ARCH_ARM, CS_MODE_THUMB

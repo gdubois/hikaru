@@ -29,10 +29,9 @@ from __future__ import annotations
 import argparse
 import os
 import re
-import sys
 
 TOOLS = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, os.path.join(TOOLS, "shared", "tools"))
+import _boot  # noqa: F401
 from tsvread import read_rows  # noqa: E402
 
 CAPACITY = 28          # cells per slot: cmp #0x1b, pass-177 pin

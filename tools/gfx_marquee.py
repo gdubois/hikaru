@@ -44,13 +44,10 @@ build.py's `assert len(new) == len(old)`: every row replaces its chunk's bytes 1
     python3 tools/gfx_marquee.py ROM --scratch work/gfx/p20/scratch_marquee.gba
 """
 import argparse
-import os
 import struct
 import sys
 
-TOOLS = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, TOOLS)
-sys.path.insert(0, os.path.join(TOOLS, "shared", "tools"))
+import _boot  # noqa: F401
 from gfx_font import GLYPHS  # noqa: E402
 
 REC = 0x4FD52C                 # HG\x05 container for the two marquee messages

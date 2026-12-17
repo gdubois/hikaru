@@ -24,7 +24,7 @@ from typing import NamedTuple
 
 import numpy as np
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import _boot  # noqa: F401
 
 INDEXES: tuple[int, ...] = tuple(range(1, 16))  # opaque 4bpp palette indices
 TILE = 0x20  # one 8x8 4bpp tile
