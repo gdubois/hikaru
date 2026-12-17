@@ -1,6 +1,6 @@
 # Status
 
-## Resume here (2026-12-17, decision 52 nigiri family landed + committed; C4/C5 architecture dispatched; push user-gated)
+## Resume here (2026-12-17, review five all landed C1-C5; push user-gated)
 - **Decision 52 landed + committed (2026-12-17)**: nigiri is a recognised Go term (user
   ruling; Sensei's Library Go-term keyword); the family unifies on the nominalised
   "do the nigiri" form across all 11 verb rows, the 2 P5 "take it" rows reverted; four rows
@@ -32,11 +32,25 @@
   696539ff4f6713fcdbea881d7bbd0293f9c23653 - identical to the pre-refactor build; targeted
   tests 18/18; patches/ and text/ bytes untouched; commit de8603b. Entry:
   docs/passes/pass-202-2026-12-17-c3-stage-registry-lands.md.
-- **Architecture in flight (2026-12-17)**: C2 running (SessionSeam, emulator-session seam);
-  C1, C3, C4, C5 landed. Decision 53 (real-rendering proof standard) recorded; the rule
-  itself already lives in AGENTS.md as "VRAM is not a test".
-- **Next**: collect the C2 report, verify, extend the pass log; push the accumulated
-  commits when the user says so.
+- **C2 landed + coordinator-verified (2026-12-17)**: tools/session.py - one Session seam over
+  the mGBA bindings (route -> per-step frames, window -> sweep, state -> warp; the ONE
+  per-step capture hook; the single frame-PNG naming rule); mgba_run / mgba_sweep /
+  mgba_warp / qa_shots / smoke converted to adapters. Coordinator re-verification (the
+  banned-for-agent surfaces): smoke exit 0 with final-frame content; the full 21-screen
+  battery byte-identical between a clean de8603b worktree and the current tree (stdout
+  log identical AND the 37 listed PNG sha1s identical); Windows check 576 passed /
+  16 skipped; test_session 9 passed / 5 skipped. Commit c847ce4. Entry:
+  docs/passes/pass-203-2026-12-17-c2-session-seam-lands.md.
+- **Review five closed (2026-12-17)**: C1 boot module, C2 session seam, C3 stage registry,
+  C4 glyph renderer, C5 record grammar - all landed and verified. Known WSL-shim-only
+  reds, proven identical on the clean pre-C2 tree (pre-existing, NOT C2):
+  test_gfx_beg_oam_hook x5 ERROR (tools/build_beg_oam_hook.py:200 "bl target wrong:
+  0x8072674"), test_screencheck apex pass, test_nameentry byte0. Decision 53 (real-
+  rendering proof standard) recorded; the rule itself already lives in AGENTS.md as
+  "VRAM is not a test".
+- **Next**: no candidate dispatched - the review list is exhausted. Queued engine work
+  stays where it was (bulk compliance pass, result-card markers per decision 42). Push
+  the accumulated commits when the user says so.
 - **Pass 198 banner ink landed (2026-12-17)**: pass-195's nibble 9->15 ruling folded into
   gfx_marquee.tsv rows 5234348-5235372 (rows 5234348/5234860 carried trailing-zero corruption
   from mis-copied whole-line edits; repaired whole-line from verbatim dumps) and the painter
@@ -788,3 +802,4 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-200-2026-12-17-c4-gfx-glyphs-deep-renderer-lands.md
 - docs/passes/pass-201-2026-12-17-c5-textrecord-grammar-lands.md
 - docs/passes/pass-202-2026-12-17-c3-stage-registry-lands.md
+- docs/passes/pass-203-2026-12-17-c2-session-seam-lands.md
