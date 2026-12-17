@@ -23,11 +23,19 @@
   (work/parity/BEFORE.sha256, re-confirmed by the coordinator); tests/test_textrecord.py 9
   green; check 557 passed / 12 skipped; commit 752c209. Entry:
   docs/passes/pass-201-2026-12-17-c5-textrecord-grammar-lands.md.
+- **C3 landed + coordinator-verified (2026-12-17)**: tools/stages.py - the gfx stage registry
+  as data (36 rows: path, owner/provenance, order constraints; validate(); stage_paths() as
+  the one reader interface); build.py reduced to a thin driver with the apply loop moved
+  verbatim into apply_gfx_stages(rom, stage_list); gfx_stagescan, audit, test_stage_shape,
+  the wiring test and tools/buildstages.py (deleted) all read the registry instead of
+  build.py's source text. Coordinator proof: build.py re-run post-refactor yields sha1
+  696539ff4f6713fcdbea881d7bbd0293f9c23653 - identical to the pre-refactor build; targeted
+  tests 18/18; patches/ and text/ bytes untouched; commit de8603b. Entry:
+  docs/passes/pass-202-2026-12-17-c3-stage-registry-lands.md.
 - **Architecture in flight (2026-12-17)**: C2 running (SessionSeam, emulator-session seam);
-  C3 dispatched (StageRegistry, stage registry as data); C4 and C5 landed. Decision 53
-  (real-rendering proof standard) recorded; the rule itself already lives in AGENTS.md as
-  "VRAM is not a test".
-- **Next**: collect the C2/C3 reports, verify, extend the pass log; push the accumulated
+  C1, C3, C4, C5 landed. Decision 53 (real-rendering proof standard) recorded; the rule
+  itself already lives in AGENTS.md as "VRAM is not a test".
+- **Next**: collect the C2 report, verify, extend the pass log; push the accumulated
   commits when the user says so.
 - **Pass 198 banner ink landed (2026-12-17)**: pass-195's nibble 9->15 ruling folded into
   gfx_marquee.tsv rows 5234348-5235372 (rows 5234348/5234860 carried trailing-zero corruption
@@ -779,3 +787,4 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-199-2026-12-17-nigiri-family-unified-on-the-recognised-term-decision-52.md
 - docs/passes/pass-200-2026-12-17-c4-gfx-glyphs-deep-renderer-lands.md
 - docs/passes/pass-201-2026-12-17-c5-textrecord-grammar-lands.md
+- docs/passes/pass-202-2026-12-17-c3-stage-registry-lands.md
