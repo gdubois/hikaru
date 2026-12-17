@@ -107,6 +107,11 @@ STAGES = (
           "beg's new word)"),
     Stage("patches/nameentry_ascii_hook.tsv",
           "tools/build_nameentry_ascii.py (pass-190)", ""),
+    Stage("patches/gfx_p205_crush_hook.tsv",
+          "pass-205 door-box crush: force-raw record-writer gate (one halfword, "
+          "0x08072638)",
+          "fold chain: applies after nameentry_cap7_hook (its cave row 468520 "
+          "reserves the writer run 468536 the hook byte lives in)"),
 )
 
 _PATH_RE = re.compile(r"patches/[A-Za-z0-9_.-]+\.tsv\Z")

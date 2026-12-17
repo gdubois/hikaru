@@ -1,0 +1,14 @@
+# gfx_p205_crush_hook - pass-205 door-box continuation-line crush: force the clean raw-store path.
+# Site 0x08072638 (file 468536): thumb halfword blo 0x8072664 (0xD314) -> b 0x8072664 (0xE014),
+# so records at/above the writer gate (idx+r7 >= 5) take the caller-word raw store (the body the
+# <5 branch falls into, 0x08072664-0x08072674) instead of the synthesized attr=idx*10+0x4F word.
+# Mechanism: the synthesized word's tile is later replaced by the repair path 0x080727ec-0x08072802,
+# which reads halfwords from the code block at 0x0807280c (pool 0x7281c) - code-as-table garbage
+# tiles; records idx>=8 keep the idx-ramp tile. Both render as the half-pitch crushed run on
+# door-box L2/L3 (open-bugs wave-2 item 1 addendum).
+# Provenance: the run 0x08072628-0x08072680 is hook-authored (JP file zeros across it, so JP
+# never executes gate/synthesize); old hex = nameentry_cap7_hook.tsv row 468520 new bytes +0x10.
+# Force-raw is the faithful extension: raw store is the dispatcher's own clean path for known ids.
+# Sanity queue: name_entry_7char f5480/f6000 (cap7 consumers of this cave body), match_start
+# f17800 (second dialog scene), repro_door f9500/f10000 (the crush surface itself).
+468536	14d3	14e0
