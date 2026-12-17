@@ -1,56 +1,26 @@
 # Status
 
-## Resume here (2026-12-17, pass 189: repro landed, plate + dialog fixes in flight)
-- **User wave 3 (2026-12-17)**: three borked quicksaves (build/rename_borked.ss0, erase data
-  borked.ss0, name entry borked.ss0; raw copies work/gfx/p189/raw/). Binding rule: AGENTS.md
-  "VRAM is not a test" + docs/coding-standards.md "Rendered-text proof" - repro and fix proof =
-  cold-boot key route + per-step frames + LLM vision read of EVERY step shot; warps are lookers.
-- **Pass 189 (2026-12-17): repro landed, fixes in flight**: repro docs + routes committed
-  (repro-189-nameentry-rename-plates.md, repro-189-erase-dialog.md; routes repro_nameentry/
-  repro_rename/repro_nameentry_modes/repro_erase/repro_dialog). Plate D1-D8 root-caused
-  (pass-190 doc, tests/test_nameentry_plate_rootcause.py): D1/D2/D6/D7 = hook stores SJIS trail
-  byte as ASCII + composer reads stride-1 NUL-terminated; D4 cap block forces cursor to OK at
-  slot==cap; D5 downstream; D3 header is a font/SJIS-encoded UI-bank row; D8 engine quirk.
-  PlateFix landing family + D4/D5 + D3 on scratch; EraseFix owns the settled-collapse class
-  (erase confirm 0x2d3520, match intro 0x314d34) + one door-reconstruction attempt.
-- **User wave 2 (2026-12-16): closed** - U1 name band 5-cell wall (pass-185 beg-gate skip sink),
-  U2 dialog speaker wide-pitch (pass-188 namewidth cave), U3 mid-word wraps (pass-187 word-edge
-  ↓); dispositions + residual door crush: docs/passes/open-bugs.md, entries pass-185/187/188.
-- **Code review 089739f0ed...62e9926 (2026-12-16)**: two-axis review (S1-S7, P1-P6) ledgered with
-  dispositions in docs/passes/open-bugs.md; P3 (--scratch, splitstatus cap) accepted and recorded.
-- **Vision-gate join landed (2026-12-16)**: battery re-shot on WSL, 21 rows kana-match, 11 changed
-  screens re-judged clean (multiplayer OVERTURNS its pinned FAIL), render pin 17f2f542; baseline +
-  pre-wave verdicts in work/qa/p181/join/. Pass 181 closed by falsification: entry pass-181-*.md.
-- **Pass 186 (fold, 2026-12-16)**: the free zone is shared - `text2.py insert` takes
-  `--reserve` sibling TSVs and build.py passes them to all three insert stages; the stage-1 chain
-  no longer lands inside the script stage's in-place RELOC spans (audit 4 -> 0 findings, frontier
-  0x7FFD52 == audit sim). Regression: tests/test_text2_reserve.py (negative control replays the
-  cut). Same fold: max-column repair (tools/fix_tsv_max.py + test_scriptmap sync gate), P5 にぎる
-  pair rows landed, 3 button-B waivers, pass-184 heading slug. Entry: docs/passes/pass-186-*.md.
-- **Join blemishes ledgered (2026-12-16)**: beginner WARNING label mid-word wrap cosmetic; name_entry
-  marquee mid-scroll window animation-faithful. Details: docs/passes/open-bugs.md addendum.
-- **gfx_stagescan overlaps generalized (2026-12-16)**: clusters intersecting rows, checks consecutive
-  links in GFX_STAGES order; tests/test_gfx_stagescan.py 6 passed.
-- **Check green on the current tree (2026-12-16)**: check + audit + smoke + battery green on build
-  sha1 80357213 (pass 186 gate run; counts in the pass entry).
-- **Release gate (2026-12-16): release held by user** - main pushed to origin (089739f..fe240ee);
-  no BPS cut, no tag, no GitHub release.
-  v0.7.12 candidate = current tree (8-char name entry cap-7, big-OFF kept-jp, beg OAM hook,
-  WARNING closed stale, build.py --scratch). Build sha1 fc8eadb7bf9f38e274fa7ca2f12c6ba0d91e0cf3;
-  battery 21 rows kana-match; smoke green (WSL); check green at commit.
-- **build.py --scratch - LANDED (2026-12-15)**: `--scratch PATH` redirects output so trials never
-  write build/; tests/test_build_scratch.py; trap in docs/skill-gotchas.md.
-- **Cap-7 name entry - LANDED (2026-12-15, decision 47)**: patches/nameentry_cap7_hook.tsv last
-  GFX stage; live matrix 4/6/7 commits at 10 px pitch, over-cap falls through to confirm as the JP
-  base; stall row 0x1ACDC dropped. Entry: docs/passes/pass-169-*.md.
-- **Full retranslation (decision 46) - FOLDED (pass 171)**: b01-b11 merged; glossary 64-69;
-  v0.3-gap sweep (tools/retrans_gap.py) 471 live xml-only rows as batch b11. Entry:
-  docs/passes/pass-171-*.md; glossary.md owns the wave's terms.
-- **Live-8 display stack (passes 166-167) - UNWIRED**: input lands 8, band plate clips at 5 cells,
-  7th commit reboots; committed baseline clean; wiring blocked on the pass-189 band reader.
-  Entries: docs/passes/pass-166-*.md, pass-167-*.md.
+## Resume here (2026-12-17, pass 190 ascii stage + cave gate landed; settled-collapse ledger open)
+- **Cave gate - LANDED (2026-12-17)**: shared `cavemap` (tools/shared/tools/cavemap.py: gap scan,
+  per-stage-write attribution, overlap/reserved/chain-order validation) + repo gate
+  tests/test_cave_map.py validates docs/re/caves.tsv against every *_hook stage in build.GFX_STAGES
+  in apply order; a hook writing outside a registered span fails check. Register the span in
+  caves.tsv before shipping a hook; `chain=a>b` declares shared-region apply order.
+- **Pass 190 ascii stage - LANDED (2026-12-17)**: patches/nameentry_ascii_hook.tsv (last GFX stage)
+  drops namewidth_hook; stride-1 half-width ASCII cells + stride-1 writer fix D1/D2/D6/D7; proof =
+  vision-read scratch shots on tools/routes/repro_pass190_fix.txt + RAM buffers 41 41 41; catalog
+  row nameentry.8char painted; namewidth artifact moved to work/namewidth_hook.tsv. D3 documented,
+  D4/D8 engine quirks JP-parity-proven, D5 mode-table fault ledgered. Entry:
+  docs/passes/pass-190-nameentry-rename-plate-defects.md.
+- **Pass 191 - settled-collapse ledger OPEN (2026-12-17)**: D1 erase-confirm / D2 match-intro /
+  D3 door-exit: WRAM diff typed-vs-settled = zero bytes (data layer falsified); re-layout writer
+  0x08027E74-0x08027EF8 A/B-proven not the pixel source; remaining seam = the settled draw-call
+  chain into the shared drawer 0x08026700-0x08026970 / blitter 0x08027324. Next move: hook the
+  blitter with work/gfx/p191/probe_blit.py (keystone local-label fix first). Entry:
+  docs/passes/pass-191-erase-dialog.md.
 - **Released 2026-12-13** as GitHub `v0.7.11`: dist/hikago_en_gfx_addendum_v0.7.11.bps (267,769 B,
   crc32 AF91E58B), body dist/notes-v0.7.11.md; content since v0.7.10 = pass 146 dialogue sweep only.
+  Release held since by the user gate (2026-12-16): no BPS cut, no tag, no GitHub release.
 - **Testing directive (user, 2026-12-11, priority)**: every tool created or improved in this work must ship a pytest test catching a plausible user-visible bug - no tautologies, "does not raise", wiring echoes or length-grew checks - and be run GREEN before commit. Relayed to MapPin (agent://MapPin); the coordinator verifies MapPin's tools identically before committing them, and applies the same rule to any tool the fix itself adds.
 - **Release history**: v0.4.3 -> v0.7.11, GitHub tags + `dist/notes-*.md` bodies; every addendum since
   v0.7.2 is cut against the BARE JP dump in one step (v0.7.11 re-applied to bare JP reproduces the build
@@ -310,6 +280,13 @@
   readable means a code patch (OBJ priority/position), out of text scope and a JP-visible change.
 
 ## Next
+- **Queued (grilled 2026-12-17, user-confirmed)**: boot-seam codemod - `tools/_boot.py` (side-effect
+  inserts: tools dir + shared tools dir) + root `conftest.py` (single reach, imports `_boot`);
+  tools replace the six preamble shapes with `import _boot  # noqa: F401`; submodule untouched;
+  gate `tests/test_boot_convention.py` (any `sys.path.insert` in tools/ or tests/ outside the
+  allow-list fails); ruling 31's reach sentence amended in place in the same commit. ONE commit,
+  gated by check.py, executed AFTER PlateFix + EraseFix land their commits (they own tools/ +
+  tests/ files mid-flight). Deletion test: 150 preambles collapse to one module + one conftest line.
 - **Queued (pass-188 measurement, U4)**: wide-stride family - in-match side-panel name row and
   name_warn banner draw EN ASCII at full-width wide-pitch (WRAM probe: bytes contiguous ASCII, no
   pairs); pin each surface's drawer stride/mode or tile-index source, fix per surface. Proof
@@ -695,3 +672,4 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/repro-189-nameentry-rename-plates.md
 - docs/passes/repro-189-erase-dialog.md
 - docs/passes/pass-190-nameentry-rename-plate-defects.md
+- docs/passes/pass-191-erase-dialog.md

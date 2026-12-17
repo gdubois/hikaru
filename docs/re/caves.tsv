@@ -1,0 +1,27 @@
+# Repo cave registry - consumed by tools/test_cave_map.py via the shared cavemap tool
+# (tools/shared/tools/cavemap.py validate --registry docs/re/caves.tsv --stages <hook stages>).
+# Columns: name<TAB>off<TAB>len<TAB>kind<TAB>status<TAB>owner<TAB>flags (flags empty = trailing tab).
+# kind: cave | gate | pad.  status: live | free | reserved | consumed | pending.
+# flags: comma tokens; `chain=a>b` declares the apply order when stages share a region
+# (the order must match build.py's GFX_STAGES, which is the apply order).
+# Scope: CODE space only - the *_hook.tsv stages build.py applies. Art stages write tile/pattern
+# memory through their own tables (gated by test_stage_shape.py), not caves.
+# Seeded 2026-12-17 from the hook stages' own spans (`cavemap.py attribute`); every region is a
+# measured span, none guessed. A write to free space outside every region fails the gate, so a
+# new hook must register its area here before it ships.
+bl_gate_5e18	0x5E18	4	gate	live	nameentry_cap7_hook	chain=nameentry_cap7_hook>beg_oam_hook>ring_oam_hook
+cr2_trampoline	0x725B8	68	cave	live	nameentry_reorder_hook	
+cap7_force_block	0x725FC	120	cave	live	nameentry_cap7_hook	
+beg_oam_pad	0x72674	132	pad	free	beg_oam_hook	
+ring_oam_code	0x72700	138	cave	live	ring_oam_hook	
+beg_oam_blob	0x72790	164	cave	live	beg_oam_hook	
+cap7_keypad_gate_lo	0x1AA4E	78	gate	live	nameentry_cap7_hook	
+ascii_dispatch_gate	0x1AA9C	4	gate	live	nameentry_ascii_hook	
+cap7_keypad_gate_hi	0x1AAA0	493	gate	live	nameentry_cap7_hook	
+ascii_rowtable_gates	0x1AD6C	90	gate	live	nameentry_ascii_hook	
+reorder_gate_25386	0x25386	4	gate	live	nameentry_reorder_hook	
+ascii_cave	0x6811C	180	cave	live	nameentry_ascii_hook	
+cap7_dialog_gates	0x2CEC34	700	gate	live	nameentry_cap7_hook	
+underline_gate_a	0x33D7BA	38	gate	live	gfx_options_underline_hook	
+underline_gate_b	0x33D9D6	38	gate	live	gfx_options_underline_hook	
+kifu_minim2_cave	0x7F1F04	652	cave	reserved	kifu-name-slice (ruling 39; no writes yet)	
