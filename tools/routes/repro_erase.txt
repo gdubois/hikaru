@@ -1,0 +1,16 @@
+# repro_erase: cold boot -> ERASE DATA confirm dialog (user p189 garble repro).
+# Discovered 2026-12-17 on build/Hikaru no Go (English).gba by probe runs:
+#   title screen carries a start/option selector bar; RIGHT moves the star to option,
+#   A selects it -> options plate (RENAME / ERASE DATA / END) with the cursor already
+#   on ERASE DATA; a second A opens the Yes/No confirm dialog (the garbled box).
+# Step shots (see docs/passes/repro-189-erase-dialog.md):
+#   f1200 splash, f4550 title star=start, f4660 star=option, f4800 scene change,
+#   f5000 options plate, f5200/f5400/f5700/f6100 confirm dialog open+settle.
+900 -
+3700 -
+20 right
+60 -
+20 a
+400 -
+20 a
+1200 -
