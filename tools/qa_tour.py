@@ -57,6 +57,15 @@ SCREENS: dict[str, tuple[str, list[int]]] = {
     # marquee past END did not open on any routed tail - pass 96).
     "kifu_saved": ("tools/routes/kifu_saved.txt", [33000, 43500]),
     "credits": ("tools/routes/credits.txt", [46500]),
+    # Fix-proof surfaces (user rule 2026-12-18: every fix vision-verified, and the
+    # gate must re-read them on every build): the ledger repro routes that proved
+    # U1 (7-char live input), U3 (word-edge wraps), U5 (caret pitch). Frames are
+    # the ones the pass entries measured (open-bugs.md U5: f5220/f5400; U3: f9500;
+    # pass-187 intro: f17800; 7char tail: the last commit lands at 6220).
+    "name_entry_7char": ("tools/routes/name_entry_7char.txt", [6600]),
+    "name_entry_caret": ("tools/routes/name_entry_caret.txt", [5220, 5400]),
+    "dlg_wrap_door": ("tools/routes/repro_door.txt", [9500]),
+    "match_intro": ("tools/routes/match_start.txt", [17800]),
 }
 
 Sheet = tuple[str, str, list[int]]  # name, route, shot frames
