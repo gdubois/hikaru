@@ -22,12 +22,16 @@ JP ink box: these strips have no other art inside the cell, and pass 42's half-c
 came from clearing less than the canvas) and the English is drawn with tools/shared/tools/gfx_font.py
 capitals at the largest whole-number scale the cell takes, centred, body index 7 and a 1 px
 outline at index 1 - the JP's own ink indices off every canvas here (7 is the body, 1 the
-darkest entry; the on-screen colours come from OBJ palette bank 2 unchanged).
+darkest entry; the on-screen colours come from OBJ palette bank 2 unchanged). The 16 px 有
+value cell takes the 3 px set (gfx_font.FONT3, pitch 4), the fit the 16 px SELECT-bar tabs
+and 目半 -> KOMI use; 警告's 32 px value row cannot hold the full word legibly (41 px at
+5x7, 34 px at the 4 px set, and the 3 px set that does fit read as crushed slivers with an
+H-shaped N in the 2026-12-16 vision battery), so the fitting ladder shortens it to WARN in
+the 5x7 family - the OFF chip's own size (pass 213; a mid-word WARN/ING stack is forbidden
+by TRANSLATION-RULES rule 14's no-mid-word-break line).
 
 Wording is v0.3 + glossary.md (初心者設定 -> BEGINNER + SETUP, 無 -> NONE, 待った -> UNDO,
 対局設定 -> GAME + SETUP, the same words gfx.match.padtitles paints in the ring centre).
-The two 32 px columns the 5x7 set cannot hold - 警告 and the 16 px 有 value cell - take the
-3 px set (gfx_font.FONT3, pitch 4), the fit the 16 px SELECT-bar tabs and 目半 -> KOMI use.
 ヒント and 警告 are stacked kana in 32x64 columns; the English goes horizontally in the row
 of the value cell beside them (docs/decisions.md). The page's Latin ON/OFF canvases were left
 as drawn by pass 47; ruling 26 re-letters them in this cap family (body 7 / edge 1), because
@@ -78,11 +82,13 @@ RECORDS = (
     # the box is pushed right so NONE starts 6 px clear of HINT - it still fits the 32 px
     # cell, its end outlines clip at the cell edge.
     ("無", 0x4F122C, 0x100, [(0, 27, 99, 4, 2)], ("NONE",), 5, (9, 0, 31, 15)),
-    # 警告: same, in the OFF value row (y100..115 -> rows 28..43); 7 letters in one run
-    # will not fit 32 px at a readable pitch (the 3 px set stretched to 12 px read as
-    # crushed slivers and its N is H-shaped), so the 4 px caps stack WARN/ING: 19 px
-    # wide, 14 px tall, 1 px gaps the outline can sit in.
-    ("警告", 0x4EF3A4, 0x400, [(0, 208, 72, 4, 8)], ("WARN", "ING"), 4, (0, 28, 31, 43)),
+    # 警告: same, in the OFF value row (y100..115 -> rows 28..43). The full word has no
+    # legible fit in the 32 px chip - 5x7 = 41 px and the 4 px set = 34 px overflow, the
+    # 3 px set that fits (27 px) read as crushed slivers with an H-shaped N in the
+    # 2026-12-16 vision battery (pass 179 stacked it WARN/ING, which rule 14 forbids) -
+    # so the fitting ladder shortens to the intelligible abbreviation WARN in the 5x7
+    # family: 23x7 body, the OFF chip's own size (ruling 35 sibling match), pass 213.
+    ("警告", 0x4EF3A4, 0x400, [(0, 208, 72, 4, 8)], ("WARN",), 5, (0, 28, 31, 43)),
     ("ーマル", 0x4EDBD4, 0x500, [(0, 176, 2, 8, 4), (32, 160, 2, 2, 4)], ("NORMAL",)),
     ("表示", 0x4ED07C, 0x200, [(0, 192, 24, 4, 2), (8, 160, 24, 4, 2)], ("TERRITORY",)),
     # 待った: 待 is 32x32 but only った's band (y142..157 -> rows 16..31) is tiled in both.

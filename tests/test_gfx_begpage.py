@@ -3,7 +3,8 @@ import os
 import pytest
 
 import _boot # noqa: F401
-from gfx_begpage import FILL, OUTLINE, RECORDS, TILE, WHITE, block, tile_xy  # noqa: E402
+from gfx_begpage import FILL, OUTLINE, RECORDS, TILE, WHITE, block, tile_xy  # noqa: F401
+from gfx_font import GLYPHS  # noqa: F401
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TSV = os.path.join(ROOT, "patches", "gfx_begpage.tsv")
@@ -150,14 +151,15 @@ def test_page_wording_matches_the_glossary():
     assert all("".join(rec[4]).strip() for rec in RECORDS), "a row paints no word"
 
 
-def test_warning_reads_as_two_stacked_lines():
-    """The WARNING chip (32x16 at (208,72)) must not be a stretched 3px sliver: the vision
-    gate's 2026-12-16 crop read one-line 3px WARNING as crushed (12 px tall thin glyphs,
-    N not tellable from H). The 4 px set stacks WARN/ING: two ink bands of <=7 px cap
-    height, a gap row between them, 1 px letter gaps the outline can sit in, and no ink
-    on the chip's edge columns."""
-    jp = jp_rom_bytes()
+def test_warning_is_one_legible_line_that_fits_the_chip():
+    """The 警告 chip (32x16 at (208,72)) carries the ladder-shortened WARN in ONE
+    horizontal line: a single WHITE ink band of 5x7 cap height, 23 px wide, inside the
+    OFF value row, clear of the chip edge columns. The pass-179 WARN/ING stack was a
+    mid-word break (TRANSLATION-RULES 14 forbids it); the one-line 3px WARNING it
+    replaced read as crushed slivers (pass 179); WARN in the 5x7 family, the OFF
+    chip's own size, is the fitting-ladder outcome (pass 213)."""
     rec = next(r for r in RECORDS if r[1] == 0x4EF3A4)
+    assert rec[4] == ("WARN",), "the 警告 chip is not the ladder-shortened WARN"
     table = {int(r[0]): r for r in rows()}
     en = nibbles(bytes.fromhex(table[0x4EF3A4][2]), rec)
     ink_rows = [y for y in range(64)
@@ -168,16 +170,41 @@ def test_warning_reads_as_two_stacked_lines():
             runs[-1][1] = y
         else:
             runs.append([y, y])
-    assert len(runs) == 2, "WARNING is %d ink bands, not the stacked WARN/ING pair" % len(runs)
-    for lo, hi in runs:
-        assert hi - lo + 1 <= 7, "an ink band is %d px tall: glyphs stretched" % (hi - lo + 1)
-        xs = [x for y in range(lo, hi + 1) for x in range(32) if en.get((x, y)) == WHITE]
-        assert 12 <= max(xs) - min(xs) + 1 <= 32, "a WARNING line is the wrong width"
-    assert runs[1][0] - runs[0][1] >= 1, "the two WARNING lines touch"
+    assert len(runs) == 1, "WARNING is %d ink bands: a mid-word stack or a split line" % len(runs)
+    lo, hi = runs[0]
+    assert hi - lo + 1 == 7, "the WARN line is %d px tall, not 5x7 caps" % (hi - lo + 1)
+    xs = [x for y in range(lo, hi + 1) for x in range(32) if en.get((x, y)) == WHITE]
+    assert max(xs) - min(xs) + 1 == 23, "WARN body is %d px wide, not 23" % (max(xs) - min(xs) + 1)
+    assert lo >= 28 and hi <= 43, "WARN sits outside the OFF value row"
     for x in range(32):
         run = 0
         for y in range(64):
             run = run + 1 if en.get((x, y)) == WHITE else 0
             assert run <= 7, "a %d px vertical white sliver at x=%d: stretched glyphs" % (run, x)
     assert not any(en.get((x, y)) == WHITE for y in range(64) for x in (0, 31)), \
-        "WARNING ink clips the chip edge"
+        "WARN ink clips the chip edge"
+
+
+def test_territory_reads_left_to_right_across_both_cells():
+    """The 地合表示 run (64x16 at (160,24)+(192,24)) is painted from the stage row's
+    tile bytes in screen order: an independent centred render of TERRITORY at 5x7
+    equals the row's WHITE pixels exactly. A tile-index slip, or a right-to-left
+    glyph run - the 2026-12-18 vision shot read the two cells as ORY / TERRI halves -
+    breaks the equality."""
+    rec = next(r for r in RECORDS if r[1] == 0x4ED07C)
+    table = {int(r[0]): r for r in rows()}
+    en = nibbles(bytes.fromhex(table[0x4ED07C][2]), rec)
+    gap, scale = 1, 1
+    word = "TERRITORY"
+    width = len(word) * (5 * scale + gap) - gap
+    top0 = (16 - 7) // 2
+    px = (64 - width) // 2
+    ref = set()
+    for ch in word:
+        for r in range(7):
+            for c in range(5):
+                if GLYPHS[ch][r][c] == "#":
+                    ref.add((px + c * scale, top0 + r))
+        px += 5 * scale + gap
+    got = {(x, y) for (x, y), v in en.items() if v == WHITE}
+    assert got == ref, "the TERRITORY canvas does not read left-to-right in screen order"
