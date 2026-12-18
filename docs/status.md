@@ -1,86 +1,37 @@
 # Status
 
-## Resume here (2026-12-17, caret bug U5 FIXED: 8 px pitch hook landed + gate green; compliance sweep landed)
-- **Caret bug U5 FIXED (2026-12-17, pass 206 cont.)**: the write caret's 16 px engine pitch is
-  re-rendered to the 8 px EN glyph pitch. The caret X is object0's OAM shadow halfword (r5 =
-  `0x02005F98`), DMA'd to OAM X - a BG map-row watchpoint never sees it. Fix: site `0x08005814`
-  (`orrs r0,r1` + `strh r0,[r5,#2]`) -> 16-bit-pair BL to cave `0x0809FF00`, which for object0 only
-  re-renders `caretX' = (caretX+90)>>1 = 90 + 8*slot` then replays the store. Tools
-  `tools/build_caret_hook.py` (capstone-decoded TSV) + gate `tools/caret_pitch.py`; cave usage in
-  docs/re/caves.tsv. Verified build `0b8c7be5` (name_entry_caret shots md5-stable, gate `[8]`).
-  U5 closed in docs/passes/open-bugs.md.
-- **Bulk compliance sweep landed (2026-12-17, pass 207)**: three bare family names in dialogue ->
-  given names (0x314d34 Tsutsui->Kimihiro, 0x7ff5d2 Mitani->Yuuki, 0x7ff626 Touya->Akira;
-  glossary-confirmed), stale wb:976 waiver revoked, two corpus lints added
-  (tests/test_bulk_compliance_{dialogue,ui}.py). See docs/passes/pass-207-*.md.
-- **Pass 206 (2026-12-17)**: user-reopened name-entry caret bug reproduced and documented, no ROM
-  change: caret advances 16 px/slot vs 8 px EN glyph pitch (gap +8 px per char); route promoted to
-  tools/routes/name_entry_caret.txt; dead-ends (composer, keypad machine, map-row watchpoint, WRAM
-  canvas diff, OAM, ROM table scan) and next probes in docs/passes/pass-206-*.md; open-bugs U5 OPEN.
-- **Landed (2026-12-17, coordinator)**: route rework + cleanup + compliance re-verification.
-  repro_door.txt carries the r4 keys verbatim (e87a25c, p205 addendum; cold f9500 == f10000 ==
-  b7a1de28, pixel-identical to the p205 clean shot). User-approved cleanup: 3 unreferenced tools
-  KEPT (gfx_nibbles / rephasemerge / tokfix), 30 unreferenced probe + stale routes deleted
-  (5b02fdd; 66 routes stand). Compliance wave re-verified: rephrase_a (70 rows) + rephrase_b
-  (69 rows) re-authored against the corpus; rephasemerge dry-run folds **0 rows** - final
-  word-edge wording shipped since pass 170 (a7edb78); spot-checks 0x2faa92 / 0x306325 /
-  0x308743 byte-identical. rephasemerge.py carried no `sys` import since the C1 codemod
-  (NameError on every run); fixed + tests/test_rephasemerge.py (5 tests); check 599 / 16.
-- **Landed (2026-12-17)**: pass-204 closed at falsification (hook boots clean, D1/D2 stay
-  crushed; TSV demoted work/gfx/p204/ DO-NOT-WIRE). pass-205 fixed the door-box crush at the
-  record-writer gate (0x08072638 blo->b, one byte), wired at the registry tail + caves.tsv
-  chain; build 51c589b8 == hooked.gba; check 598/16; smoke ok; battery 21 rows; D1/D2 cold
-  clean, D3 cold-reproducible after r4 keys promoted to repro_door; band = artifact.
-- **Decision 52 landed (2026-12-17)**: nigiri nominalised form unified across all 11 verb rows,
-  glossary + rule 6; open-bugs U5 closed (commits e06a85f + 9c1fac3, submodule 08d2fe9).
-  Entry: docs/passes/pass-199-2026-12-17-nigiri-family-unified-on-the-recognised-term-decision-52.md.
-- **C4 landed + coordinator-verified (2026-12-17)**: tools/gfx_glyphs.py deep glyph renderer
-  (font lookup, ink index, planar/chunky codec, nibble order, cell arithmetic behind one
-  interface); gfx_barwords / gfx_bubbles / gfx_matchlabels migrated; stage byte-identity
-  proven (`git diff -- patches/` empty); tests/test_gfx_glyphs.py 11 green; check 557 passed /
-  12 skipped; commit a7c37b1. Finding B53: the 投了します bubble's measured blocks genuinely
-  overlap, so whole-strip byte identity is impossible there - the round-trip test asserts
-  per-uniquely-claimed-tile identity instead. Remaining painter migration targets listed in
-  docs/passes/pass-200-2026-12-17-c4-gfx-glyphs-deep-renderer-lands.md.
-- **C5 landed + coordinator-verified (2026-12-17)**: tools/textrecord.py - one record grammar
-  (row parse/format, pointer in-place-vs-repoint semantics, token semantics) under text2,
-  audit, textreview, retrans_gap and compliance; stdout parity byte-identical on all five
-  (work/parity/BEFORE.sha256, re-confirmed by the coordinator); tests/test_textrecord.py 9
-  green; check 557 passed / 12 skipped; commit 752c209. Entry:
-  docs/passes/pass-201-2026-12-17-c5-textrecord-grammar-lands.md.
-- **C3 landed + coordinator-verified (2026-12-17)**: tools/stages.py - the gfx stage registry
-  as data (36 rows: path, owner/provenance, order constraints; validate(); stage_paths() as
-  the one reader interface); build.py reduced to a thin driver with the apply loop moved
-  verbatim into apply_gfx_stages(rom, stage_list); gfx_stagescan, audit, test_stage_shape,
-  the wiring test and tools/buildstages.py (deleted) all read the registry instead of
-  build.py's source text. Coordinator proof: build.py re-run post-refactor yields sha1
-  696539ff4f6713fcdbea881d7bbd0293f9c23653 - identical to the pre-refactor build; targeted
-  tests 18/18; patches/ and text/ bytes untouched; commit de8603b. Entry:
-  docs/passes/pass-202-2026-12-17-c3-stage-registry-lands.md.
-- **C2 landed + coordinator-verified (2026-12-17)**: tools/session.py - one Session seam over
-  the mGBA bindings (route -> per-step frames, window -> sweep, state -> warp; the ONE
-  per-step capture hook; the single frame-PNG naming rule); mgba_run / mgba_sweep /
-  mgba_warp / qa_shots / smoke converted to adapters. Coordinator re-verification (the
-  banned-for-agent surfaces): smoke exit 0 with final-frame content; the full 21-screen
-  battery byte-identical between a clean de8603b worktree and the current tree (stdout
-  log identical AND the 37 listed PNG sha1s identical); Windows check 576 passed /
-  16 skipped; test_session 9 passed / 5 skipped. Commit c847ce4. Entry:
-  docs/passes/pass-203-2026-12-17-c2-session-seam-lands.md.
-- **Review five closed (2026-12-17)**: C1 boot module, C2 session seam, C3 stage registry,
-  C4 glyph renderer, C5 record grammar - all landed and verified. Known WSL-shim-only
-  reds, proven identical on the clean pre-C2 tree (pre-existing, NOT C2):
-  test_gfx_beg_oam_hook x5 ERROR (tools/build_beg_oam_hook.py:200 "bl target wrong:
-  0x8072674"), test_screencheck apex pass, test_nameentry byte0. Decision 53 (real-
-  rendering proof standard) recorded; the rule itself already lives in AGENTS.md as
-  "VRAM is not a test".
+## Resume here (2026-12-18, pass 208: caret-gate probe closed, shipped object0 gate verified empirically)
+- **Pass 208 (2026-12-18)**: caret-hook gate design closed with data, no ROM change. Record
+  array `D = 0x02005B98` located from the builder's literal pool; per-scene record0 tuples
+  read from existing dumps (ne 32/192/0 vs er 16/12/8 vs op 32/8/4) give a 3-byte fallback
+  gate, but the shipped object0-only gate is empirically clean (ne f5400 / op f5000 / er
+  f6100 shots vision-read clean, work/qa/gate) so nothing shipped. Debug cave kept as a
+  probe (`tools/build_caret_hook.py --debug`, output now work/qa/, NOT patches/ - an
+  unregistered TSV in patches/ failed 4 stage gates); `tests/test_caret_debug_cave.py`
+  decodes the emitted cave and pins gate/transform/literals. Dead end recorded: WRAM
+  debug stores near the object shadow hang the ne route at f800-f900. Entry:
+  docs/passes/pass-208-*.md. Check 624/16 green.
+- **Caret bug U5 FIXED (pass 206, 2026-12-17)**: the write caret's 16 px engine pitch is
+  re-rendered to the 8 px EN glyph pitch at site `0x08005814` -> cave `0x0809FF00`
+  (object0-only gate, `caretX' = (caretX+90)>>1`); tools/build_caret_hook.py + gate
+  tools/caret_pitch.py; cave usage in docs/re/caves.tsv; U5 closed in open-bugs.md;
+  gate design verified empirically by pass 208 (above).
+- **Landed wave 2026-12-17 (passes 195-207; one entry each in docs/passes/)**: route rework +
+  user-approved cleanup (66 routes stand); compliance re-verified (0 rows foldable, final
+  word-edge wording since pass 170); door-box crush fixed at the record-writer gate (pass 205);
+  decision 52 nigiri family unified; architecture review five landed + coordinator-verified
+  (C1 boot module, C2 tools/session.py, C3 tools/stages.py registry, C4 tools/gfx_glyphs.py,
+  C5 tools/textrecord.py); warn-banner colour + ink ruling (195/198); bulk compliance sweep
+  (207: given-name dialogue fixes, wb976 waiver revoked, two corpus lints). Known
+  WSL-shim-only reds are pre-existing (test_gfx_beg_oam_hook x5, test_screencheck apex,
+  test_nameentry byte0). Decision 53 real-rendering proof standard lives in AGENTS.md as
+  "VRAM is not a test"; automated per-screen vision gate = tools/vision_gate.py +
+  tests/test_vision_gate.py.
 - **Next**: no candidate dispatched - the review list is exhausted; the compliance wave is
   verified complete (2026-12-17: slices A/B re-authored against the corpus, 0 rows foldable -
   final wording shipped since pass 170). Queued engine work stays where it was (entry-time
   name band widen; result-card markers per decision 42 documented). Push the accumulated
   commits when the user says so.
-- **Landed (passes 195/198, 2026-12-17)**: warn-banner colour + nibble 9->15 ink ruling folded
-  into gfx_marquee.tsv + the painter; the separate stage file demoted; pitch premise falsified.
-  Entries: docs/passes/pass-195-banner-drawer-pitch-colour.md, pass-198-banner-ink-landing.md.
 - **Cave gate - LANDED (2026-12-17)**: shared `cavemap` (gap scan, per-stage-write attribution,
   overlap/reserved/chain-order validation) + repo gate tests/test_cave_map.py validates
   docs/re/caves.tsv against every *_hook stage in apply order. Register the span in caves.tsv
@@ -805,3 +756,4 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-205-2026-12-17-door-box-crush-record-writer-gate-exoneration.md
 - docs/passes/pass-206-2026-12-17-nameentry-caret-advances-16px-vs-8px-glyphs-reproduced-writer-unpinned.md
 - docs/passes/pass-207-2026-12-17-bulk-compliance-sweep-given-name-dialogue-fixes-and-wb976-waiver-revoked.md
+- docs/passes/pass-208-2026-12-18-caret-gate-probe-closed-shipped-object0-gate-verified-empirically.md

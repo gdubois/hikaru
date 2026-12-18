@@ -34,6 +34,7 @@ hex is verified byte-exact against rom/Hikaru no Go (Japan).gba and every new
 halfword is decoded with capstone (ARMv4T / Thumb-1, no T32). Proven on scratch
 + LLM vision: docs/passes/pass-206-*.md.
 """
+import argparse
 import os
 import struct
 import sys
@@ -105,10 +106,92 @@ def build_cave():
     return cave
 
 
+DEBUG_CAVE_LEN = 48
+
+
+def build_debug_cave(debug_base):
+    """Gate-design probe cave (pass 208): same gate + transform as build_cave, but
+    the object0 path first parks r6 (band record), r1 (pre-transform X), the band
+    offset (ldrsh r6+2) and r5 into a free WRAM slot so a RAM dump after a routed
+    run shows, per scene, exactly what the gate sees. The r5 store doubles as the
+    slot's self-check: a read that is not 0x02005F98 means the slot was used.
+    Layout (48 bytes; ldrsh and the pc-relative debug load are 32-bit THUMB pairs,
+    zero-run at 0x0809FF00 is 7816 long):
+      +0  ldr r2,[pc,#36]   ; SHADOW_OBJ0 at +40
+      +2  cmp r5, r2
+      +4  bne +26           ; other objects: shared path, untouched
+      +6  ldr.w r2,[pc,#34] ; DEBUG_BASE at +44 (32-bit: offset not a x4)
+      +10 ldrsh r0,[r6,#2]  ; 32-bit pair
+      +14 str r6,[r2,#0]
+      +16 strh r0,[r2,#8]
+      +18 str r1,[r2,#4]
+      +20 str r5,[r2,#12]
+      +22 adds r1,#90       ; the 16 px -> 8 px transform
+      +24 lsrs r1,r1,#1
+      +26 ldrsh r0,[r6,#2]  ; shared path reloads the band offset (32-bit pair)
+      +30 orrs r0,r1
+      +32 strh r0,[r5,#2]
+      +34 bx lr
+      +36 (pad)
+      +40 .word SHADOW_OBJ0
+      +44 .word debug_base
+    """
+    src = """
+    ldr r2, [pc, #36]
+    cmp r5, r2
+    bne orrs_path
+    ldr.w r2, [pc, #34]
+    ldrsh r0, [r6, #2]
+    str r6, [r2, #0]
+    strh r0, [r2, #8]
+    str r1, [r2, #4]
+    str r5, [r2, #12]
+    adds r1, #90
+    lsrs r1, r1, #1
+orrs_path:
+    ldrsh r0, [r6, #2]
+    orrs r0, r1
+    strh r0, [r5, #2]
+    bx lr
+    """
+    enc, _ = ks.asm(src.strip(), addr=CAVE)
+    cave = bytearray(enc)
+    cave += b"\x00\x00\x00\x00"              # pad to the word-aligned literals
+    cave += struct.pack("<II", SHADOW_OBJ0, debug_base)
+    assert len(cave) == DEBUG_CAVE_LEN, len(cave)
+    return bytes(cave)
+
+
+DEBUG_BASE = 0x02001000   # free WRAM slot inside the 0x2000958-0x2005128 zero run
+
+
 def main():
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("--debug", action="store_true",
+                    help="emit the gate-design probe cave (parks r6/r1/bandoff/r5 "
+                         "at DEBUG_BASE) to work/qa/caret_u5_debug.tsv instead of "
+                         "the shipping stage; scratch-patch only, never wired "
+                         "(patches/ holds registered stages only)")
+    args = ap.parse_args()
     rom = bytearray(open(BASE, "rb").read())
     site_off = SITE - 0x08000000
     cave_off = CAVE - 0x08000000
+    if args.debug:
+        cave = build_debug_cave(DEBUG_BASE)
+        assert set(rom[cave_off:cave_off + DEBUG_CAVE_LEN]) == {0}, "cave run moved"
+        insns = list(md.disasm(cave[:DEBUG_CAVE_LEN - 8], CAVE))
+        assert sum(i.size for i in insns) == DEBUG_CAVE_LEN - 8, "debug cave len"
+        debug_out = os.path.join(REPO, "work", "qa", "caret_u5_debug.tsv")
+        os.makedirs(os.path.dirname(debug_out), exist_ok=True)
+        with open(debug_out, "w", newline="\n") as f:
+            f.write("# caret_u5_debug - gate-design probe cave, scratch patch only\n")
+            f.write("%d\t%s\t%s\n" % (cave_off, bytes(DEBUG_CAVE_LEN).hex(),
+                                      cave.hex()))
+        print("wrote debug cave (%d bytes) to work/qa/caret_u5_debug.tsv"
+              % DEBUG_CAVE_LEN)
+        for ins in insns:
+            print("  %08x: %s %s" % (ins.address, ins.mnemonic, ins.op_str))
+        return 0
 
     # --- verify the hook site is the expected base bytes ---
     assert rom[site_off:site_off + len(SITE_OLD)] == SITE_OLD, \
