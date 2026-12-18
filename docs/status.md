@@ -1,6 +1,22 @@
 # Status
 
-## Resume here (2026-12-18, pass 209 closed at decision 54: in-match 8-char name row stays document-not-fix; Class A slice running)
+## Resume here (2026-12-18, pass 209 closed at decision 54; pass 210 Class A record-header hook staged, scene gate re-derivation open)
+- **Pass 210 (2026-12-18, Class A slice, in flight)**: record-header hook staged, NOT
+  commit-ready. Site 0x08025478 -> cave 0x0809FF30 (moved off 0x0809FF20; caret-cave
+  overlap theory dead - caret cave is 20 B, the old "span end" was a decimal/hex print
+  bug); lr-clobber fixed with register-free B.W gate+return, pinned by
+  tests/test_record_hdr_hook.py. Open blocker: scene gate word 0x082CF1DC via DE18 is the
+  NAME-ENTRY composer object (pass-155) - gate hits the name pad, corrupts name entry.
+  Ring-probe bisect (coordinator follow-up): dump window covers full EWRAM and the patch
+  applies byte-verified, but sentinels (S0/S1 in the debug cave, pool-order bug fixed)
+  stay ZERO on every probe run => the builder site never executes there: JP-base +
+  crt_record never leaves the title, EN scratch + crt_record black-freezes f8000+;
+  route-reachability artifact, not cave evidence. Addendum 2: ring/sentinel addresses
+  liveness-scanned game-quiet on a control run; record panel unreachable on the
+  current chain even hook-less (control black f9900); halt-cave execution test
+  inconclusive. Stop-rule report filed: gate re-derivation BLOCKED on a route that
+  reaches the record panel. Do NOT commit patches/record_hdr_hook.tsv as-is. Entry:
+  docs/passes/pass-210-*.md (bisect addenda 1+2).
 - **Pass 209 (2026-12-18)**: the in-match panel name row cannot fit an 8-char latin name -
   measured, document-not-fix re-confirmed, NO ROM change. Route freeplay_side + name8.sav
   (ABCDEFGH) on scratch.gba: the eight 8 px OBJ cells (obj29-36, y116, x193+8i) run 64 px
@@ -11,21 +27,11 @@
   narrow-font swap = BG->OBJ atlas surgery (tile offset unresolved, pass-194). Re-confirms
   pass-163/165/100/ruling-39. User decision 2026-12-18 (decision 54): option A, accept +
   document - no ROM change, limit (e) part 1 stands. Entry: docs/passes/pass-209-*.md.
-- **Pass 208 (2026-12-18)**: caret-hook gate design closed with data, no ROM change. Record
-  array `D = 0x02005B98` located from the builder's literal pool; per-scene record0 tuples
-  read from existing dumps (ne 32/192/0 vs er 16/12/8 vs op 32/8/4) give a 3-byte fallback
-  gate, but the shipped object0-only gate is empirically clean (ne f5400 / op f5000 / er
-  f6100 shots vision-read clean, work/qa/gate) so nothing shipped. Debug cave kept as a
-  probe (`tools/build_caret_hook.py --debug`, output now work/qa/, NOT patches/ - an
-  unregistered TSV in patches/ failed 4 stage gates); `tests/test_caret_debug_cave.py`
-  decodes the emitted cave and pins gate/transform/literals. Dead end recorded: WRAM
-  debug stores near the object shadow hang the ne route at f800-f900. Entry:
-  docs/passes/pass-208-*.md. Check 624/16 green.
 - **Caret bug U5 FIXED (pass 206, 2026-12-17)**: the write caret's 16 px engine pitch is
   re-rendered to the 8 px EN glyph pitch at site `0x08005814` -> cave `0x0809FF00`
   (object0-only gate, `caretX' = (caretX+90)>>1`); tools/build_caret_hook.py + gate
   tools/caret_pitch.py; cave usage in docs/re/caves.tsv; U5 closed in open-bugs.md;
-  gate design verified empirically by pass 208 (above).
+  gate design verified empirically by pass 208 (docs/passes/pass-208-*.md).
 - **Landed wave 2026-12-17 (passes 195-207; one entry each in docs/passes/)**: route rework +
   user-approved cleanup (66 routes stand); compliance re-verified (0 rows foldable, final
   word-edge wording since pass 170); door-box crush fixed at the record-writer gate (pass 205);
@@ -34,14 +40,19 @@
   C5 tools/textrecord.py); warn-banner colour + ink ruling (195/198); bulk compliance sweep
   (207: given-name dialogue fixes, wb976 waiver revoked, two corpus lints). Known
   WSL-shim-only reds are pre-existing (test_gfx_beg_oam_hook x5, test_screencheck apex,
-  test_nameentry byte0). Decision 53 real-rendering proof standard lives in AGENTS.md as
-  "VRAM is not a test"; automated per-screen vision gate = tools/vision_gate.py +
+  test_nameentry byte0); the 2026-12-18 WSL check adds a test_mgba_state import error (module
+  imports mgba without the mgba_env shim preload) plus xdist-only flakes (caret_debug bne,
+  vision_gate x2, stages frozen/registry) - all pass solo, proven unrelated to stage slices by
+  the pass-211 parking test. Emulator gates run under WSL: the vendored mgba bindings are
+  linux-only, and win32 python3 is a Store alias. Decision 53 real-rendering proof standard lives
+  in AGENTS.md as "VRAM is not a test"; automated per-screen vision gate = tools/vision_gate.py +
   tests/test_vision_gate.py.
-- **Next**: RecordHeaderClassA running (record Name/Rank header overlap + 2-glyph Name row,
-  open-bugs Class A; in-flight files in tree). ResultCardMarkers dispatched 2026-12-18 (decision 42
-  queued engine fix: result-card 黒/白 markers). Queued behind: teacher-classroom continuation
-  crush remains OPEN-for-fix with no further slices pinned (pass-177). Push the accumulated commits
-  when the user says so.
+- **Next**: kifu marker icons landed 2026-12-18 (`40eb0ab`, pass 211, decision 42 option b);
+  battery re-run on build `3411c91c` + vision-gate re-judgement in flight (coordinator owns).
+  RecordRouteReach running - JP crt_record proven to the record panel at f8400, EN sweep in
+  flight; the Class A gate derivation waits on it (ClassA in-flight files in tree, TSV
+  uncommitted by design). Queued behind: teacher-classroom continuation crush remains OPEN-for-fix
+  with no further slices pinned (pass-177). Push the accumulated commits when the user says so.
 - **Cave gate - LANDED (2026-12-17)**: shared `cavemap` (gap scan, per-stage-write attribution,
   overlap/reserved/chain-order validation) + repo gate tests/test_cave_map.py validates
   docs/re/caves.tsv against every *_hook stage in apply order. Register the span in caves.tsv
@@ -769,3 +780,5 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-207-2026-12-17-bulk-compliance-sweep-given-name-dialogue-fixes-and-wb976-waiver-revoked.md
 - docs/passes/pass-208-2026-12-18-caret-gate-probe-closed-shipped-object0-gate-verified-empirically.md
 - docs/passes/pass-209-2026-12-18-the-in-match-name-row-cannot-fit-an-8-char-latin-name-no-pitch-is-both-legible-and-fitting-document-not-fix-re-confirmed.md
+- docs/passes/pass-210-2026-12-18-class-a-record-header-hook-lr-safe-b-w-site-gate-in-tsv-scene-gate-proven-off-scene-ewram-ring-probe-empty-fix-unproven.md
+- docs/passes/pass-211-2026-12-18-kifu-markers-repainted-as-go-stone-icons-decision-42-option-b-lands-stage-only-no-code-hook.md
