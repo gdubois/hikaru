@@ -37,11 +37,10 @@
   test_nameentry byte0). Decision 53 real-rendering proof standard lives in AGENTS.md as
   "VRAM is not a test"; automated per-screen vision gate = tools/vision_gate.py +
   tests/test_vision_gate.py.
-- **Next**: NameBandWiden2 closed at decision 54 (accept + document, pass 209). RecordHeaderClassA
-  (record Name/Rank header overlap + 2-glyph Name row, open-bugs Class A) running, in-flight files
-  in tree (build_record_hdr_hook.py, record_hdr_hook.tsv, stages/caves wiring). Queued behind:
-  result-card 黒/白 markers per decision 42 (engine pass); teacher-classroom continuation crush
-  remains OPEN-for-fix with no further slices pinned (pass-177). Push the accumulated commits
+- **Next**: RecordHeaderClassA running (record Name/Rank header overlap + 2-glyph Name row,
+  open-bugs Class A; in-flight files in tree). ResultCardMarkers dispatched 2026-12-18 (decision 42
+  queued engine fix: result-card 黒/白 markers). Queued behind: teacher-classroom continuation
+  crush remains OPEN-for-fix with no further slices pinned (pass-177). Push the accumulated commits
   when the user says so.
 - **Cave gate - LANDED (2026-12-17)**: shared `cavemap` (gap scan, per-stage-write attribution,
   overlap/reserved/chain-order validation) + repo gate tests/test_cave_map.py validates
