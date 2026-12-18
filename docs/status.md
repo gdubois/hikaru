@@ -782,3 +782,4 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-209-2026-12-18-the-in-match-name-row-cannot-fit-an-8-char-latin-name-no-pitch-is-both-legible-and-fitting-document-not-fix-re-confirmed.md
 - docs/passes/pass-210-2026-12-18-class-a-record-header-hook-lr-safe-b-w-site-gate-in-tsv-scene-gate-proven-off-scene-ewram-ring-probe-empty-fix-unproven.md
 - docs/passes/pass-211-2026-12-18-kifu-markers-repainted-as-go-stone-icons-decision-42-option-b-lands-stage-only-no-code-hook.md
+- docs/passes/pass-212-2026-12-18-record-panel-cold-route-on-both-roms-committed-en-build-poisoned-by-the-uncommitted-record-hdr-hook-stage.md
