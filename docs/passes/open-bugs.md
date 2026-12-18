@@ -1,4 +1,24 @@
 ## Open bugs
+2026-12-18 (post-pass-213 vision-gate re-judge, coordinator 8x reads): three garbles on the
+shipping chain, all routed and reproducible; the U3/pass-213 on-screen proofs were taken on
+scratch/hooked chains and do not represent the shipped build.
+- U6 OPEN: beginner_page TERRITORY label (canvas 0x4ED07C+0x200, stage row 5165180) renders as a
+  scrambled run on the built ROM cold route tools/routes/beg_page.txt f13400 - 8x read
+  work/qa/shots/_beg_terr8b.png shows a "TORY|IERRY"-shaped run, not TERRITORY; the judge model
+  called the same shot no-garble and the coordinator 8x read governs (pair-sheet protocol).
+  Pass-213 proved the ROM row decodes to a centred left-to-right TERRITORY on the hooked scratch
+  chain (region md5 110662a722 unchanged), so the scramble is runtime, not stage art: pin the
+  object's OAM entry + tile row at f13400 on the BUILT ROM and diff against JP before any repaint.
+- U7 OPEN: door-box line 1 renders as an overlap garble ("gāhe is ending." - lowercase g, macron
+  a, h/m merge; 8x work/qa/shots/_door8.png) at f9500 on route tools/routes/repro_door.txt, lines
+  2-3 clean. Regresses the U3/pass-187 on-screen proof, which predates the dialog retranslation
+  rows landing; the shape moved from the pass-177 L2/L3 crush to L1. Pin first in the writer draw
+  range 0x080267f8-0x0802696e (pass-177/187) against the new en rows' control-byte placement.
+- U8 OPEN: match-start intro line 1 (text/script.tsv:2989, token ⅢAkari + quoted line + ↓) renders
+  as "iAkarright, I'll do my / best!" - the cyan name print and the white line text join without a
+  boundary and a stray cyan glyph leads (8x work/qa/shots/_mi8.png, route tools/routes/match_intro.txt
+  f17800). Pin the name-token print and the line-text print offset on the routed surface; the U3
+  f17800 proof predates the retranslation rows.
 2026-12-17 (user reopen after 0.7.11): U5 name-entry write caret advances at the engine's 16 px
 slot pitch while the EN name glyphs advance 8 px (shipped namewidth hook), so the gap after the
 last glyph grows 8 px per committed character (slot 3: glyph ink ends 112, caret starts 138;

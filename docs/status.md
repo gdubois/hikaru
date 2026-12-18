@@ -1,6 +1,23 @@
 # Status
 
-## Resume here (2026-12-18, pass 209 closed at decision 54; pass 210 Class A record-header hook staged, scene gate re-derivation open)
+## Resume here (2026-12-18, vision gate re-judged on 25 screens: three garble exceptions U6-U8 open, fix slices in flight; pass 210 Class A hook still staged)
+- **Pass 213 (2026-12-18)**: beginner-page labels finished - the WARNING chip is one
+  legible WARN line in the OFF value row (fitting ladder: the full word has no legible 32 px
+  fit; the pass-179 WARN/ING stack was a mid-word break and is deleted), and the TERRITORY
+  row is proven correct by cold-route scratch (the 12-18 vision shot predated the fix: its
+  ORY/TERRI halves are a right-to-left glyph run). Stage row 5174180 regenerated through
+  tools/gfx_begpage.py, 5165180 byte-identical; tests/test_gfx_begpage.py guards both.
+  Entry: docs/passes/pass-213-*.md.
+- **Vision-gate wave (2026-12-18, coordinator)**: tour grew to 25 screens (the four fix-proof
+  routes - name_entry_caret, door wrap, match intro, 7-char entry - joined SCREENS, commit
+  53e3f722); pins re-recorded after pass 213 (render pin 619313638291); all 25 re-judged by the
+  vision model with the ruling-8 style criterion (kept-JP branding is not a defect). Three
+  shipping-chain garbles opened in the ledger with 8x crops in work/qa/shots/: U6 beginner
+  TERRITORY runtime scramble (_beg_terr8b.png), U7 door-box line 1 overlap garble (_door8.png),
+  U8 match-intro name/line join (_mi8.png). `vision_gate.py check` is green with three WARN
+  exceptions. Fix slices in flight: DoorIntroGarble (pass 214, U7+U8), BegTerrRuntime (pass 215,
+  U6). The user rule stands: a fix closes only when the repro route re-reads clean at 8x on the
+  emulator; code tests complement, never replace, that read.
 - **Pass 210 (2026-12-18, Class A slice, in flight)**: record-header hook staged, NOT
   commit-ready. Site 0x08025478 -> cave 0x0809FF30 (moved off 0x0809FF20; caret-cave
   overlap theory dead - caret cave is 20 B, the old "span end" was a decimal/hex print
@@ -17,16 +34,6 @@
   inconclusive. Stop-rule report filed: gate re-derivation BLOCKED on a route that
   reaches the record panel. Do NOT commit patches/record_hdr_hook.tsv as-is. Entry:
   docs/passes/pass-210-*.md (bisect addenda 1+2).
-- **Pass 209 (2026-12-18)**: the in-match panel name row cannot fit an 8-char latin name -
-  measured, document-not-fix re-confirmed, NO ROM change. Route freeplay_side + name8.sav
-  (ABCDEFGH) on scratch.gba: the eight 8 px OBJ cells (obj29-36, y116, x193+8i) run 64 px
-  against a 38 px in-panel field (border x233-235, screen edge x239, icon x185-192 pins the
-  start; A-E land, F pushed outside the border, G/H off-screen). A pitch simulation
-  (repro/sim_all.png) proves no pitch is both legible and fitting: 7-8 px overflow, 6 px fuses
-  B-C-D and puts H on the edge/icon, 5 px garbles; two-line has no room (PRISONERS at y125);
-  narrow-font swap = BG->OBJ atlas surgery (tile offset unresolved, pass-194). Re-confirms
-  pass-163/165/100/ruling-39. User decision 2026-12-18 (decision 54): option A, accept +
-  document - no ROM change, limit (e) part 1 stands. Entry: docs/passes/pass-209-*.md.
 - **Caret bug U5 FIXED (pass 206, 2026-12-17)**: the write caret's 16 px engine pitch is
   re-rendered to the 8 px EN glyph pitch at site `0x08005814` -> cave `0x0809FF00`
   (object0-only gate, `caretX' = (caretX+90)>>1`); tools/build_caret_hook.py + gate
@@ -47,9 +54,9 @@
   linux-only, and win32 python3 is a Store alias. Decision 53 real-rendering proof standard lives
   in AGENTS.md as "VRAM is not a test"; automated per-screen vision gate = tools/vision_gate.py +
   tests/test_vision_gate.py.
-- **Next**: kifu marker icons landed 2026-12-18 (`40eb0ab`, pass 211, decision 42 option b);
-  battery re-run on build `3411c91c` + vision-gate re-judgement in flight (coordinator owns).
-  RecordRouteReach running - JP crt_record proven to the record panel at f8400, EN sweep in
+- **Next**: U6-U8 fix slices in flight (DoorIntroGarble pass 214, BegTerrRuntime pass 215); on
+  their green commits re-shoot the three screens, drop the known_open exceptions and re-judge.
+  RecordRouteReach status: JP crt_record proven to the record panel at f8400, EN sweep was in
   flight; the Class A gate derivation waits on it (ClassA in-flight files in tree, TSV
   uncommitted by design). Queued behind: teacher-classroom continuation crush remains OPEN-for-fix
   with no further slices pinned (pass-177). Push the accumulated commits when the user says so.
@@ -783,3 +790,4 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-210-2026-12-18-class-a-record-header-hook-lr-safe-b-w-site-gate-in-tsv-scene-gate-proven-off-scene-ewram-ring-probe-empty-fix-unproven.md
 - docs/passes/pass-211-2026-12-18-kifu-markers-repainted-as-go-stone-icons-decision-42-option-b-lands-stage-only-no-code-hook.md
 - docs/passes/pass-212-2026-12-18-record-panel-cold-route-on-both-roms-committed-en-build-poisoned-by-the-uncommitted-record-hdr-hook-stage.md
+- docs/passes/pass-213-2026-12-18-the-warn-stack-becomes-one-line-and-the-territory-garble-was-a-stale-shot.md
