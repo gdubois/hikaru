@@ -60,7 +60,15 @@ def test_verdict_from_answers_matrix():
 def test_manifest_roundtrip_and_stale_pin(monkeypatch, tmp_path):
     monkeypatch.setattr(vision_gate, "MANIFEST", str(tmp_path / "m.tsv"))
     monkeypatch.setattr(vision_gate, "render_inputs_sha", lambda: "pin1")
-    vision_gate.write_manifest("pin1", [["a", "r", "s.png", "h", "PENDING", "", ""]])
+    # the real tour needs the mGBA host (and re-execs under ensure_env, which
+    # would take the pytest session with it): fake the screen list here.
+    monkeypatch.setattr(vision_gate, "tour_screens",
+                        lambda: [("a", "r.txt", ["s.png"])])
+    shot = tmp_path / "s.png"
+    shot.write_bytes(b"png-a")
+    vision_gate.write_manifest(
+        "pin1", [["a", "r", str(shot),
+                  hashlib.sha1(shot.read_bytes()).hexdigest(), "PENDING", "", ""]])
     render, rows = vision_gate.read_manifest()
     assert render == "pin1" and rows[0][0] == "a" and rows[0][4] == "PENDING"
     # merge a verdict, then stale the pin: check must refuse, not trust the old verdict
@@ -70,15 +78,17 @@ def test_manifest_roundtrip_and_stale_pin(monkeypatch, tmp_path):
     assert vision_gate.main(["verdicts", str(vjson)]) == 0
     _, rows = vision_gate.read_manifest()
     assert rows[0][4] == "pass"
+    assert vision_gate.cmd_check(vision_gate.argparse.Namespace(rom=None)) == 0
     monkeypatch.setattr(vision_gate, "render_inputs_sha", lambda: "pin2")
     assert vision_gate.cmd_check(vision_gate.argparse.Namespace(rom=None)) == 1
 
 
 def test_check_passes_when_judged_and_fresh(monkeypatch, tmp_path):
-    try:
-        names = [n for n, _r, _s in vision_gate.tour_screens()]
-    except RuntimeError as e:
-        pytest.skip(str(e))
+    # fake screen list: the real tour needs the mGBA host and re-execs the
+    # process under ensure_env, which would kill the pytest session.
+    names = ["scr"]
+    monkeypatch.setattr(vision_gate, "tour_screens",
+                        lambda: [(n, "r.txt", [n + "_en.png"]) for n in names])
     monkeypatch.setattr(vision_gate, "render_inputs_sha", lambda: "pin1")
     shots = tmp_path / "shots"
     shots.mkdir()

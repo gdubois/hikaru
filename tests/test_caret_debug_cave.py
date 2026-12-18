@@ -22,7 +22,6 @@ from capstone import Cs, CS_ARCH_ARM, CS_MODE_THUMB
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BUILDER = os.path.join(ROOT, "tools", "build_caret_hook.py")
 ROM = os.path.join(ROOT, "rom", "Hikaru no Go (Japan).gba")
-DEBUG_TSV = os.path.join(ROOT, "work", "qa", "caret_u5_debug.tsv")
 
 CAVE = 0x0809FF00
 CAVE_LEN = 48
@@ -31,12 +30,15 @@ DEBUG_BASE = 0x02001000
 
 
 @pytest.fixture(scope="module")
-def cave():
+def cave(tmp_path_factory):
     if not os.path.exists(ROM):
         pytest.skip("base ROM absent")
-    subprocess.run([sys.executable, BUILDER, "--debug"], check=True,
-                   capture_output=True)
-    with open(DEBUG_TSV) as f:
+    # private TSV path: module fixture runs in every xdist worker, and the
+    # shared work/qa path raced (two builders interleaving one file).
+    debug_tsv = str(tmp_path_factory.mktemp("caret") / "caret_u5_debug.tsv")
+    subprocess.run([sys.executable, BUILDER, "--debug", "--debug-out", debug_tsv],
+                   check=True, capture_output=True)
+    with open(debug_tsv) as f:
         rows = [ln for ln in f.read().splitlines() if not ln.startswith("#")]
     off, old_hex, new_hex = rows[0].split("\t")
     assert int(off) == CAVE - 0x08000000
@@ -86,7 +88,9 @@ def test_debug_cave_bne_lands_on_the_shared_path(cave):
     outside name entry. The target must be the shared path's ldrsh r0,[r6,#2]."""
     ins = _disasm(cave)
     bne = ins[2]
-    target = int(bne.op_str.split("#")[1], 16)   # capstone prints THUMB b as absolute
+    # THUMB branch targets print as absolute with or without a leading '#'
+    # depending on capstone version: take the last hex token, strip '#'.
+    target = int(bne.op_str.split()[-1].lstrip("#"), 16)
     # shared path = the second ldrsh r0,[r6,#2], after the transform
     ldrsh_addrs = [i.address for i in ins
                    if i.mnemonic.startswith("ldrsh")

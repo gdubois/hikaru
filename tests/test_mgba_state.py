@@ -14,7 +14,10 @@ import pytest
 
 try:
     _HAS_MGBA = importlib.util.find_spec("mgba._pylib") is not None
-except ModuleNotFoundError:    # the mgba package itself is absent
+except (ModuleNotFoundError, ImportError):
+    # package absent, OR present but the vendored .so fails to load on this
+    # host (undefined symbol without the ensure_env loader path): either way
+    # the emulator gates skip here and run where the bindings load.
     _HAS_MGBA = False
 if not _HAS_MGBA:
     pytest.skip("mGBA python bindings unavailable on this platform "

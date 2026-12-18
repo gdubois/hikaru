@@ -197,7 +197,10 @@ assert len(blob) == total
 bl = bytes(ks.asm(f"bl {DEADPAD:#x}", addr=HOOK)[0])
 assert len(bl) == 4, f"bl not 32-bit: {bl.hex(' ')}"
 for i in md.disasm(bl, HOOK):
-    assert i.mnemonic == "bl" and i.op_str == f"#{DEADPAD:#x}", f"bl target wrong: {i.op_str}"
+    # capstone print format for a THUMB bl target varies by version
+    # ("#0x…" vs "0x…"): compare numerically, not by string.
+    assert i.mnemonic == "bl" and int(i.op_str.lstrip("#"), 0) == DEADPAD, \
+        f"bl target wrong: {i.op_str}"
 
 # --- disassembly dump for the record ---
 print(f"trampoline @ {TRAMP:#x} ({len(blob)} bytes) -> patches/beg_oam_hook.tsv")

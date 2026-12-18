@@ -170,8 +170,12 @@ def main():
     ap.add_argument("--debug", action="store_true",
                     help="emit the gate-design probe cave (parks r6/r1/bandoff/r5 "
                          "at DEBUG_BASE) to work/qa/caret_u5_debug.tsv instead of "
-                         "the shipping stage; scratch-patch only, never wired "
-                         "(patches/ holds registered stages only)")
+                        "the shipping stage; scratch-patch only, never wired "
+                        "(patches/ holds registered stages only)")
+    ap.add_argument("--debug-out", default=None,
+                    help="where --debug writes its TSV (default work/qa/"
+                         "caret_u5_debug.tsv); tests pass a private path so "
+                         "parallel pytest workers never race on the shared one")
     args = ap.parse_args()
     rom = bytearray(open(BASE, "rb").read())
     site_off = SITE - 0x08000000
@@ -181,14 +185,14 @@ def main():
         assert set(rom[cave_off:cave_off + DEBUG_CAVE_LEN]) == {0}, "cave run moved"
         insns = list(md.disasm(cave[:DEBUG_CAVE_LEN - 8], CAVE))
         assert sum(i.size for i in insns) == DEBUG_CAVE_LEN - 8, "debug cave len"
-        debug_out = os.path.join(REPO, "work", "qa", "caret_u5_debug.tsv")
+        debug_out = args.debug_out or os.path.join(REPO, "work", "qa",
+                                                   "caret_u5_debug.tsv")
         os.makedirs(os.path.dirname(debug_out), exist_ok=True)
         with open(debug_out, "w", newline="\n") as f:
             f.write("# caret_u5_debug - gate-design probe cave, scratch patch only\n")
             f.write("%d\t%s\t%s\n" % (cave_off, bytes(DEBUG_CAVE_LEN).hex(),
                                       cave.hex()))
-        print("wrote debug cave (%d bytes) to work/qa/caret_u5_debug.tsv"
-              % DEBUG_CAVE_LEN)
+        print("wrote debug cave (%d bytes) to %s" % (DEBUG_CAVE_LEN, debug_out))
         for ins in insns:
             print("  %08x: %s %s" % (ins.address, ins.mnemonic, ins.op_str))
         return 0
