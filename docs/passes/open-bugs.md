@@ -18,16 +18,22 @@ scratch/hooked chains and do not represent the shipped build.
   non-black and vision-clean on the same scratch; caret pitch gate tools/caret_pitch.py
   --expect 8 green; tests/test_caret_gate_conjunctive.py green under WSL. Rides the same push
   as U7/U8 (pass-214).
-- U7 OPEN: door-box line 1 renders as an overlap garble ("gāhe is ending." - lowercase g, macron
+- U7 CLOSED (pass-214): door-box line 1 overlap garble ("gāhe is ending." - lowercase g, macron
   a, h/m merge; 8x work/qa/shots/_door8.png) at f9500 on route tools/routes/repro_door.txt, lines
-  2-3 clean. Regresses the U3/pass-187 on-screen proof, which predates the dialog retranslation
-  rows landing; the shape moved from the pass-177 L2/L3 crush to L1. Pin first in the writer draw
-  range 0x080267f8-0x0802696e (pass-177/187) against the new en rows' control-byte placement.
-- U8 OPEN: match-start intro line 1 (text/script.tsv:2989, token ⅢAkari + quoted line + ↓) renders
-  as "iAkarright, I'll do my / best!" - the cyan name print and the white line text join without a
-  boundary and a stray cyan glyph leads (8x work/qa/shots/_mi8.png, route tools/routes/match_intro.txt
-  f17800). Pin the name-token print and the line-text print offset on the routed surface; the U3
-  f17800 proof predates the retranslation rows.
+  2-3 clean - the en rows' control bytes were a dead lead; the un-gated caret-hook trampoline
+  0x08005814 -> cave 0x0809FF00 halved every object0 band store (door X = 8 + 32*k) onto the
+  previous segment's tail. Conjunctive gate (r5 == object0 shadow AND newX & 15 == 10) skips band
+  residues; scratch 61d4d0cc f9500 8x reads L1 "The game is ending." clean, L2/L3 unchanged;
+  JP base vs JP+hook f9500 full-frame md5 identical (pass-214). CLOSED-on-vision: the gate
+  commit (pass 215, BegTerrRuntime) must land in the same push - proof rides TSV sha1 6931e2d9.
+- U8 CLOSED (pass-214): match-start intro line 1 (text/script.tsv:2989, token ⅢAkari + quoted
+  line + ↓) "iAkarright, I'll do my / best!" (8x work/qa/shots/_mi8.png, f17800) - same gate:
+  band object0 X halved by the un-gated caret hook, name/line prints overlapped. Scratch 61d4d0cc
+  f17800 8x reads cyan "Akari" + white '"Alright, I'll do my' with clean boundary, no stray lead
+  glyph, L2 "best!"; caret pitch regression clean; JP pair md5 identical (pass-214). Route note:
+  tools/routes/match_intro.txt does not exist; the surface rides tools/routes/match_start.txt.
+  CLOSED-on-vision: the gate commit (pass 215, BegTerrRuntime) must land in the same push -
+  proof rides TSV sha1 6931e2d9.
 2026-12-17 (user reopen after 0.7.11): U5 name-entry write caret advances at the engine's 16 px
 slot pitch while the EN name glyphs advance 8 px (shipped namewidth hook), so the gap after the
 last glyph grows 8 px per committed character (slot 3: glyph ink ends 112, caret starts 138;
