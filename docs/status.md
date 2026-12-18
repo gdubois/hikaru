@@ -1,22 +1,19 @@
 # Status
 
-## Resume here (2026-12-18, vision gate re-judged on 25 screens: three garble exceptions U6-U8 open, fix slices in flight; pass 210 Class A hook still staged)
-- **Pass 213 (2026-12-18)**: beginner-page labels finished - the WARNING chip is one
-  legible WARN line in the OFF value row (fitting ladder: the full word has no legible 32 px
-  fit; the pass-179 WARN/ING stack was a mid-word break and is deleted), and the TERRITORY
-  row is proven correct by cold-route scratch (the 12-18 vision shot predated the fix: its
-  ORY/TERRI halves are a right-to-left glyph run). Stage row 5174180 regenerated through
-  tools/gfx_begpage.py, 5165180 byte-identical; tests/test_gfx_begpage.py guards both.
-  Entry: docs/passes/pass-213-*.md.
-- **Vision-gate wave (2026-12-18, coordinator)**: tour grew to 25 screens (the four fix-proof
-  routes - name_entry_caret, door wrap, match intro, 7-char entry - joined SCREENS, commit
-  53e3f722); pins re-recorded after pass 213 (render pin 619313638291); all 25 re-judged by the
-  vision model with the ruling-8 style criterion (kept-JP branding is not a defect). Three
-  shipping-chain garbles opened in the ledger with 8x crops in work/qa/shots/: U6 beginner
-  TERRITORY runtime scramble (_beg_terr8b.png), U7 door-box line 1 overlap garble (_door8.png),
-  U8 match-intro name/line join (_mi8.png). `vision_gate.py check` is green with three WARN
-  exceptions. Fix slices in flight: DoorIntroGarble (pass 214, U7+U8), BegTerrRuntime (pass 215,
-  U6). The user rule stands: a fix closes only when the repro route re-reads clean at 8x on the
+## Resume here (2026-12-18, vision gate GREEN 25/25 with zero exceptions; U6-U8 closed on the conjunctive caret gate; pass 210 Class A hook still staged, record route blocked)
+- **Gate wave CLOSED (2026-12-18, coordinator fold)**: U6/U7/U8 closed on the pass-215
+  conjunctive caret gate (r5 == object0 shadow AND newX & 15 == 10); commits 4e2acce (gate +
+  U6), ea8064c + 064c4d3 (pass-214 proofs + ledger); proof TSV sha1 6931e2d94f9709c5e244de5f4f87965716dc6cba.
+  Coordinator re-shoot on build 61d4d0cc found the OLD object0-only gate had also halved nine
+  unledgered screens' object0 bands (title, crt_record, record_games, record_details,
+  match_setup, multiplayer, komi_values, hcap_values, freeplay_panel): pre-gate ROM rebuilt
+  (b4caf937), 12-screen old-vs-new bbox diff, 8x crop sheets _gate8_issues.png /
+  _gate8_victims.png read clean (multiplayer "LINK SETUP" full-width vs JP pair clean - the
+  mid-line grey was board-grid background), title EN now byte-equals JP as ruling-8 intends.
+  Manifest re-recorded on the new bytes (render pin a15097a1ac84), 25 verdicts merged
+  (work/qa/vjudge4.json, no known_open), `vision_gate.py check` PASS 25/25 zero exceptions;
+  check.py 638 passed / 21 skipped; smoke ok. Pass 213 detail lives in docs/passes/pass-213-*.md.
+  The user rule stands: a fix closes only when the repro route re-reads clean at 8x on the
   emulator; code tests complement, never replace, that read.
 - **Pass 210 (2026-12-18, Class A slice, in flight)**: record-header hook staged, NOT
   commit-ready. Site 0x08025478 -> cave 0x0809FF30 (moved off 0x0809FF20; caret-cave
@@ -34,10 +31,13 @@
   inconclusive. Stop-rule report filed: gate re-derivation BLOCKED on a route that
   reaches the record panel. Do NOT commit patches/record_hdr_hook.tsv as-is. Entry:
   docs/passes/pass-210-*.md (bisect addenda 1+2).
-- **Caret bug U5 FIXED (pass 206, 2026-12-17)**: the write caret's 16 px engine pitch is
-  re-rendered to the 8 px EN glyph pitch at site `0x08005814` -> cave `0x0809FF00`
-  (object0-only gate, `caretX' = (caretX+90)>>1`); tools/build_caret_hook.py + gate
-  tools/caret_pitch.py; cave usage in docs/re/caves.tsv; U5 closed in open-bugs.md;
+- **Caret bug U5 FIXED (pass 206, 2026-12-17; gate narrowed pass 215)**: the write caret's
+  16 px engine pitch is re-rendered to the 8 px EN glyph pitch at site `0x08005814` ->
+  cave `0x0809FF00` (conjunctive gate r5 == object0 AND newX & 15 == 10,
+  `caretX' = (caretX+90)>>1`; the pass-206 object0-only gate halved every scene's object0
+  band - U6-U8 plus the nine screens above). tools/build_caret_hook.py asserts every cave
+  halfword is 2 bytes (a keystone `ands` 32-bit pair black-screened the scratch); gate
+  tools/caret_pitch.py; cave usage 28 B in docs/re/caves.tsv; U5 closed in open-bugs.md;
   gate design verified empirically by pass 208 (docs/passes/pass-208-*.md).
 - **Landed wave 2026-12-17 (passes 195-207; one entry each in docs/passes/)**: route rework +
   user-approved cleanup (66 routes stand); compliance re-verified (0 rows foldable, final
