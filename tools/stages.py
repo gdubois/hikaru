@@ -115,6 +115,9 @@ STAGES = (
     Stage("patches/caret_u5_hook.tsv",
           "tools/build_caret_hook.py (pass 206): name-entry write-caret 8 px pitch "
           "(site 0x08005814 -> cave 0x0809FF00)", ""),
+    Stage("patches/gfx_marker_icons.tsv",
+          "tools/gfx_marker_icons.py (pass 210): kifu 黒/白 OBJ marker runs "
+          "0x0BEE84/0x0E7F04 repainted as go-stone icons (decision 42 option b)", ""),
 )
 
 _PATH_RE = re.compile(r"patches/[A-Za-z0-9_.-]+\.tsv\Z")
