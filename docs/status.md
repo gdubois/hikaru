@@ -1,6 +1,16 @@
 # Status
 
-## Resume here (2026-12-18, pass 208: caret-gate probe closed, shipped object0 gate verified empirically)
+## Resume here (2026-12-18, pass 209 closed at decision 54: in-match 8-char name row stays document-not-fix; Class A slice running)
+- **Pass 209 (2026-12-18)**: the in-match panel name row cannot fit an 8-char latin name -
+  measured, document-not-fix re-confirmed, NO ROM change. Route freeplay_side + name8.sav
+  (ABCDEFGH) on scratch.gba: the eight 8 px OBJ cells (obj29-36, y116, x193+8i) run 64 px
+  against a 38 px in-panel field (border x233-235, screen edge x239, icon x185-192 pins the
+  start; A-E land, F pushed outside the border, G/H off-screen). A pitch simulation
+  (repro/sim_all.png) proves no pitch is both legible and fitting: 7-8 px overflow, 6 px fuses
+  B-C-D and puts H on the edge/icon, 5 px garbles; two-line has no room (PRISONERS at y125);
+  narrow-font swap = BG->OBJ atlas surgery (tile offset unresolved, pass-194). Re-confirms
+  pass-163/165/100/ruling-39. User decision 2026-12-18 (decision 54): option A, accept +
+  document - no ROM change, limit (e) part 1 stands. Entry: docs/passes/pass-209-*.md.
 - **Pass 208 (2026-12-18)**: caret-hook gate design closed with data, no ROM change. Record
   array `D = 0x02005B98` located from the builder's literal pool; per-scene record0 tuples
   read from existing dumps (ne 32/192/0 vs er 16/12/8 vs op 32/8/4) give a 3-byte fallback
@@ -27,11 +37,12 @@
   test_nameentry byte0). Decision 53 real-rendering proof standard lives in AGENTS.md as
   "VRAM is not a test"; automated per-screen vision gate = tools/vision_gate.py +
   tests/test_vision_gate.py.
-- **Next**: no candidate dispatched - the review list is exhausted; the compliance wave is
-  verified complete (2026-12-17: slices A/B re-authored against the corpus, 0 rows foldable -
-  final wording shipped since pass 170). Queued engine work stays where it was (entry-time
-  name band widen; result-card markers per decision 42 documented). Push the accumulated
-  commits when the user says so.
+- **Next**: NameBandWiden2 closed at decision 54 (accept + document, pass 209). RecordHeaderClassA
+  (record Name/Rank header overlap + 2-glyph Name row, open-bugs Class A) running, in-flight files
+  in tree (build_record_hdr_hook.py, record_hdr_hook.tsv, stages/caves wiring). Queued behind:
+  result-card 黒/白 markers per decision 42 (engine pass); teacher-classroom continuation crush
+  remains OPEN-for-fix with no further slices pinned (pass-177). Push the accumulated commits
+  when the user says so.
 - **Cave gate - LANDED (2026-12-17)**: shared `cavemap` (gap scan, per-stage-write attribution,
   overlap/reserved/chain-order validation) + repo gate tests/test_cave_map.py validates
   docs/re/caves.tsv against every *_hook stage in apply order. Register the span in caves.tsv
@@ -54,7 +65,8 @@
   engine-native, so the user's playtest is the proof; (e) an 8-char name clips mid-glyph at the
   in-match panel name row (64 px run vs ~45 px field; printer-wide 8 px pitch, stone icon pins the
   start) and the record Name/Rank row shows 2 glyphs (cap computed per-frame by the shared builder
-  blob, the +0x12 force masked every frame) - both document-not-fix, pass 165.
+  blob, the +0x12 force masked every frame) - both document-not-fix, pass 165; part 1 re-measured
+  and re-accepted by the user 2026-12-18 (decision 54, pass 209).
 - **Standing state elsewhere**: game 2 = `../hikaru2/docs/status.md` (ruling 31: `tools/shared` submodule
   in use, seam inventory in this repo); the dialogue-line proof is the user's playtest.
 - **Traps**: `docs/skill-gotchas.md` owns the paid-for list (tile_xy range collisions, palette:0:1024,
@@ -757,3 +769,4 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-206-2026-12-17-nameentry-caret-advances-16px-vs-8px-glyphs-reproduced-writer-unpinned.md
 - docs/passes/pass-207-2026-12-17-bulk-compliance-sweep-given-name-dialogue-fixes-and-wb976-waiver-revoked.md
 - docs/passes/pass-208-2026-12-18-caret-gate-probe-closed-shipped-object0-gate-verified-empirically.md
+- docs/passes/pass-209-2026-12-18-the-in-match-name-row-cannot-fit-an-8-char-latin-name-no-pitch-is-both-legible-and-fitting-document-not-fix-re-confirmed.md

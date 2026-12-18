@@ -111,3 +111,8 @@ directive excludes. The measurement probes (`work/gfx/p209/measure_panel.py`, th
 simulation that wrote `repro/sim_all.png`) are one-off work/ scripts, not `tools/` tools, so the
 "every tool ships a test" rule does not bind them. `tools/splitstatus.py --check` stays green
 with the new pass entry + Pass-log line.
+
+## Resolution (2026-12-18, post-commit correction)
+The user chose option **A - accept + document** (recorded as decision 54 in docs/decisions.md):
+the in-match panel clips long names, entry keeps the 8-char cap, dialogs keep half-width
+rendering, known limit (e) part 1 stands. No ROM change; the slice closes as falsification.
