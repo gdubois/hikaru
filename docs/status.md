@@ -1,6 +1,18 @@
 # Status
 
-## Resume here (2026-12-17, pass 206 recorded: name-entry caret bug U5 reproduced, writer unpinned, OPEN)
+## Resume here (2026-12-17, caret bug U5 FIXED: 8 px pitch hook landed + gate green; compliance sweep landed)
+- **Caret bug U5 FIXED (2026-12-17, pass 206 cont.)**: the write caret's 16 px engine pitch is
+  re-rendered to the 8 px EN glyph pitch. The caret X is object0's OAM shadow halfword (r5 =
+  `0x02005F98`), DMA'd to OAM X - a BG map-row watchpoint never sees it. Fix: site `0x08005814`
+  (`orrs r0,r1` + `strh r0,[r5,#2]`) -> 16-bit-pair BL to cave `0x0809FF00`, which for object0 only
+  re-renders `caretX' = (caretX+90)>>1 = 90 + 8*slot` then replays the store. Tools
+  `tools/build_caret_hook.py` (capstone-decoded TSV) + gate `tools/caret_pitch.py`; cave usage in
+  docs/re/caves.tsv. Verified build `0b8c7be5` (name_entry_caret shots md5-stable, gate `[8]`).
+  U5 closed in docs/passes/open-bugs.md.
+- **Bulk compliance sweep landed (2026-12-17, pass 207)**: three bare family names in dialogue ->
+  given names (0x314d34 Tsutsui->Kimihiro, 0x7ff5d2 Mitani->Yuuki, 0x7ff626 Touya->Akira;
+  glossary-confirmed), stale wb:976 waiver revoked, two corpus lints added
+  (tests/test_bulk_compliance_{dialogue,ui}.py). See docs/passes/pass-207-*.md.
 - **Pass 206 (2026-12-17)**: user-reopened name-entry caret bug reproduced and documented, no ROM
   change: caret advances 16 px/slot vs 8 px EN glyph pitch (gap +8 px per char); route promoted to
   tools/routes/name_entry_caret.txt; dead-ends (composer, keypad machine, map-row watchpoint, WRAM
@@ -792,3 +804,4 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-204-2026-12-17-settle-hook-pin.md
 - docs/passes/pass-205-2026-12-17-door-box-crush-record-writer-gate-exoneration.md
 - docs/passes/pass-206-2026-12-17-nameentry-caret-advances-16px-vs-8px-glyphs-reproduced-writer-unpinned.md
+- docs/passes/pass-207-2026-12-17-bulk-compliance-sweep-given-name-dialogue-fixes-and-wb976-waiver-revoked.md

@@ -3001,7 +3001,7 @@
 0x314cc2	38	あかり「ごめんね、こんなに取っちゃって！	ⅢAkariⅠ "Sorry for taking so ↓many!	0x3158c8
 0x314ceb	13	あかり「あれ？	ⅢAkariⅠ "Huh?"	0x3158f8
 0x314d29	7	いくぞ〜！	Here I go~!	0x3159b0
-0x314d34	47	あかり「まずは布石が大事って筒井さんに教わったの。	ⅢAkariⅠ "Tsutsui taught↓me that the opening↓stones are important.	0x315a24
+0x314d34	47	あかり「まずは布石が大事って筒井さんに教わったの。	ⅢAkariⅠ "Kimihiro taught↓me that the opening↓stones are important.	0x315a24
 0x314d67	21	あかり「負けないぞ！	ⅢAkariⅠ "I won't lose!	0x315a34
 0x314d7c	21	あかり「こんな感じ・・・↓かな？	ⅢAkariⅠ "Like this...↓I wonder?"	0x315a44
 0x314d9d	18	あかり「よ〜し、いくぞ〜	Akari "Alright, here goes~!	0x315a54
@@ -3462,8 +3462,8 @@
 0x7fc730	24	岸本薫	Kishimoto	0x678ec
 0x7ff5c5	8	%s中押し勝ち	%s +Res.	0xd344
 0x7ff5cd	5	中押し	Res.	0x164a0
-0x7ff5d2	84	あかり「えっ？ポスターの問題を解いた人？知ってるわよ。↓３組の三谷くんでしょう。	ⅢAkariⅠ "The one who solved↓the poster problem? I know,↓it's Mitani in class 3.	0x272b3c
-0x7ff626	35	あかり「あら？あなたは確か↓・・・塔矢くん！？	ⅢAkariⅠ "Huh? Aren't you↓Touya?	0x2730b0
+0x7ff5d2	84	あかり「えっ？ポスターの問題を解いた人？知ってるわよ。↓３組の三谷くんでしょう。	ⅢAkariⅠ "The one who solved↓the poster problem? I know,↓it's Yuuki in class 3.	0x272b3c
+0x7ff626	35	あかり「あら？あなたは確か↓・・・塔矢くん！？	ⅢAkariⅠ "Huh? Aren't you↓Akira?	0x2730b0
 0x7ff649	56	ヒカル「フッフッフッ。惜しかったな。でもどんどんうまくなってるぜ。	ⅢHikaruⅠ "Heh heh. Close one.↓But you're getting better.	0x274650
 0x7ff681	38	三谷姉「いらっしゃいませ。↓あら、祐輝の友達なの？	ⅢSisterⅠ "Welcome. Oh, Yuuki's↓friend?	0x277f78
 0x7ff6a7	24	三谷姉「祐輝がどこにいるかって？	ⅢSisterⅠ "Where Yuuki is?	0x277fbc
