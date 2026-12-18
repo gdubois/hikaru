@@ -59,6 +59,36 @@ gate is WRONG (hits name pad); do NOT commit it as-is - the gate word must be re
 from the ring probe (or an alternative record-side identifier) before the commit-point ping
 to Main. Tests pin the current (wrong-gate) contract; the gate-word pin moves with the fix.
 No build/, no BPS, no commit from this slice.
+## Bisect addendum (2026-12-18, coordinator follow-up: ring-probe dead end)
+
+- **Dump window cleared.** The `--ramdump N:wram` files are 262144 B = the full 256 KB
+  EWRAM, so `0x02030000` IS covered; the all-zero ring was a real measurement, not a
+  window miss.
+- **Patch application cleared byte-by-byte.** JP-poke ROM (`dbg.gba`) and EN-chain
+  scratch (`scratch_en.gba`, debug cave as the hook stage) both carry the 4-byte B.W
+  gate at `0x08025478` and the cave bytes at the cave address; the stage apply asserts
+  the old bytes matched before writing.
+- **Sentinels added to the debug cave** (S0 = 0x5A store before any frame read at
+  `0x0203F000`, S1 = 0xA5 after, at `0x0203F004`) so "cave never ran" is separable
+  from "cave faulted in the frame reads". Found and fixed a pool-order bug en route:
+  literal-pool placeholders bind in code-appearance order, so the first sentinel ldr
+  was getting the RING base and faulting on the next `ldr [512]`; `DBG_POOL` now
+  `[S0, RING, COUNT, S1]` and tests/test_record_hdr_debug_cave.py pins the 4-word pool.
+- **Cave moved 0x0809FF20 -> 0x0809FF30** (builder + test + `docs/re/caves.tsv` row).
+  The overlap theory against `caret_cave_9ff00` is DEAD: that cave is 20 bytes
+  (0x9FF00-0x9FF13); the earlier "span end 0x9FF29" was a print bug - the TSV off
+  column is DECIMAL and was re-parsed as hex. The move is harmless (zero run to
+  0x080A0028 in base) but was not caused by a collision.
+- **Sentinels still zero => the site never executed on the probe runs.** JP base +
+  `crt_record` 9600: f9500 is the TITLE screen (the route never reaches a text scene
+  on the bare JP chain). EN-chain scratch + `crt_record`: f8000/f9200/f10000/f10800
+  are a black freeze (route stalls mid-fade on this chain). S0/S1 = 0 at JP
+  f1000/f9500 and EN f5000/f8000/f10000. So the empty ring is a ROUTE-REACHABILITY
+  artifact on these probe chains, not yet evidence about the cave: no builder call
+  ever happened to observe.
+- Dead ends recorded: JP-base probe chain invalid (route never advances past title);
+  EN `crt_record` black-fade stall; decimal-vs-hex span print bug above.
+
 ## Bisect addendum 2 (2026-12-18, second follow-up: execution probes, stop-rule report)
 
 - **Ring/sentinel addresses are game-quiet.** Control EN scratch (hook stage inert on
