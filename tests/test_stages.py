@@ -73,6 +73,7 @@ FROZEN_ORDER = (
     "patches/ring_oam_hook.tsv",
     "patches/nameentry_ascii_hook.tsv",
     "patches/gfx_p205_crush_hook.tsv",
+    "patches/caret_u5_hook.tsv",
 )
 
 

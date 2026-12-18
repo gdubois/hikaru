@@ -1,0 +1,10 @@
+# caret_u5_hook - name-entry WRITE caret 8 px pitch (open bug U5, pass 206).
+# The engine steps the caret 16 px per slot (full-width JP pitch) while the EN
+# glyphs advance 8 px (nameentry_ascii hook), so the caret drifts +8 px per char.
+# Site 0x08005814 (orrs r0,r1 + strh r0,[r5,#2]) -> bl to a cave that, for object0
+# only (r5 == 0x02005F98), re-renders caretX' = (caretX + 90) >> 1 = 90 + 8*slot,
+# then re-runs orrs+strh and bx lr; other objects fall through untouched. The bl is
+# a 16-bit-pair BL (bit12=1); BLX would switch the CPU to ARM on the THUMB cave.
+# Proven on scratch + LLM vision: docs/passes/pass-206-*.md. 3-col form.
+22548	08436880	9af074fb
+655104	0000000000000000000000000000000000000000	034a954201d15a314908084368807047985f0002

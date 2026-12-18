@@ -25,3 +25,5 @@ cap7_dialog_gates	0x2CEC34	700	gate	live	nameentry_cap7_hook
 underline_gate_a	0x33D7BA	38	gate	live	gfx_options_underline_hook	
 underline_gate_b	0x33D9D6	38	gate	live	gfx_options_underline_hook	
 kifu_minim2_cave	0x7F1F04	652	cave	reserved	kifu-name-slice (ruling 39; no writes yet)	
+caret_gate_5814	0x5814	4	gate	live	caret_u5_hook	
+caret_cave_9ff00	0x9FF00	20	cave	live	caret_u5_hook	

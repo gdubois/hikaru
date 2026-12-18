@@ -112,6 +112,9 @@ STAGES = (
           "0x08072638)",
           "fold chain: applies after nameentry_cap7_hook (its cave row 468520 "
           "reserves the writer run 468536 the hook byte lives in)"),
+    Stage("patches/caret_u5_hook.tsv",
+          "tools/build_caret_hook.py (pass 206): name-entry write-caret 8 px pitch "
+          "(site 0x08005814 -> cave 0x0809FF00)", ""),
 )
 
 _PATH_RE = re.compile(r"patches/[A-Za-z0-9_.-]+\.tsv\Z")

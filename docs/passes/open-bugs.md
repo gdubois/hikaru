@@ -8,7 +8,9 @@ f5400 (138-150), y7-19; yellow grid cursor identical base vs build - not part of
 Writer unpinned: composer 0x25494-0x25574 and keypad machine 0x1a988-0x1ac36 carry no caret x;
 CPU watchpoint on the changing map rows 0 hits (writes are DMA or another surface); WRAM canvas
 diff, OAM scan and ROM lookup-table scan all silent. Dead-ends and next probes in
-docs/passes/pass-206-*.md. OPEN - fix not landed.
+docs/passes/pass-206-*.md. CLOSED 2026-12-17 (pass-206 fix-landed addendum): writer pinned to the
+object0 OAM-shadow store; site 0x08005814 -> cave 0x0809FF00 re-renders caretX to 90 + 8*slot;
+gate tools/caret_pitch.py green on build 0b8c7be5, WSL name_entry_caret route md5-stable.
 2026-12-16 (user wave 2 + code review of 089739f0ed...62e9926): ledger opened for three user bugs
 (U1-U3; shots build/only_4_chars.ss0, build/name_render.ss0, build/hyphenation.ss0) and the two-axis
 review findings (S1-S7 standards, P1-P6 spec). Dispositions inline; fix tracking lives in docs/status.md.
