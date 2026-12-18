@@ -1,0 +1,42 @@
+# record_panel.txt - the Match Record panel (JP 対局記録 / EN RECORDS): the Name/Rank
+# header surface Class A targets (docs/passes/pass-212-*.md). Same title prefix as
+# crt_record.txt, but the hub walk starts from a SEEDED NAMED SAVE instead of typing a
+# name at the pad: a blank-SRAM cold boot forces name entry first, and on the current
+# chain that scene AND the panel scene both black-freeze on EN (the in-tree uncommitted
+# record_hdr_hook stage, wrong scene gate - pass 210 addenda, pass 212 attribution);
+# a named save skips name entry, and on a hook-free chain the panel is reached exactly
+# as here. Hub nav = crt_record's (4 left + 2 up taps, >=100 idle frames between taps,
+# docs/re/graphics.md "Room-hub navigation"), then A on the CRT monitor opens it.
+# Pinned, vision-read on both ROMs: hub settled f5000; glove on monitor f6600; A f6960;
+# transition frame f7000; panel stable f7400-f9600; B f9660 exits to hub by f9900.
+# EN note: the 2026-12-18 12:42 build carried the uncommitted record_hdr_hook stage and
+# black-freezes at the panel open (f7400+, work/routereach/rp_en/); the attribution
+# record is the hook-site-restored copy (work/routereach/en_unhook.gba). The EN proof
+# now stands on the clean rebuild 5615aef9 (work/routereach/en_clean/, panel
+# f7400-f9600); on it the no-save crt_record flow reaches the panel too (f8400).
+# Run on BOTH ROMs with the named save:
+#   mgba_run ROM --sav work/routereach/rec8.sav --route tools/routes/record_panel.txt
+# rec8.sav = named save (Name row renders AAAA, Total 1W 0L 0D), copied from
+# work/gfx/p140/name8.sav; mgba_run writes SRAM back, so re-copy fresh before each run.
+900 -
+20 a
+3600 -
+20 start
+1400 -
+20 left
+150 -
+20 left
+150 -
+20 left
+150 -
+20 left
+150 -
+20 up
+150 -
+20 up
+150 -
+20 a
+700 -
+2000 -
+20 b
+500 -
