@@ -2,13 +2,22 @@
 2026-12-18 (post-pass-213 vision-gate re-judge, coordinator 8x reads): three garbles on the
 shipping chain, all routed and reproducible; the U3/pass-213 on-screen proofs were taken on
 scratch/hooked chains and do not represent the shipped build.
-- U6 OPEN: beginner_page TERRITORY label (canvas 0x4ED07C+0x200, stage row 5165180) renders as a
-  scrambled run on the built ROM cold route tools/routes/beg_page.txt f13400 - 8x read
-  work/qa/shots/_beg_terr8b.png shows a "TORY|IERRY"-shaped run, not TERRITORY; the judge model
-  called the same shot no-garble and the coordinator 8x read governs (pair-sheet protocol).
+- U6 CLOSED (pass-215): beginner_page TERRITORY label (canvas 0x4ED07C+0x200, stage row 5165180)
+  rendered as a scrambled run on the built ROM cold route tools/routes/beg_page.txt f13400 - 8x
+  read work/qa/shots/_beg_terr8b.png showed a "TORY|IERRY"-shaped run, not TERRITORY; the judge
+  model called the same shot no-garble and the coordinator 8x read governed (pair-sheet protocol).
   Pass-213 proved the ROM row decodes to a centred left-to-right TERRITORY on the hooked scratch
-  chain (region md5 110662a722 unchanged), so the scramble is runtime, not stage art: pin the
-  object's OAM entry + tile row at f13400 on the BUILT ROM and diff against JP before any repaint.
+  chain (region md5 110662a722 unchanged), so the scramble was runtime, not stage art: the
+  pass-206 shipping caret cave gated on object0 alone, and the beg TERRITORY label slot rides
+  object0 with X 192 (192 & 15 == 0) - the unconditional (x + 90) >> 1 drew it at 141 onto the
+  neighbour. Conjunctive gate (r5 == object0 shadow AND newX & 15 == 10, the caret family
+  90 + 16*slot) in tools/build_caret_hook.py, 16-bit Thumb-1 only (lsls/lsrs family test;
+  keystone's 32-bit ands trapped on ARMv4T and black-screened every page reaching the store).
+  Proof: scratch 61d4d0cc f13400 8x reads TERRITORY centred left-to-right
+  (work/gfx/p215/terr8_fixed.png), full page clean vs JP pair; door f9500 + intro f17800
+  non-black and vision-clean on the same scratch; caret pitch gate tools/caret_pitch.py
+  --expect 8 green; tests/test_caret_gate_conjunctive.py green under WSL. Rides the same push
+  as U7/U8 (pass-214).
 - U7 OPEN: door-box line 1 renders as an overlap garble ("gāhe is ending." - lowercase g, macron
   a, h/m merge; 8x work/qa/shots/_door8.png) at f9500 on route tools/routes/repro_door.txt, lines
   2-3 clean. Regresses the U3/pass-187 on-screen proof, which predates the dialog retranslation

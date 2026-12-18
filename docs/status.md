@@ -791,3 +791,4 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-211-2026-12-18-kifu-markers-repainted-as-go-stone-icons-decision-42-option-b-lands-stage-only-no-code-hook.md
 - docs/passes/pass-212-2026-12-18-record-panel-cold-route-on-both-roms-committed-en-build-poisoned-by-the-uncommitted-record-hdr-hook-stage.md
 - docs/passes/pass-213-2026-12-18-the-warn-stack-becomes-one-line-and-the-territory-garble-was-a-stale-shot.md
+- docs/passes/pass-215-2026-12-18-beginner-territory-label-runtime-scramble.md
