@@ -821,4 +821,5 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-221-2026-12-19-class-a-header-deferral-falsified-trace-proves-fill-side-cap.md
 - docs/passes/pass-222-2026-12-19-class-a-header-fill-cap-lever-reopen-stable-cap-field-falsified-not-landed.md
 - docs/passes/pass-223-2026-12-19-class-a-header-ruling-three-symptoms-two-upstream-stores-fill-tail-lever-dead.md
+- docs/passes/pass-224-2026-12-19-class-a-header-lever-1-append-drop-falsified-between-compose-and-fill-scene-side-resume-logged.md
 - docs/passes/state-warp-shot-fix-and-video-clip-protocol-2026-12-19.md
