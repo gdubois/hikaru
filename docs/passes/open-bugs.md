@@ -465,3 +465,9 @@ work/gfx/p217/s_fix_jp/ same frame. Fix = repaint slice: English label per gloss
 (棋譜 -> GAMES, candidates "KIFU"/"REPLAY"; the button replays the selected record, so REPLAY
 is the action term) in the narrow half-width font, three-step repaint pipeline (render, pin-map
 attribute, encode), 8x vision proof on scratch + JP pair. Owner: wave-2 slice (dispatched).
+  CLOSED 2026-12-19 (pass 225 re-proof + coordinator join): the dispatch premise was stale -
+  pass 218 (gfx_replay_label.tsv, commit 689a31b) already repaints the 384 B run at 0x4deb4c
+  (VRAM 0x111C0, obj#22/23) as REPLAY in narrow 5x7 caps at pitch 6 (glossary-row-50 action
+  term; 35 px fits the 48 px cell, KIFU fallback never needed). Fresh scratch reproved:
+  record_games route f10200-f10600 dense, 8x vision EN vs JP pair clean (work/gfx/p224_replay/),
+  seam re-verified byte-exact at 0x111C0, no cave span. Entry docs/passes/pass-225-*.md.

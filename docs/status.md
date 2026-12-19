@@ -1,80 +1,57 @@
 # Status
 
-## Resume here (2026-12-19, pass 222 window: state-warp shot fix + video clip protocol landed; FillCapPatch in flight; gate 23/25 with class A x2 open)
+## Resume here (2026-12-19, passes 222-225 closed: state-warp fix + video protocol landed; class-A levers 1-2 ruled falsified; replay button re-proved closed; gate 23/25 with class A x2 open)
 - **State-warp shot fix (2026-12-19, coordinator)**: `mgba_run --state S --shot N` replayed
-  BOOT - Session(a.rom, []) never received the state, so run()'s reset (it binds the software
-  renderer on the shot branch) wiped the CLI's validating load. Fixed: `Session(a.rom, [],
-  a.state)`; regression test `test_state_shot_matches_cold_frame` (cold f601 vs warp f1
-  pixels, green under WSL 4.8 s with the vendored loader recipe in the pass entry). ANY
-  `--state --shot` observation older than this fix is boot-era; `--route` observations stand.
+  BOOT (Session never received the state; run()'s reset wiped it). Fixed `Session(a.rom, [],
+  a.state)`; regression test_state_shot_matches_cold_frame green under WSL. ANY `--state
+  --shot` observation older than this fix is boot-era; `--route` observations stand.
 - **Trace state package**: `work/accel/rec8_panel.ss0` (named save rec8, panel-stable f7600,
-  truncated route `work/accel/rec7400.txt`); warp-to-shot ~1.2 s vs ~40 s route replay; row
-  table dump `work/accel/tbl_f60.bin`. States freeze RAM not ROM - regenerate after edits.
-  Handed to FillCapPatch with the class-A named-save evidence shot (cap bites named saves).
+  route `work/accel/rec7400.txt`); warp-to-shot ~1.2 s vs ~40 s route replay. States freeze
+  RAM not ROM - regenerate after ROM edits. Named-save class-A evidence shot in same dir.
 - **Video clip protocol (user directive 2026-12-19)**: `tools/vision_clip.py` stitches a
   `_fN.png` sequence to mp4 (test green: count/order/pixels). `read`'s video ingest is
-  BROKEN in this harness build (ffprobe on PATH in eval+bash, fresh name, still rejected -
-  measured, not assumed): temporal verification falls back to a contact-sheet grid or dense
-  stills; clips stay in `work/qa/` for a future ingest. First read: `work/qa/rec_grid.png` -
-  record-panel open wipe clean at f7020, panel static, hub marquee correct; class A static.
-- **Pass 220 (2026-12-19) committed**: beginner_page FAIL fixed - the 有 16x16 undo-state cell
-  (0x4EFBFC + twin 0x7F18C8) carried decision 24's stretched 3 px YES (3x12 slivers, the 警告
-  pathology); repainted `ON` in the 5x7 family (11x7, sibling ON/OFF chip size) at both copies
-  (gfx_begpage record + stage rows 5176316/8329416), decision 55 records the override, gate
-  test_undo_state_cell_is_not_a_stretched_sliver pins the 11x7 body bbox; 6x vision
-  work/qa/p178/judge/beg_br_en_new_6x.png reads UNDO ON clean, full page 2x clean. Battery
-  re-run green on build sha1 b808e927977d533945ef0560ae00d9804e9dbd27 (25 shots, kana pins
-  match); check 646 passed / 21 skipped.
-- **Ledger folded (pass 220)**: bar mid-word wrap (PA USE / UN DO / SET UP) CLOSED as
-  by-design - decision 10 + the glossary 中断 row record the stacked 16 px tab-chip fit with
-  rejected alternatives; the no-mid-word rule governs flowing dialog text (U3, pass 213).
-  Class C closed end to end 2026-12-19: tab-4 tail and komi KO/MI column runtime-confirmed at 8x
-  as single-drawn clean (mt_tab4_8x_new.png, komi_kimi_8x_new.png; the komi column is KOMI per
-  catalogue gfx.link.komi). Title-cartouche scope question CLOSED by user ruling 2026-12-19:
-  keep the 進藤 seal as logo/seal art (decision 56, known limit (f)). Class A record header
-  (crt_record + record_details): pass-221 falsified the deferral lever on execution-trace
-  evidence (caller 0x0807261C; entry buffer not stale; fill tail 0x080254E0-0x0802552E live,
-  0x08025520 a live return); next lever = fill-side cap/lim patch at live site 0x08025510
-  pending its own re-entry trace (agent follow-up dispatched).
-- **Not released**: v0.7.11 is the last release; the pass-219/220/221 chain is committed and pushed,
-  no tag, no BPS. Next lever: class A fill-side cap patch at 0x08025510 (agent follow-up in flight).
+  BROKEN in this harness build (ffprobe on PATH, fresh name, still rejected - measured):
+  temporal reads fall back to contact-sheet grids / dense stills; clips stay in `work/qa/`.
+  Baseline grids crt_record + record_details read clean (wipes clean, class A static).
+- **Pass 220 (2026-12-19) committed**: beginner_page undo-state cell repainted `ON` in the 5x7
+  family at both copies (gfx_begpage rows 5176316/8329416; gate
+  test_undo_state_cell_is_not_a_stretched_sliver); build sha1
+  b808e927977d533945ef0560ae00d9804e9dbd27, battery 25 shots green.
+- **Ledger folded (pass 220)**: bar mid-word wrap CLOSED as by-design (decision 10); class C
+  closed end to end 2026-12-19; title 進藤 seal stays logo/seal art (decision 56, limit (f)).
+  Class A record header (crt_record + record_details) = the open gate FAIL: levers falsified
+  passes 221-224, next window below.
+- **Not released**: v0.7.11 is the last release; the pass-219..225 chain is committed and
+  pushed, no tag, no BPS. Gate 23/25: class A x2 open.
 - **Gate wave CLOSED (2026-12-18)**: U6/U7/U8 closed on the pass-215 conjunctive caret gate;
-  the old object0-only gate had halved nine unledgered screens' object0 bands - pre-gate ROM
-  rebuild, 12-screen bbox diff, 8x sheets read clean, manifest re-recorded (render pin
-  a15097a1ac84), 25 verdicts merged, `vision_gate.py check` 25/25, check 638/21, smoke ok.
-  Detail: docs/passes/pass-213-*.md; ledger commits 4e2acce/ea8064c/064c4d3. User rule stands:
-  a fix closes only when the repro route re-reads clean at 8x on the emulator.
-- **Pass 210 superseded**: record-header hook staged, never commit-ready; do NOT commit
-  patches/record_hdr_hook.tsv (entry docs/passes/pass-210-*.md).
-- **Caret bug U5 FIXED (pass 206, 2026-12-17; gate narrowed pass 215)**: the write caret's
-  16 px engine pitch is re-rendered to the 8 px EN glyph pitch at site `0x08005814` ->
-  cave `0x0809FF00` (conjunctive gate r5 == object0 AND newX & 15 == 10,
-  `caretX' = (caretX+90)>>1`; the pass-206 object0-only gate halved every scene's object0
-  band - U6-U8 plus the nine screens above). tools/build_caret_hook.py asserts every cave
-  halfword is 2 bytes (a keystone `ands` 32-bit pair black-screened the scratch); gate
-  tools/caret_pitch.py; cave usage 28 B in docs/re/caves.tsv; U5 closed in open-bugs.md;
-  gate design verified empirically by pass 208 (docs/passes/pass-208-*.md).
-- **Landed wave 2026-12-17 (passes 195-207; one entry each in docs/passes/)**: route rework +
-  user-approved cleanup (66 routes stand); compliance re-verified (0 rows foldable, final
-  word-edge wording since pass 170); door-box crush fixed at the record-writer gate (pass 205);
-  decision 52 nigiri family unified; architecture review five landed + coordinator-verified
-  (C1 boot module, C2 tools/session.py, C3 tools/stages.py registry, C4 tools/gfx_glyphs.py,
-  C5 tools/textrecord.py); warn-banner colour + ink ruling (195/198); bulk compliance sweep
-  (207: given-name dialogue fixes, wb976 waiver revoked, two corpus lints). Known
-  WSL-shim-only reds are pre-existing (test_gfx_beg_oam_hook x5, test_screencheck apex,
-  test_nameentry byte0); the 2026-12-18 WSL check adds a test_mgba_state import error (module
-  imports mgba without the mgba_env shim preload) plus xdist-only flakes (caret_debug bne,
-  vision_gate x2, stages frozen/registry) - all pass solo, proven unrelated to stage slices by
-  the pass-211 parking test. Emulator gates run under WSL: the vendored mgba bindings are
-  linux-only, and win32 python3 is a Store alias. Decision 53 real-rendering proof standard lives
-  in AGENTS.md as "VRAM is not a test"; automated per-screen vision gate = tools/vision_gate.py +
-  tests/test_vision_gate.py.
-- **Next**: U6-U8 fix slices in flight (DoorIntroGarble pass 214, BegTerrRuntime pass 215); on
-  their green commits re-shoot the three screens, drop the known_open exceptions and re-judge.
-  RecordRouteReach status: JP crt_record proven to the record panel at f8400, EN sweep was in
-  flight; the Class A gate derivation waits on it (ClassA in-flight files in tree, TSV
-  uncommitted by design). Queued behind: teacher-classroom continuation crush remains OPEN-for-fix
-  with no further slices pinned (pass-177). Push the accumulated commits when the user says so.
+  the old object0-only gate halved nine unledgered screens' object0 bands (pre-gate ROM
+  rebuild, 12-screen bbox diff, 8x sheets clean, manifest re-recorded, 25 verdicts merged,
+  `vision_gate.py check` 25/25). Detail: docs/passes/pass-213-*.md. User rule stands: a fix
+  closes only when the repro route re-reads clean at 8x on the emulator.
+- **Class A next window (pass-224 entry Resume state)**: disasm fill body 0x080254E0-0x08025520
+  for the source-pointer computation, then WATCH that buffer from step ~310000 (candidates
+  lr 0x08004BBF / 0x08028BA3 / stager pc 0x0802509C); lever 2 = measure-call provenance at
+  0x08028a64 with the packed-extent constraint (extents 0-12/15-20/26-44). Dead: fill-tail
+  0x08025510, entry hw +0x12/+0x16, append-drop between compose and fill.
+- **Pass 225 (2026-12-19)**: GAMES-page replay button was already repainted by pass 218
+  (gfx_replay_label.tsv, REPLAY narrow 5x7 caps pitch 6); fresh scratch reproved + 8x vision
+  vs the JP pair (work/gfx/p224_replay/); ledger 2026-12-18 line closed at this rewrite.
+- **Caret bug U5 FIXED (pass 206; gate narrowed pass 215)**: 16 px caret pitch re-rendered to
+  8 px EN pitch at site 0x08005814 -> cave 0x0809FF00 (conjunctive gate r5 == object0 AND
+  newX & 15 == 10); tools/build_caret_hook.py asserts 2-byte halfwords; 28 B in caves.tsv;
+  U5 closed in open-bugs.md; design verified empirically by pass 208.
+- **Landed wave 2026-12-17 (passes 195-207)**: route rework (66 routes stand), compliance
+  re-verified, door-box crush fixed at the record-writer gate (205), nigiri family (52),
+  architecture C1-C5 landed, banner colour+ink ruling (195/198), bulk compliance sweep (207);
+  one entry each in docs/passes/.
+- **WSL gate quirks (standing)**: vendored mgba bindings are linux-only (emulator gates run
+  under WSL); win32 python3 is a Store alias. Known shim-only reds: test_gfx_beg_oam_hook x5,
+  test_screencheck apex, test_nameentry byte0, test_mgba_state import err; xdist-only flakes
+  pass solo (pass-211 parking test). Decision 53 "VRAM is not a test" lives in AGENTS.md;
+  per-screen vision gate = tools/vision_gate.py + tests/test_vision_gate.py.
+- **Next**: class A scene-compose watch (above) when a slot frees; teacher-classroom crush
+  stays OPEN-for-fix with no slices pinned (pass-177); push accumulated commits when the
+  user says so.
 - **Cave gate - LANDED (2026-12-17)**: shared `cavemap` (gap scan, per-stage-write attribution,
   overlap/reserved/chain-order validation) + repo gate tests/test_cave_map.py validates
   docs/re/caves.tsv against every *_hook stage in apply order. Register the span in caves.tsv
