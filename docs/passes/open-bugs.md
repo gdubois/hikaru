@@ -26,6 +26,13 @@ work/qa/vision/verdicts.json, model omp-main-vision-2026-12-19).
 - match_tabs right side column: stacked vertical Latin glyphs confirmed faithful at 6x against
   the JP crop (work/qa/p178/judge/mt_right_jp.png) - same vertical orientation on both ROMs,
   legible; not a defect. The class-C tab-4 tail question stays open (different region).
+  2026-12-19 closure (pass-220 chain, build b808e927): both sub-questions runtime-confirmed at
+  8x and NOT defects - work/qa/p178/judge/mt_tab4_8x_new.png shows the PA/USE chip single-drawn
+  and clean (the "tail adjacent to the JP brush-icon art" is chip chrome, not a double draw);
+  komi_kimi_8x_new.png reads KO / MI = KOMI per catalogue gfx.link.komi (3px FONT3 stretched 2x,
+  two lines; a 3 px M is H-shaped at this scale, the 1x "K/I/MI" read was a misread), single-drawn
+  clean against the JP 目半 pair. Class C is now closed end to end: the confirmed overlaps
+  (multiplayer A-slot, hcap PRISONERS, komi PRISONERS chip clip) passed the 2026-12-19 gate reads.
 2026-12-18 (post-pass-213 vision-gate re-judge, coordinator 8x reads): three garbles on the
 shipping chain, all routed and reproducible; the U3/pass-213 on-screen proofs were taken on
 scratch/hooked chains and do not represent the shipped build.

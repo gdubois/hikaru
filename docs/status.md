@@ -1,6 +1,6 @@
 # Status
 
-## Resume here (2026-12-19, pass 220 committed: UNDO blob fixed by decision 55; bar wrap closed by-design; gate 24/25 with class A x2 open)
+## Resume here (2026-12-19, pass 220 committed: UNDO blob fixed by decision 55; bar wrap + class C closed; gate 23/25 with class A x2 open)
 - **Pass 220 (2026-12-19) committed**: beginner_page FAIL fixed - the 有 16x16 undo-state cell
   (0x4EFBFC + twin 0x7F18C8) carried decision 24's stretched 3 px YES (3x12 slivers, the 警告
   pathology); repainted `ON` in the 5x7 family (11x7, sibling ON/OFF chip size) at both copies
@@ -12,10 +12,13 @@
 - **Ledger folded (pass 220)**: bar mid-word wrap (PA USE / UN DO / SET UP) CLOSED as
   by-design - decision 10 + the glossary 中断 row record the stacked 16 px tab-chip fit with
   rejected alternatives; the no-mid-word rule governs flowing dialog text (U3, pass 213).
-  Still open: class A record header (crt_record + record_details, engine-side header hook),
-  title-cartouche scope question (user ruling), class-C tab-4 tail.
+  Class C closed end to end 2026-12-19: tab-4 tail and komi KO/MI column runtime-confirmed at 8x
+  as single-drawn clean (mt_tab4_8x_new.png, komi_kimi_8x_new.png; the komi column is KOMI per
+  catalogue gfx.link.komi). Still open: class A record header (crt_record + record_details,
+  engine-side header hook, ClassAHeaderHook agent on the producer-body lever) and the
+  title-cartouche scope question (user ruling).
 - **Not released**: v0.7.11 is the last release; the pass-219/220 chain is committed and pushed,
-  no tag, no BPS. Next levers: class A engine header hook, title-cartouche ruling, tab-4 tail.
+  no tag, no BPS. Next levers: class A engine header hook (agent in flight), title-cartouche ruling.
 - **Gate wave CLOSED (2026-12-18, coordinator fold)**: U6/U7/U8 closed on the pass-215
   conjunctive caret gate (r5 == object0 shadow AND newX & 15 == 10); commits 4e2acce (gate +
   U6), ea8064c + 064c4d3 (pass-214 proofs + ledger); proof TSV sha1 6931e2d94f9709c5e244de5f4f87965716dc6cba.
