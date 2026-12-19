@@ -1,6 +1,6 @@
 # Status
 
-## Resume here (2026-12-19, v0.7.12 RELEASED: 26 commits since v0.7.11 packaged, gate 23/25 with class A x2 as documented known limit; next = RE deep-dive on the scene-side name drop if the user invests)
+## Resume here (2026-12-19, v0.7.12 RELEASED; RE deep-dive (pass-228) done: nameentry hook force-block decoded and ruled out as the composer, class-A known-limit stands, gate 23/25)
 - **Released 2026-12-19** as `v0.7.12`: `dist/hikago_en_gfx_addendum_v0.7.12.bps` (302,821 bytes,
   self-verifying, result crc32 `DDEB66D6`), body `dist/notes-v0.7.12.md`. Build sha1
   `b808e927977d533945ef0560ae00d9804e9dbd27`. 26 ROM-affecting commits since v0.7.11 (name entry /
@@ -20,6 +20,13 @@
   trace into a confirmed-dead mechanism. Docs-only; no emulator work. Fixing it would require
   naming + patching the scene's string-composition site or re-packing row extents - deep RE that
   has resisted 6+ prior passes; available as a follow-up if the user wants to invest the effort.
+- **Pass 228 (2026-12-19) RE deep-dive**: the user's "deep dive" follow-up on pass-227. Decoded the
+  nameentry_reorder_hook force-block (0x725FC) on the EN build ROM: it is a generic row-force
+  trampoline (resets an empty row slot marked 0x40814081, calls producer 0x08028424 with r0/r1/r2
+  unchanged, tail-jumps to 0x0802538B) and composes NO string; 0x725E0-0x725FA is its literal pool.
+  The hook is ruled OUT as the record-header composer / fix site - the name-less string is supplied
+  upstream by the scene. The scene composition site remains unpinned (needs a glyph/style map or an
+  emulator watch). Class-A known-limit stands; entry docs/passes/pass-228-*.md. Docs-only.
 - **State-warp shot fix (2026-12-19, coordinator)**: `mgba_run --state S --shot N` replayed
   BOOT (Session never received the state; run()'s reset wiped it). Fixed `Session(a.rom, [],
   a.state)`; regression test_state_shot_matches_cold_frame green under WSL. ANY `--state
@@ -48,9 +55,6 @@
   lr 0x08004BBF / 0x08028BA3 / stager pc 0x0802509C); lever 2 = measure-call provenance at
   0x08028a64 with the packed-extent constraint (extents 0-12/15-20/26-44). Dead: fill-tail
   0x08025510, entry hw +0x12/+0x16, append-drop between compose and fill.
-- **Pass 225 (2026-12-19)**: GAMES-page replay button was already repainted by pass 218
-  (gfx_replay_label.tsv, REPLAY narrow 5x7 caps pitch 6); fresh scratch reproved + 8x vision
-  vs the JP pair (work/gfx/p224_replay/); ledger 2026-12-18 line closed at this rewrite.
 - **Caret bug U5 FIXED (pass 206; gate narrowed pass 215)**: 16 px caret pitch re-rendered to
   8 px EN pitch at site 0x08005814 -> cave 0x0809FF00 (conjunctive gate r5 == object0 AND
   newX & 15 == 10); tools/build_caret_hook.py asserts 2-byte halfwords; 28 B in caves.tsv;
@@ -814,4 +818,5 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-225-2026-12-19-replay-button-target-already-repainted-by-pass-218-fresh-scratch-reproved.md
 - docs/passes/pass-226-2026-12-19-name-undo-reverted-to-baseline-class-a-remains-open-lever-2-not-started.md
 - docs/passes/pass-227-2026-12-19-class-a-header-root-cause-confirmed-both-levers-blocked-known-limit.md
+- docs/passes/pass-228-2026-12-19-class-a-re-deep-dive-nameentry-hook-force-block-decoded-generic-row-force-trampoline-not-a-composer-scene-name-drop-remains-unpinned.md
 - docs/passes/state-warp-shot-fix-and-video-clip-protocol-2026-12-19.md
