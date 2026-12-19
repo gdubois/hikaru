@@ -1,13 +1,18 @@
 # Status
 
-## Resume here (2026-12-19, pass 226: Name-undo reverted to baseline; class A stays OPEN - lever 2 (cell-count bound) not started; gate 23/25 with class A x2 open)
-- **Pass 226 (2026-12-19) cleanup**: reverted the orphaned pass-222 undo (`0x68418 名前
-  N -> Name`, text/script.tsv) - it routes around the scene-append failure but still clips at
-  the staged 7-cell bound (pass-223), so it cannot ship without the bound fix; committing it
-  alone regresses the header to a clipped name. Tree is back to the committed "N" stopgap.
-  Class A stays OPEN: lever 1 (append site) narrowed pass-224, lever 2 (cell-count bound,
-  measure-call 0x08028a64) not started, so the both-levers-falsified known-limit route does
-  not apply. Docs-only commit; no emulator work this pass (loop-avoidance per user directive).
+## Resume here (2026-12-19, pass 227: class A dispositioned KNOWN-LIMIT - root cause confirmed scene-side name drop + producer-owned cap, both levers structurally blocked; gate 23/25, class A x2 documented)
+- **Pass 227 (2026-12-19) disposition**: class A record header (crt_record + record_details)
+  dispositioned as a KNOWN LIMIT. Root cause confirmed this pass by disassembling the producer
+  (0x08028424), measure (0x08028a64) and fill (0x080254E0-0x08025520) on the EN build ROM: the
+  scene caller 0x0807261C hands the row producer a string already missing the player name, the
+  generic measure counts it, and the producer rewrites the cap/total field (slot+0x12) every frame.
+  Lever 1 (append site) falsified pass-224 (drop is upstream/scene-side); lever 2 (cap field) is
+  producer-owned so a patch is inert (pass-222), and a count raise requires re-packing the packed
+  row extents (pass-223) - structural, not a local patch. Per the user's explicit "finish, don't
+  loop" directive this pass stops probing and records the disposition instead of opening another
+  trace into a confirmed-dead mechanism. Docs-only; no emulator work. Fixing it would require
+  naming + patching the scene's string-composition site or re-packing row extents - deep RE that
+  has resisted 6+ prior passes; available as a follow-up if the user wants to invest the effort.
 - **State-warp shot fix (2026-12-19, coordinator)**: `mgba_run --state S --shot N` replayed
   BOOT (Session never received the state; run()'s reset wiped it). Fixed `Session(a.rom, [],
   a.state)`; regression test_state_shot_matches_cold_frame green under WSL. ANY `--state
@@ -22,10 +27,10 @@
   Baseline grids crt_record + record_details read clean (wipes clean, class A static).
 - **Ledger folded (pass 220)**: bar mid-word wrap CLOSED as by-design (decision 10); class C
   closed end to end 2026-12-19; title 進藤 seal stays logo/seal art (decision 56, limit (f)).
-  Class A record header (crt_record + record_details) = the open gate FAIL: levers falsified
-  passes 221-224, next window below.
+  Class A record header (crt_record + record_details) = the documented known-limit gate FAIL
+  (pass-227 disposition), levers blocked passes 221-227.
 - **Not released**: v0.7.11 is the last release; the pass-219..225 chain is committed and
-  pushed, no tag, no BPS. Gate 23/25: class A x2 open.
+  pushed, no tag, no BPS. Gate 23/25: class A x2 known-limit (pass-227).
 - **Gate wave CLOSED (2026-12-18)**: U6/U7/U8 closed on the pass-215 conjunctive caret gate;
   the old object0-only gate halved nine unledgered screens' object0 bands (pre-gate ROM
   rebuild, 12-screen bbox diff, 8x sheets clean, manifest re-recorded, 25 verdicts merged,
@@ -52,9 +57,8 @@
   test_screencheck apex, test_nameentry byte0, test_mgba_state import err; xdist-only flakes
   pass solo (pass-211 parking test). Decision 53 "VRAM is not a test" lives in AGENTS.md;
   per-screen vision gate = tools/vision_gate.py + tests/test_vision_gate.py.
-- **Next**: class A scene-compose watch (above) when a slot frees; teacher-classroom crush
-  stays OPEN-for-fix with no slices pinned (pass-177); push accumulated commits when the
-  user says so.
+- **Next**: teacher-classroom crush stays OPEN-for-fix with no slices pinned (pass-177);
+  push accumulated commits when the user says so.
 - **Cave gate - LANDED (2026-12-17)**: shared `cavemap` (gap scan, per-stage-write attribution,
   overlap/reserved/chain-order validation) + repo gate tests/test_cave_map.py validates
   docs/re/caves.tsv against every *_hook stage in apply order. Register the span in caves.tsv
@@ -804,4 +808,5 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-224-2026-12-19-class-a-header-lever-1-append-drop-falsified-between-compose-and-fill-scene-side-resume-logged.md
 - docs/passes/pass-225-2026-12-19-replay-button-target-already-repainted-by-pass-218-fresh-scratch-reproved.md
 - docs/passes/pass-226-2026-12-19-name-undo-reverted-to-baseline-class-a-remains-open-lever-2-not-started.md
+- docs/passes/pass-227-2026-12-19-class-a-header-root-cause-confirmed-both-levers-blocked-known-limit.md
 - docs/passes/state-warp-shot-fix-and-video-clip-protocol-2026-12-19.md

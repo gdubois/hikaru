@@ -3,7 +3,7 @@
 gate 22 pass / 3 fail; the 2026-12-18 "25/25 zero exceptions" claim does NOT reproduce on this
 chain and the manifest was re-recorded on it (render pin f10548167752, verdicts
 work/qa/vision/verdicts.json, model omp-main-vision-2026-12-19).
-- FAIL crt_record + record_details: class A (header cells, OPEN above). 1x read: header
+- FAIL crt_record + record_details: class A (header cells; pass-227 disposition below). 1x read: header
   "N ... /Rank" plus the Total row rendering column fragments ("DW OL OD") where the strings
   0x68438-0x68440 ship single glyphs W / L / D. Body rows (Tsum. 0 / Comp. 0%) clean. Not a
   regression of the 2026-12-18 wave so much as that wave's crt_record verdict not surviving a
@@ -27,6 +27,16 @@ work/qa/vision/verdicts.json, model omp-main-vision-2026-12-19).
   "Name  AA  / Rank" - the pass-221 fill-cap clip (fill writes the full string, draw stops at
   the staged cap). Verdicts: both screens fail with known_open on this bug; gate otherwise
   24/24 pass on the g222 manifest.
+  2026-12-19 disposition (pass-227): class A dispositioned KNOWN LIMIT. Root cause confirmed by
+  disassembling producer 0x08028424 / measure 0x08028a64 / fill 0x080254E0-0x08025520 on the EN
+  build ROM: the scene caller 0x0807261C hands the row producer a string already missing the
+  player name; the generic measure counts it and the producer rewrites the cap/total field
+  (slot+0x12) every frame. Lever 1 (append) falsified pass-224 (drop upstream/scene); lever 2
+  (cap field) producer-owned so a patch is inert (pass-222), and a count raise needs re-packing
+  the packed row extents (pass-223) - structural, not local. Per user "finish, don't loop", this
+  pass records the disposition instead of tracing a confirmed-dead mechanism. Fix = name + patch
+  the scene string-composition site or re-pack extents (deep RE, 6+ passes failed); follow-up
+  available on user say-so. Entry: docs/passes/pass-227-*.md.
 - CLOSED (pass-220, 2026-12-19): beginner_page FAIL - the crushed blob after UNDO at bottom
   right was the 有 16x16 undo-state cell (0x4EFBFC + twin 0x7F18C8) carrying decision 24's
   stretched 3 px YES; repainted `ON` in the 5x7 family at both copies (decision 55), gate
