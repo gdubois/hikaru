@@ -71,7 +71,10 @@ def main():
     ap.add_argument("--save-state", help="write the raw state stream at the end of the run")
     a = ap.parse_args()
 
-    sess = Session(a.rom, [])  # the plan lands below, where the route file was read before
+    # STATE rides along: run() resets (it binds the software renderer when shots exist)
+    # and then warps into STATE itself - the CLI's validating load above is wiped by that
+    # reset, so a shot run with --state used to replay boot instead of the frozen frame.
+    sess = Session(a.rom, [], a.state)  # the plan lands below, where the route file was read before
     core = sess.core
     core.reset()
     if a.sav and os.path.exists(a.sav):

@@ -1,6 +1,22 @@
 # Status
 
-## Resume here (2026-12-19, pass 221 committed: deferral falsified on trace; fill-side cap next; gate 23/25 with class A x2 open)
+## Resume here (2026-12-19, pass 222 window: state-warp shot fix + video clip protocol landed; FillCapPatch in flight; gate 23/25 with class A x2 open)
+- **State-warp shot fix (2026-12-19, coordinator)**: `mgba_run --state S --shot N` replayed
+  BOOT - Session(a.rom, []) never received the state, so run()'s reset (it binds the software
+  renderer on the shot branch) wiped the CLI's validating load. Fixed: `Session(a.rom, [],
+  a.state)`; regression test `test_state_shot_matches_cold_frame` (cold f601 vs warp f1
+  pixels, green under WSL 4.8 s with the vendored loader recipe in the pass entry). ANY
+  `--state --shot` observation older than this fix is boot-era; `--route` observations stand.
+- **Trace state package**: `work/accel/rec8_panel.ss0` (named save rec8, panel-stable f7600,
+  truncated route `work/accel/rec7400.txt`); warp-to-shot ~1.2 s vs ~40 s route replay; row
+  table dump `work/accel/tbl_f60.bin`. States freeze RAM not ROM - regenerate after edits.
+  Handed to FillCapPatch with the class-A named-save evidence shot (cap bites named saves).
+- **Video clip protocol (user directive 2026-12-19)**: `tools/vision_clip.py` stitches a
+  `_fN.png` sequence to mp4 (test green: count/order/pixels). `read`'s video ingest is
+  BROKEN in this harness build (ffprobe on PATH in eval+bash, fresh name, still rejected -
+  measured, not assumed): temporal verification falls back to a contact-sheet grid or dense
+  stills; clips stay in `work/qa/` for a future ingest. First read: `work/qa/rec_grid.png` -
+  record-panel open wipe clean at f7020, panel static, hub marquee correct; class A static.
 - **Pass 220 (2026-12-19) committed**: beginner_page FAIL fixed - the 有 16x16 undo-state cell
   (0x4EFBFC + twin 0x7F18C8) carried decision 24's stretched 3 px YES (3x12 slivers, the 警告
   pathology); repainted `ON` in the 5x7 family (11x7, sibling ON/OFF chip size) at both copies
@@ -22,25 +38,14 @@
   pending its own re-entry trace (agent follow-up dispatched).
 - **Not released**: v0.7.11 is the last release; the pass-219/220/221 chain is committed and pushed,
   no tag, no BPS. Next lever: class A fill-side cap patch at 0x08025510 (agent follow-up in flight).
-- **Gate wave CLOSED (2026-12-18, coordinator fold)**: U6/U7/U8 closed on the pass-215
-  conjunctive caret gate (r5 == object0 shadow AND newX & 15 == 10); commits 4e2acce (gate +
-  U6), ea8064c + 064c4d3 (pass-214 proofs + ledger); proof TSV sha1 6931e2d94f9709c5e244de5f4f87965716dc6cba.
-  Coordinator re-shoot on build 61d4d0cc found the OLD object0-only gate had also halved nine
-  unledgered screens' object0 bands (title, crt_record, record_games, record_details,
-  match_setup, multiplayer, komi_values, hcap_values, freeplay_panel): pre-gate ROM rebuilt
-  (b4caf937), 12-screen old-vs-new bbox diff, 8x crop sheets _gate8_issues.png /
-  _gate8_victims.png read clean (multiplayer "LINK SETUP" full-width vs JP pair clean - the
-  mid-line grey was board-grid background), title EN now byte-equals JP as ruling-8 intends.
-  Manifest re-recorded on the new bytes (render pin a15097a1ac84), 25 verdicts merged
-  (work/qa/vjudge4.json, no known_open), `vision_gate.py check` PASS 25/25 zero exceptions;
-  check.py 638 passed / 21 skipped; smoke ok. Pass 213 detail lives in docs/passes/pass-213-*.md.
-  The user rule stands: a fix closes only when the repro route re-reads clean at 8x on the
-  emulator; code tests complement, never replace, that read.
-- **Pass 210 (2026-12-18, Class A slice)**: record-header hook staged, never commit-ready
-  (scene-gate word 0x082CF1DC is the name-entry composer; route-reachability artifact
-  blocked the gate re-derivation; details in the entry). Superseded by pass-221: the
-  producer/deferral lever is falsified on trace. Do NOT commit patches/record_hdr_hook.tsv.
-  Entry: docs/passes/pass-210-*.md (bisect addenda 1+2).
+- **Gate wave CLOSED (2026-12-18)**: U6/U7/U8 closed on the pass-215 conjunctive caret gate;
+  the old object0-only gate had halved nine unledgered screens' object0 bands - pre-gate ROM
+  rebuild, 12-screen bbox diff, 8x sheets read clean, manifest re-recorded (render pin
+  a15097a1ac84), 25 verdicts merged, `vision_gate.py check` 25/25, check 638/21, smoke ok.
+  Detail: docs/passes/pass-213-*.md; ledger commits 4e2acce/ea8064c/064c4d3. User rule stands:
+  a fix closes only when the repro route re-reads clean at 8x on the emulator.
+- **Pass 210 superseded**: record-header hook staged, never commit-ready; do NOT commit
+  patches/record_hdr_hook.tsv (entry docs/passes/pass-210-*.md).
 - **Caret bug U5 FIXED (pass 206, 2026-12-17; gate narrowed pass 215)**: the write caret's
   16 px engine pitch is re-rendered to the 8 px EN glyph pitch at site `0x08005814` ->
   cave `0x0809FF00` (conjunctive gate r5 == object0 AND newX & 15 == 10,
@@ -814,3 +819,4 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-219-2026-12-19-gate-re-run-on-pass-218-chain-22-of-25-pass-class-a-and-undo-blob-fail.md
 - docs/passes/pass-220-2026-12-19-beginner-undo-state-cell-repainted-on-in-5x7-decision-24-superseded-for-this-cell.md
 - docs/passes/pass-221-2026-12-19-class-a-header-deferral-falsified-trace-proves-fill-side-cap.md
+- docs/passes/state-warp-shot-fix-and-video-clip-protocol-2026-12-19.md

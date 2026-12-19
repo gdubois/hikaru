@@ -46,3 +46,28 @@ def test_state_roundtrip_matches_cold(tmp_path):
     a, b = open(cold, "rb").read(), open(warm, "rb").read()
     assert len(a) == len(b)
     assert a == b, "%d/%d bytes differ" % (sum(x != y for x, y in zip(a, b)), len(a))
+
+
+def test_state_shot_matches_cold_frame(tmp_path):
+    """--state together with --shot must replay the frozen frame, not boot.
+
+    run() resets to bind the software renderer whenever shots exist; before the
+    pass-222 fix the CLI built Session() without the state, so the reset wiped
+    the validating load and every shot run with --state showed boot instead.
+    The ramdump round trip above never takes the shot branch and stayed blind
+    to it. Cold f601 and warp f1 must be the same pixels.
+    """
+    import glob as _glob
+
+    from PIL import Image
+    state = str(tmp_path / "f600.state")
+    _run(ROM, "--frames", "600", "--save-state", state)
+    cold_out, warm_out = str(tmp_path / "cold"), str(tmp_path / "warm")
+    _run(ROM, "--frames", "601", "--shot", "601", "--shot-out", cold_out)
+    _run(ROM, "--state", state, "--frames", "1", "--shot", "1", "--shot-out", warm_out)
+    cold = _glob.glob(_glob.escape(cold_out) + "/*_f000601.png")
+    warm = _glob.glob(_glob.escape(warm_out) + "/*_f000001.png")
+    assert len(cold) == 1 and len(warm) == 1, (cold, warm)
+    a, b = Image.open(cold[0]), Image.open(warm[0])
+    assert a.size == b.size
+    assert list(a.getdata()) == list(b.getdata()), "warped shot != cold frame pixels"
