@@ -1,6 +1,13 @@
 # Status
 
-## Resume here (2026-12-19, pass 227: class A dispositioned KNOWN-LIMIT - root cause confirmed scene-side name drop + producer-owned cap, both levers structurally blocked; gate 23/25, class A x2 documented)
+## Resume here (2026-12-19, v0.7.12 RELEASED: 26 commits since v0.7.11 packaged, gate 23/25 with class A x2 as documented known limit; next = RE deep-dive on the scene-side name drop if the user invests)
+- **Released 2026-12-19** as `v0.7.12`: `dist/hikago_en_gfx_addendum_v0.7.12.bps` (302,821 bytes,
+  self-verifying, result crc32 `DDEB66D6`), body `dist/notes-v0.7.12.md`. Build sha1
+  `b808e927977d533945ef0560ae00d9804e9dbd27`. 26 ROM-affecting commits since v0.7.11 (name entry /
+  RENAME band, beginner-page legibility, text-compliance sweeps, drawn-text fixes - see notes).
+  Cut against the bare JP dump in one step; re-apply reproduces the build byte-for-byte. Gates
+  green: check 648 passed / 22 skipped, cold-boot smoke green. GitHub release upload needs `gh`
+  (not installed here); the tag is pushed, upload pending the user's `gh` run.
 - **Pass 227 (2026-12-19) disposition**: class A record header (crt_record + record_details)
   dispositioned as a KNOWN LIMIT. Root cause confirmed this pass by disassembling the producer
   (0x08028424), measure (0x08028a64) and fill (0x080254E0-0x08025520) on the EN build ROM: the
@@ -29,8 +36,8 @@
   closed end to end 2026-12-19; title 進藤 seal stays logo/seal art (decision 56, limit (f)).
   Class A record header (crt_record + record_details) = the documented known-limit gate FAIL
   (pass-227 disposition), levers blocked passes 221-227.
-- **Not released**: v0.7.11 is the last release; the pass-219..225 chain is committed and
-  pushed, no tag, no BPS. Gate 23/25: class A x2 known-limit (pass-227).
+- **Chain**: the pass-219..227 chain is committed and pushed. Gate 23/25: class A x2 known-limit
+  (pass-227).
 - **Gate wave CLOSED (2026-12-18)**: U6/U7/U8 closed on the pass-215 conjunctive caret gate;
   the old object0-only gate halved nine unledgered screens' object0 bands (pre-gate ROM
   rebuild, 12-screen bbox diff, 8x sheets clean, manifest re-recorded, 25 verdicts merged,
@@ -65,11 +72,9 @@
   before shipping a hook; `chain=a>b` declares shared-region apply order.
 - **Boot codemod - LANDED (C1, 6785f47)**: tools/_boot.py single reach + root conftest.py; 151
   files' preambles collapsed to `import _boot`; gate tests/test_boot_convention.py; ruling 31 amended.
-- **Released 2026-12-13** as GitHub `v0.7.11` (dist/hikago_en_gfx_addendum_v0.7.11.bps, 267,769 B,
-  crc32 AF91E58B). Release held since by the user gate (2026-12-16): no BPS cut, no tag, no release.
 - **Testing directive (user, 2026-12-11, priority)**: every tool created or improved in this work must ship a pytest test catching a plausible user-visible bug - no tautologies, "does not raise", wiring echoes or length-grew checks - and be run GREEN before commit. Relayed to MapPin (agent://MapPin); the coordinator verifies MapPin's tools identically before committing them, and applies the same rule to any tool the fix itself adds.
-- **Release history**: v0.4.3 -> v0.7.11, GitHub tags + `dist/notes-*.md` bodies; every addendum since
-  v0.7.2 is cut against the BARE JP dump in one step (v0.7.11 re-applied to bare JP reproduces the build
+- **Release history**: v0.4.3 -> v0.7.12, GitHub tags + `dist/notes-*.md` bodies; every addendum since
+  v0.7.2 is cut against the BARE JP dump in one step (v0.7.12 re-applied to bare JP reproduces the build
   byte-for-byte; the v0.3-base two-step contract died with v0.7.10). `bps.py make`'s base argument IS the
   release contract; sanity-check the byte count.
 - **Known limits**: (a) an OLD save whose name was entered in kana renders grid-aligned latin letters -

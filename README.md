@@ -27,7 +27,7 @@ it rejects a wrong base rather than patching it incorrectly. Any GBA patcher wor
 `fliip/beat`, LunarIPS). If you are rebuilding from this repo, the patched ROM is produced
 automatically - see below.
 
-The latest addendum is **v0.7.11** (2026-12-13); it supersedes v0.7.10 and every earlier build.
+The latest addendum is **v0.7.12** (2026-12-19); it supersedes v0.7.11 and every earlier build.
 
 ## Translation status
 
