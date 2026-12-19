@@ -1,6 +1,13 @@
 # Status
 
-## Resume here (2026-12-19, passes 222-225 closed: state-warp fix + video protocol landed; class-A levers 1-2 ruled falsified; replay button re-proved closed; gate 23/25 with class A x2 open)
+## Resume here (2026-12-19, pass 226: Name-undo reverted to baseline; class A stays OPEN - lever 2 (cell-count bound) not started; gate 23/25 with class A x2 open)
+- **Pass 226 (2026-12-19) cleanup**: reverted the orphaned pass-222 undo (`0x68418 名前
+  N -> Name`, text/script.tsv) - it routes around the scene-append failure but still clips at
+  the staged 7-cell bound (pass-223), so it cannot ship without the bound fix; committing it
+  alone regresses the header to a clipped name. Tree is back to the committed "N" stopgap.
+  Class A stays OPEN: lever 1 (append site) narrowed pass-224, lever 2 (cell-count bound,
+  measure-call 0x08028a64) not started, so the both-levers-falsified known-limit route does
+  not apply. Docs-only commit; no emulator work this pass (loop-avoidance per user directive).
 - **State-warp shot fix (2026-12-19, coordinator)**: `mgba_run --state S --shot N` replayed
   BOOT (Session never received the state; run()'s reset wiped it). Fixed `Session(a.rom, [],
   a.state)`; regression test_state_shot_matches_cold_frame green under WSL. ANY `--state
@@ -13,10 +20,6 @@
   BROKEN in this harness build (ffprobe on PATH, fresh name, still rejected - measured):
   temporal reads fall back to contact-sheet grids / dense stills; clips stay in `work/qa/`.
   Baseline grids crt_record + record_details read clean (wipes clean, class A static).
-- **Pass 220 (2026-12-19) committed**: beginner_page undo-state cell repainted `ON` in the 5x7
-  family at both copies (gfx_begpage rows 5176316/8329416; gate
-  test_undo_state_cell_is_not_a_stretched_sliver); build sha1
-  b808e927977d533945ef0560ae00d9804e9dbd27, battery 25 shots green.
 - **Ledger folded (pass 220)**: bar mid-word wrap CLOSED as by-design (decision 10); class C
   closed end to end 2026-12-19; title 進藤 seal stays logo/seal art (decision 56, limit (f)).
   Class A record header (crt_record + record_details) = the open gate FAIL: levers falsified
@@ -800,4 +803,5 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-223-2026-12-19-class-a-header-ruling-three-symptoms-two-upstream-stores-fill-tail-lever-dead.md
 - docs/passes/pass-224-2026-12-19-class-a-header-lever-1-append-drop-falsified-between-compose-and-fill-scene-side-resume-logged.md
 - docs/passes/pass-225-2026-12-19-replay-button-target-already-repainted-by-pass-218-fresh-scratch-reproved.md
+- docs/passes/pass-226-2026-12-19-name-undo-reverted-to-baseline-class-a-remains-open-lever-2-not-started.md
 - docs/passes/state-warp-shot-fix-and-video-clip-protocol-2026-12-19.md
