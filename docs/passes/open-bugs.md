@@ -15,9 +15,18 @@ work/qa/vision/verdicts.json, model omp-main-vision-2026-12-19).
   (pass-216's "bytes behave as DATA" closure of that site was wrong - corrected here, the old
   entry stands as written); mechanism: fill writes the full concatenated string while the draw
   stops at the staged cap -> "Name AA" + "/Rank" clip, body rows clean because their caps count
-  complete static strings. Next lever: fill-side cap/lim patch at live site 0x08025510, pending
+  complete static strings.   Next lever: fill-side cap/lim patch at live site 0x08025510, pending
   its own re-entry trace (compose marker groups look cap-coupled; raising cap may shift
   row-buffer region offsets on panel reopen).
+  2026-12-19 addendum 2 (coordinator 2x/4x/8x reads + hexdump, gate wave g222): the Total row
+  is FAITHFUL, not fragments - build ROM 0x68438-0x68440 hex 57 00 00 00 4c 00 00 00 44 00 00 00
+  ships single glyphs W / L / D and the engine draws the count zero before each label, matching
+  the JP pair layout 0勝 0敗 0分 (work/qa/p178/judge/g222/crt_record_jp_2x.png); the "DW OL OD"
+  fragments claim was a 1x misread of the zero glyph. The defect visible on the gate shot is the
+  header only: the label clips to "N" and the name cell renders blank while the JP pair shows
+  "Name  AA  / Rank" - the pass-221 fill-cap clip (fill writes the full string, draw stops at
+  the staged cap). Verdicts: both screens fail with known_open on this bug; gate otherwise
+  24/24 pass on the g222 manifest.
 - CLOSED (pass-220, 2026-12-19): beginner_page FAIL - the crushed blob after UNDO at bottom
   right was the 有 16x16 undo-state cell (0x4EFBFC + twin 0x7F18C8) carrying decision 24's
   stretched 3 px YES; repainted `ON` in the 5x7 family at both copies (decision 55), gate

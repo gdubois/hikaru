@@ -65,6 +65,10 @@ SCREENS: dict[str, tuple[str, list[int]]] = {
     "name_entry_7char": ("tools/routes/name_entry_7char.txt", [6600]),
     "name_entry_caret": ("tools/routes/name_entry_caret.txt", [5220, 5400]),
     "dlg_wrap_door": ("tools/routes/repro_door.txt", [9500]),
+    # Named speaker dialog (user rule: story dialogs get a vision gate screen): the
+    # opponent intro line carries the cyan speaker name + half-width body; frames are
+    # the repro_dialog.txt step shots (L1 settled 17390, L2 settled 18400).
+    "dlg_speaker": ("tools/routes/repro_dialog.txt", [17390, 18400]),
     "match_intro": ("tools/routes/match_start.txt", [17800]),
 }
 

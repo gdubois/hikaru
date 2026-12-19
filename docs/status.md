@@ -87,9 +87,11 @@
   the name display shares the keypad row table; new names are latin-only, RENAME fixes an old save, no fix
   planned; (b) no link dialog has ever been seen through a real link session (all 12 records forced by
   repointing; needs a link harness this repo lacks - `docs/re/link-records-64.md`); (c) the kifu summary
-  name row shows given names only until the engine slice lands (Next item 8); (d) no on-screen shot
-  of a named dialogue line yet - no key route reaches a dialogue scene (pass 114/115), the tokens are
-  engine-native, so the user's playtest is the proof; (e) an 8-char name clips mid-glyph at the
+  name row shows given names only until the engine slice lands (Next item 8); (d) named dialogue
+  lines ARE gated now (match_intro f17800 speaker+body, dlg_speaker f18400 two-line transition via
+  tools/routes/repro_dialog.txt) - the old "no key route reaches a dialogue scene" claim died with
+  the repro-dialog route; the residue is that mid-story lines are not individually routed, they
+  share the same printer, so the gate reads stand in for a full playtest; (e) an 8-char name clips mid-glyph at the
   in-match panel name row (64 px run vs ~45 px field; printer-wide 8 px pitch, stone icon pins the
   start) and the record Name/Rank row shows 2 glyphs (cap computed per-frame by the shared builder
   blob, the +0x12 force masked every frame) - both document-not-fix, pass 165; part 1 re-measured
