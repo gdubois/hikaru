@@ -8,6 +8,16 @@ work/qa/vision/verdicts.json, model omp-main-vision-2026-12-19).
   0x68438-0x68440 ship single glyphs W / L / D. Body rows (Tsum. 0 / Comp. 0%) clean. Not a
   regression of the 2026-12-18 wave so much as that wave's crt_record verdict not surviving a
   fresh read; class A stays open pending the engine-side header hook.
+  2026-12-19 addendum (pass-221, execution trace tools/rowtrace.py): the indirect caller of
+  producer 0x08028424 is 0x0807261C; at producer entry the row buffer is NOT stale (marker
+  groups already composed, cap/lim == marker count), so the deferral lever has nothing to defer
+  and is falsified; the fill tail 0x080254E0-0x0802552E is LIVE and 0x08025520 is a live return
+  (pass-216's "bytes behave as DATA" closure of that site was wrong - corrected here, the old
+  entry stands as written); mechanism: fill writes the full concatenated string while the draw
+  stops at the staged cap -> "Name AA" + "/Rank" clip, body rows clean because their caps count
+  complete static strings. Next lever: fill-side cap/lim patch at live site 0x08025510, pending
+  its own re-entry trace (compose marker groups look cap-coupled; raising cap may shift
+  row-buffer region offsets on panel reopen).
 - CLOSED (pass-220, 2026-12-19): beginner_page FAIL - the crushed blob after UNDO at bottom
   right was the 有 16x16 undo-state cell (0x4EFBFC + twin 0x7F18C8) carrying decision 24's
   stretched 3 px YES; repainted `ON` in the 5x7 family at both copies (decision 55), gate
@@ -20,9 +30,11 @@ work/qa/vision/verdicts.json, model omp-main-vision-2026-12-19).
   (BRK, SAVE); the no-mid-word rule governs flowing dialog text, where the word-aware wrap
   landed (U3, pass 213). Reopening needs a user ruling for abbreviations or cell-widening
   surgery. Evidence kept: work/qa/shots/freeplay_en.png.
-- OPENED (scope question): title/intro card carries a brushed-gold vertical 進藤 name cartouche
-  next to the portrait (work/qa/shots/title_en.png; battery SAME row proves v0.3 left it).
-  Classed logo-class art for the gate verdict; if the ruling is "text", it is a repaint target.
+- CLOSED (user ruling 2026-12-19, decision 56): title/intro card brushed-gold vertical 進藤 name
+  cartouche next to the portrait (work/qa/shots/title_en.png; battery SAME row proves v0.3 left
+  it) - KEEP as seal/logo art, documented as a known limit, not a repaint target: English
+  manga/anime precedent leaves name chops, and Latin repaint would mean inventing brush-
+  typeface at ~20 px glyphs. Evidence: work/qa/p178/judge/title_cartouche_6x.png.
 - match_tabs right side column: stacked vertical Latin glyphs confirmed faithful at 6x against
   the JP crop (work/qa/p178/judge/mt_right_jp.png) - same vertical orientation on both ROMs,
   legible; not a defect. The class-C tab-4 tail question stays open (different region).

@@ -1,6 +1,6 @@
 # Status
 
-## Resume here (2026-12-19, pass 220 committed: UNDO blob fixed by decision 55; bar wrap + class C closed; gate 23/25 with class A x2 open)
+## Resume here (2026-12-19, pass 221 committed: deferral falsified on trace; fill-side cap next; gate 23/25 with class A x2 open)
 - **Pass 220 (2026-12-19) committed**: beginner_page FAIL fixed - the 有 16x16 undo-state cell
   (0x4EFBFC + twin 0x7F18C8) carried decision 24's stretched 3 px YES (3x12 slivers, the 警告
   pathology); repainted `ON` in the 5x7 family (11x7, sibling ON/OFF chip size) at both copies
@@ -14,11 +14,14 @@
   rejected alternatives; the no-mid-word rule governs flowing dialog text (U3, pass 213).
   Class C closed end to end 2026-12-19: tab-4 tail and komi KO/MI column runtime-confirmed at 8x
   as single-drawn clean (mt_tab4_8x_new.png, komi_kimi_8x_new.png; the komi column is KOMI per
-  catalogue gfx.link.komi). Still open: class A record header (crt_record + record_details,
-  engine-side header hook, ClassAHeaderHook agent on the producer-body lever) and the
-  title-cartouche scope question (user ruling).
-- **Not released**: v0.7.11 is the last release; the pass-219/220 chain is committed and pushed,
-  no tag, no BPS. Next levers: class A engine header hook (agent in flight), title-cartouche ruling.
+  catalogue gfx.link.komi). Title-cartouche scope question CLOSED by user ruling 2026-12-19:
+  keep the 進藤 seal as logo/seal art (decision 56, known limit (f)). Class A record header
+  (crt_record + record_details): pass-221 falsified the deferral lever on execution-trace
+  evidence (caller 0x0807261C; entry buffer not stale; fill tail 0x080254E0-0x0802552E live,
+  0x08025520 a live return); next lever = fill-side cap/lim patch at live site 0x08025510
+  pending its own re-entry trace (agent follow-up dispatched).
+- **Not released**: v0.7.11 is the last release; the pass-219/220/221 chain is committed and pushed,
+  no tag, no BPS. Next lever: class A fill-side cap patch at 0x08025510 (agent follow-up in flight).
 - **Gate wave CLOSED (2026-12-18, coordinator fold)**: U6/U7/U8 closed on the pass-215
   conjunctive caret gate (r5 == object0 shadow AND newX & 15 == 10); commits 4e2acce (gate +
   U6), ea8064c + 064c4d3 (pass-214 proofs + ledger); proof TSV sha1 6931e2d94f9709c5e244de5f4f87965716dc6cba.
@@ -33,22 +36,11 @@
   check.py 638 passed / 21 skipped; smoke ok. Pass 213 detail lives in docs/passes/pass-213-*.md.
   The user rule stands: a fix closes only when the repro route re-reads clean at 8x on the
   emulator; code tests complement, never replace, that read.
-- **Pass 210 (2026-12-18, Class A slice, in flight)**: record-header hook staged, NOT
-  commit-ready. Site 0x08025478 -> cave 0x0809FF30 (moved off 0x0809FF20; caret-cave
-  overlap theory dead - caret cave is 20 B, the old "span end" was a decimal/hex print
-  bug); lr-clobber fixed with register-free B.W gate+return, pinned by
-  tests/test_record_hdr_hook.py. Open blocker: scene gate word 0x082CF1DC via DE18 is the
-  NAME-ENTRY composer object (pass-155) - gate hits the name pad, corrupts name entry.
-  Ring-probe bisect (coordinator follow-up): dump window covers full EWRAM and the patch
-  applies byte-verified, but sentinels (S0/S1 in the debug cave, pool-order bug fixed)
-  stay ZERO on every probe run => the builder site never executes there: JP-base +
-  crt_record never leaves the title, EN scratch + crt_record black-freezes f8000+;
-  route-reachability artifact, not cave evidence. Addendum 2: ring/sentinel addresses
-  liveness-scanned game-quiet on a control run; record panel unreachable on the
-  current chain even hook-less (control black f9900); halt-cave execution test
-  inconclusive. Stop-rule report filed: gate re-derivation BLOCKED on a route that
-  reaches the record panel. Do NOT commit patches/record_hdr_hook.tsv as-is. Entry:
-  docs/passes/pass-210-*.md (bisect addenda 1+2).
+- **Pass 210 (2026-12-18, Class A slice)**: record-header hook staged, never commit-ready
+  (scene-gate word 0x082CF1DC is the name-entry composer; route-reachability artifact
+  blocked the gate re-derivation; details in the entry). Superseded by pass-221: the
+  producer/deferral lever is falsified on trace. Do NOT commit patches/record_hdr_hook.tsv.
+  Entry: docs/passes/pass-210-*.md (bisect addenda 1+2).
 - **Caret bug U5 FIXED (pass 206, 2026-12-17; gate narrowed pass 215)**: the write caret's
   16 px engine pitch is re-rendered to the 8 px EN glyph pitch at site `0x08005814` ->
   cave `0x0809FF00` (conjunctive gate r5 == object0 AND newX & 15 == 10,
@@ -101,7 +93,10 @@
   in-match panel name row (64 px run vs ~45 px field; printer-wide 8 px pitch, stone icon pins the
   start) and the record Name/Rank row shows 2 glyphs (cap computed per-frame by the shared builder
   blob, the +0x12 force masked every frame) - both document-not-fix, pass 165; part 1 re-measured
-  and re-accepted by the user 2026-12-18 (decision 54, pass 209).
+  and re-accepted by the user 2026-12-18 (decision 54, pass 209); part 2 is the open class A
+  header bug (gate FAIL crt_record + record_details), fix in flight; (f) the brushed-gold vertical
+  進藤 name seal on the title/intro card stays in Japanese per the user ruling 2026-12-19
+  (decision 56) - seal/logo class, not a repaint target.
 - **Standing state elsewhere**: game 2 = `../hikaru2/docs/status.md` (ruling 31: `tools/shared` submodule
   in use, seam inventory in this repo); the dialogue-line proof is the user's playtest.
 - **Traps**: `docs/skill-gotchas.md` owns the paid-for list (tile_xy range collisions, palette:0:1024,
@@ -816,3 +811,4 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-218-2026-12-18-replay-button-word-repainted-as-replay.md
 - docs/passes/pass-219-2026-12-19-gate-re-run-on-pass-218-chain-22-of-25-pass-class-a-and-undo-blob-fail.md
 - docs/passes/pass-220-2026-12-19-beginner-undo-state-cell-repainted-on-in-5x7-decision-24-superseded-for-this-cell.md
+- docs/passes/pass-221-2026-12-19-class-a-header-deferral-falsified-trace-proves-fill-side-cap.md
