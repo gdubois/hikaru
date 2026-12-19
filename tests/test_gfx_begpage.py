@@ -101,6 +101,24 @@ def test_undoyes_twin_is_written_at_both_offsets():
     assert a[1] == b[1] and a[2] == b[2], "the 有 copies were painted differently"
 
 
+def test_undo_state_cell_is_not_a_stretched_sliver():
+    """Decision 24's stretched 3 px YES drew 3x12 slivers that read as a garbled blob in
+    the 2026-12-19 vision pass (the same pathology pass 213 ruled against for 警告). The
+    cell now carries ON in the 5x7 family: body bbox must measure 11x7, so any future
+    vertical stretch (12 tall) or 3 px sliver regresses here instead of in a screenshot."""
+    table = {int(r[0]): r for r in rows()}
+    rec = next(r for r in RECORDS if r[1] == 0x4EFBFC)
+    en = nibbles(bytes.fromhex(table[0x4EFBFC][2]), rec)
+    pts = [(x, y) for (x, y), v in en.items() if v == WHITE]
+    assert pts, "the undo state cell paints no body ink"
+    xs = [p[0] for p in pts]
+    ys = [p[1] for p in pts]
+    assert max(ys) - min(ys) + 1 == 7, \
+        "undo state body is %d px tall; 3 px stretch slivers are forbidden" % (max(ys) - min(ys) + 1)
+    assert max(xs) - min(xs) + 1 == 11, \
+        "undo state body is %d px wide; expected ON at 5x7 scale 1" % (max(xs) - min(xs) + 1)
+
+
 def test_onoff_copies_are_byte_identical_in_the_jp_rom():
     """ruling 26 re-letters every byte-identical ON/OFF copy; the JP ROM keeps them equal, so
     the paint must too (the big ON twins 0x4F26EC/0x4EAFEC, the five small OFFs)."""

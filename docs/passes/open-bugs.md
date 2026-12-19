@@ -8,17 +8,18 @@ work/qa/vision/verdicts.json, model omp-main-vision-2026-12-19).
   0x68438-0x68440 ship single glyphs W / L / D. Body rows (Tsum. 0 / Comp. 0%) clean. Not a
   regression of the 2026-12-18 wave so much as that wave's crt_record verdict not surviving a
   fresh read; class A stays open pending the engine-side header hook.
-- FAIL beginner_page, NEW: crushed one-tile glyph blob directly after UNDO at bottom right
-  (5x crop work/qa/p178/judge/beg_undo_en.png; JP slot is the action-bar word 待った有, drawn
-  gfx, absent from every text/*.tsv - gfx_barwords territory). The 2026-12-16 class-C beginner
-  reads are corrected by the same 5x crops: GAME/SETUP is adjacent-not-overlapping
-  (beg_bottom_strip.png) and "WARHING" was a misread of UNDO + this blob, so the wrong-glyph
-  WARNING item in class C is withdrawn with them.
-- OPENED (copy rule, no mid-word breaks): the in-match bar wraps long words mid-word -
-  freeplay shot shows PA USE / UN DO / SET UP for the strings Pause / Undo / Setup (bar slot
-  ~4 glyphs per line). Not garble (legible, nothing squashed) but a TRANSLATION-RULES
-  violation; decision needed: bar repaint with word-aware wrap vs shorter labels. Evidence:
-  work/qa/shots/freeplay_en.png.
+- CLOSED (pass-220, 2026-12-19): beginner_page FAIL - the crushed blob after UNDO at bottom
+  right was the 有 16x16 undo-state cell (0x4EFBFC + twin 0x7F18C8) carrying decision 24's
+  stretched 3 px YES; repainted `ON` in the 5x7 family at both copies (decision 55), gate
+  test_undo_state_cell_is_not_a_stretched_sliver, 6x vision beg_br_en_new_6x.png reads clean.
+  The 2026-12-16 class-C beginner reads corrected by the same 5x crops stand: GAME/SETUP is
+  adjacent-not-overlapping (beg_bottom_strip.png) and the "WARHING" misread stays withdrawn.
+- CLOSED (pass-220, 2026-12-19, by-design): the in-match bar "mid-word wrap" (PA USE / UN DO /
+  SET UP) is the recorded stacked-tab fit, not a copy-rule violation: decision 10 ruled stacked
+  full words in the 16 px tab chips and the glossary 中断 row records the rejected alternatives
+  (BRK, SAVE); the no-mid-word rule governs flowing dialog text, where the word-aware wrap
+  landed (U3, pass 213). Reopening needs a user ruling for abbreviations or cell-widening
+  surgery. Evidence kept: work/qa/shots/freeplay_en.png.
 - OPENED (scope question): title/intro card carries a brushed-gold vertical 進藤 name cartouche
   next to the portrait (work/qa/shots/title_en.png; battery SAME row proves v0.3 left it).
   Classed logo-class art for the gate verdict; if the ruling is "text", it is a repaint target.

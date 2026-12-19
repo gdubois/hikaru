@@ -1,15 +1,21 @@
 # Status
 
-## Resume here (2026-12-19, gate re-run on the pass-218 chain: 22/25 pass; class A x2 + new UNDO blob fail; tree committed, not released)
-- **Gate re-run (2026-12-19, pass 219)**: battery green on build b41a868f (25 kana pins match;
-  stale `_gate8_*` crops archived to `work/qa/gate8_archive/`), check 645 passed / 21 skipped,
-  manifest re-recorded on render pin f10548167752, 25 verdicts merged
-  (work/qa/vision/verdicts.json, model omp-main-vision-2026-12-19): 22 pass, 3 fail =
-  crt_record + record_details (class A header, open) and beginner_page (NEW crushed blob after
-  UNDO, 5x evidence in work/qa/p178/judge/). The 2026-12-18 25/25 claim does not reproduce on
-  this chain. Opened same day: bar mid-word wrap (PA USE / UN DO / SET UP) and the title-card
-  進藤 cartouche scope question; class-C beginner misreads withdrawn. Next levers: class A
-  engine header hook, UNDO blob probe (gfx_barwords territory), bar-wrap decision, title ruling.
+## Resume here (2026-12-19, pass 220 committed: UNDO blob fixed by decision 55; bar wrap closed by-design; gate 24/25 with class A x2 open)
+- **Pass 220 (2026-12-19) committed**: beginner_page FAIL fixed - the 有 16x16 undo-state cell
+  (0x4EFBFC + twin 0x7F18C8) carried decision 24's stretched 3 px YES (3x12 slivers, the 警告
+  pathology); repainted `ON` in the 5x7 family (11x7, sibling ON/OFF chip size) at both copies
+  (gfx_begpage record + stage rows 5176316/8329416), decision 55 records the override, gate
+  test_undo_state_cell_is_not_a_stretched_sliver pins the 11x7 body bbox; 6x vision
+  work/qa/p178/judge/beg_br_en_new_6x.png reads UNDO ON clean, full page 2x clean. Battery
+  re-run green on build sha1 b808e927977d533945ef0560ae00d9804e9dbd27 (25 shots, kana pins
+  match); check 646 passed / 21 skipped.
+- **Ledger folded (pass 220)**: bar mid-word wrap (PA USE / UN DO / SET UP) CLOSED as
+  by-design - decision 10 + the glossary 中断 row record the stacked 16 px tab-chip fit with
+  rejected alternatives; the no-mid-word rule governs flowing dialog text (U3, pass 213).
+  Still open: class A record header (crt_record + record_details, engine-side header hook),
+  title-cartouche scope question (user ruling), class-C tab-4 tail.
+- **Not released**: v0.7.11 is the last release; the pass-219/220 chain is committed and pushed,
+  no tag, no BPS. Next levers: class A engine header hook, title-cartouche ruling, tab-4 tail.
 - **Gate wave CLOSED (2026-12-18, coordinator fold)**: U6/U7/U8 closed on the pass-215
   conjunctive caret gate (r5 == object0 shadow AND newX & 15 == 10); commits 4e2acce (gate +
   U6), ea8064c + 064c4d3 (pass-214 proofs + ledger); proof TSV sha1 6931e2d94f9709c5e244de5f4f87965716dc6cba.
@@ -806,3 +812,4 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-217-2026-12-18-route-weakness-games-page-down-tap.md
 - docs/passes/pass-218-2026-12-18-replay-button-word-repainted-as-replay.md
 - docs/passes/pass-219-2026-12-19-gate-re-run-on-pass-218-chain-22-of-25-pass-class-a-and-undo-blob-fail.md
+- docs/passes/pass-220-2026-12-19-beginner-undo-state-cell-repainted-on-in-5x7-decision-24-superseded-for-this-cell.md

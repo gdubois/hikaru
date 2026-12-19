@@ -94,8 +94,12 @@ RECORDS = (
     # 待った: 待 is 32x32 but only った's band (y142..157 -> rows 16..31) is tiled in both.
     ("待", 0x4EFC7C, 0x300, [(0, 174, 142, 4, 2), (8, 142, 126, 4, 4)], ("UNDO",), 5,
      (0, 16, 63, 31)),
-    ("有", 0x4EFBFC, 0x80, [(0, 210, 142, 2, 2)], ("YES",), 3),
-    ("有 (copy)", 0x7F18C8, 0x80, [(0, 0, 0, 2, 2)], ("YES",), 3),
+    # 有 (undo state): decision 24's stretched 3 px YES (3x12 slivers) read as a garbled
+    # blob in the 2026-12-19 vision pass - the same pathology pass 213 ruled against for
+    # 警告 - so the cell joins the page's 5x7 state capitals with the full word ON (11x7,
+    # the sibling ON/OFF chip size), not an abbreviation.
+    ("有", 0x4EFBFC, 0x80, [(0, 210, 142, 2, 2)], ("ON",), 5),
+    ("有 (copy)", 0x7F18C8, 0x80, [(0, 0, 0, 2, 2)], ("ON",), 5),
     # green breadcrumb under the ring: one run 0x4F0344+0x500, wording must agree with
     # gfx.match.padtitles (GAME + SETUP).
     ("対局", 0x4F0444, 0x400, [(0, 34, 126, 8, 4)], ("GAME",)),
