@@ -15,6 +15,14 @@ EXPECT = {
     "BUF_LEN": "0x68",
     "TBL_ADDR": "0x02010838",
     "TBL_LEN": "0x130",
+    # pass-222 windows: fill entry observed post-step (bl 0x08021680 target
+    # 0x08025494 + 2) with the caller lr still live, and the pass-221 compose
+    # marker loop body pcs. A silent drift here misreports every fill-side
+    # trace against the wrong sites.
+    "FILL_PC": "0x08025496",
+    "FILL_LR": "0x08021681",
+    "CMP_A": "0x08025336",
+    "CMP_B": "0x08025340",
 }
 
 

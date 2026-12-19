@@ -819,4 +819,5 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-219-2026-12-19-gate-re-run-on-pass-218-chain-22-of-25-pass-class-a-and-undo-blob-fail.md
 - docs/passes/pass-220-2026-12-19-beginner-undo-state-cell-repainted-on-in-5x7-decision-24-superseded-for-this-cell.md
 - docs/passes/pass-221-2026-12-19-class-a-header-deferral-falsified-trace-proves-fill-side-cap.md
+- docs/passes/pass-222-2026-12-19-class-a-header-fill-cap-lever-reopen-stable-cap-field-falsified-not-landed.md
 - docs/passes/state-warp-shot-fix-and-video-clip-protocol-2026-12-19.md

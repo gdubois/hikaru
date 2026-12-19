@@ -27,6 +27,21 @@ BUF_ADDR = 0x0200DFF8
 BUF_LEN = 0x68
 TBL_ADDR = 0x02010838
 TBL_LEN = 0x130
+# fill entry (bl 0x08021680 -> 0x08025494; first observation point 0x08025496
+# with lr still the caller's return 0x08021681) and the compose marker loop
+# body pcs measured by pass-221 (loop lr=0x080252A3).
+FILL_PC = 0x08025496
+FILL_LR = 0x08021681
+CMP_A = 0x08025336
+CMP_B = 0x08025340
+CMP_MAX_HITS = 600
+
+
+def _rd(views, addr, n):
+    for base, view in views:
+        if base <= addr < base + len(view):
+            return bytes(view[addr - base:addr - base + n])
+    return b""
 
 
 def main():
@@ -54,6 +69,8 @@ def main():
     woff = BUF_ADDR - 0x02000000
     toff = TBL_ADDR - 0x02000000
     bufv, tblv = core.memory.wram.u8, core.memory.wram.u8
+    romv = core.memory.rom.u8
+    views = ((0x08000000, romv), (0x02000000, bufv))
 
     frame = 0
     for span, keys in plan_of(a.route):
@@ -76,6 +93,7 @@ def main():
     prev_buf = bytes(bufv[woff:woff + BUF_LEN])
     prev_tbl = bytes(tblv[toff:toff + TBL_LEN])
     buf_hits, buf_suppressed = 0, 0
+    cmp_hits = 0
     print("stepping from frame %d, stop %d" % (frame, a.stop_frame), flush=True)
     for step in range(a.max_steps):
         core.step()
@@ -85,6 +103,17 @@ def main():
         # mGBA cpu.pc after step() = next insn; producer entry 0x08028424 is
         # push {r4-r7,lr} (2 bytes) -> first observation point is 0x08028426,
         # where lr is still the caller's return address.
+        if pc == FILL_PC:
+            s = _rd(views, g[1], 20)
+            d = _rd(views, g[0], 24)
+            print("FILL step=%d f=%d lr=%08X%s r0=%08X r1=%08X r7=%08X r4=%08X s=%s d=%s" %
+                  (step, fr, g[14], " (21680)" if g[14] == FILL_LR else "",
+                   g[0], g[1], g[7], g[4], s.hex(), d.hex()), flush=True)
+        if (pc == CMP_A or pc == CMP_B) and cmp_hits < CMP_MAX_HITS:
+            d = _rd(views, g[4], 24)
+            print("CMP  step=%d f=%d pc=%08X r1=%08X r2=%08X r3=%08X r4=%08X d4=%s" %
+                  (step, fr, pc, g[1], g[2], g[3], g[4], d.hex()), flush=True)
+            cmp_hits += 1
         if pc in (PRODUCER, PRODUCER + 2, PRODUCER + 4):
             snap = bytes(bufv[woff:woff + BUF_LEN])
             print("PROD step=%d f=%d pc=%08X lr=%08X r0=%08X r1=%08X buf=%s" %
