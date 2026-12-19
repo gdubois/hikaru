@@ -1,6 +1,16 @@
-# crt_record.txt (hub -> CRT -> record panel at ~f7810) then press A again with the
-# glove already resting on the middle button (棋譜 / GAMES). No d-pad moves inside the
-# panel: any move closes it (tools/routes/archive.txt comment).
+# record_games.txt - the RECORDS panel's GAMES list page (kifu viewer).
+# crt_record's prefix opens the panel with the glove resting on the stats row,
+# middle column (above GAMES). The panel's buttons only respond when the glove
+# is ON the button row: one d-pad DOWN tap slides the glove down onto GAMES,
+# then A opens the GAMES page - record rows + the 1/24 pager + the replay and
+# END buttons ("No record" on a cold boot, empty record list). The pre-217 tail
+# pressed A at the open position, where nothing responds: the shot came out
+# byte-identical to crt_record (md5 d2e0b022). The older comment here (and
+# tools/routes/archive.txt) claimed "any d-pad move inside the panel closes it"
+# - falsified: taps move the glove and leave the panel open (work/gfx/p217/
+# s_r2, s_r4 shots; the down tap lands the glove on GAMES, f8350).
+# Proof (built ROM, work/gfx/p217/s_fix/): f10400 shows the GAMES page, not the
+# panel; 8x reads in work/gfx/p217/.
 900 -
 20 a
 3600 -
@@ -29,6 +39,8 @@
 20 up
 150 -
 20 a
+300 -
+20 down
 300 -
 20 a
 2500 -

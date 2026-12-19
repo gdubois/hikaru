@@ -1,4 +1,30 @@
 ## Open bugs
+2026-12-19 (vision-gate re-run on the pass-218 chain b41a868f, coordinator 1x + 5x/6x reads):
+gate 22 pass / 3 fail; the 2026-12-18 "25/25 zero exceptions" claim does NOT reproduce on this
+chain and the manifest was re-recorded on it (render pin f10548167752, verdicts
+work/qa/vision/verdicts.json, model omp-main-vision-2026-12-19).
+- FAIL crt_record + record_details: class A (header cells, OPEN above). 1x read: header
+  "N ... /Rank" plus the Total row rendering column fragments ("DW OL OD") where the strings
+  0x68438-0x68440 ship single glyphs W / L / D. Body rows (Tsum. 0 / Comp. 0%) clean. Not a
+  regression of the 2026-12-18 wave so much as that wave's crt_record verdict not surviving a
+  fresh read; class A stays open pending the engine-side header hook.
+- FAIL beginner_page, NEW: crushed one-tile glyph blob directly after UNDO at bottom right
+  (5x crop work/qa/p178/judge/beg_undo_en.png; JP slot is the action-bar word 待った有, drawn
+  gfx, absent from every text/*.tsv - gfx_barwords territory). The 2026-12-16 class-C beginner
+  reads are corrected by the same 5x crops: GAME/SETUP is adjacent-not-overlapping
+  (beg_bottom_strip.png) and "WARHING" was a misread of UNDO + this blob, so the wrong-glyph
+  WARNING item in class C is withdrawn with them.
+- OPENED (copy rule, no mid-word breaks): the in-match bar wraps long words mid-word -
+  freeplay shot shows PA USE / UN DO / SET UP for the strings Pause / Undo / Setup (bar slot
+  ~4 glyphs per line). Not garble (legible, nothing squashed) but a TRANSLATION-RULES
+  violation; decision needed: bar repaint with word-aware wrap vs shorter labels. Evidence:
+  work/qa/shots/freeplay_en.png.
+- OPENED (scope question): title/intro card carries a brushed-gold vertical 進藤 name cartouche
+  next to the portrait (work/qa/shots/title_en.png; battery SAME row proves v0.3 left it).
+  Classed logo-class art for the gate verdict; if the ruling is "text", it is a repaint target.
+- match_tabs right side column: stacked vertical Latin glyphs confirmed faithful at 6x against
+  the JP crop (work/qa/p178/judge/mt_right_jp.png) - same vertical orientation on both ROMs,
+  legible; not a defect. The class-C tab-4 tail question stays open (different region).
 2026-12-18 (post-pass-213 vision-gate re-judge, coordinator 8x reads): three garbles on the
 shipping chain, all routed and reproducible; the U3/pass-213 on-screen proofs were taken on
 scratch/hooked chains and do not represent the shipped build.
@@ -159,6 +185,16 @@ new-chain artifact until the ring D1/D2 fix is re-proven (stale build carries th
 string-side abbreviation is out per TRANSLATION-RULES, glyph-scatter cave hook out per Main. Commit order: one integrated build, then
 SSG commit, then RSG; then battery re-shoot, re-record pins, re-judge changed screens, green check.
 
+2026-12-18 (join probe, Main): the record-scene black blocker did NOT reproduce on the current
+chain. A scratch built from the current stage registry (sha1 b41a868f - byte-identical to the
+pass-218 "full-stage scratch") ran the repaired record_games route to f10400 in 2.7 s with no
+hang; the shot (work/gfx/joinprobe/scratch_gba_f010400.png) shows the GAMES page: "No record",
+the 1/24 pager, REPLAY and END buttons legible, no black frame. Both the pass-218
+"hangs past ~f5000 on this route" observation and the 2026-12-16 "black on any new-chain
+artifact" note are falsified as chain properties for this frame; treat them as run-level
+artifacts until reproduced on a cold route run. Class A stays OPEN for its own reason
+(header cells are static JP-art geometry), not for this blocker.
+
 2026-12-16 (vision-gate wave): first full `tools/vision_gate.py` run - 21 screens recorded, verdicts
 from `work/qa/vision/verdicts.json` (model omp-main-vision-2026-12-16) merged; gate FAILs 11 on
 `garble`, 10 pass. Zoom evidence in `work/qa/p178/judge/`. Four classes:
@@ -183,12 +219,19 @@ C. Overlapping double-drawn label slots: match_tabs tab 4; freeplay tab 4; begin
    0x4EF3A4, canvas rows 29-42), owned by SetupSlotGarble.
 D. Freeplay speaker-name band above the dialog bubble smears to ~2 px (fp_speaker.png zoom).
    Owner RecordSpeakerGarble.
-Route weaknesses (separate from garble): `record_games.txt` and `credits.txt` never reach their
-screens - shots byte-identical to crt_record / kifu_saved. Route tuning queued.
+Route weaknesses (separate from garble): CLOSED 2026-12-18 (pass 217). The record_games half was
+true pre-217: the old tail pressed A with the glove on the stats row and buttons only respond with
+the glove ON the button row, so the shot stayed byte-identical to crt_record. Repaired tail =
+panel-open / one down-tap onto the button row / A; proof work/gfx/p217/s_fix/
+Hikaru_no_Go__English__gba_f010400.png md5 3d2f0b95 != crt_record's d2e0b022, 8x reads clean on
+both ROMs. The credits half of the claim was stale from the start: credits_en.png md5 9b78f785 !=
+kifu_saved's 0c7a0d1d, the route reaches the intended terminal kifu summary and 8x reads it clean
+(pass 217). Detail: docs/passes/pass-217-2026-12-18-route-weakness-games-page-down-tap.md.
 
 2026-12-16 (user-reported wave, three bugs from save-state shots; evidence crops live in the user's
 `wrong_rendering.ss0` / `@name@.ss0` Mesen saves, frames not in any routed tour):
-1. Teacher classroom dialog garble - OPEN for fix; diagnosis closed 2026-12-16 (DlgWrap, pass-177):
+1. Teacher classroom dialog garble - CLOSED stale 2026-12-18 (coordinator door proof, addendum
+   below); diagnosis closed 2026-12-16 (DlgWrap, pass-177):
    the intro dialog line 1 clips at the right frame edge, line 2 renders as a bare fragment at the
    left margin, and a crushed garble fragment overlaps under line 1. Measured shape: EN line 1 is
    48 chars ("Everyone, today I'll introduce our new student.") against JP's 38 bytes in the same
@@ -215,6 +258,15 @@ screens - shots byte-identical to crt_record / kifu_saved. Route tuning queued.
   reproduces the continuation crush on a routed screen - L2 clean for ~4-6 glyphs then half-pitch
   crushed, L3 starting at slot-2 cell ~9 - so the open draw range has a routed proof surface
   without waiting on the classroom. The wrap class itself closed as U3/pass-187.
+  CLOSED stale 2026-12-18 (coordinator proof): the routed proof surface reads clean on the
+  SHIPPING build - tools/routes/repro_door.txt f9500 and f10000, 8x vision-read, all three lines
+  full-pitch and legible ("The game is ending." / "Please turn off the power." / "Press B: Return
+  to title"; shots work/gfx/p216coord/door/*_8x.png). The pass-205 record-writer gate
+  (0x08072638 blo->b) covers the settled-collapse source pass-192 pinned, and the wrap class
+  closed as U3; both mechanisms this item's garble needed are gone on the door surface. The
+  teacher-classroom dialog itself stays unreachable by every route (known-limit class (d), the
+  user's evidence is a Mesen save state this repo cannot load), so the surface closes on the
+  door proof plus the same-writer argument; a user playtest report reopens it with that context.
 2. Literal `@NAME@` on screen - CLOSED 2026-12-16 (pass 176): `@NAME@` was our own placeholder,
    never an engine token; the printer ships it verbatim. 48 en cells in `text/script.tsv` now carry
    the engine's name-token bytes (`Ⅲ①Ⅰ`, cp932 `87 56 87 40 87 54`), length-neutral per cell.
@@ -373,3 +425,14 @@ ramp (body 15 + highlight 9) needs an outline pass, not queued. (2) pitch CLOSED
 column scan: EN advance 6px, ink 5px, intra-letter gap 1px, word gap 7px; JP is a contiguous
 139px kana run. The "full-width advance / one-glyph gap" premise is false; a full-width re-lay
 overflows (24x11px = 264 > 240). Drawer kept as-is.
+
+2026-12-18 (pass-217 surfaced, OPEN for fix): the EN GAMES page's replay button draws 譜再生 -
+CJK art on the EN build, in scope as menu text left in Japanese. The word is absent from every
+text/*.tsv (grep 譜再生 / 再生 / REPLAY, 2026-12-18) and the JP source word is 棋譜再生 (4 glyphs)
+while the EN cell draws 3 - glyph-corrupted/truncated, cf. the pass-213 atlas-repack wrong-glyph
+class. Proof surface gated by the repaired record_games row (pass 217):
+work/gfx/p217/s_fix/Hikaru_no_Go__English__gba_f010400.png, 8x crop fix8_replay_end.png; JP pair
+work/gfx/p217/s_fix_jp/ same frame. Fix = repaint slice: English label per glossary row 50
+(棋譜 -> GAMES, candidates "KIFU"/"REPLAY"; the button replays the selected record, so REPLAY
+is the action term) in the narrow half-width font, three-step repaint pipeline (render, pin-map
+attribute, encode), 8x vision proof on scratch + JP pair. Owner: wave-2 slice (dispatched).

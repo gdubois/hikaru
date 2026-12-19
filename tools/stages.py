@@ -118,6 +118,9 @@ STAGES = (
     Stage("patches/gfx_marker_icons.tsv",
           "tools/gfx_marker_icons.py (pass 211): kifu 黒/白 OBJ marker runs "
           "0x0BEE84/0x0E7F04 repainted as go-stone icons (decision 42 option b)", ""),
+    Stage("patches/gfx_replay_label.tsv",
+          "tools/gfx_replay_label.py (pass 218): GAMES replay-button word run "
+          "0x4deb4c+0x180 repainted REPLAY over the gfx_kifu partial blanking", ""),
 )
 
 _PATH_RE = re.compile(r"patches/[A-Za-z0-9_.-]+\.tsv\Z")

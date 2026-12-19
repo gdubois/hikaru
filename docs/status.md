@@ -1,6 +1,15 @@
 # Status
 
-## Resume here (2026-12-18, vision gate GREEN 25/25 with zero exceptions; U6-U8 closed on the conjunctive caret gate; pass 210 Class A hook still staged, record route blocked)
+## Resume here (2026-12-19, gate re-run on the pass-218 chain: 22/25 pass; class A x2 + new UNDO blob fail; tree committed, not released)
+- **Gate re-run (2026-12-19, pass 219)**: battery green on build b41a868f (25 kana pins match;
+  stale `_gate8_*` crops archived to `work/qa/gate8_archive/`), check 645 passed / 21 skipped,
+  manifest re-recorded on render pin f10548167752, 25 verdicts merged
+  (work/qa/vision/verdicts.json, model omp-main-vision-2026-12-19): 22 pass, 3 fail =
+  crt_record + record_details (class A header, open) and beginner_page (NEW crushed blob after
+  UNDO, 5x evidence in work/qa/p178/judge/). The 2026-12-18 25/25 claim does not reproduce on
+  this chain. Opened same day: bar mid-word wrap (PA USE / UN DO / SET UP) and the title-card
+  進藤 cartouche scope question; class-C beginner misreads withdrawn. Next levers: class A
+  engine header hook, UNDO blob probe (gfx_barwords territory), bar-wrap decision, title ruling.
 - **Gate wave CLOSED (2026-12-18, coordinator fold)**: U6/U7/U8 closed on the pass-215
   conjunctive caret gate (r5 == object0 shadow AND newX & 15 == 10); commits 4e2acce (gate +
   U6), ea8064c + 064c4d3 (pass-214 proofs + ledger); proof TSV sha1 6931e2d94f9709c5e244de5f4f87965716dc6cba.
@@ -793,3 +802,7 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-213-2026-12-18-the-warn-stack-becomes-one-line-and-the-territory-garble-was-a-stale-shot.md
 - docs/passes/pass-214-2026-12-18-door-line-and-intro-name-join-garble.md
 - docs/passes/pass-215-2026-12-18-beginner-territory-label-runtime-scramble.md
+- docs/passes/pass-216-2026-12-18-class-a-record-header-row-entry-frame-only-proven-reattempt-pokes-inert-hook-not-landed.md
+- docs/passes/pass-217-2026-12-18-route-weakness-games-page-down-tap.md
+- docs/passes/pass-218-2026-12-18-replay-button-word-repainted-as-replay.md
+- docs/passes/pass-219-2026-12-19-gate-re-run-on-pass-218-chain-22-of-25-pass-class-a-and-undo-blob-fail.md

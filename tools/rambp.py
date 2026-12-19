@@ -15,6 +15,7 @@ tools/ramwatch.py first).
 import argparse
 
 import _boot  # noqa: F401
+from memregion import classify  # noqa: E402
 from mgba_env import ensure_env  # noqa: E402  (the shared boot seam)
 ensure_env()  # sys.path + the LD_PRELOAD re-exec; must precede the bindings
 from capstone import Cs, CS_ARCH_ARM, CS_MODE_THUMB  # noqa: E402
@@ -54,20 +55,21 @@ def main():
     def now():
         return bytes(view[off + i] for i in range(a.ln))
 
+    rom = open(a.rom, "rb").read()
     dis = Cs(CS_ARCH_ARM, CS_MODE_THUMB)
     prev, trace, hits = now(), [], 0
     for step in range(a.max_steps):
         core.step()
         cur = now()
-        pc = core.cpu.pc & 0xFFFFFF
+        pc = core.cpu.pc
         if cur == prev:
             trace.append(pc)
             continue
         hits += 1
-        ins = next(dis.disasm(rom[pc:pc + 4], pc), None)
+        ins = next(dis.disasm(rom[pc - 0x08000000:pc - 0x08000000 + 4], pc), None)
         print("CHANGE %d at frame %s step %d: %s -> %s" %
               (hits, core.frame_counter, step, prev.hex(), cur.hex()), flush=True)
-        print("  pc %06X: %s" % (pc, "%s %s" % (ins.mnemonic, ins.op_str) if ins else "?"))
+        print("  pc %08X: %s" % (pc, "%s %s" % (ins.mnemonic, ins.op_str) if ins else "?"))
         seen, uniq = set(), []
         for p in reversed(trace[-a.ctx * 6:]):
             if p not in seen:
@@ -77,12 +79,11 @@ def main():
         print("  " + " ".join("%s=%08X" % (n, core.cpu.gprs[i] & 0xFFFFFFFF)
                               for i, n in enumerate(NAMES)))
         for i in range(15):
-            v = core.cpu.gprs[i] & 0xFFFFFF
-            if 0x02000000 <= v < 0x03008000:
-                reg = "iwram" if v >= 0x03000000 else "wram"
-                b0 = 0x03000000 if reg == "iwram" else 0x02000000
+            hit = classify(core.cpu.gprs[i])
+            if hit is not None:
+                reg, off = hit
                 print("%s (%s):" % (NAMES[i], reg))
-                print(hexdump(getattr(core.memory, reg).u8, v - b0, 32))
+                print(hexdump(getattr(core.memory, reg).u8, off, 32))
         prev = cur
         if hits >= a.count:
             return

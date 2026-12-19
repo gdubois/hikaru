@@ -15,6 +15,7 @@ import argparse
 import os
 
 import _boot  # noqa: F401
+from memregion import classify  # noqa: E402
 from mgba_env import ensure_env  # noqa: E402  (the shared boot seam)
 ensure_env()  # sys.path + the LD_PRELOAD re-exec; must precede the bindings
 from capstone import Cs, CS_ARCH_ARM, CS_MODE_THUMB  # noqa: E402
@@ -83,12 +84,12 @@ def main():
     hits = 0
     for step in range(a.max_steps):
         core.step()
-        pc = core.cpu.pc & 0xFFFFFF
+        pc = core.cpu.pc
         if pc != want:
-            pcs.append(pc)
+            pcs.append(pc & 0xFFFFFF)
             continue
         hits += 1
-        ins = next(dis.disasm(rom[pc:pc + 4], pc), None)
+        ins = next(dis.disasm(rom[pc - 0x08000000:pc - 0x08000000 + 4], pc), None)
         print("HIT %d at frame %s step %d: %06X %s" % (
             hits, core.frame_counter, step, pc,
             "%s %s" % (ins.mnemonic, ins.op_str) if ins else "?"), flush=True)
@@ -102,10 +103,9 @@ def main():
         print(" ".join("%s=%08X" % (n, core.cpu.gprs[i] & 0xFFFFFFFF)
                        for i, n in enumerate(names)))
         for i in range(15):
-            v = core.cpu.gprs[i] & 0xFFFFFF
-            if 0x02000000 <= v < 0x03008000:
-                reg = "iwram" if v >= 0x03000000 else "wram"
-                off = v - (0x03000000 if reg == "iwram" else 0x02000000)
+            hit = classify(core.cpu.gprs[i])
+            if hit is not None:
+                reg, off = hit
                 print("%s (%s):" % (names[i], reg))
                 print(hexdump(getattr(core.memory, reg).u8, off, a.dump))
         if hits >= a.count:

@@ -3,7 +3,7 @@
 Every piece of text in the patch in one place. Source of truth: `docs/text-index.tsv`, cross-checked against the shipped patch stages by `tools/textindex.py` (run from `tools/check.py`'s pytest suite).
 `RANGES` are ROM offsets in the post-text image; `*` means the whole write-set of `STAGE`. Notes are in the TSV only (`tools/textindex.py --dump ID`).
 
-## painted (84)
+## painted (85)
 
 ID | SCREEN | KIND | ENCODING | JP | EN | PALETTE | BOX | STAGE | RANGES | STATUS
 --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
@@ -91,6 +91,7 @@ gfx.options.tilemap.data-a1 | options screen | BG tilemap | 4bpp, u16 cell (tile
 gfx.options.tilemap.erb-bots | options screen | BG tilemap | 4bpp, u16 cell (tile index + palette) | ERASE DATA R/A bottoms (starburst) | ERASE DATA (R/A bottoms, now correct) | 20 (0x50 high byte) | ERASE row bottom cells (r07) | patches/gfx_labels.tsv | 0x33D870+0x20,0x33D3F8+0x20 | painted
 gfx.options.tilemap.pass142 | options screen | BG tilemap | 4bpp, u16 cell (tile index + palette) | stray A-glyph tile on the ERASE DATA top band | top-band cell 18 repointed to the word-window tile | 20 (0x50 high byte) | TOP_B cell 18 | patches/gfx_options_pass142.tsv | 0x33D3D0+0x2 | painted
 gfx.kifu.markers | kifu list / saved record preview | 16x16 OBJ player markers (obj#34/35) | 4bpp chunky, 2x2 row-major tiles, 128 B per run | 黒/白 16x16 glyph art at (30,3)/(30,20) | go-stone icons: black disc (body 14, rim 2, hilite 3) / white disc (body 1, rim 2, hilite 3) | OBJ palette group 0 (probe f35400: 1=188, 2=220, 3=252, 14=100 grey) | (30,3) and (30,20) 16x16 | patches/gfx_marker_icons.tsv | 0xBEE84+0x80,0xE7F04+0x80 | painted
+gfx.games.replay | record replay list (GAMES page) | 48x16 OBJ word window (obj#22/23) | 4bpp chunky, 12 8x8 tiles row-major, 384 B run | 棋譜再生 4-glyph word run at (186,111) | REPLAY, narrow half-width 5x7 caps pitch 6, 35 px centred in the 48 px window | window palette idx 7 (measured ramp 3..7 = 222..255; 255 core = JP word core and END) | (186,111) 48x16 | patches/gfx_replay_label.tsv | 0x4deb4c+0x180 | painted
 
 ## shipped (10)
 

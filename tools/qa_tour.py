@@ -31,7 +31,7 @@ SCREENS: dict[str, tuple[str, list[int]]] = {
     "name_warn": ("tools/routes/name_warn.txt", [8400]),  # marquee message B
     "options": ("tools/routes/options.txt", [5300]),
     "crt_record": ("tools/routes/crt_record.txt", [8000, 9500]),  # RECORDS panel
-    "record_games": ("tools/routes/record_games.txt", [10400]),   # GAMES page
+    "record_games": ("tools/routes/record_games.txt", [10400]),   # GAMES list page: panel -> down tap -> A on GAMES (pass 217)
     "record_details": ("tools/routes/record_details_keys.txt", [10400]),
     "match_setup": ("tools/routes/match_setup.txt", [11200]),
     "multiplayer": ("tools/routes/multiplayer.txt", [7970]),
