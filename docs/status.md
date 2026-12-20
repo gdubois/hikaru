@@ -1,6 +1,15 @@
 # Status
 
-## Resume here (2026-12-20, label fix landed (pass-229), v0.7.13 NOT released; class-A name clip still open - fix it, gate 23/25)
+## Resume here (2026-12-20, pass-232: restore + descriptor levers falsified by vision; class-A clip still open, gate 23/25)
+- **Pass 232 (2026-12-20)**: both remaining class-A candidate levers put to the vision gate and
+  falsified. DFF8-tail 0x81 restore: terminator-eating form blacks out crt_record (the NUL is
+  the next slot's scan terminator); terminator-preserving form is inert (measure stops at NUL).
+  Descriptor w 7->13: committed build carrying 0x0d still reads "Na" / "/Rank" at 8x — the
+  binding cap is the scene-side string, not staging. Producer 0x08028424 has no direct `bl` or
+  stored pointer in the base ROM (indirect dispatch); 0x0807261C is an EN cave, not scene code.
+  Tree reverted to HEAD-clean; check.py green after rebuild (sha1 9a2a9422). Class A stays
+  OPEN known-limit; next real step is a tight rowtrace PROD window for the first producer
+  entry on crt_record. Entry docs/passes/pass-232-*.md.
 - **Label fix landed 2026-12-20 (pass 229), NOT released**: record-header name-field label "N" ->
   "Name " (text/script.tsv 0x68418), build sha1 `9a2a942210e13cc8ee4412bc52dd6192d787bd4f`. The
   class-A name-field clip is still open, so v0.7.13 is held - no tag, no gh release. The
@@ -11,18 +20,6 @@
   header reads "Name AA /Rank", Total "1W 0L 0D". The name-field clip (class A, pass-227 known
   limit) is untouched - the label fix is legibility only, and v0.7.13 is held until the clip is
   fixed. Entry docs/passes/pass-229-*.md.
-- **Pass 227 (2026-12-19) disposition**: class A record header (crt_record + record_details)
-  dispositioned as a KNOWN LIMIT. Root cause confirmed this pass by disassembling the producer
-  (0x08028424), measure (0x08028a64) and fill (0x080254E0-0x08025520) on the EN build ROM: the
-  scene caller 0x0807261C hands the row producer a string already missing the player name, the
-  generic measure counts it, and the producer rewrites the cap/total field (slot+0x12) every frame.
-  Lever 1 (append site) falsified pass-224 (drop is upstream/scene-side); lever 2 (cap field) is
-  producer-owned so a patch is inert (pass-222), and a count raise requires re-packing the packed
-  row extents (pass-223) - structural, not a local patch. Per the user's explicit "finish, don't
-  loop" directive this pass stops probing and records the disposition instead of opening another
-  trace into a confirmed-dead mechanism. Docs-only; no emulator work. Fixing it would require
-  naming + patching the scene's string-composition site or re-packing row extents - deep RE that
-  has resisted 6+ prior passes; available as a follow-up if the user wants to invest the effort.
 - **State-warp shot fix (2026-12-19, coordinator)**: `mgba_run --state S --shot N` replayed
   BOOT (Session never received the state; run()'s reset wiped it). Fixed `Session(a.rom, [],
   a.state)`; regression test_state_shot_matches_cold_frame green under WSL. ANY `--state
@@ -817,3 +814,4 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-228-2026-12-19-class-a-re-deep-dive-nameentry-hook-force-block-decoded-generic-row-force-trampoline-not-a-composer-scene-name-drop-remains-unpinned.md
 - docs/passes/state-warp-shot-fix-and-video-clip-protocol-2026-12-19.md
 - docs/passes/pass-229-2026-12-20-record-header-label-n-name-shipped-class-a-name-clip-unchanged-known-limit.md
+- docs/passes/pass-232-2026-12-20-class-a-header-restore-lever-and-descriptor-lever-falsified-by-vision-producer-reach-is-indirect-class-a-stays-open-known-limit.md

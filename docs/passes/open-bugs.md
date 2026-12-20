@@ -41,6 +41,16 @@ work/qa/vision/verdicts.json, model omp-main-vision-2026-12-19).
   pass records the disposition instead of tracing a confirmed-dead mechanism. Fix = name + patch
   the scene string-composition site or re-pack extents (deep RE, 6+ passes failed); follow-up
   available on user say-so. Entry: docs/passes/pass-227-*.md.
+  2026-12-20 addendum (pass-232): the two remaining candidate levers were put to the vision
+  gate and falsified. DFF8-tail 0x81 restore (nameentry cave): terminator-eating form blacks
+  out crt_record (DFF8[name_len]=0 is the next slot's scan terminator); terminator-preserving
+  form renders but is inert (measure stops at NUL). Descriptor w 7->13 at 0x082CF1D0: a build
+  carrying 0x0d still reads "Na" / "/Rank" at 8x — staging is not the binding cap. Statically,
+  producer 0x08028424 has no direct `bl` and no stored pointer in the base ROM (indirect
+  dispatch via handler 0x080250E0); 0x0807261C is an EN-build cave, not scene code — the scene
+  composition site is still unnamed. Both candidate stages reverted; class A stays OPEN
+  known-limit. Next real step: tight rowtrace PROD window on the first producer entry after
+  the A press on crt_record. Entry: docs/passes/pass-232-*.md.
 - CLOSED (pass-220, 2026-12-19): beginner_page FAIL - the crushed blob after UNDO at bottom
   right was the 有 16x16 undo-state cell (0x4EFBFC + twin 0x7F18C8) carrying decision 24's
   stretched 3 px YES; repainted `ON` in the 5x7 family at both copies (decision 55), gate
