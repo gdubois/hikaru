@@ -1,4 +1,8 @@
 ## Open bugs
+2026-12-20 (pass 229): the record-header name-field label shipped as the single glyph "N" is now
+"Name " (text/script.tsv 0x68418), proven by emulator route + vision read (header "Name AA
+/Rank"). The class-A name-field clip (2 glyphs on the 8-char save) is unchanged - the label fix is
+legibility only; class A stays open below.
 2026-12-19 (vision-gate re-run on the pass-218 chain b41a868f, coordinator 1x + 5x/6x reads):
 gate 22 pass / 3 fail; the 2026-12-18 "25/25 zero exceptions" claim does NOT reproduce on this
 chain and the manifest was re-recorded on it (render pin f10548167752, verdicts

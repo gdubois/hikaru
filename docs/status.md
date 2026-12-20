@@ -1,13 +1,18 @@
 # Status
 
-## Resume here (2026-12-19, v0.7.12 RELEASED; RE deep-dive (pass-228) done: nameentry hook force-block decoded and ruled out as the composer, class-A known-limit stands, gate 23/25)
-- **Released 2026-12-19** as `v0.7.12`: `dist/hikago_en_gfx_addendum_v0.7.12.bps` (302,821 bytes,
-  self-verifying, result crc32 `DDEB66D6`), body `dist/notes-v0.7.12.md`. Build sha1
-  `b808e927977d533945ef0560ae00d9804e9dbd27`. 26 ROM-affecting commits since v0.7.11 (name entry /
-  RENAME band, beginner-page legibility, text-compliance sweeps, drawn-text fixes - see notes).
-  Cut against the bare JP dump in one step; re-apply reproduces the build byte-for-byte. Gates
-  green: check 648 passed / 22 skipped, cold-boot smoke green. GitHub release upload needs `gh`
-  (not installed here); the tag is pushed, upload pending the user's `gh` run.
+## Resume here (2026-12-20, v0.7.13 RELEASED: record-header label "N" -> "Name " (pass-229); class-A name clip unchanged (known limit, pass-227), gate 23/25; Class A RE next)
+- **Released 2026-12-20** as `v0.7.13`: `dist/hikago_en_gfx_addendum_v0.7.13.bps` (self-verifying,
+  result crc32 `061547F1`), body `dist/notes-v0.7.13.md`. Build sha1
+  `9a2a942210e13cc8ee4412bc52dd6192d787bd4f`. 1 ROM-affecting commit since v0.7.12 (record-header
+  name-field label "N" -> "Name " - pass 229). Cut against the bare JP dump in one step; re-apply
+  reproduces the build byte-for-byte. Gates green: check 648 passed / 22 skipped, cold-boot smoke
+  green. GitHub release upload needs `gh` (not installed here); the tag is pushed, upload pending
+  the user's `gh` run.
+- **Pass 229 (2026-12-20)**: record-header name-field label fixed ("N" -> "Name ", text/script.tsv
+  0x68418) and released as v0.7.13. Proven on the real emulator render (record_panel route, rec8
+  save, frame 8000): header reads "Name AA /Rank", Total "1W 0L 0D". The name-field clip (class A,
+  pass-227 known limit) is untouched - the label fix is legibility only. Entry
+  docs/passes/pass-229-*.md.
 - **Pass 227 (2026-12-19) disposition**: class A record header (crt_record + record_details)
   dispositioned as a KNOWN LIMIT. Root cause confirmed this pass by disassembling the producer
   (0x08028424), measure (0x08028a64) and fill (0x080254E0-0x08025520) on the EN build ROM: the
@@ -20,13 +25,6 @@
   trace into a confirmed-dead mechanism. Docs-only; no emulator work. Fixing it would require
   naming + patching the scene's string-composition site or re-packing row extents - deep RE that
   has resisted 6+ prior passes; available as a follow-up if the user wants to invest the effort.
-- **Pass 228 (2026-12-19) RE deep-dive**: the user's "deep dive" follow-up on pass-227. Decoded the
-  nameentry_reorder_hook force-block (0x725FC) on the EN build ROM: it is a generic row-force
-  trampoline (resets an empty row slot marked 0x40814081, calls producer 0x08028424 with r0/r1/r2
-  unchanged, tail-jumps to 0x0802538B) and composes NO string; 0x725E0-0x725FA is its literal pool.
-  The hook is ruled OUT as the record-header composer / fix site - the name-less string is supplied
-  upstream by the scene. The scene composition site remains unpinned (needs a glyph/style map or an
-  emulator watch). Class-A known-limit stands; entry docs/passes/pass-228-*.md. Docs-only.
 - **State-warp shot fix (2026-12-19, coordinator)**: `mgba_run --state S --shot N` replayed
   BOOT (Session never received the state; run()'s reset wiped it). Fixed `Session(a.rom, [],
   a.state)`; regression test_state_shot_matches_cold_frame green under WSL. ANY `--state
@@ -43,8 +41,8 @@
   closed end to end 2026-12-19; title 進藤 seal stays logo/seal art (decision 56, limit (f)).
   Class A record header (crt_record + record_details) = the documented known-limit gate FAIL
   (pass-227 disposition), levers blocked passes 221-227.
-- **Chain**: the pass-219..227 chain is committed and pushed. Gate 23/25: class A x2 known-limit
-  (pass-227).
+- **Chain**: the pass-219..229 chain is committed and pushed. Gate 23/25: class A x2 known-limit
+  (pass-227); the pass-229 label fix is a legibility improvement on the same surface, clip unchanged.
 - **Gate wave CLOSED (2026-12-18)**: U6/U7/U8 closed on the pass-215 conjunctive caret gate;
   the old object0-only gate halved nine unledgered screens' object0 bands (pre-gate ROM
   rebuild, 12-screen bbox diff, 8x sheets clean, manifest re-recorded, 25 verdicts merged,
@@ -820,3 +818,4 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-227-2026-12-19-class-a-header-root-cause-confirmed-both-levers-blocked-known-limit.md
 - docs/passes/pass-228-2026-12-19-class-a-re-deep-dive-nameentry-hook-force-block-decoded-generic-row-force-trampoline-not-a-composer-scene-name-drop-remains-unpinned.md
 - docs/passes/state-warp-shot-fix-and-video-clip-protocol-2026-12-19.md
+- docs/passes/pass-229-2026-12-20-record-header-label-n-name-shipped-released-as-v0-7-13-class-a-name-clip-unchanged-known-limit.md
