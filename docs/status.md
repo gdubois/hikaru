@@ -1,18 +1,16 @@
 # Status
 
-## Resume here (2026-12-20, v0.7.13 RELEASED: record-header label "N" -> "Name " (pass-229); class-A name clip unchanged (known limit, pass-227), gate 23/25; Class A RE next)
-- **Released 2026-12-20** as `v0.7.13`: `dist/hikago_en_gfx_addendum_v0.7.13.bps` (self-verifying,
-  result crc32 `061547F1`), body `dist/notes-v0.7.13.md`. Build sha1
-  `9a2a942210e13cc8ee4412bc52dd6192d787bd4f`. 1 ROM-affecting commit since v0.7.12 (record-header
-  name-field label "N" -> "Name " - pass 229). Cut against the bare JP dump in one step; re-apply
-  reproduces the build byte-for-byte. Gates green: check 648 passed / 22 skipped, cold-boot smoke
-  green. GitHub release upload needs `gh` (not installed here); the tag is pushed, upload pending
-  the user's `gh` run.
+## Resume here (2026-12-20, label fix landed (pass-229), v0.7.13 NOT released; class-A name clip still open - fix it, gate 23/25)
+- **Label fix landed 2026-12-20 (pass 229), NOT released**: record-header name-field label "N" ->
+  "Name " (text/script.tsv 0x68418), build sha1 `9a2a942210e13cc8ee4412bc52dd6192d787bd4f`. The
+  class-A name-field clip is still open, so v0.7.13 is held - no tag, no gh release. The
+  release.py gate chain ran green locally (check 648 passed / 22 skipped, smoke ok, bps
+  self-verifying, re-apply matches), producing only gitignored dist/ artifacts.
 - **Pass 229 (2026-12-20)**: record-header name-field label fixed ("N" -> "Name ", text/script.tsv
-  0x68418) and released as v0.7.13. Proven on the real emulator render (record_panel route, rec8
-  save, frame 8000): header reads "Name AA /Rank", Total "1W 0L 0D". The name-field clip (class A,
-  pass-227 known limit) is untouched - the label fix is legibility only. Entry
-  docs/passes/pass-229-*.md.
+  0x68418). Proven on the real emulator render (record_panel route, rec8 save, frame 8000):
+  header reads "Name AA /Rank", Total "1W 0L 0D". The name-field clip (class A, pass-227 known
+  limit) is untouched - the label fix is legibility only, and v0.7.13 is held until the clip is
+  fixed. Entry docs/passes/pass-229-*.md.
 - **Pass 227 (2026-12-19) disposition**: class A record header (crt_record + record_details)
   dispositioned as a KNOWN LIMIT. Root cause confirmed this pass by disassembling the producer
   (0x08028424), measure (0x08028a64) and fill (0x080254E0-0x08025520) on the EN build ROM: the
@@ -818,4 +816,4 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-227-2026-12-19-class-a-header-root-cause-confirmed-both-levers-blocked-known-limit.md
 - docs/passes/pass-228-2026-12-19-class-a-re-deep-dive-nameentry-hook-force-block-decoded-generic-row-force-trampoline-not-a-composer-scene-name-drop-remains-unpinned.md
 - docs/passes/state-warp-shot-fix-and-video-clip-protocol-2026-12-19.md
-- docs/passes/pass-229-2026-12-20-record-header-label-n-name-shipped-released-as-v0-7-13-class-a-name-clip-unchanged-known-limit.md
+- docs/passes/pass-229-2026-12-20-record-header-label-n-name-shipped-class-a-name-clip-unchanged-known-limit.md

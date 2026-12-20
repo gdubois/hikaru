@@ -1,7 +1,7 @@
-## Pass 229 (2026-12-20): record-header label "N" -> "Name " shipped; released as v0.7.13; class-A name clip unchanged (known limit)
+## Pass 229 (2026-12-20): record-header label "N" -> "Name " shipped; class-A name clip unchanged (known limit)
 
 Slice: coordinator continuation (user: "continue the works and fix the remaining bugs";
-"commit, push, release patch (3rd digit) then try RE"). Two things landed this pass:
+"commit, push, release patch (3rd digit) then try RE"). One thing landed this pass:
 
 1. **The record-header name-field label fix** (the "remaining bug" left half-done).
    `text/script.tsv` row 0x68418 (JP "名前 ") shipped the EN as the single glyph "N" - an
@@ -10,8 +10,10 @@ Slice: coordinator continuation (user: "continue the works and fix the remaining
    it up through text2.py insert. No stage TSV, no cave, no hook - the label is a plain script
    string.
 
-2. **Release v0.7.13** (`dist/notes-v0.7.13.md`): the first patch release carrying the label fix,
-   cut against the bare JP dump in one step.
+The release was NOT made. The class-A name-field clip (the bug the user pointed at) is still
+open, and a label-only improvement must not ship as a "fixed" release. v0.7.13 is held - no tag,
+no gh release - until class A is actually fixed. (The release.py gate chain ran green locally,
+producing only gitignored dist/ artifacts.)
 
 ## Verification (the hard gate: emulator route + LLM vision read, not VRAM)
 - `tools/mgba_run.py "build/Hikaru no Go (English).gba" --route tools/routes/record_panel.txt`
@@ -29,7 +31,6 @@ Levers falsified passes 221-228. The scene-side fix (recovering the dropped name
 segment extent) remains the follow-up RE target - not started this pass.
 
 ## Tree state
-Committed: script.tsv label fix + this entry + status/open-bugs/notes. Release artifact
-`dist/hikago_en_gfx_addendum_v0.7.13.bps` (self-verifying; re-applies to the bare JP dump
-`a96299f5...` to reproduce build sha1 `9a2a942210e13cc8ee4412bc52dd6192d787bd4f`, crc32
-`061547F1`, 16 MiB). No emulator state touched beyond the read-only route shot.
+Committed: script.tsv label fix + this entry + status/open-bugs. `dist/notes-v0.7.13.md` and the
+local bps from the gate-chain run are gitignored, unpublished artifacts. No tag, no gh release.
+No emulator state touched beyond the read-only route shot.
