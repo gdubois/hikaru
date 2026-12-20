@@ -1,0 +1,3 @@
+# record_hdr: record-panel header row-0 width byte 0x07->0x0d (cap 15->27, pass 233)
+# 3-column apply_tsv form: DECIMAL rom_offset, old_hex, new_hex.
+2945488	07	0d

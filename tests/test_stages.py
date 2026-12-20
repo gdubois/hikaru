@@ -76,6 +76,7 @@ FROZEN_ORDER = (
     "patches/caret_u5_hook.tsv",
     "patches/gfx_marker_icons.tsv",
     "patches/gfx_replay_label.tsv",
+    "patches/record_hdr.tsv",
 )
 
 

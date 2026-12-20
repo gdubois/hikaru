@@ -93,7 +93,7 @@ gfx.options.tilemap.pass142 | options screen | BG tilemap | 4bpp, u16 cell (tile
 gfx.kifu.markers | kifu list / saved record preview | 16x16 OBJ player markers (obj#34/35) | 4bpp chunky, 2x2 row-major tiles, 128 B per run | 黒/白 16x16 glyph art at (30,3)/(30,20) | go-stone icons: black disc (body 14, rim 2, hilite 3) / white disc (body 1, rim 2, hilite 3) | OBJ palette group 0 (probe f35400: 1=188, 2=220, 3=252, 14=100 grey) | (30,3) and (30,20) 16x16 | patches/gfx_marker_icons.tsv | 0xBEE84+0x80,0xE7F04+0x80 | painted
 gfx.games.replay | record replay list (GAMES page) | 48x16 OBJ word window (obj#22/23) | 4bpp chunky, 12 8x8 tiles row-major, 384 B run | 棋譜再生 4-glyph word run at (186,111) | REPLAY, narrow half-width 5x7 caps pitch 6, 35 px centred in the 48 px window | window palette idx 7 (measured ramp 3..7 = 222..255; 255 core = JP word core and END) | (186,111) 48x16 | patches/gfx_replay_label.tsv | 0x4deb4c+0x180 | painted
 
-## shipped (10)
+## shipped (11)
 
 ID | SCREEN | KIND | ENCODING | JP | EN | PALETTE | BOX | STAGE | RANGES | STATUS
 --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
@@ -107,6 +107,7 @@ nameentry.keys | name-entry screen | keypad cursor handlers | THUMB instructions
 text.tutorial.nameline | story lesson panel, line under portrait thumb | engine text (name table 0x67990) | shift_jis, 4-byte GBA pointers | 藤原佐為 | Sai | - | - | text/script.tsv | 0x67990+0xC | shipped
 gfx.dlgname.palette | dialog box (salon/send-off scenes) | BG palette accent repainted | 16-bit BGR555 palette words | violet 0x71af (engine accent); teal 0x6308 / cyan 0x7fec (name bank) | yellow speaker names | BG pal bank 0 entries 3 and 7 (frame); dialog bank entries 8 and 9 (name stripe / body) | n/a (palette words) | patches/gfx_dlgnames.tsv | 0x323D16+0x2,0x323D1E+0x2,0x325D86+0x2,0x325D8E+0x2,0x67568+0x2,0x6756A+0x2,0x67588+0x2,0x6758A+0x2,0x675A8+0x2,0x675AA+0x2,0xFFD94+0x2,0xFFD96+0x2 | shipped
 gfx.dlgname.labelspans | classroom conversation lines | engine | cp932 label token + GBA pointer repoints | see text/script.tsv JP column | see text/script.tsv EN column (115 rows) | n/a (label span rides dialog-bank entry 9 accent) | - | text/script.tsv | file:text/script.tsv | shipped
+gfx.record.header | record panel (CRT monitor) | row-0 descriptor width byte | ROM byte at 0x082CF1D0 (compose cap 2*byte+1) | Name (player name) /Rank header clipped to cap 15 pairs | Name (player name) /Rank header full width | - | - | patches/record_hdr.tsv | 0x2CF1D0+0x1 | shipped
 
 ## open (2)
 

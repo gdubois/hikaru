@@ -121,6 +121,10 @@ STAGES = (
     Stage("patches/gfx_replay_label.tsv",
           "tools/gfx_replay_label.py (pass 218): GAMES replay-button word run "
           "0x4deb4c+0x180 repainted REPLAY over the gfx_kifu partial blanking", ""),
+    Stage("patches/record_hdr.tsv",
+          "pass 233: record-header row-0 width byte 0x07->0x0d (cap 15->27); "
+          "named-save header renders fully (vision-proven); keyboard-flow "
+          "crt_record clip is a separate scene-side drop, still open", ""),
 )
 
 _PATH_RE = re.compile(r"patches/[A-Za-z0-9_.-]+\.tsv\Z")

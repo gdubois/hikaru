@@ -1,15 +1,17 @@
 # Status
 
-## Resume here (2026-12-20, pass-232: restore + descriptor levers falsified by vision; class-A clip still open, gate 23/25)
-- **Pass 232 (2026-12-20)**: both remaining class-A candidate levers put to the vision gate and
-  falsified. DFF8-tail 0x81 restore: terminator-eating form blacks out crt_record (the NUL is
-  the next slot's scan terminator); terminator-preserving form is inert (measure stops at NUL).
-  Descriptor w 7->13: committed build carrying 0x0d still reads "Na" / "/Rank" at 8x — the
-  binding cap is the scene-side string, not staging. Producer 0x08028424 has no direct `bl` or
-  stored pointer in the base ROM (indirect dispatch); 0x0807261C is an EN cave, not scene code.
-  Tree reverted to HEAD-clean; check.py green after rebuild (sha1 9a2a9422). Class A stays
-  OPEN known-limit; next real step is a tight rowtrace PROD window for the first producer
-  entry on crt_record. Entry docs/passes/pass-232-*.md.
+## Resume here (2026-12-20, pass-233: record-header width byte 0x07->0x0d landed, named-save flow vision-proven; keyboard-flow "Na" clip isolated to the caller's draw bound, still open)
+- **Pass 233 (2026-12-20)**: `patches/record_hdr.tsv` (0x2CF1D0, 0x07->0x0d, compose cap
+  15->27) landed and vision-proven on the named-save flow: record_panel reads
+  "Name AAAAAAAA /Rank" in full. Battery re-read on build 6320851f...: crt_record
+  f9500 + record_details f10400 still "Na /Rank" (keyboard flow). Traces prove the
+  compose BUF is correct at fill ("Name\x00AA") and struct fields are identical
+  between flows - the clip is the draw-loop end bound [sp,#0x28] (r0 at compose
+  entry 0x080250E0, no direct BL callers). Next lever: register dump at 0x080250E0.
+  check.py 650 passed; smoke ok; battery ran on the build sha1. Entry
+  docs/passes/pass-233-*.md. Class A keyboard flow remains the one open gate FAIL.
+- Pass 232 (2026-12-20): both remaining class-A levers falsified by vision (detail in
+  docs/passes/pass-232-*.md); superseded by the pass-233 ruling above.
 - **Label fix landed 2026-12-20 (pass 229), NOT released**: record-header name-field label "N" ->
   "Name " (text/script.tsv 0x68418), build sha1 `9a2a942210e13cc8ee4412bc52dd6192d787bd4f`. The
   class-A name-field clip is still open, so v0.7.13 is held - no tag, no gh release. The
@@ -595,6 +597,7 @@
 ## Pass log
 One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by number. A new entry is a new file (heading slugged, lowercase) plus its line here - `python3 tools/splitstatus.py --check` fails on a file that is missing from the list or missing from disk.
 
+- docs/passes/pass-233-2026-12-20-record-header-width-byte-0x07-0x0d-landed-named-save-flow-vision-proven-keyboard-flow-na-clip-isolated-to-the-caller-s-draw-bound-still-open.md
 - docs/passes/recent-committed-0d4c0110.md
 - docs/passes/recent-retro-fixes-pass-16.md
 - docs/passes/open-bugs.md
