@@ -147,7 +147,7 @@
       "token": "no"
     },
     "model": "omp-main-vision-2026-12-21",
-    "notes": "HANDICAP SETUP, 3 STONES. Clean."
+    "notes": "HANDICAP SETUP, 3 STONES, NONE. Clean."
   },
   "hcap_values@23520": {
     "answers": {
@@ -157,7 +157,7 @@
       "token": "no"
     },
     "model": "omp-main-vision-2026-12-21",
-    "notes": "HANDICAP SETUP, 2 STONES. Clean."
+    "notes": "HANDICAP SETUP, 2 STONES, NONE. Clean."
   },
   "hub@10000": {
     "answers": {
@@ -207,7 +207,7 @@
       "token": "no"
     },
     "model": "omp-main-vision-2026-12-21",
-    "notes": "Setup, 3.5 komi selected, KOMI label clean."
+    "notes": "KOMI selected, 3.5 KOMI. Clean."
   },
   "komi_values@18060": {
     "answers": {
@@ -217,7 +217,7 @@
       "token": "no"
     },
     "model": "omp-main-vision-2026-12-21",
-    "notes": "Setup, 7.5 komi selected. Clean."
+    "notes": "KOMI selected, 7.5 KOMI. Clean."
   },
   "match_intro@17800": {
     "answers": {
@@ -237,7 +237,7 @@
       "token": "no"
     },
     "model": "omp-main-vision-2026-12-21",
-    "notes": "Setup screen clean; KOMI label stacked KO/MI in narrow cell (legible, pre-existing)."
+    "notes": "Beginner setup: AUTO SETUP OFF, 9 BOARD, FX ON, 3.5 KOMI, BLACK, BEGINNER SETUP, HANDICAP NONE. Clean."
   },
   "match_tabs@15400": {
     "answers": {
@@ -527,7 +527,7 @@
       "token": "no"
     },
     "model": "omp-main-vision-2026-12-21",
-    "notes": "Setup WHITE, COLOR label. Clean."
+    "notes": "COLOR selected, WHITE. Clean."
   },
   "route:match_commits@40179": {
     "answers": {
@@ -537,7 +537,7 @@
       "token": "no"
     },
     "model": "omp-main-vision-2026-12-21",
-    "notes": "Setup HANDICAP, BLACK, 7.5, NONE. Clean."
+    "notes": "HANDICAP SETUP, 7.5 KOMI, BLACK. Clean."
   },
   "route:match_ring@21399": {
     "answers": {
@@ -547,7 +547,7 @@
       "token": "no"
     },
     "model": "omp-main-vision-2026-12-21",
-    "notes": "Setup AUTO SETUP highlighted. Clean."
+    "notes": "AUTO SETUP selected. Clean."
   },
   "route:match_setuppad@19939": {
     "answers": {
@@ -687,7 +687,7 @@
       "token": "no"
     },
     "model": "omp-main-vision-2026-12-21",
-    "notes": "Setup screen. Clean."
+    "notes": "AUTO SETUP ON, KOMI selected. Clean."
   },
   "route:rankup@59509": {
     "answers": {
@@ -721,13 +721,13 @@
   },
   "route:repro_erase@6319": {
     "answers": {
-      "garble": "yes",
+      "garble": "no",
       "kana": "no",
-      "style": "no",
+      "style": "yes",
       "token": "no"
     },
     "model": "omp-main-vision-2026-12-21",
-    "notes": "Erase-confirm dialog: Yes/No box shows only 'S' over 'No' - 'Yes' clipped."
+    "notes": "ERASE DATA confirm: Yes/No box, dialog text complete and readable. dlg_width proof."
   },
   "route:repro_nameentry@8251": {
     "answers": {

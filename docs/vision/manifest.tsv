@@ -1,4 +1,4 @@
-#render	88a6ee2a6462e0ee9348982d0a317ebe7e2b3293
+#render	e371fd61b6bd9950fba57670a4668cee4a538be4
 #key	route	frame	shot	shot_sha1	verdict	model	judged_at	known_open
 boot@150	tools/routes/boot.txt	150	work/qa/vision/boot/f000150.png	267b0ac1e8e9f90117a742b4952682a37a224f5c	pass	omp-main-vision-2026-12-21	2026-12-21T14:41:04Z	
 boot@500	tools/routes/boot.txt	500	work/qa/vision/boot/f000500.png	cc7e3598de3e912bf480e8a1fd16fc5fb66345ac	pass	omp-main-vision-2026-12-21	2026-12-21T14:41:04Z	
@@ -16,7 +16,7 @@ crt_record@8000	tools/routes/crt_record.txt	8000	work/qa/vision/crt_record/f0080
 crt_record@9500	tools/routes/crt_record.txt	9500	work/qa/vision/crt_record/f009500.png	0a97e907ed92335f431ff758147396d461b76336	pass	omp-main-vision-2026-12-21	2026-12-21T15:07:46Z	
 record_games@10400	tools/routes/record_games.txt	10400	work/qa/vision/record_games/f010400.png	82b97b5c06352025392a92b73721ecdf73ca9f20	pass	omp-main-vision-2026-12-21	2026-12-21T14:41:04Z	
 record_details@10400	tools/routes/record_details_keys.txt	10400	work/qa/vision/record_details/f010400.png	3a066da6c2b8ff4c1c5fadf193e1c848a36a466e	pass	omp-main-vision-2026-12-21	2026-12-21T15:07:46Z	
-match_setup@11200	tools/routes/match_setup.txt	11200	work/qa/vision/match_setup/f011200.png	3c05e7e93c625730b93f57ddc1a039bbe277ace7	pass	omp-main-vision-2026-12-21	2026-12-21T14:41:04Z	
+match_setup@11200	tools/routes/match_setup.txt	11200	work/qa/vision/match_setup/f011200.png	d27cf9b35a898037ff95f04c29eed801a16975a8	pass	omp-main-vision-2026-12-21	2026-12-21T18:36:18Z	
 multiplayer@7970	tools/routes/multiplayer.txt	7970	work/qa/vision/multiplayer/f007970.png	a0943ecc1ea86a85b075f9c8dd5c17f091f91ffc	pass	omp-main-vision-2026-12-21	2026-12-21T14:41:04Z	
 freeplay@13400	tools/routes/freeplay.txt	13400	work/qa/vision/freeplay/f013400.png	76ea80db24ee8feaad3f032258804197e44ef915	pass	omp-main-vision-2026-12-21	2026-12-21T14:41:04Z	
 freeplay@13850	tools/routes/freeplay.txt	13850	work/qa/vision/freeplay/f013850.png	67ecf76cf337b84208f5c3e8ea620f77831e3873	pass	omp-main-vision-2026-12-21	2026-12-21T14:41:04Z	
@@ -26,10 +26,10 @@ match_tabs@18000	tools/routes/match_tabs.txt	18000	work/qa/vision/match_tabs/f01
 match_tabs@19300	tools/routes/match_tabs.txt	19300	work/qa/vision/match_tabs/f019300.png	2a380916d0241db149c810d50574aa9cc4acc131	pass	omp-main-vision-2026-12-21	2026-12-21T14:41:04Z	
 match_tabs@20600	tools/routes/match_tabs.txt	20600	work/qa/vision/match_tabs/f020600.png	633ccadfd81fd5108447761a7c5aae91c0422737	pass	omp-main-vision-2026-12-21	2026-12-21T14:41:04Z	
 match_tabs@21900	tools/routes/match_tabs.txt	21900	work/qa/vision/match_tabs/f021900.png	2635592c33561c8bab3309a4a921bc205953f520	pass	omp-main-vision-2026-12-21	2026-12-21T14:41:04Z	
-komi_values@15540	tools/routes/match_komimap.txt	15540	work/qa/vision/komi_values/f015540.png	fecc67c2d15e9b236c040457d2f97620cf649a52	pass	omp-main-vision-2026-12-21	2026-12-21T14:41:04Z	
-komi_values@18060	tools/routes/match_komimap.txt	18060	work/qa/vision/komi_values/f018060.png	4c0ad4c9d7f90044965bf686d5de473622aebcc4	pass	omp-main-vision-2026-12-21	2026-12-21T14:41:04Z	
-hcap_values@22260	tools/routes/match_hcapmap.txt	22260	work/qa/vision/hcap_values/f022260.png	d36070ecf7506867e4ccaefb6805596ba292ec23	pass	omp-main-vision-2026-12-21	2026-12-21T14:41:04Z	
-hcap_values@23520	tools/routes/match_hcapmap.txt	23520	work/qa/vision/hcap_values/f023520.png	8020fcd3417ecfd82ecb563025e77effb72dd11b	pass	omp-main-vision-2026-12-21	2026-12-21T14:41:04Z	
+komi_values@15540	tools/routes/match_komimap.txt	15540	work/qa/vision/komi_values/f015540.png	d2db154f03056001bb6460160146012335188827	pass	omp-main-vision-2026-12-21	2026-12-21T18:36:18Z	
+komi_values@18060	tools/routes/match_komimap.txt	18060	work/qa/vision/komi_values/f018060.png	1312e2c2a5eea469c416db8adc8c8b42b952230a	pass	omp-main-vision-2026-12-21	2026-12-21T18:36:18Z	
+hcap_values@22260	tools/routes/match_hcapmap.txt	22260	work/qa/vision/hcap_values/f022260.png	87ade5781975a6e96c96fac42e3631afd70d9ddf	pass	omp-main-vision-2026-12-21	2026-12-21T18:36:18Z	
+hcap_values@23520	tools/routes/match_hcapmap.txt	23520	work/qa/vision/hcap_values/f023520.png	3fdd13c5492b03ba8c7376432aca68ec8c46027c	pass	omp-main-vision-2026-12-21	2026-12-21T18:36:18Z	
 beginner_page@13000	tools/routes/beg_page.txt	13000	work/qa/vision/beginner_page/f013000.png	898f5238b4440e0e5fca295863061e9be1bb8fdf	pass	omp-main-vision-2026-12-21	2026-12-21T14:41:04Z	
 beginner_page@13400	tools/routes/beg_page.txt	13400	work/qa/vision/beginner_page/f013400.png	898f5238b4440e0e5fca295863061e9be1bb8fdf	pass	omp-main-vision-2026-12-21	2026-12-21T14:41:04Z	
 freeplay_panel@41000	tools/routes/freeplay_side.txt	41000	work/qa/vision/freeplay_panel/f041000.png	e5efbd4f153497fa64d686abcf1bcab4f393bdf8	pass	omp-main-vision-2026-12-21	2026-12-21T14:41:04Z	
@@ -54,9 +54,9 @@ route:hub_left@10109	tools/routes/hub_left.txt	10109	work/qa/vision/route-hub_le
 route:idle@5999	tools/routes/idle.txt	5999	work/qa/vision/route-idle/f005999.png	4102a1cb5e33e79826bdbffd5b5fdfa221f6b017	fail	omp-main-vision-2026-12-21	2026-12-21T14:50:02Z	Title brush kanji KEPT by ruling 8 (gfx.title.brushkanji, pass 37)
 route:lesson_panel@15359	tools/routes/lesson_panel.txt	15359	work/qa/vision/route-lesson_panel/f015359.png	f32c94d1020d2de69420f762954cd415e398999a	fail	omp-main-vision-2026-12-21	2026-12-21T14:50:02Z	Title brush kanji KEPT by ruling 8 (gfx.title.brushkanji, pass 37)
 route:main@6339	tools/routes/main.txt	6339	work/qa/vision/route-main/f006339.png	0f515e33f82fb9f10887d38aa5a8a846a576128d	pass	omp-main-vision-2026-12-21	2026-12-21T14:50:02Z	
-route:match_color@15059	tools/routes/match_color.txt	15059	work/qa/vision/route-match_color/f015059.png	1624c8317c2ce8a9ee648f8de24ad9029aaa509e	pass	omp-main-vision-2026-12-21	2026-12-21T14:50:02Z	
-route:match_commits@40179	tools/routes/match_commits.txt	40179	work/qa/vision/route-match_commits/f040179.png	da6d0d491a42f554e943f4ba84c2cc984481f263	pass	omp-main-vision-2026-12-21	2026-12-21T14:50:02Z	
-route:match_ring@21399	tools/routes/match_ring.txt	21399	work/qa/vision/route-match_ring/f021399.png	8d6fc98ffe544d9f8a4ded650fef64d9e6109208	pass	omp-main-vision-2026-12-21	2026-12-21T14:50:02Z	
+route:match_color@15059	tools/routes/match_color.txt	15059	work/qa/vision/route-match_color/f015059.png	927bab886756698179d82066cb2af10ae2d330ad	pass	omp-main-vision-2026-12-21	2026-12-21T18:36:18Z	
+route:match_commits@40179	tools/routes/match_commits.txt	40179	work/qa/vision/route-match_commits/f040179.png	a459c217a71094374f56269a09bc5616cfccebe5	pass	omp-main-vision-2026-12-21	2026-12-21T18:36:18Z	
+route:match_ring@21399	tools/routes/match_ring.txt	21399	work/qa/vision/route-match_ring/f021399.png	cecd11e44a0ba0a4ce0600235b8ffd10221accd5	pass	omp-main-vision-2026-12-21	2026-12-21T18:36:18Z	
 route:match_setuppad@19939	tools/routes/match_setuppad.txt	19939	work/qa/vision/route-match_setuppad/f019939.png	58708b345941da76a5f4c2a70e64c6acdec984de	pass	omp-main-vision-2026-12-21	2026-12-21T14:50:02Z	
 route:match_titles@23459	tools/routes/match_titles.txt	23459	work/qa/vision/route-match_titles/f023459.png	58708b345941da76a5f4c2a70e64c6acdec984de	pass	omp-main-vision-2026-12-21	2026-12-21T14:50:02Z	
 route:match_values@33059	tools/routes/match_values.txt	33059	work/qa/vision/route-match_values/f033059.png	b0208fc9d4993c1858c805ce7207e2d1cddc2840	pass	omp-main-vision-2026-12-21	2026-12-21T14:50:02Z	
@@ -71,10 +71,10 @@ route:p68_a3@7499	tools/routes/p68_a3.txt	7499	work/qa/vision/route-p68_a3/f0074
 route:p74_all@32599	tools/routes/p74_all.txt	32599	work/qa/vision/route-p74_all/f032599.png	549ff27761171e3811e781f13c86adea3dd852df	pass	omp-main-vision-2026-12-21	2026-12-21T14:50:02Z	
 route:rank_probe@11659	tools/routes/rank_probe.txt	11659	work/qa/vision/route-rank_probe/f011659.png	147d52b4a00521c66f2cb1b5cc7a32ffdf3d9d5d	pass	omp-main-vision-2026-12-21	2026-12-21T14:50:02Z	
 route:rankup@59509	tools/routes/rankup.txt	59509	work/qa/vision/route-rankup/f059509.png	66e4c5897ca01d95564349c054e1fce5a5737b2b	fail	omp-main-vision-2026-12-21	2026-12-21T14:50:02Z	rankup terminal-frame clipped vertical strip, needs steady-state re-check (pass 237 inventory)
-route:rankup3@42669	tools/routes/rankup3.txt	42669	work/qa/vision/route-rankup3/f042669.png	0d7e92bab30e23cc790d949658cd99ec3d4aae61	pass	omp-main-vision-2026-12-21	2026-12-21T14:50:02Z	
+route:rankup3@42669	tools/routes/rankup3.txt	42669	work/qa/vision/route-rankup3/f042669.png	c10ae1a1f59334f87601827a073276bd3dc9fba2	pass	omp-main-vision-2026-12-21	2026-12-21T18:36:18Z	
 route:record_details_click@9649	tools/routes/record_details_click.txt	9649	work/qa/vision/route-record_details_click/f009649.png	bf447f35f3263aea5be810e35408d00b5101dbc5	pass	omp-main-vision-2026-12-21	2026-12-21T14:50:02Z	
 route:record_panel@10199	tools/routes/record_panel.txt	10199	work/qa/vision/route-record_panel/f010199.png	ecd02e8fe8c1b27da41dacf1b50a9a9b18bf2e19	pass	omp-main-vision-2026-12-21	2026-12-21T14:50:02Z	
-route:repro_erase@6319	tools/routes/repro_erase.txt	6319	work/qa/vision/route-repro_erase/f006319.png	355fc7b8022b702e9e4c1fc950b7cc762da6f5a4	fail	omp-main-vision-2026-12-21	2026-12-21T14:50:02Z	Erase confirm Yes/No box clips 'Yes' to 'S' (pass 237 inventory)
+route:repro_erase@6319	tools/routes/repro_erase.txt	6319	work/qa/vision/route-repro_erase/f006319.png	c69126a6634a719f3a872c2d9034e0b0a77996d3	pass	omp-main-vision-2026-12-21	2026-12-21T18:36:18Z	
 route:repro_nameentry@8251	tools/routes/repro_nameentry.txt	8251	work/qa/vision/route-repro_nameentry/f008251.png	13e88b1639c34180148121354c8c2fe4df47a5eb	pass	omp-main-vision-2026-12-21	2026-12-21T14:50:02Z	
 route:repro_nameentry_modes@6019	tools/routes/repro_nameentry_modes.txt	6019	work/qa/vision/route-repro_nameentry_modes/f006019.png	71a138f041359f36eaab42d34951d6d60dd37355	pass	omp-main-vision-2026-12-21	2026-12-21T14:50:02Z	
 route:repro_nameentry_tail@3391	tools/routes/repro_nameentry_tail.txt	3391	work/qa/vision/route-repro_nameentry_tail/f003391.png	41578c5fe276c041f944b5f5e89f147da2a8fcde	pass	omp-main-vision-2026-12-21	2026-12-21T14:50:02Z	
