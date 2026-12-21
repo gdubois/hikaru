@@ -608,6 +608,8 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 
 - docs/passes/pass-233-2026-12-20-record-header-width-byte-0x07-0x0d-landed-named-save-flow-vision-proven-keyboard-flow-na-clip-isolated-to-the-caller-s-draw-bound-still-open.md
 - docs/passes/pass-234-2026-12-21-class-a-keyboard-flow-header-hook-landed-vision-proven-crt-record-record-details-named-save-flow-untouched.md
+- docs/passes/pass-235-2026-12-21-rename-band-invisible-name-fixed-band-path-shifts-measures-restores-via-row-bytes-14-22.md
+- docs/passes/pass-236-2026-12-21-name-erase-warn-banner-fixed-blank-literal-0x0000-options-apex-box-corrected-84-not-80.md
 - docs/passes/recent-committed-0d4c0110.md
 - docs/passes/recent-retro-fixes-pass-16.md
 - docs/passes/open-bugs.md

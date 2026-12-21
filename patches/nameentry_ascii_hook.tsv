@@ -5,11 +5,12 @@
 # Fixes D1 (band never renders typed chars), D2 (saved name invisible on arrival),
 # D6 (committed codes garbled vs pressed cell), D7 (caret/tick artifacts). 3-col form.
 # Pass 194: the AD74 erase-slot nop (was "109940 5170 0000") is REMOVED - the store
-# stays JP strb r1,[r2]; with the EN pool literal 0x2000 at 0x0801AA9C it writes 0x00
-# into the deleted slot, so validator 0x0801ADA4 early-empty break warns on an erased
-# name (pass 190 nopped it and the warn banner never showed). Proven on scratch:
-# docs/passes/pass-194-wide-stride-family-pin.md.
-109212	40810000	00200000
+# stays JP strb r1,[r2] and writes the blank code's lo byte (0x00) at buf[slot+1].
+# The blank literal at 0x0801AA9C is 0x0000 (hi-store at 0x0801AD72 writes
+# buf[slot]): byte 0 == 0x00 makes validator 0x0801ADA4 early-empty break and the
+# warn banner shows on an erased name. 0x2000 left byte 0 == 0x20, banner dead.
+# Proven on scratch: docs/passes/pass-194-wide-stride-family-pin.md.
+109212	40810000	00000000
 109932	5300	1300
 109948	7f20	2026
 109950	4042	0020

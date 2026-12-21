@@ -56,7 +56,7 @@ from inkcheck import ink_from_shot  # noqa: E402  (ink extraction, not reinvente
 # the three A cells of ERASE DATA / DATA, apex rows y53-55 (pass 129: the old
 # y56 boxes gated the legs' top row, blind to the clipped apex users re-reported;
 # the verdict now demands ink in the apex's centre columns x0+2..x0+5)
-APEX_CELLS = ((80, 53, 8, 3), (127, 53, 8, 3), (145, 53, 8, 3))
+APEX_CELLS = ((84, 53, 8, 3), (127, 53, 8, 3), (145, 53, 8, 3))
 # D of ERASE DATA (x119-126): top bar row, the wedge box on the D interior (the
 # stray mouth's left/top block, pass 125), and the right stem pass 127 restores.
 # The mouth top bar and the stem share column x125, so the wedge box stops at x124

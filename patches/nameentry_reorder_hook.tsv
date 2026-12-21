@@ -1,11 +1,13 @@
-# pass 160 CR-2 cave trampoline (CaveProof): the saved-name push is reordered ahead of the
-# pad/creator call so creation measures the seeded name instead of the empty-name filler.
-# Hook bl at 0x08025386 (pad/creator) -> bl 0x080725B8 (cave); the 68-byte push/pop-free
-# trampoline at 0x080725B8 copies B154[0:9] -> DFF8[0:9] gated on B154[0] != 0 and tail-
-# jump the original creator. Proof: docs/passes/pass-160-*.md - 8-glyph RENAME band vs ABCD,
-# byte-identical new-game band, cave bytes never reach VRAM; byte plan tsvverify-green.
-# pass-169: the cap-7 stage's two trampoline fold retargets (rom 468414 0B->1D; rom 468440
-# B5F724FF->10E00000) merged into the row below so one stage owns the 0x0725B8 span
-# (stage-scan collision gate); final bytes unchanged vs the pass-169 proof build.
+# name-entry reorder trampoline (pass 160, normalized pass 235): the saved-name
+# push is reordered ahead of the pad/creator call so creation measures the
+# seeded name, normalized B154 -> DFF8 as (glyph, attr) cells padded with
+# 0x81 0x40 empty-cell pairs to 8 cells. Without the pad a short seed
+# measures short and per-commit redraws clip to the first glyph (band
+# shows "A" while storage holds "ABIQ"); raw stride-1 seeds copied
+# verbatim pair ('A','B') with attr bit 0x40 set, rendering the whole
+# band empty. Hook bl at 0x08025386 (pad/creator) -> bl 0x080725B8
+# (cave); the cave calls the normalizer at 0x08072678 and tail-jumps
+# the original creator. Proof: docs/passes/pass-160-*.md and pass 235.
 152454	03f04df8	4df017f9
-468408	0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000	094b1a78002a1dd0074b1a68074b1a60074b1a68074b1a60074b1a78074b1a7010e00000064b184754b10002f8df000258b10002fcdf00025cb1000200e000028b530208
+468408	0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000	044b03b41978002901d000f059f803bc18e000bf54b100020000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+468600	00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000	01235b06b120000254301b1801225206df200002f83012185878402811d000280fd0002118785b1c002819d0812817d008291fd21070521c00201070521c0131f0e7002118785b1c002809d0082911d21070521c18785b1c1070521c0131f1e7082907d281201070521c40201070521c0131f5e70020107070470000

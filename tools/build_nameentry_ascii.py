@@ -35,7 +35,8 @@ NCELLS = 90         # 6 rows x 15 cols; rows 6-7 are other-mode data, never type
 # corrected here (pass-148 wrote "2620", which decodes to movs r0,#0x26; the
 # intended movs r6,#0x20 is "2026").
 EDITS = [
-    (0x1AA9C, "40810000", "00200000"),  # literal blank char 0x8140 -> 0x2000
+    (0x1AA9C, "40810000", "00000000"),  # erase blank 0x0000: writer hi-store
+    # at 0x1AD72 writes buf[slot]; 0x2000 left byte 0 == 0x20, warn never fired
     (0x1AD6C, "5300", "1300"),          # lsls r3,r2,#1 -> movs r3,r2 (slot*1)
     (0x1AD74, "5170", "0000"),          # lo-store removed (movs r0,r0)
     (0x1AD7C, "7f20", "2026"),          # movs r6,#0x20 (blank fill byte)
