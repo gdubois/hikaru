@@ -6,11 +6,14 @@
 Chain, stopping at the first failure:
   1. tools/check.py                       (tests + lints)
   2. tools/smoke.py                       (cold boot reaches a live frame)
-  3. bps.py make base build dist/...bps   (self-verifying patch)
-  4. re-apply the bps to the base and compare sha1 with the build
-  5. notes gate: the release notes must name the build sha1 (stale notes
+  3. tools/vision_tests.py --check        (LLM vision verdicts on every route,
+                                           pinned to this build - no bypass;
+                                           re-shoot + re-read after any rebuild)
+  4. bps.py make base build dist/...bps   (self-verifying patch)
+  5. re-apply the bps to the base and compare sha1 with the build
+  6. notes gate: the release notes must name the build sha1 (stale notes
      shipped once - pass 122 - so the gate reads the sha1 out of the file)
-  6. gh release create <tag> ... --notes-file   - ONLY with --yes; publishing
+  7. gh release create <tag> ... --notes-file   - ONLY with --yes; publishing
      is the user's decision, the chain never reaches it on its own.
 
 --dry-run prints the command plan and stops before step 1.
@@ -50,6 +53,7 @@ def plan(version, notes, dist_dir):
     return [
         [sys.executable, "-X", "utf8", os.path.join(ROOT, "tools", "check.py")],
         [sys.executable, "-X", "utf8", os.path.join(ROOT, "tools", "smoke.py")],
+        [sys.executable, "-X", "utf8", os.path.join(ROOT, "tools", "vision_tests.py"), "--check"],
         [sys.executable, "-X", "utf8", BPS, "make", BASE, BUILD, bps],
     ], bps
 

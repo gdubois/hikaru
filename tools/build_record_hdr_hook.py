@@ -47,6 +47,13 @@ OUT = os.path.join(ROOT, "patches", "record_hdr_name_hook.tsv")
 # [0..13]) - never sp or r4-r10: touching sp blacks the scene and the
 # producer faithfully preserves clobbered callee-saved registers into the
 # composer (both vision-proven, pass 235).
+# shift path (pass 237): the dance normalizer writes DFF8 as
+# (glyph, attr) cell pairs padded with 0x81 0x40; shifting raw bytes
+# left the producer terminating on the first 0x00 attr byte, so only
+# the first glyph survived ("Name A" for "AA"). The shift path now
+# compacts cell pairs to stride-1 glyphs in place (write pointer never
+# passes the read pointer), NUL-terminates, then shifts glyphs +
+# terminator right by 5. The band path is unchanged.
 ASM = """
 bne skip_marker
 b 0x08072604
@@ -54,7 +61,7 @@ skip_marker:
 ldr r3, =0x0200DFF8
 cmp r0, r3
 bne restore
-ldr r2, [r1]
+ldrb r2, [r1]
 cmp r2, #0x0D
 beq shift
 b band
@@ -62,25 +69,38 @@ restore:
 ldr r2, [r0]
 b 0x08072618
 shift:
+push {r0, r1}
 ldr r3, =0x0200DFF8
-ldrb r2, [r3, #8]
-strb r2, [r3, #13]
-ldrb r2, [r3, #7]
-strb r2, [r3, #12]
-ldrb r2, [r3, #6]
-strb r2, [r3, #11]
-ldrb r2, [r3, #5]
-strb r2, [r3, #10]
-ldrb r2, [r3, #4]
-strb r2, [r3, #9]
-ldrb r2, [r3, #3]
-strb r2, [r3, #8]
-ldrb r2, [r3, #2]
-strb r2, [r3, #7]
-ldrb r2, [r3, #1]
-strb r2, [r3, #6]
-ldrb r2, [r3, #0]
-strb r2, [r3, #5]
+adds r0, r3, #0
+adds r2, r3, #0
+compact_loop:
+subs r1, r0, r3
+cmp r1, #8
+bhs term_done
+subs r1, r2, r3
+cmp r1, #16
+bhs term_done
+ldrb r1, [r2]
+cmp r1, #0
+beq term_done
+cmp r1, #0x81
+beq term_done
+strb r1, [r0]
+adds r0, #1
+adds r2, #2
+b compact_loop
+term_done:
+movs r1, #0
+strb r1, [r0]
+adds r0, #5
+subs r2, r0, #5
+shift_loop:
+ldrb r1, [r2]
+strb r1, [r0]
+subs r0, #1
+subs r2, #1
+cmp r2, r3
+bge shift_loop
 movs r2, #0x4E
 strb r2, [r3, #0]
 movs r2, #0x61
@@ -92,6 +112,7 @@ strb r2, [r3, #3]
 movs r2, #0x20
 strb r2, [r3, #4]
 movs r2, #0
+pop {r0, r1}
 b 0x08072618
 band:
 ldr r3, =0x0200DFF8
@@ -175,6 +196,9 @@ HEADER = (
     "# producer with r2 = 0 (descriptor byte2 for row 0): the marker-ext path would\n"
     "# pass r2 = [BUF] word, whose bit1 sets the vertical plot flag. Exits at the\n"
     "# cave's own bl 0x08028424; r0/r1 preserved. Stage order: after\n"
+    "# (pass 237) the shift path first compacts the dance normalizer's\n"
+    "# (glyph, attr) cell pairs to stride-1 glyphs - raw shifting terminated\n"
+    "# the producer on the first 0x00 attr byte (\"Name A\" for \"AA\").\n"
     "# nameentry_reorder_hook (places the dance cave) and record_hdr.\n"
     "# Scene gate (pass 235): prepend only when the flags struct at r1\n"
     "# has [0] == 0x0D (record-panel header); the name-entry band's\n"

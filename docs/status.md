@@ -1,5 +1,20 @@
 # Status
 
+## Resume here (2026-12-21, pass-237: class-A header first-glyph-only fixed - shift path compacts dance cell pairs; vision-proven on real build 88a6ee2a, all 5 class-A gate rows pass; check.py 681 passed)
+- **Pass 237 (2026-12-21)**: header rendered "Name A" for entered "AA"
+  because the dance normalizer writes (glyph, attr) cell pairs and the
+  shift path's raw byte shift terminated the producer on the first
+  0x00 attr byte. `shift` now compacts cell pairs to stride-1 glyphs
+  (r0/r1 push/pop-preserved) before shifting; gate fixed to `ldrb`.
+  Vision: crt_record f8000/f9500, record_details f10400, name_type4
+  f12109 ("Name AAAAAA"), townmap f25369 all full names; band f5450
+  seed 'a' intact. Vision gate clean 77 pass / 8 known-open.
+  Entry docs/passes/pass-237-*.md.
+- **Vision harness wired in** (2026-12-21): `tests/test_vision_shoot.py`
+  marked `vision` (excluded by pytest.ini addopts; `pytest -m vision`
+  runs it), and `tools/release.py` runs `vision_tests.py --check`
+  between smoke and bps make - no bypass flag. 85 rows shot and
+  LLM-read on build 88a6ee2a.
 ## Resume here (2026-12-21, pass-235: rename-band invisible name fixed, vision-proven on real build f2507ba5; check.py 650 passed, smoke ok)
 - **Pass 235 (2026-12-21)**: rename-band band path in
   `patches/record_hdr_name_hook.tsv` shifts the bare dance row, measures
@@ -610,6 +625,7 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-234-2026-12-21-class-a-keyboard-flow-header-hook-landed-vision-proven-crt-record-record-details-named-save-flow-untouched.md
 - docs/passes/pass-235-2026-12-21-rename-band-invisible-name-fixed-band-path-shifts-measures-restores-via-row-bytes-14-22.md
 - docs/passes/pass-236-2026-12-21-name-erase-warn-banner-fixed-blank-literal-0x0000-options-apex-box-corrected-84-not-80.md
+- docs/passes/pass-237-2026-12-21-record-header-first-glyph-only-cell-pair-compaction.md
 - docs/passes/recent-committed-0d4c0110.md
 - docs/passes/recent-retro-fixes-pass-16.md
 - docs/passes/open-bugs.md

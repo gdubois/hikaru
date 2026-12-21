@@ -1,0 +1,852 @@
+{
+  "archive@8300": {
+    "answers": {
+      "garble": "no",
+      "kana": "no",
+      "style": "yes",
+      "token": "no"
+    },
+    "model": "omp-main-vision-2026-12-21",
+    "notes": "Desk-room art, no legible text."
+  },
+  "beginner_page@13000": {
+    "answers": {
+      "garble": "no",
+      "kana": "no",
+      "style": "yes",
+      "token": "no"
+    },
+    "model": "omp-main-vision-2026-12-21",
+    "notes": "Beginner setup page, all rows English."
+  },
+  "beginner_page@13400": {
+    "answers": {
+      "garble": "no",
+      "kana": "no",
+      "style": "yes",
+      "token": "no"
+    },
+    "model": "omp-main-vision-2026-12-21",
+    "notes": "Same beginner page as f13000."
+  },
+  "boot@150": {
+    "answers": {
+      "garble": "no",
+      "kana": "no",
+      "style": "yes",
+      "token": "no"
+    },
+    "model": "omp-main-vision-2026-12-21",
+    "notes": "KONAMI logo, Latin only."
+  },
+  "boot@500": {
+    "answers": {
+      "garble": "no",
+      "kana": "no",
+      "style": "yes",
+      "token": "no"
+    },
+    "model": "omp-main-vision-2026-12-21",
+    "notes": "Konami Computer Entertainment Japan, Latin only."
+  },
+  "credits@46500": {
+    "answers": {
+      "garble": "no",
+      "kana": "no",
+      "style": "yes",
+      "token": "no"
+    },
+    "model": "omp-main-vision-2026-12-21",
+    "notes": "Route lands on Game 1 record screen (stale-land, known); text clean."
+  },
+  "crt_record@8000": {
+    "answers": {
+      "garble": "no",
+      "kana": "no",
+      "style": "yes",
+      "token": "no"
+    },
+    "model": "omp-main-vision-2026-12-21",
+    "notes": "Header 'Name AA' (both entered glyphs), '/Rank', Total 0W 0L 0D clean. Pass 237 compaction fix."
+  },
+  "crt_record@9500": {
+    "answers": {
+      "garble": "no",
+      "kana": "no",
+      "style": "yes",
+      "token": "no"
+    },
+    "model": "omp-main-vision-2026-12-21",
+    "notes": "Header 'Name AA' clean. Pass 237."
+  },
+  "dlg_speaker@17390": {
+    "answers": {
+      "garble": "no",
+      "kana": "no",
+      "style": "yes",
+      "token": "no"
+    },
+    "model": "omp-main-vision-2026-12-21",
+    "notes": "Akari 'Alright, I'll do my best!' Speaker name colored, dialog clean."
+  },
+  "dlg_speaker@18400": {
+    "answers": {
+      "garble": "no",
+      "kana": "no",
+      "style": "yes",
+      "token": "no"
+    },
+    "model": "omp-main-vision-2026-12-21",
+    "notes": "Akari opening-stones dialog, clean."
+  },
+  "dlg_wrap_door@9500": {
+    "answers": {
+      "garble": "no",
+      "kana": "no",
+      "style": "yes",
+      "token": "no"
+    },
+    "model": "omp-main-vision-2026-12-21",
+    "notes": "Dialog: game ending, turn off power, Press B. No wrap garble."
+  },
+  "freeplay@13400": {
+    "answers": {
+      "garble": "no",
+      "kana": "no",
+      "style": "yes",
+      "token": "no"
+    },
+    "model": "omp-main-vision-2026-12-21",
+    "notes": "Action bar PASS/END GAME/GIVE UP/PAUSE/UNDO/SET UP; bubble clean."
+  },
+  "freeplay@13850": {
+    "answers": {
+      "garble": "no",
+      "kana": "no",
+      "style": "yes",
+      "token": "no"
+    },
+    "model": "omp-main-vision-2026-12-21",
+    "notes": "Same PASS bar as f13400."
+  },
+  "freeplay_panel@41000": {
+    "answers": {
+      "garble": "no",
+      "kana": "no",
+      "style": "yes",
+      "token": "no"
+    },
+    "model": "omp-main-vision-2026-12-21",
+    "notes": "Side panel: GAME, Akari/AA PRISONERS 0 MOVES OFF. Clean."
+  },
+  "hcap_values@22260": {
+    "answers": {
+      "garble": "no",
+      "kana": "no",
+      "style": "yes",
+      "token": "no"
+    },
+    "model": "omp-main-vision-2026-12-21",
+    "notes": "HANDICAP SETUP, 3 STONES. Clean."
+  },
+  "hcap_values@23520": {
+    "answers": {
+      "garble": "no",
+      "kana": "no",
+      "style": "yes",
+      "token": "no"
+    },
+    "model": "omp-main-vision-2026-12-21",
+    "notes": "HANDICAP SETUP, 2 STONES. Clean."
+  },
+  "hub@10000": {
+    "answers": {
+      "garble": "no",
+      "kana": "no",
+      "style": "yes",
+      "token": "no"
+    },
+    "model": "omp-main-vision-2026-12-21",
+    "notes": "Desk-room art, no text."
+  },
+  "hub@8300": {
+    "answers": {
+      "garble": "no",
+      "kana": "no",
+      "style": "yes",
+      "token": "no"
+    },
+    "model": "omp-main-vision-2026-12-21",
+    "notes": "Desk-room art, no text."
+  },
+  "kifu_saved@33000": {
+    "answers": {
+      "garble": "no",
+      "kana": "no",
+      "style": "yes",
+      "token": "no"
+    },
+    "model": "omp-main-vision-2026-12-21",
+    "notes": "No record, SAVE, END. Clean."
+  },
+  "kifu_saved@43500": {
+    "answers": {
+      "garble": "no",
+      "kana": "no",
+      "style": "yes",
+      "token": "no"
+    },
+    "model": "omp-main-vision-2026-12-21",
+    "notes": "Game 1 record: 9, Hd. None, 14 moves, Black +Res. Clean."
+  },
+  "komi_values@15540": {
+    "answers": {
+      "garble": "no",
+      "kana": "no",
+      "style": "yes",
+      "token": "no"
+    },
+    "model": "omp-main-vision-2026-12-21",
+    "notes": "Setup, 3.5 komi selected, KOMI label clean."
+  },
+  "komi_values@18060": {
+    "answers": {
+      "garble": "no",
+      "kana": "no",
+      "style": "yes",
+      "token": "no"
+    },
+    "model": "omp-main-vision-2026-12-21",
+    "notes": "Setup, 7.5 komi selected. Clean."
+  },
+  "match_intro@17800": {
+    "answers": {
+      "garble": "no",
+      "kana": "no",
+      "style": "yes",
+      "token": "no"
+    },
+    "model": "omp-main-vision-2026-12-21",
+    "notes": "Akari intro dialog, clean."
+  },
+  "match_setup@11200": {
+    "answers": {
+      "garble": "no",
+      "kana": "no",
+      "style": "yes",
+      "token": "no"
+    },
+    "model": "omp-main-vision-2026-12-21",
+    "notes": "Setup screen clean; KOMI label stacked KO/MI in narrow cell (legible, pre-existing)."
+  },
+  "match_tabs@15400": {
+    "answers": {
+      "garble": "no",
+      "kana": "no",
+      "style": "yes",
+      "token": "no"
+    },
+    "model": "omp-main-vision-2026-12-21",
+    "notes": "PASS bar, bubble clean."
+  },
+  "match_tabs@16700": {
+    "answers": {
+      "garble": "no",
+      "kana": "no",
+      "style": "yes",
+      "token": "no"
+    },
+    "model": "omp-main-vision-2026-12-21",
+    "notes": "END GAME selected, bubble clean."
+  },
+  "match_tabs@18000": {
+    "answers": {
+      "garble": "no",
+      "kana": "no",
+      "style": "yes",
+      "token": "no"
+    },
+    "model": "omp-main-vision-2026-12-21",
+    "notes": "GIVE UP / RESIGN, bubble 'I RESIGN.' Clean."
+  },
+  "match_tabs@19300": {
+    "answers": {
+      "garble": "no",
+      "kana": "no",
+      "style": "yes",
+      "token": "no"
+    },
+    "model": "omp-main-vision-2026-12-21",
+    "notes": "PAUSE, bubble clean."
+  },
+  "match_tabs@20600": {
+    "answers": {
+      "garble": "no",
+      "kana": "no",
+      "style": "yes",
+      "token": "no"
+    },
+    "model": "omp-main-vision-2026-12-21",
+    "notes": "UNDO, bubble clean."
+  },
+  "match_tabs@21900": {
+    "answers": {
+      "garble": "no",
+      "kana": "no",
+      "style": "yes",
+      "token": "no"
+    },
+    "model": "omp-main-vision-2026-12-21",
+    "notes": "SET UP / BEGINNER SETTINGS, bubble clean."
+  },
+  "modes@9900": {
+    "answers": {
+      "garble": "no",
+      "kana": "no",
+      "style": "yes",
+      "token": "no"
+    },
+    "model": "omp-main-vision-2026-12-21",
+    "notes": "Desk-room art, cursor, no legible text."
+  },
+  "multiplayer@7970": {
+    "answers": {
+      "garble": "no",
+      "kana": "no",
+      "style": "yes",
+      "token": "no"
+    },
+    "model": "omp-main-vision-2026-12-21",
+    "notes": "AA Rank, LINK SETUP, cable prompt, CONNECT, RETURN HOME. Clean."
+  },
+  "name_entry@4000": {
+    "answers": {
+      "garble": "no",
+      "kana": "no",
+      "style": "yes",
+      "token": "no"
+    },
+    "model": "omp-main-vision-2026-12-21",
+    "notes": "GO! splash, clean English."
+  },
+  "name_entry@6300": {
+    "answers": {
+      "garble": "no",
+      "kana": "no",
+      "style": "yes",
+      "token": "no"
+    },
+    "model": "omp-main-vision-2026-12-21",
+    "notes": "Name keyboard, AAR entered. Header truncates at right edge (pre-existing layout, key symbol)."
+  },
+  "name_entry_7char@6600": {
+    "answers": {
+      "garble": "no",
+      "kana": "no",
+      "style": "yes",
+      "token": "no"
+    },
+    "model": "omp-main-vision-2026-12-21",
+    "notes": "Route lands on desk-room art, no text surface."
+  },
+  "name_entry_caret@5220": {
+    "answers": {
+      "garble": "no",
+      "kana": "no",
+      "style": "yes",
+      "token": "no"
+    },
+    "model": "omp-main-vision-2026-12-21",
+    "notes": "AC entered, caret box visible after C. Keyboard clean."
+  },
+  "name_entry_caret@5400": {
+    "answers": {
+      "garble": "no",
+      "kana": "no",
+      "style": "yes",
+      "token": "no"
+    },
+    "model": "omp-main-vision-2026-12-21",
+    "notes": "ACF entered, caret visible after F. Clean."
+  },
+  "name_warn@8400": {
+    "answers": {
+      "garble": "no",
+      "kana": "no",
+      "style": "yes",
+      "token": "no"
+    },
+    "model": "omp-main-vision-2026-12-21",
+    "notes": "NO NAME HAS BEEN ENTERED, clean."
+  },
+  "options@5300": {
+    "answers": {
+      "garble": "no",
+      "kana": "no",
+      "style": "yes",
+      "token": "no"
+    },
+    "model": "omp-main-vision-2026-12-21",
+    "notes": "RENAME / ERASE DATA / END menu, clean."
+  },
+  "record_details@10400": {
+    "answers": {
+      "garble": "no",
+      "kana": "no",
+      "style": "yes",
+      "token": "no"
+    },
+    "model": "omp-main-vision-2026-12-21",
+    "notes": "Header 'Name AA' clean. Pass 237."
+  },
+  "record_games@10400": {
+    "answers": {
+      "garble": "no",
+      "kana": "no",
+      "style": "yes",
+      "token": "no"
+    },
+    "model": "omp-main-vision-2026-12-21",
+    "notes": "No record, 1/24, REPLAY, END. Clean."
+  },
+  "route:beg_hint@17559": {
+    "answers": {
+      "garble": "yes",
+      "kana": "yes",
+      "style": "no",
+      "token": "no"
+    },
+    "model": "omp-main-vision-2026-12-21",
+    "notes": "Beginner HINT value cell shows Japanese '\u5f85\u3063\u305f\u5207\u66ff' in pink instead of English."
+  },
+  "route:beg_values@15259": {
+    "answers": {
+      "garble": "no",
+      "kana": "no",
+      "style": "yes",
+      "token": "no"
+    },
+    "model": "omp-main-vision-2026-12-21",
+    "notes": "Beginner setup COUNT toggles, clean English."
+  },
+  "route:classroom_speaker@30299": {
+    "answers": {
+      "garble": "no",
+      "kana": "no",
+      "style": "yes",
+      "token": "no"
+    },
+    "model": "omp-main-vision-2026-12-21",
+    "notes": "Desk-room art, no text."
+  },
+  "route:hub1@10079": {
+    "answers": {
+      "garble": "no",
+      "kana": "no",
+      "style": "yes",
+      "token": "no"
+    },
+    "model": "omp-main-vision-2026-12-21",
+    "notes": "Desk-room art, no text."
+  },
+  "route:hub@5539": {
+    "answers": {
+      "garble": "no",
+      "kana": "no",
+      "style": "yes",
+      "token": "no"
+    },
+    "model": "omp-main-vision-2026-12-21",
+    "notes": "Desk-room art, no text."
+  },
+  "route:hub_a@10379": {
+    "answers": {
+      "garble": "no",
+      "kana": "no",
+      "style": "yes",
+      "token": "no"
+    },
+    "model": "omp-main-vision-2026-12-21",
+    "notes": "Desk-room art, no text."
+  },
+  "route:hub_book@10619": {
+    "answers": {
+      "garble": "no",
+      "kana": "no",
+      "style": "yes",
+      "token": "no"
+    },
+    "model": "omp-main-vision-2026-12-21",
+    "notes": "Desk-room art, no text."
+  },
+  "route:hub_left@10109": {
+    "answers": {
+      "garble": "no",
+      "kana": "no",
+      "style": "yes",
+      "token": "no"
+    },
+    "model": "omp-main-vision-2026-12-21",
+    "notes": "Desk-room art, no text."
+  },
+  "route:idle@5999": {
+    "answers": {
+      "garble": "no",
+      "kana": "yes",
+      "style": "art-kept",
+      "token": "no"
+    },
+    "model": "omp-main-vision-2026-12-21",
+    "notes": "Title screen brush kanji logo \u30d2\u30ab\u30eb\u306e\u7881; start/option English."
+  },
+  "route:lesson_panel@15359": {
+    "answers": {
+      "garble": "no",
+      "kana": "yes",
+      "style": "art-kept",
+      "token": "no"
+    },
+    "model": "omp-main-vision-2026-12-21",
+    "notes": "Title screen brush kanji logo; start/option English."
+  },
+  "route:main@6339": {
+    "answers": {
+      "garble": "no",
+      "kana": "no",
+      "style": "yes",
+      "token": "no"
+    },
+    "model": "omp-main-vision-2026-12-21",
+    "notes": "Name keyboard, header complete. Clean."
+  },
+  "route:match_color@15059": {
+    "answers": {
+      "garble": "no",
+      "kana": "no",
+      "style": "yes",
+      "token": "no"
+    },
+    "model": "omp-main-vision-2026-12-21",
+    "notes": "Setup WHITE, COLOR label. Clean."
+  },
+  "route:match_commits@40179": {
+    "answers": {
+      "garble": "no",
+      "kana": "no",
+      "style": "yes",
+      "token": "no"
+    },
+    "model": "omp-main-vision-2026-12-21",
+    "notes": "Setup HANDICAP, BLACK, 7.5, NONE. Clean."
+  },
+  "route:match_ring@21399": {
+    "answers": {
+      "garble": "no",
+      "kana": "no",
+      "style": "yes",
+      "token": "no"
+    },
+    "model": "omp-main-vision-2026-12-21",
+    "notes": "Setup AUTO SETUP highlighted. Clean."
+  },
+  "route:match_setuppad@19939": {
+    "answers": {
+      "garble": "no",
+      "kana": "no",
+      "style": "yes",
+      "token": "no"
+    },
+    "model": "omp-main-vision-2026-12-21",
+    "notes": "Dialog wrap boundary frame ('confirm w...' continues next line). English, no garble."
+  },
+  "route:match_titles@23459": {
+    "answers": {
+      "garble": "no",
+      "kana": "no",
+      "style": "yes",
+      "token": "no"
+    },
+    "model": "omp-main-vision-2026-12-21",
+    "notes": "Same wrap-boundary dialog as match_setuppad."
+  },
+  "route:match_values@33059": {
+    "answers": {
+      "garble": "no",
+      "kana": "no",
+      "style": "yes",
+      "token": "no"
+    },
+    "model": "omp-main-vision-2026-12-21",
+    "notes": "9x9 board mid-game, side panel clean."
+  },
+  "route:name_decide@9159": {
+    "answers": {
+      "garble": "no",
+      "kana": "no",
+      "style": "yes",
+      "token": "no"
+    },
+    "model": "omp-main-vision-2026-12-21",
+    "notes": "Desk-room art, no text."
+  },
+  "route:name_long@7529": {
+    "answers": {
+      "garble": "no",
+      "kana": "no",
+      "style": "yes",
+      "token": "no"
+    },
+    "model": "omp-main-vision-2026-12-21",
+    "notes": "Name keyboard, A entered. Header truncated at right edge (pre-existing)."
+  },
+  "route:name_type4@12109": {
+    "answers": {
+      "garble": "no",
+      "kana": "no",
+      "style": "yes",
+      "token": "no"
+    },
+    "model": "omp-main-vision-2026-12-21",
+    "notes": "Header 'Name AAAAAA' (six entered glyphs), all shown. Pass 237."
+  },
+  "route:namekey_eject@6659": {
+    "answers": {
+      "garble": "no",
+      "kana": "no",
+      "style": "yes",
+      "token": "no"
+    },
+    "model": "omp-main-vision-2026-12-21",
+    "notes": "AAR entered, caret, star key selected. Clean."
+  },
+  "route:p100_marquee@22739": {
+    "answers": {
+      "garble": "no",
+      "kana": "no",
+      "style": "yes",
+      "token": "no"
+    },
+    "model": "omp-main-vision-2026-12-21",
+    "notes": "Desk-room art, no text."
+  },
+  "route:p164_type8@7519": {
+    "answers": {
+      "garble": "no",
+      "kana": "no",
+      "style": "yes",
+      "token": "no"
+    },
+    "model": "omp-main-vision-2026-12-21",
+    "notes": "Desk-room art, no text."
+  },
+  "route:p166_4char@6119": {
+    "answers": {
+      "garble": "no",
+      "kana": "no",
+      "style": "yes",
+      "token": "no"
+    },
+    "model": "omp-main-vision-2026-12-21",
+    "notes": "AAAA entered. Clean."
+  },
+  "route:p68_a3@7499": {
+    "answers": {
+      "garble": "no",
+      "kana": "no",
+      "style": "yes",
+      "token": "no"
+    },
+    "model": "omp-main-vision-2026-12-21",
+    "notes": "AA entered, caret. Clean."
+  },
+  "route:p74_all@32599": {
+    "answers": {
+      "garble": "no",
+      "kana": "no",
+      "style": "yes",
+      "token": "no"
+    },
+    "model": "omp-main-vision-2026-12-21",
+    "notes": "PASS bar, bubble clean."
+  },
+  "route:rank_probe@11659": {
+    "answers": {
+      "garble": "no",
+      "kana": "no",
+      "style": "yes",
+      "token": "no"
+    },
+    "model": "omp-main-vision-2026-12-21",
+    "notes": "AAAA keyboard. Clean."
+  },
+  "route:rankup3@42669": {
+    "answers": {
+      "garble": "no",
+      "kana": "no",
+      "style": "yes",
+      "token": "no"
+    },
+    "model": "omp-main-vision-2026-12-21",
+    "notes": "Setup screen. Clean."
+  },
+  "route:rankup@59509": {
+    "answers": {
+      "garble": "yes",
+      "kana": "no",
+      "style": "no",
+      "token": "no"
+    },
+    "model": "omp-main-vision-2026-12-21",
+    "notes": "Vertical purple strip at right edge shows clipped 'Cann' letters; rest of board/panel clean."
+  },
+  "route:record_details_click@9649": {
+    "answers": {
+      "garble": "no",
+      "kana": "no",
+      "style": "yes",
+      "token": "no"
+    },
+    "model": "omp-main-vision-2026-12-21",
+    "notes": "Desk-room art, no text."
+  },
+  "route:record_panel@10199": {
+    "answers": {
+      "garble": "no",
+      "kana": "no",
+      "style": "yes",
+      "token": "no"
+    },
+    "model": "omp-main-vision-2026-12-21",
+    "notes": "Name keyboard, header complete. Clean."
+  },
+  "route:repro_erase@6319": {
+    "answers": {
+      "garble": "yes",
+      "kana": "no",
+      "style": "no",
+      "token": "no"
+    },
+    "model": "omp-main-vision-2026-12-21",
+    "notes": "Erase-confirm dialog: Yes/No box shows only 'S' over 'No' - 'Yes' clipped."
+  },
+  "route:repro_nameentry@8251": {
+    "answers": {
+      "garble": "no",
+      "kana": "no",
+      "style": "yes",
+      "token": "no"
+    },
+    "model": "omp-main-vision-2026-12-21",
+    "notes": "Desk-room art, no text."
+  },
+  "route:repro_nameentry_modes@6019": {
+    "answers": {
+      "garble": "no",
+      "kana": "no",
+      "style": "yes",
+      "token": "no"
+    },
+    "model": "omp-main-vision-2026-12-21",
+    "notes": "Desk-room art, no text."
+  },
+  "route:repro_nameentry_tail@3391": {
+    "answers": {
+      "garble": "no",
+      "kana": "no",
+      "style": "yes",
+      "token": "no"
+    },
+    "model": "omp-main-vision-2026-12-21",
+    "notes": "Title transition grid, no text."
+  },
+  "route:repro_pass190_fix@5229": {
+    "answers": {
+      "garble": "no",
+      "kana": "no",
+      "style": "yes",
+      "token": "no"
+    },
+    "model": "omp-main-vision-2026-12-21",
+    "notes": "AAAA keyboard. Clean."
+  },
+  "route:repro_rename@6519": {
+    "answers": {
+      "garble": "no",
+      "kana": "yes",
+      "style": "art-kept",
+      "token": "no"
+    },
+    "model": "omp-main-vision-2026-12-21",
+    "notes": "Title screen brush kanji logo; start/option English."
+  },
+  "route:repro_rename_tail@3391": {
+    "answers": {
+      "garble": "no",
+      "kana": "no",
+      "style": "yes",
+      "token": "no"
+    },
+    "model": "omp-main-vision-2026-12-21",
+    "notes": "Title transition grid, no text."
+  },
+  "route:room_hub@7239": {
+    "answers": {
+      "garble": "no",
+      "kana": "no",
+      "style": "yes",
+      "token": "no"
+    },
+    "model": "omp-main-vision-2026-12-21",
+    "notes": "Desk-room art, no text."
+  },
+  "route:room_keys@8239": {
+    "answers": {
+      "garble": "no",
+      "kana": "no",
+      "style": "yes",
+      "token": "no"
+    },
+    "model": "omp-main-vision-2026-12-21",
+    "notes": "Desk-room art, no text."
+  },
+  "route:townmap@25369": {
+    "answers": {
+      "garble": "no",
+      "kana": "no",
+      "style": "yes",
+      "token": "no"
+    },
+    "model": "omp-main-vision-2026-12-21",
+    "notes": "Header 'Name AA' clean. Pass 237."
+  },
+  "route:win9_record@43049": {
+    "answers": {
+      "garble": "yes",
+      "kana": "no",
+      "style": "no",
+      "token": "no"
+    },
+    "model": "omp-main-vision-2026-12-21",
+    "notes": "Terminal frame mid-slide: SAVE button clipped to 'SA' at right edge. Steady state verified clean at kifu_saved@43500."
+  },
+  "title@1200": {
+    "answers": {
+      "garble": "no",
+      "kana": "yes",
+      "style": "art-kept",
+      "token": "no"
+    },
+    "model": "omp-main-vision-2026-12-21",
+    "notes": "Large brush kanji \u9032\u85e4 (Hikaru) on title splash."
+  },
+  "title@900": {
+    "answers": {
+      "garble": "no",
+      "kana": "no",
+      "style": "yes",
+      "token": "no"
+    },
+    "model": "omp-main-vision-2026-12-21",
+    "notes": "Title transition grid, no text."
+  }
+}
