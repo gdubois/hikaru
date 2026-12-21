@@ -58,6 +58,8 @@ def main():
     ap.add_argument("--max-buf-hits", type=int, default=400)
     ap.add_argument("--watch", default="",
                     help="comma list of hex WRAM addrs; log every change")
+    ap.add_argument("--keys", default="",
+                    help="keys held during the stepping phase (e.g. a)")
     ap.add_argument("--state", help="raw .ss0: warp into it, skip the route; "
                     "--stop-frame then counts frames from the state")
     a = ap.parse_args()
@@ -69,7 +71,7 @@ def main():
     if a.state:
         if not core.load_raw_state(open(a.state, "rb").read()):
             raise SystemExit(f"{a.state} is not an mGBA state for this ROM")
-    elif a.sav:
+    if a.sav:  # raw states do not carry SRAM; restore it or saves read as empty
         sram = core.memory.sram
         for i, b in enumerate(open(a.sav, "rb").read()):
             sram.u8[i] = b
@@ -106,6 +108,12 @@ def main():
     draw_top_hits = 0
     drawloop_hits = 0
     mwrite_hits = 0
+    if a.keys:
+        mask = 0
+        for k in a.keys.split("|"):
+            if k in KEYS:
+                mask |= 1 << getattr(core, KEYS[k])
+        core.set_keys(raw=mask)
     print("stepping from frame %d, stop %d" % (frame, stop_at), flush=True)
     for step in range(a.max_steps):
         core.step()
