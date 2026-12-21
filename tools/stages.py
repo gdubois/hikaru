@@ -124,7 +124,13 @@ STAGES = (
     Stage("patches/record_hdr.tsv",
           "pass 233: record-header row-0 width byte 0x07->0x0d (cap 15->27); "
           "named-save header renders fully (vision-proven); keyboard-flow "
-          "crt_record clip is a separate scene-side drop, still open", ""),
+          "clip fixed by the following record_hdr_name_hook stage", ""),
+    Stage("patches/record_hdr_name_hook.tsv",
+          "tools/build_record_hdr_hook.py (pass 233 continuation): marker-ext "
+          "cave 0x08072602 bne -> cave 0x08072900 prepending \"Name \" to the "
+          "bare name before the producer measures row 0, r2 = 0 for the "
+          "horizontal plot; fixes the keyboard-flow \"Na\" clip (vision-proven "
+          "crt_record + record_details; named-save flow untouched)", ""),
 )
 
 _PATH_RE = re.compile(r"patches/[A-Za-z0-9_.-]+\.tsv\Z")

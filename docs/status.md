@@ -1,6 +1,14 @@
 # Status
 
-## Resume here (2026-12-20, pass-233: record-header width byte 0x07->0x0d landed, named-save flow vision-proven; keyboard-flow "Na" clip isolated to the caller's draw bound, still open)
+## Resume here (2026-12-21, pass-234: class-A keyboard-flow header hook landed, vision-proven on crt_record + record_details; class A CLOSED)
+- **Pass 234 (2026-12-21)**: `patches/record_hdr_name_hook.tsv`
+  (`tools/build_record_hdr_hook.py`) prepends "Name " to the dance's bare name in
+  row-0 BUF before the producer measures it (marker-ext cave gate 0x72602 -> cave
+  0x72900, r2 = 0 for the horizontal plot). Cold-route vision proof on build
+  38aadd24...: crt_record f9600 and record_details f10400 read "Name AA" clean;
+  named-save record_panel f9600 unchanged ("Name AAAAAAAA", 1W, 3%). Class A
+  closed on both gate surfaces. check.py 650 passed, 16 skipped. Entry
+  docs/passes/pass-234-*.md.
 - **Pass 233 (2026-12-20)**: `patches/record_hdr.tsv` (0x2CF1D0, 0x07->0x0d, compose cap
   15->27) landed and vision-proven on the named-save flow: record_panel reads
   "Name AAAAAAAA /Rank" in full. Battery re-read on build 6320851f...: crt_record
@@ -9,19 +17,13 @@
   between flows - the clip is the draw-loop end bound [sp,#0x28] (r0 at compose
   entry 0x080250E0, no direct BL callers). Next lever: register dump at 0x080250E0.
   check.py 650 passed; smoke ok; battery ran on the build sha1. Entry
-  docs/passes/pass-233-*.md. Class A keyboard flow remains the one open gate FAIL.
-- Pass 232 (2026-12-20): both remaining class-A levers falsified by vision (detail in
-  docs/passes/pass-232-*.md); superseded by the pass-233 ruling above.
+  docs/passes/pass-233-*.md. Superseded by pass 234.
 - **Label fix landed 2026-12-20 (pass 229), NOT released**: record-header name-field label "N" ->
   "Name " (text/script.tsv 0x68418), build sha1 `9a2a942210e13cc8ee4412bc52dd6192d787bd4f`. The
-  class-A name-field clip is still open, so v0.7.13 is held - no tag, no gh release. The
-  release.py gate chain ran green locally (check 648 passed / 22 skipped, smoke ok, bps
-  self-verifying, re-apply matches), producing only gitignored dist/ artifacts.
-- **Pass 229 (2026-12-20)**: record-header name-field label fixed ("N" -> "Name ", text/script.tsv
-  0x68418). Proven on the real emulator render (record_panel route, rec8 save, frame 8000):
-  header reads "Name AA /Rank", Total "1W 0L 0D". The name-field clip (class A, pass-227 known
-  limit) is untouched - the label fix is legibility only, and v0.7.13 is held until the clip is
-  fixed. Entry docs/passes/pass-229-*.md.
+  class-A name-field clip is now fixed by pass 234, so v0.7.13 is release-ready pending the
+  user's say-so - no tag, no gh release yet. The release.py gate chain ran green locally
+  (check 648 passed / 22 skipped, smoke ok, bps self-verifying, re-apply matches), producing
+  only gitignored dist/ artifacts. Entry docs/passes/pass-229-*.md.
 - **State-warp shot fix (2026-12-19, coordinator)**: `mgba_run --state S --shot N` replayed
   BOOT (Session never received the state; run()'s reset wiped it). Fixed `Session(a.rom, [],
   a.state)`; regression test_state_shot_matches_cold_frame green under WSL. ANY `--state
@@ -598,6 +600,7 @@
 One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by number. A new entry is a new file (heading slugged, lowercase) plus its line here - `python3 tools/splitstatus.py --check` fails on a file that is missing from the list or missing from disk.
 
 - docs/passes/pass-233-2026-12-20-record-header-width-byte-0x07-0x0d-landed-named-save-flow-vision-proven-keyboard-flow-na-clip-isolated-to-the-caller-s-draw-bound-still-open.md
+- docs/passes/pass-234-2026-12-21-class-a-keyboard-flow-header-hook-landed-vision-proven-crt-record-record-details-named-save-flow-untouched.md
 - docs/passes/recent-committed-0d4c0110.md
 - docs/passes/recent-retro-fixes-pass-16.md
 - docs/passes/open-bugs.md
