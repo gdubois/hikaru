@@ -23,7 +23,7 @@ from capstone import CS_ARCH_ARM, CS_MODE_THUMB, Cs
 
 ROOT = Path(__file__).resolve().parents[1]
 TSV = ROOT / "patches" / "caret_u5_hook.tsv"
-CAVE_ADDR = 0x0809FF00
+CAVE_ADDR = 0x0809FF48
 SHADOW_OBJ0 = 0x02005F98
 
 
@@ -47,13 +47,15 @@ def _operand(regs, op):
     return regs[op]
 
 
-def _run_cave(r0, r1, r5):
+def _run_cave(r0, r1, r5, desc_y=7):
     """Execute the cave's code bytes against a tiny register model; return the
-    halfword stored by strh r0,[r5,#2]."""
+    halfword stored by strh r0,[r5,#2]. desc_y is desc[4] (the y anchor the
+    cave reads through r10); 7 is the name band, 56 the dialog."""
     data = _cave_bytes()
     insns = _disasm(data[:-4])
     addr_to_idx = {i.address: n for n, i in enumerate(insns)}
-    regs = {"r0": r0, "r1": r1, "r2": 0, "r5": r5}
+    regs = {"r0": r0, "r1": r1, "r2": 0, "r5": r5, "r10": 0x03006E60}
+    mem = {regs["r10"] + 4: desc_y}
     stored = []
     z = 0
     n = 0
@@ -61,9 +63,15 @@ def _run_cave(r0, r1, r5):
         ins = insns[n]
         m = ins.mnemonic
         ops = [o.strip() for o in ins.op_str.split(",")] if ins.op_str else []
-        if m == "ldr":  # ldr rX, [pc, #N] -> word at Align(pc+4) + 4*N
-            off = ((ins.address + 4) & ~3) + int(ops[2].split("#")[1].rstrip("]"), 0)
-            regs[ops[0]] = struct.unpack("<I", data[off - CAVE_ADDR:off - CAVE_ADDR + 4])[0]
+        if m in ("ldr", "ldr.w"):  # pc-relative pool load, or desc[4] via r10
+            if ops[1].startswith("[pc"):
+                off = ((ins.address + 4) & ~3) + int(ops[2].lstrip("#").rstrip("]"), 0)
+                regs[ops[0]] = struct.unpack("<I", data[off - CAVE_ADDR:off - CAVE_ADDR + 4])[0]
+            else:  # ldr rX, [rY, #imm]
+                regs[ops[0]] = mem[regs[ops[1].lstrip("[").strip()]
+                    + int(ops[2].lstrip("#").rstrip("]"), 0)]
+        elif m == "mov":  # mov rX, rY (desc[4] load goes through r3: ARMv4T has no Thumb-2)
+            regs[ops[0]] = _operand(regs, ops[1])
         elif m == "cmp":
             z = 1 if _operand(regs, ops[0]) == _operand(regs, ops[1]) else 0
         elif m == "bne":
@@ -95,10 +103,14 @@ def _run_cave(r0, r1, r5):
     return stored[0]
 
 
-def test_cave_is_16bit_thumb1():
+def test_cave_is_thumb1_except_desc_load():
+    # Pure Thumb-1: ARMv4T has no Thumb-2 (a 32-bit LDR.W decodes as a BL
+    # pair; pass 239: intro looped forever with it). r10 is a high register,
+    # so the desc[4] load goes through r3 (mov r3, r10; ldr r2, [r3, #4]).
     data = _cave_bytes()
-    for ins in _disasm(data[:-4]):
-        assert ins.size == 2, (hex(ins.address), ins.mnemonic, ins.op_str)
+    wide = [ins for ins in _disasm(data[:-4]) if ins.size != 2]
+    assert wide == [], wide
+    assert "mov r3, r10" in [f"{i.mnemonic} {i.op_str}" for i in _disasm(data[:-4])]
     assert data[-4:] == struct.pack("<I", SHADOW_OBJ0)
 
 
@@ -122,6 +134,16 @@ def test_non_family_object0_and_other_slots_untouched():
     assert _run_cave(0, 8, SHADOW_OBJ0) == 8
     # other object slots are never transformed regardless of X.
     assert _run_cave(0, 122, 0x02005FA0) == 122
+
+
+def test_dialog_first_cell_untouched():
+    # The dialog's first cell: desc[0] 158 + band offset 12 = newX 170
+    # (170 & 15 == 10, so the family gate alone fires) but desc[4] == 56.
+    # The desc[4] gate must leave it at 170; the old family-only gate drew
+    # it at (170 + 90) >> 1 = 130, hidden under the menu.
+    assert _run_cave(0, 170, SHADOW_OBJ0, desc_y=56) == 170
+    # Same X with the band anchor still transforms (caret family proof).
+    assert _run_cave(0, 170, SHADOW_OBJ0, desc_y=7) == 130
 
 
 def test_tsv_matches_builder_output():

@@ -26,19 +26,23 @@ pitch:
     caretX' = (caretX + 90) >> 1 = (90 + 16*slot + 90) >> 1 = 90 + 8*slot
 and then performs the original orrs+strh and returns (bx lr).
 
-The gate is conjunctive (pass 215, open bug U6): the transform runs only for
-object0 (r5 == 0x02005F98) AND when the raw newX belongs to the caret family
-(90 + 16*slot, i.e. newX & 15 == 10). The pass-206 cave gated on object0 alone,
-so every scene that positions object0 through the 0x08005800 store path had its
-X halved - on the beginner page object0 is the TERRITORY label slot (X 192,
-192 & 15 == 0) and the shipped chain drew it at (192+90)>>1 = 141, overlapping
-the neighbour slot into the "TORY|IERRY" garble (8x read
-work/qa/shots/_beg_terr8b.png). The family residue 10 mod 16 is structural for
-the caret (90 mod 16 == 10, the 16 px step vanishes) and measured absent from
-every other object0 X seen on scratch (beg 172/192 -> 12/0, ring 130-148 ->
-2-4, options 8, 7-char band-full 89 -> 9, fallback fingerprint 79+10*k never
-hits 10), so the transform now fires exactly on the caret states it was written
-for and no scene's label slot is touched.
+The gate is conjunctive: the transform runs only for object0 (r5 ==
+0x02005F98) AND the name-band descriptor (desc[4] == 7, the y anchor of the
+band; dialog is 56, menus 15/24/64) AND when the raw newX belongs to the caret
+family (90 + 16*slot, i.e. newX & 15 == 10). The pass-206 cave gated on object0
+alone, so every scene that positions object0 through the 0x08005800 store path
+had its X halved - on the beginner page object0 is the TERRITORY label slot (X
+192, 192 & 15 == 0) and the shipped chain drew it at (192+90)>>1 = 141,
+overlapping the neighbour slot into the "TORY|IERRY" garble (8x read
+work/qa/shots/_beg_terr8b.png); the pass-215 family gate fixed that but the
+dialog's first cell (desc[0] 158 + band offset 12 = X 170, 170 & 15 == 10)
+still fired and hid the first dialog glyph under the menu (measured at
+0x08005814, desc[4] 56). The family residue 10 mod 16 is structural for the
+caret (90 mod 16 == 10, the 16 px step vanishes), and desc[4] == 7 is unique
+to the band among every object0 store measured on scratch (beg 172/192 ->
+12/0, ring 130-148 -> 2-4, options 8, 7-char band-full 89 -> 9, fallback
+fingerprint 79+10*k never hits 10), so the transform now fires exactly on the
+caret states it was written for and no scene's label slot is touched.
 
 The bl is encoded as a 16-bit-pair BL (bit12=1);
 a BLX (bit12=0) would switch the CPU to ARM and execute the THUMB cave as
@@ -64,8 +68,8 @@ OUT = os.path.join(REPO, "patches", "caret_u5_hook.tsv")
 
 SITE = 0x08005814            # orrs r0,r1 + strh r0,[r5,#2] -> bl cave
 SITE_OLD = bytes.fromhex("08436880")
-CAVE = 0x0809FF00            # zero run in the base ROM (7816 bytes free)
-CAVE_LEN = 28                # 24-byte code + word literal (pass 215)
+CAVE = 0x0809FF48            # zero run after dlg_width_cave (0x9FF20+40)
+CAVE_LEN = 36                # 30-byte code + word literal (pass 215 gate + desc[4] gate)
 SHADOW_OBJ0 = 0x02005F98     # object0 shadow slot (r5 at the store)
 
 ks = Ks(KS_ARCH_ARM, KS_MODE_THUMB)
@@ -97,16 +101,22 @@ def thumb_bl_hw(pc, target):
 
 
 def build_cave():
-    """Return the transform cave (layout in the module docstring; pass-215 gate).
+    """Return the transform cave (layout in the module docstring).
 
-    Gate: object0 (r5 == SHADOW_OBJ0, literal pool) AND caret family
-    (newX & 15 == 10). Either miss falls through to the original orrs+strh
-    untouched. r2 is dead across the site on both builder paths (reloaded at
-    0x580e / 0x56da before any use), so the cave may clobber it freely.
+    Gate: object0 (r5 == SHADOW_OBJ0, literal pool) AND name-band descriptor
+    (desc[4] == 7, read through r10, callee-saved across the bl) AND caret
+    family (newX & 15 == 10). Any miss falls through to the original
+    orrs+strh untouched. r2 is dead across the site on both builder paths
+    (reloaded at 0x580e / 0x56da before any use), so the cave may clobber it
+    freely.
     """
     src = """
     ldr r2, [pc, #0]
     cmp r5, r2
+    bne orrs_path
+    mov r3, r10
+    ldr r2, [r3, #4]
+    cmp r2, #7
     bne orrs_path
     lsls r2, r1, #28
     lsrs r2, r2, #28
@@ -121,10 +131,13 @@ def build_cave():
     """
     enc, _ = ks.asm(src, addr=CAVE)
     cave = bytearray(enc)
-    # ARMv4T: every code halfword pair must be 16-bit Thumb-1 (keystone would
-    # happily emit 32-bit encodings the GBA CPU traps on).
+    # Pure Thumb-1 only: ARMv4T has no Thumb-2. A 32-bit LDR.W decodes as a
+    # BL pair and jumps wrong (pass 239: intro looped forever on the build
+    # with ldr.w, progressed with it nopped). r10 is a high register, so the
+    # desc[4] load goes through r3 (dead across the site, first written at
+    # 0x08005840). The debug cave still ships Thumb-2 pairs (probe-only).
     for ins in md.disasm(cave, CAVE):
-        assert ins.size == 2, (ins.address, ins.mnemonic, ins.op_str)
+        assert ins.size == 2, (hex(ins.address), ins.mnemonic, ins.op_str)
     # The literal pool sits at the next word boundary after the code; the ldr
     # reads Align(PC+4) + 4*N, so patch the (still placeholder) offset N.
     code_len = len(cave)
@@ -149,7 +162,8 @@ def build_debug_cave(debug_base):
     run shows, per scene, exactly what the gate sees. The r5 store doubles as the
     slot's self-check: a read that is not 0x02005F98 means the slot was used.
     Layout (48 bytes; ldrsh and the pc-relative debug load are 32-bit THUMB pairs,
-    zero-run at 0x0809FF00 is 7816 long):
+    zero-run from 0x0809FF00 is 7816 long; cave sits at 0x0809FF48 after
+    dlg_width_cave):
       +0  ldr r2,[pc,#36]   ; SHADOW_OBJ0 at +40
       +2  cmp r5, r2
       +4  bne +26           ; other objects: shared path, untouched
@@ -260,8 +274,8 @@ def main():
         "# The engine steps the caret 16 px per slot (full-width JP pitch) while the EN",
         "# glyphs advance 8 px (nameentry_ascii hook), so the caret drifts +8 px per char.",
         "# Site 0x08005814 (orrs r0,r1 + strh r0,[r5,#2]) -> bl to a cave that, for object0",
-        "# (r5 == 0x02005F98) with caret-family newX (newX & 15 == 10, i.e. 90 + 16*slot),",
-        "# re-renders caretX' = (caretX + 90) >> 1 = 90 + 8*slot,",
+        "# (r5 == 0x02005F98) in the name-band descriptor (desc[4] == 7) with caret-family",
+        "# newX (newX & 15 == 10, i.e. 90 + 16*slot), re-renders caretX' = (caretX + 90) >> 1 = 90 + 8*slot,",
         "# then re-runs orrs+strh and bx lr; other objects fall through untouched. The bl is",
         "# a 16-bit-pair BL (bit12=1); BLX would switch the CPU to ARM on the THUMB cave.",
         "# Proven on scratch + LLM vision: docs/passes/pass-206-*.md. 3-col form.",

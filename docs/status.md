@@ -1,5 +1,13 @@
 # Status
 
+## Resume here (2026-12-21, pass-239: caret cave Thumb-2 `ldr.w` removed - intro loop fixed; build e371fd61, vision gate clean 85/85, check.py 682 passed; release-ready pending user's say-so)
+- **Pass 239 (2026-12-21)**: the pass-238 caret cave relocation used
+  `ldr.w r2, [r10, #4]` - a 32-bit Thumb-2 encoding the ARM7TDMI decodes as
+  a BL, so the intro looped forever. Now `mov r3, r10; ldr r2, [r3, #4]`,
+  pure Thumb-1, builder + gate test assert size 2. Vision-proven: title at
+  f7000 idle; caret tracks 8 px pitch after 2 and 3 commits. dlg_width stage
+  renamed `dlg_width_cave_hook.tsv`; gates cleaned. Entry
+  docs/passes/pass-239-*.md.
 ## Resume here (2026-12-21, pass-237: class-A header first-glyph-only fixed - shift path compacts dance cell pairs; vision-proven on real build 88a6ee2a, all 5 class-A gate rows pass; check.py 681 passed)
 - **Pass 237 (2026-12-21)**: header rendered "Name A" for entered "AA"
   because the dance normalizer writes (glyph, attr) cell pairs and the
@@ -626,6 +634,7 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-235-2026-12-21-rename-band-invisible-name-fixed-band-path-shifts-measures-restores-via-row-bytes-14-22.md
 - docs/passes/pass-236-2026-12-21-name-erase-warn-banner-fixed-blank-literal-0x0000-options-apex-box-corrected-84-not-80.md
 - docs/passes/pass-237-2026-12-21-record-header-first-glyph-only-cell-pair-compaction.md
+- docs/passes/pass-239-2026-12-21-caret-cave-thumb-2-ldr-w-removed-intro-looped-forever-pure-thumb-1-via-r3.md
 - docs/passes/recent-committed-0d4c0110.md
 - docs/passes/recent-retro-fixes-pass-16.md
 - docs/passes/open-bugs.md

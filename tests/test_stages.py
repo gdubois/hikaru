@@ -78,6 +78,7 @@ FROZEN_ORDER = (
     "patches/gfx_replay_label.tsv",
     "patches/record_hdr.tsv",
     "patches/record_hdr_name_hook.tsv",
+    "patches/dlg_width_cave_hook.tsv",
 )
 
 

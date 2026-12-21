@@ -28,5 +28,7 @@ underline_gate_a	0x33D7BA	38	gate	live	gfx_options_underline_hook
 underline_gate_b	0x33D9D6	38	gate	live	gfx_options_underline_hook	
 kifu_minim2_cave	0x7F1F04	652	cave	reserved	kifu-name-slice (ruling 39; no writes yet)	
 caret_gate_5814	0x5814	4	gate	live	caret_u5_hook	
-caret_cave_9ff00	0x9FF00	28	cave	live	caret_u5_hook	
+caret_cave_9ff48	0x9FF48	36	cave	live	caret_u5_hook	
 hdr_name_cave_72900	0x72900	264	cave	live	record_hdr_name_hook	
+dlg_width_gate_22946	0x22946	4	gate	live	dlg_width_cave_hook	
+dlg_width_cave_9ff20	0x9FF20	40	cave	live	dlg_width_cave_hook	

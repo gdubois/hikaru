@@ -114,7 +114,7 @@ STAGES = (
           "reserves the writer run 468536 the hook byte lives in)"),
     Stage("patches/caret_u5_hook.tsv",
           "tools/build_caret_hook.py (pass 206): name-entry write-caret 8 px pitch "
-          "(site 0x08005814 -> cave 0x0809FF00)", ""),
+          "(site 0x08005814 -> cave 0x0809FF48)", ""),
     Stage("patches/gfx_marker_icons.tsv",
           "tools/gfx_marker_icons.py (pass 211): kifu 黒/白 OBJ marker runs "
           "0x0BEE84/0x0E7F04 repainted as go-stone icons (decision 42 option b)", ""),
@@ -131,6 +131,12 @@ STAGES = (
           "bare name before the producer measures row 0, r2 = 0 for the "
           "horizontal plot; fixes the keyboard-flow \"Na\" clip (vision-proven "
           "crt_record + record_details; named-save flow untouched)", ""),
+    Stage("patches/dlg_width_cave_hook.tsv",
+          "pass 239: confirm-dialog max-width caller 0x08022946 -> cave "
+          "0x0809FF20 counting glyphs x2 (the shared measure 0x080281F0 "
+          "stays halfwidth, the render loop needs it for its break); "
+          "\"Yes\" gets 3 glyph slots instead of 2 (vision-proven "
+          "repro_erase)", ""),
 )
 
 _PATH_RE = re.compile(r"patches/[A-Za-z0-9_.-]+\.tsv\Z")

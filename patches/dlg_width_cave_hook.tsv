@@ -1,0 +1,8 @@
+# dlg_width_cave_hook: confirm-dialog max-width caller counts glyphs x2.
+# 0x08022946 bl 0x080281F0 (halfwidth measure) -> bl cave 0x0809FF20.
+# Cave: iterate the string, +2 per glyph (single byte via
+# 0x08028C50 == 0, else +2 bytes). The shared measure stays
+# halfwidth: the render loop's break threshold is the byte
+# length. 3-column apply_tsv form: DECIMAL offset, old, new.
+141638	05f053fc	7df0ebfa
+655136	00000000000000000000000000000000000000000000000000000000000000000000000000000000	30b5044600252078002809d0204688f78ffe002801d0023400e001340235f2e7284630bc02bc0847

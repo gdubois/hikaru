@@ -23,7 +23,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BUILDER = os.path.join(ROOT, "tools", "build_caret_hook.py")
 ROM = os.path.join(ROOT, "rom", "Hikaru no Go (Japan).gba")
 
-CAVE = 0x0809FF00
+CAVE = 0x0809FF48
 CAVE_LEN = 48
 SHADOW_OBJ0 = 0x02005F98
 DEBUG_BASE = 0x02001000
