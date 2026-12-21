@@ -1,5 +1,12 @@
 # Status
 
+## Resume here (2026-12-21, pass-235: rename-band invisible name fixed, vision-proven on real build f2507ba5; check.py 650 passed, smoke ok)
+- **Pass 235 (2026-12-21)**: rename-band band path in
+  `patches/record_hdr_name_hook.tsv` shifts the bare dance row, measures
+  "Name "-prefixed, restores the 9 bare bytes from row-byte stash [14..22]
+  (sp and r4-r10 both vision-proven to break the scene). Real-build vision:
+  repro_rename f5410 bare 'a', f5600 name retained; crt_record f9600 +
+  record_details f10600 clean. Entry docs/passes/pass-235-*.md.
 ## Resume here (2026-12-21, pass-234: class-A keyboard-flow header hook landed, vision-proven on crt_record + record_details; class A CLOSED)
 - **Pass 234 (2026-12-21)**: `patches/record_hdr_name_hook.tsv`
   (`tools/build_record_hdr_hook.py`) prepends "Name " to the dance's bare name in

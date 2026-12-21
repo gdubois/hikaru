@@ -12,7 +12,9 @@
 bl_gate_5e18	0x5E18	4	gate	live	nameentry_cap7_hook	chain=nameentry_cap7_hook>beg_oam_hook>ring_oam_hook
 cr2_trampoline	0x725B8	68	cave	live	nameentry_reorder_hook	
 cap7_force_block	0x725FC	120	cave	live	nameentry_cap7_hook	chain=nameentry_cap7_hook>gfx_p205_crush_hook>record_hdr_name_hook
-beg_oam_pad	0x72674	132	pad	free	beg_oam_hook	
+beg_oam_pad_lo	0x72674	4	pad	free	beg_oam_hook	
+nameentry_norm_helper	0x72678	124	cave	live	nameentry_reorder_hook	
+beg_oam_pad_hi	0x726F4	4	pad	free	beg_oam_hook	
 ring_oam_code	0x72700	138	cave	live	ring_oam_hook	
 beg_oam_blob	0x72790	164	cave	live	beg_oam_hook	
 cap7_keypad_gate_lo	0x1AA4E	78	gate	live	nameentry_cap7_hook	
@@ -27,4 +29,4 @@ underline_gate_b	0x33D9D6	38	gate	live	gfx_options_underline_hook
 kifu_minim2_cave	0x7F1F04	652	cave	reserved	kifu-name-slice (ruling 39; no writes yet)	
 caret_gate_5814	0x5814	4	gate	live	caret_u5_hook	
 caret_cave_9ff00	0x9FF00	28	cave	live	caret_u5_hook	
-hdr_name_cave_72900	0x72900	80	cave	live	record_hdr_name_hook	
+hdr_name_cave_72900	0x72900	240	cave	live	record_hdr_name_hook	
