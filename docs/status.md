@@ -1,6 +1,14 @@
 # Status
 
-## Resume here (2026-12-21, pass-239: caret cave Thumb-2 `ldr.w` removed - intro loop fixed; build e371fd61, vision gate clean 85/85, check.py 682 passed; release-ready pending user's say-so)
+## Resume here (2026-12-21, pass-240: beginner pop-up labels still Japanese - font decoded (0x3EA054, left/right halves, glyph = ASCII-33), string table NOT located, no patch; build e371fd61, check.py 682 passed; pop-up is the one open cosmetic bug, next steps in docs/passes/pass-240-*.md)
+- **Pass 240 (2026-12-21)**: HINT (and likely every beginner-page option) pop-up
+  flashes Japanese `ヒント数 選択` when cycling values with L/R (vision-proved,
+  `beg_hint.txt` f13850; GAME pad title is separate OBJ art, already English).
+  Font fully decoded; print routine `0x080077xx` / node table `0x2CA908` mapped;
+  string table not located after coordinator + subagent RE. Next: pin the pop-up
+  tilemap row with `tools/vramwatch.py`, recover the code sequence, search ROM,
+  patch ASCII, vision-prove every option pop-up. Entry
+  docs/passes/pass-240-*.md.
 - **Pass 239 (2026-12-21)**: the pass-238 caret cave relocation used
   `ldr.w r2, [r10, #4]` - a 32-bit Thumb-2 encoding the ARM7TDMI decodes as
   a BL, so the intro looped forever. Now `mov r3, r10; ldr r2, [r3, #4]`,
@@ -635,6 +643,7 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-236-2026-12-21-name-erase-warn-banner-fixed-blank-literal-0x0000-options-apex-box-corrected-84-not-80.md
 - docs/passes/pass-237-2026-12-21-record-header-first-glyph-only-cell-pair-compaction.md
 - docs/passes/pass-239-2026-12-21-caret-cave-thumb-2-ldr-w-removed-intro-looped-forever-pure-thumb-1-via-r3.md
+- docs/passes/pass-240-2026-12-21-beginner-setup-pop-up-labels-still-japanese-font-decoded-string-table-not-located-no-patch-landed.md
 - docs/passes/recent-committed-0d4c0110.md
 - docs/passes/recent-retro-fixes-pass-16.md
 - docs/passes/open-bugs.md
