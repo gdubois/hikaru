@@ -139,6 +139,13 @@ STAGES = (
           "stays halfwidth, the render loop needs it for its break); "
           "\"Yes\" gets 3 glyph slots instead of 2 (vision-proven "
           "repro_erase)", ""),
+    Stage("patches/name_colour_cave_hook.tsv",
+          "pass 243/244: player name (87 40) draws in mode 0. Three "
+          "renderers: the expander 0x08026E32 (cave 0x0809FF6C zeroes "
+          "[sp+0x34]), the pair renderer 0x08027764 (cave 0x0809FF80 "
+          "zeroes [r5+0x20] for pair 0x8740), and the story-dialog draw "
+          "loop 0x08027Fxx (cave 0x0809FFB0 zeroes the mode slot "
+          "[sp+0x614] for the 87 40 token, re-doing 0x56)", ""),
 )
 
 _PATH_RE = re.compile(r"patches/[A-Za-z0-9_.-]+\.tsv\Z")

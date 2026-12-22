@@ -32,3 +32,9 @@ caret_cave_9ff48	0x9FF48	36	cave	live	caret_u5_hook
 hdr_name_cave_72900	0x72900	264	cave	live	record_hdr_name_hook	
 dlg_width_gate_22946	0x22946	4	gate	live	dlg_width_cave_hook	
 dlg_width_cave_9ff20	0x9FF20	40	cave	live	dlg_width_cave_hook	
+name_colour_gate_26e32	0x26E32	4	gate	live	name_colour_cave_hook	
+name_colour_cave_9ff6c	0x9FF6C	12	cave	live	name_colour_cave_hook	
+name_colour_gate_27764	0x27764	6	gate	live	name_colour_cave_hook	
+name_colour_cave_9ff80	0x9FF80	36	cave	live	name_colour_cave_hook	
+name_colour_gate_27fd6	0x27FD6	4	gate	live	name_colour_cave_hook	
+name_colour_cave_9ffb0	0x9FFB0	36	cave	live	name_colour_cave_hook	

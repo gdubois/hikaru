@@ -116,15 +116,18 @@ class Session:
     """
 
     def __init__(self, rom: str, plan: Sequence[tuple[int, str]] = (),
-                 state: str | None = None, core=None) -> None:
+                 state: str | None = None, core=None, sav: str | None = None) -> None:
         """Load ROM with route PLAN; STATE is an mGBA .ss0 to warp into, if given.
 
+        SAV is an SRAM image loaded into the core before the run (read-only:
+        the session never writes it back, so a seeded save stays pristine).
         Raises:
             RuntimeError: if mGBA cannot load the ROM.
         """
         self.core = _load_core(rom) if core is None else core
         self.plan = list(plan)
         self.state = state
+        self.sav = sav
 
     def run(self, shots: Sequence[int] = (), regions: Sequence[str] = (),
             stop: int | None = None, on_step: Callable[[int], bool | None] | None = None,
@@ -156,6 +159,9 @@ class Session:
             fb = _image_factory()(*self.core.desired_video_dimensions())
             self.core.set_video_buffer(fb)
             self.core.reset()  # the software renderer binds to the core at reset
+        if self.sav:
+            for i, b in enumerate(open(self.sav, "rb").read()):
+                self.core.memory.sram.u8[i] = b
         if self.state:
             with open(self.state, "rb") as handle:
                 if not self.core.load_raw_state(handle.read()):

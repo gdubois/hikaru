@@ -13,6 +13,7 @@ contact-sheet tour), so both ROMs are always shot on the same real screen.
 import concurrent.futures
 import hashlib
 import os
+import shutil
 import subprocess
 import sys
 
@@ -35,22 +36,28 @@ def sha1(path):
     return hashlib.sha1(open(path, "rb").read()).hexdigest()
 
 
-def shot(rom, route, f, out, tmp, run=subprocess.run):
+def shot(rom, route, f, out, tmp, run=subprocess.run, sav=None):
     """Cold-boot ROM to frame F through mgba_run.py and rename its shot to OUT.
 
     RUN injects the subprocess seam the tests pin; the rename rides session.shot_path,
-    the one naming rule mgba_run's --shot writes under.
+    the one naming rule mgba_run's --shot writes under. SAV is a seeded SRAM image:
+    copied into TMP first, because mgba_run writes the save back and concurrent
+    JP/EN jobs must never share the seed file.
     """
     env = dict(os.environ, LD_PRELOAD=os.path.join(TOOLS, "mgba-build", "mgba-shim.so"))
-    run([sys.executable, os.path.join(TOOLS, "mgba_run.py"), rom,
-         "--route", route, "--frames", str(f + 1), "--shot", str(f),
-         "--shot-out", tmp],
-        check=True, env=env, stdout=subprocess.DEVNULL)
+    cmd = [sys.executable, os.path.join(TOOLS, "mgba_run.py"), rom,
+           "--route", route, "--frames", str(f + 1), "--shot", str(f),
+           "--shot-out", tmp]
+    if sav:
+        job_sav = os.path.join(tmp, "seed.sav")
+        shutil.copyfile(sav, job_sav)
+        cmd += ["--sav", job_sav]
+    run(cmd, check=True, env=env, stdout=subprocess.DEVNULL)
     os.replace(shot_path(rom, f, tmp), out)
 
 
 def main():
-    from qa_tour import tour  # noqa: E402  (deferred: qa_tour reaches mgba_run, whose
+    from qa_tour import SAVS, tour  # noqa: E402  (deferred: qa_tour reaches mgba_run, whose
     # shim re-exec must not fire on a plain import; the battery rides mgba_run.py as
     # a subprocess anyway, so the capture loop stays out of this process)
     os.makedirs(OUT, exist_ok=True)
@@ -67,9 +74,10 @@ def main():
             tmp = os.path.join(OUT, "tmp_%s_%s" % (name, "jp" if rom is JP else "en"))
             os.makedirs(tmp, exist_ok=True)
             jobs.append((rom, route, shots[-1],
-                         os.path.join(OUT, name + ("_jp.png" if rom is JP else "_en.png")), tmp))
+                         os.path.join(OUT, name + ("_jp.png" if rom is JP else "_en.png")), tmp,
+                         SAVS.get(name)))
     with concurrent.futures.ThreadPoolExecutor(min(8, os.cpu_count() or 4)) as ex:
-        list(ex.map(lambda j: shot(*j), jobs))
+        list(ex.map(lambda j: shot(j[0], j[1], j[2], j[3], j[4], sav=j[5]), jobs))
     for name, route, shots in screens:
         f = shots[-1]
         a, b = os.path.join(OUT, name + "_jp.png"), os.path.join(OUT, name + "_en.png")

@@ -1,0 +1,40 @@
+# name_colour: the player-name token (87 40) inside a speaker run, on the
+# EN build. The first dialog line after entering the school from the town
+# map is `This is Ⅲ①Ⅰ. Everyone, please be kind to them.` - the ① token
+# expands to the saved player name and must draw WHITE like body text, not
+# CYAN like a speaker run. Seeded save required (work/qa/tsg/w9p.sav, one
+# ranked win): the town map only exists after story progress. Prefix =
+# story_diag2.txt lines 1-24 verbatim (hub -> desk monitor, 3 A presses
+# open the map); then right+up moves the map cursor onto the School
+# bracket and A enters it. Terminal frame f9190: "This is あ." - the あ is
+# the saved name (w9p.sav stores a one-glyph Japanese name). Judged by
+# docs/vision/judge_prompt.md (name_colour row): name glyph white == body
+# text, cyan == fail.
+900 -
+300 -
+20 a
+3600 -
+20 start
+300 -
+20 a
+300 -
+20 a
+900 -
+120 down
+60 -
+200 right
+60 -
+20 a
+700 -
+60 left
+300 -
+20 up
+300 -
+20 a
+20 a
+20 a
+300 -
+20 right
+20 up
+20 a
+550 -

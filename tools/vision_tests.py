@@ -33,14 +33,23 @@ ROOT = vm.ROOT
 EN = vm.BUILD
 
 
-def shoot_group(route, frames, tmp, run=subprocess.run):
-    """One cold mgba_run for ROUTE, all FRAMES in a comma --shot; returns {f: path}."""
+def shoot_group(route, frames, tmp, run=subprocess.run, sav=None):
+    """One cold mgba_run for ROUTE, all FRAMES in a comma --shot; returns {f: path}.
+
+    SAV (qa_tour.SAVS) is a seeded SRAM image: copied into TMP first, because
+    mgba_run writes the save back and parallel route jobs must never share it.
+    """
+    import shutil
     env = dict(os.environ, LD_PRELOAD=os.path.join(TOOLS, "mgba-build", "mgba-shim.so"))
-    run([sys.executable, os.path.join(TOOLS, "mgba_run.py"), EN,
-         "--route", route, "--frames", str(max(frames) + 1),
-         "--shot", ",".join(str(f) for f in sorted(frames)),
-         "--shot-out", tmp],
-        check=True, env=env, stdout=subprocess.DEVNULL)
+    cmd = [sys.executable, os.path.join(TOOLS, "mgba_run.py"), EN,
+           "--route", route, "--frames", str(max(frames) + 1),
+           "--shot", ",".join(str(f) for f in sorted(frames)),
+           "--shot-out", tmp]
+    if sav:
+        job_sav = os.path.join(tmp, "seed.sav")
+        shutil.copyfile(sav, job_sav)
+        cmd += ["--sav", job_sav]
+    run(cmd, check=True, env=env, stdout=subprocess.DEVNULL)
     return {f: shot_path(EN, f, tmp) for f in frames}
 
 
@@ -52,6 +61,7 @@ def do_shoot(keys, run=subprocess.run):
         missing = want - {r[0] for r in planned}
         if missing:
             sys.exit("unknown vision key(s): %s" % ", ".join(sorted(missing)))
+    from qa_tour import SAVS  # noqa: PLC0415 (deferred: qa_tour reaches mgba_run)
     pin, rows = (vm.load() if os.path.exists(vm.MANIFEST) else (None, {}))
     groups, order = {}, []
     for key, route, frame, shot in planned:
@@ -62,7 +72,8 @@ def do_shoot(keys, run=subprocess.run):
     def job(route):
         tmp = os.path.join(ROOT, "work", "qa", "vision", ".tmp_%s" % os.path.basename(route)[:-4])
         os.makedirs(tmp, exist_ok=True)
-        made = shoot_group(route, [f for _, f, _ in groups[route]], tmp, run)
+        made = shoot_group(route, [f for _, f, _ in groups[route]], tmp, run,
+                           sav=SAVS.get([k for k, _, _ in groups[route]][0].split("@")[0]))
         out = []
         for key, frame, shot in groups[route]:
             dest = os.path.join(ROOT, shot)

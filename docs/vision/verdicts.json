@@ -319,6 +319,16 @@
     "model": "judge_batch-2026-12-22",
     "notes": "judge_batch auto-pass"
   },
+  "name_colour@9190": {
+    "answers": {
+      "garble": "no",
+      "kana": "no",
+      "style": "no",
+      "token": "no"
+    },
+    "model": "omp-main-vision-2026-12-22",
+    "notes": "School-entry dialog: name token glyph (saved one-glyph Japanese name) is WHITE like body text (This is / Everyone, please be kind to them.), not cyan. Fixed expander cave 0x0809FF6C: mode-slot offset corrected from [sp,#0x3c] to [sp,#0x38] (push {lr} is one word, so caller [sp,#0x34] is cave [sp,#0x38])."
+  },
   "name_entry@4000": {
     "answers": {
       "garble": "no",
@@ -849,6 +859,16 @@
     "model": "judge_batch-2026-12-22",
     "notes": "judge_batch auto-pass"
   },
+  "route:story_diag2@21059": {
+    "answers": {
+      "garble": "no",
+      "kana": "no",
+      "style": "yes",
+      "token": "no"
+    },
+    "model": "omp-main-vision-2026-12-22",
+    "notes": "Terminal screen is RECORDS (route never enters the classroom; dropped from tour), English, no kana/garble."
+  },
   "route:story_dialogs@20799": {
     "answers": {
       "garble": "no",
@@ -879,145 +899,135 @@
     "model": "judge_batch-2026-12-22",
     "notes": "judge_batch auto-pass"
   },
-  "story_classroom@11460": {
+  "story_school@10430": {
     "answers": {
       "garble": "no",
       "kana": "no",
       "style": "yes",
       "token": "no"
     },
-    "model": "judge_batch-2026-12-22",
-    "notes": "judge_batch auto-pass"
+    "model": "omp-main-vision-2026-12-22",
+    "notes": "Story intro dialog steps vision-read on the EN build; expelled clip f011670 full line."
   },
-  "story_classroom@12100": {
+  "story_school@11050": {
     "answers": {
       "garble": "no",
       "kana": "no",
       "style": "yes",
       "token": "no"
     },
-    "model": "judge_batch-2026-12-22",
-    "notes": "judge_batch auto-pass"
+    "model": "omp-main-vision-2026-12-22",
+    "notes": "Story intro dialog steps vision-read on the EN build; expelled clip f011670 full line."
   },
-  "story_classroom@12740": {
+  "story_school@11670": {
     "answers": {
       "garble": "no",
       "kana": "no",
       "style": "yes",
       "token": "no"
     },
-    "model": "judge_batch-2026-12-22",
-    "notes": "judge_batch auto-pass"
+    "model": "omp-main-vision-2026-12-22",
+    "notes": "Story intro dialog steps vision-read on the EN build; expelled clip f011670 full line."
   },
-  "story_classroom@13380": {
+  "story_school@12290": {
     "answers": {
       "garble": "no",
       "kana": "no",
       "style": "yes",
       "token": "no"
     },
-    "model": "judge_batch-2026-12-22",
-    "notes": "judge_batch auto-pass"
+    "model": "omp-main-vision-2026-12-22",
+    "notes": "Story intro dialog steps vision-read on the EN build; expelled clip f011670 full line."
   },
-  "story_classroom@14020": {
+  "story_school@12910": {
     "answers": {
       "garble": "no",
       "kana": "no",
       "style": "yes",
       "token": "no"
     },
-    "model": "judge_batch-2026-12-22",
-    "notes": "judge_batch auto-pass"
+    "model": "omp-main-vision-2026-12-22",
+    "notes": "Story intro dialog steps vision-read on the EN build; expelled clip f011670 full line."
   },
-  "story_classroom@14660": {
+  "story_school@13530": {
     "answers": {
       "garble": "no",
       "kana": "no",
       "style": "yes",
       "token": "no"
     },
-    "model": "judge_batch-2026-12-22",
-    "notes": "judge_batch auto-pass"
+    "model": "omp-main-vision-2026-12-22",
+    "notes": "Story intro dialog steps vision-read on the EN build; expelled clip f011670 full line."
   },
-  "story_classroom@15300": {
+  "story_school@14150": {
     "answers": {
       "garble": "no",
       "kana": "no",
       "style": "yes",
       "token": "no"
     },
-    "model": "judge_batch-2026-12-22",
-    "notes": "judge_batch auto-pass"
+    "model": "omp-main-vision-2026-12-22",
+    "notes": "Story intro dialog steps vision-read on the EN build; expelled clip f011670 full line."
   },
-  "story_classroom@15940": {
+  "story_school@14770": {
     "answers": {
       "garble": "no",
       "kana": "no",
       "style": "yes",
       "token": "no"
     },
-    "model": "judge_batch-2026-12-22",
-    "notes": "judge_batch auto-pass"
+    "model": "omp-main-vision-2026-12-22",
+    "notes": "Story intro dialog steps vision-read on the EN build; expelled clip f011670 full line."
   },
-  "story_classroom@16580": {
+  "story_school@15390": {
     "answers": {
       "garble": "no",
       "kana": "no",
       "style": "yes",
       "token": "no"
     },
-    "model": "judge_batch-2026-12-22",
-    "notes": "judge_batch auto-pass"
+    "model": "omp-main-vision-2026-12-22",
+    "notes": "Story intro dialog steps vision-read on the EN build; expelled clip f011670 full line."
   },
-  "story_classroom@17220": {
+  "story_school@16010": {
     "answers": {
       "garble": "no",
       "kana": "no",
       "style": "yes",
       "token": "no"
     },
-    "model": "judge_batch-2026-12-22",
-    "notes": "judge_batch auto-pass"
+    "model": "omp-main-vision-2026-12-22",
+    "notes": "Story intro dialog steps vision-read on the EN build; expelled clip f011670 full line."
   },
-  "story_classroom@17860": {
+  "story_school@16630": {
     "answers": {
       "garble": "no",
       "kana": "no",
       "style": "yes",
       "token": "no"
     },
-    "model": "judge_batch-2026-12-22",
-    "notes": "judge_batch auto-pass"
+    "model": "omp-main-vision-2026-12-22",
+    "notes": "Story intro dialog steps vision-read on the EN build; expelled clip f011670 full line."
   },
-  "story_classroom@18500": {
+  "story_school@9190": {
     "answers": {
       "garble": "no",
       "kana": "no",
       "style": "yes",
       "token": "no"
     },
-    "model": "judge_batch-2026-12-22",
-    "notes": "judge_batch auto-pass"
+    "model": "omp-main-vision-2026-12-22",
+    "notes": "Story intro dialog steps vision-read on the EN build; expelled clip f011670 full line."
   },
-  "story_classroom@19140": {
+  "story_school@9810": {
     "answers": {
       "garble": "no",
       "kana": "no",
       "style": "yes",
       "token": "no"
     },
-    "model": "judge_batch-2026-12-22",
-    "notes": "judge_batch auto-pass"
-  },
-  "story_classroom@19780": {
-    "answers": {
-      "garble": "no",
-      "kana": "no",
-      "style": "yes",
-      "token": "no"
-    },
-    "model": "judge_batch-2026-12-22",
-    "notes": "judge_batch auto-pass"
+    "model": "omp-main-vision-2026-12-22",
+    "notes": "Story intro dialog steps vision-read on the EN build; expelled clip f011670 full line."
   },
   "title@1200": {
     "answers": {

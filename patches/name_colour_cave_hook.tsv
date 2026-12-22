@@ -1,0 +1,17 @@
+# name_colour_cave_hook: player name (87 40) draws in mode 0.
+# expander path: 0x08026E32 bl 0x08017D8C -> bl cave 0x0809FF6C,
+# which calls the expander and zeroes the caller's [sp+0x34]
+# speaker-mode byte, so the expanded name copies out white.
+# renderer path: 0x08027764 movs r1,#0; bl 0x08028bc0 -> bl cave
+# 0x0809FF80; nop. The cave forces [r5+0x20] to 0 around the
+# font lookup for pair 0x8740 only, restoring it after.
+# draw-loop path: 0x08027FD6 bne+movs -> bl cave 0x0809FFB0,
+# which zeroes the draw loop's mode slot [sp+0x614] for the
+# 87 40 token (the story-dialog draw loop) and re-does 0x56.
+# 3-column apply_tsv form: DECIMAL offset, old, new.
+159282	f0f7abff	79f09bf8
+655212	000000000000000000000000	00b577f70dff00210e9100bd
+161636	002101f02bfa	78f00cfc00bf
+655232	000000000000000000000000000000000000000000000000000000000000000000000000	0749884208d12a6a04b40021296288f717fe04bc2a627047002188f711fe704740870000
+163798	07d10221	77f0ebff
+655280	000000000000000000000000000000000000000000000000000000000000000000000000	402805d1064a6a440020106088f714b8562801d088f710b8022188f706b800bf14060000

@@ -70,15 +70,25 @@ SCREENS: dict[str, tuple[str, list[int]]] = {
     # the repro_dialog.txt step shots (L1 settled 17390, L2 settled 18400).
     "dlg_speaker": ("tools/routes/repro_dialog.txt", [17390, 18400]),
     "match_intro": ("tools/routes/match_start.txt", [17800]),
-    # Story route dialog sweep (user rule 2026-12-22: every story dialog gets an
-    # automated LLM-vision gate row). story_diag2 presses A every 320 frames
-    # through the classroom intro; frames are the settle at each second press,
-    # f11460 (first dialog line) to f19780 ('That's it!'), so a clipped or
-    # Japanese line fails the gate on every build.
-    "story_classroom": ("tools/routes/story_diag2.txt",
-                        [11460, 12100, 12740, 13380, 14020, 14660, 15300,
-                         15940, 16580, 17220, 17860, 18500, 19140, 19780]),
+    # Story route, School entry (user rule 2026-12-22): town map right, up,
+    # A opens the dialog; 600-frame settles so each shot is a full typewriter
+    # line. Requires the seeded save (SAVS) - a cold boot lands on RECORDS.
+    # f9190 (first line) through f16630 (the 2-player line), one shot per
+    # A press; the next node is an interactive tutorial (stone placement).
+    "story_school": ("tools/routes/story_school.txt",
+                     [9190, 9810, 10430, 11050, 11670, 12290, 12910, 13530,
+                      14150, 14770, 15390, 16010, 16630]),
+    # Player-name colour (open bug, pass 243): the 1 token in
+    # `IIIHikaruI "III1I, welcome.` must draw white like body text, not
+    # cyan like the speaker name. Town map right+up+A, seeded save.
+    "name_colour": ("tools/routes/name_colour.txt", [9190]),
 }
+
+# Screens whose route only reaches its scene from a seeded SRAM image.
+# Loaded read-only (Session never writes it back).
+SAVS: dict[str, str] = {"name_colour": "work/qa/tsg/w9p.sav",
+                        "story_dialogs": "work/qa/tsg/w9p.sav",
+                        "story_school": "work/qa/tsg/w9p.sav"}
 
 Sheet = tuple[str, str, list[int]]  # name, route, shot frames
 
@@ -127,7 +137,7 @@ def main() -> int:
         if source.endswith(".ss0"):
             run = Session(args.rom, [(max(shots), "-")], source)
         else:
-            run = Session(args.rom, plan_of(source))
+            run = Session(args.rom, plan_of(source), sav=SAVS.get(name))
         for shot in run.run(shots):
             shot.image.save(os.path.join(out, f"f{shot.number:06d}.png"))
         done = sheet(out)

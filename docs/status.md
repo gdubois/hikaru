@@ -1,15 +1,20 @@
 # Status
 
-## Resume here (2026-12-22, pass-243: Sai-intro clip reworded to two rows + gated; story_classroom 14 shots LLM-vision clean; cyan player name answered (speaker-color inheritance, 8-char cap is entry-side - color fix still open, decoder behind jump table); build 61e72921, check.py 687 passed, vision gate clean 104 rows; entry docs/passes/pass-243-*.md)
+## Resume here (2026-12-22, pass-244: story_school route + seeded-save tour support landed; player-name token now draws white (expander-cave [sp,#0x38] fix, name_colour@9190 vision-gated pass); vision manifest clean on build 0078b2eb; check.py 691 passed; story_classroom dropped (route never enters the classroom); entry docs/passes/pass-244-*.md)
+- **Pass 244 (2026-12-22)**: `tools/routes/story_school.txt` (seeded save,
+  13 steps f9190..f16630) + `SAVS` in qa_tour / Session(sav=) / qa_shots /
+  vision_tests; expelled clip vision-proved on the EN build; full
+  vision re-shoot - only 14 rows re-opened, all judged pass. Follow-up:
+  `name_colour_cave` expander cave zeroed the wrong stack slot
+  (`[sp,#0x3c]` = caller 0x38, not the mode slot 0x34) - fixed to
+  `[sp,#0x38]`; `tools/routes/name_colour.txt` vision-gated pass on the
+  EN build (name glyph white like body text). Entry
+  docs/passes/pass-244-*.md.
 - **Pass 243 (2026-12-22)**: Sai-intro lines 0x271217/0x271252/0x2712a1
   reworded to <= 2 rows (scene itself still not route-reachable - see
   entry for proof limit); story_classroom tour screen added, 14/14
   judge_batch clean; cyan name = Ⅲ①Ⅰ inherits speaker color, cap is
   entry-side. Entry docs/passes/pass-243-*.md.
-- **Pass 242 (2026-12-22)**: automated vision pass over all 89 shots.
-  `tools/vision_judge.py` bridges judge_batch into the vision gate;
-  20 garble flags were small-font/mid-draw false positives, human-read
-  clean. Entry docs/passes/pass-242-*.md.
 ## Resume here (2026-12-21, pass-237: class-A header first-glyph-only fixed - shift path compacts dance cell pairs; vision-proven on real build 88a6ee2a, all 5 class-A gate rows pass; check.py 681 passed)
 - **Pass 237 (2026-12-21)**: header rendered "Name A" for entered "AA"
   because the dance normalizer writes (glyph, attr) cell pairs and the
@@ -641,6 +646,7 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-241-2026-12-22-beginner-pop-up-labels-english-landed-vision-proven.md
 - docs/passes/pass-242-2026-12-22-automated-llm-vision-pass-over-all-89-routes.md
 - docs/passes/pass-243-2026-12-22-sai-intro-clip-reworded-story-classroom-vision-gated-cyan-name-answered.md
+- docs/passes/pass-244-2026-12-22-story-school-dialog-vision-gated-vision-manifest-104-104-clean-on-the-current-build.md
 - docs/passes/recent-committed-0d4c0110.md
 - docs/passes/recent-retro-fixes-pass-16.md
 - docs/passes/open-bugs.md
