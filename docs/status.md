@@ -643,6 +643,7 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-237-2026-12-21-record-header-first-glyph-only-cell-pair-compaction.md
 - docs/passes/pass-239-2026-12-21-caret-cave-thumb-2-ldr-w-removed-intro-looped-forever-pure-thumb-1-via-r3.md
 - docs/passes/pass-240-2026-12-21-beginner-setup-pop-up-labels-still-japanese-font-decoded-string-table-not-located-no-patch-landed.md
+- docs/passes/pass-241-2026-12-22-beginner-pop-up-labels-english-landed-vision-proven.md
 - docs/passes/recent-committed-0d4c0110.md
 - docs/passes/recent-retro-fixes-pass-16.md
 - docs/passes/open-bugs.md
