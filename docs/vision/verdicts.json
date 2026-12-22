@@ -409,15 +409,45 @@
     "model": "omp-main-vision-2026-12-21",
     "notes": "No record, 1/24, REPLAY, END. Clean."
   },
-  "route:beg_hint@17559": {
+  "route:beg_all@23019": {
     "answers": {
-      "garble": "yes",
-      "kana": "yes",
-      "style": "no",
+      "garble": "no",
+      "kana": "no",
+      "style": "yes",
       "token": "no"
     },
-    "model": "omp-main-vision-2026-12-21",
-    "notes": "Beginner HINT value cell shows Japanese '\u5f85\u3063\u305f\u5207\u66ff' in pink instead of English."
+    "model": "omp-main-vision-2026-12-22",
+    "notes": "Pop-up DISPLAY wraps DISPLA/Y (2 rows, cyan); all labels English."
+  },
+  "route:beg_hint@17559": {
+    "answers": {
+      "garble": "no",
+      "kana": "no",
+      "style": "yes",
+      "token": "no"
+    },
+    "model": "omp-main-vision-2026-12-22",
+    "notes": "Pop-up DISPLA/Y; beginner page labels English."
+  },
+  "route:beg_sweep2@17579": {
+    "answers": {
+      "garble": "no",
+      "kana": "no",
+      "style": "yes",
+      "token": "no"
+    },
+    "model": "omp-main-vision-2026-12-22",
+    "notes": "Orange GAME START pop-up; labels English."
+  },
+  "route:beg_sweep@18399": {
+    "answers": {
+      "garble": "no",
+      "kana": "no",
+      "style": "yes",
+      "token": "no"
+    },
+    "model": "omp-main-vision-2026-12-22",
+    "notes": "Pop-up BEGINNER wraps BEGINNE/R (cyan); labels English."
   },
   "route:beg_values@15259": {
     "answers": {
@@ -548,6 +578,16 @@
     },
     "model": "omp-main-vision-2026-12-21",
     "notes": "AUTO SETUP selected. Clean."
+  },
+  "route:match_setup_pop@21939": {
+    "answers": {
+      "garble": "no",
+      "kana": "no",
+      "style": "yes",
+      "token": "no"
+    },
+    "model": "omp-main-vision-2026-12-22",
+    "notes": "HANDICAP SETUP (purple); match-setup labels English."
   },
   "route:match_setuppad@19939": {
     "answers": {
