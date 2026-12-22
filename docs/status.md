@@ -1,6 +1,10 @@
 # Status
 
-## Resume here (2026-12-22, pass-241: beginner pop-up labels English - gfx_popup stage landed, build f613aef3, check.py green, vision gate 89 rows clean; pop-up wraps entry 0 to a second row; TRASH/SWITCH/AUTO/SELECT/display-setup-2800 not individually shot (cursor geometry), same painter path; entry docs/passes/pass-241-*.md)
+## Resume here (2026-12-22, pass-242: all 89 routes re-shot and LLM-vision-judged in one automated pass (tools/vision_judge.py + judge_batch); 69 auto-recorded, 20 judge flags human-dispositioned clean; build f613aef3, check.py 686 passed, vision gate clean; v0.7.16 release pending; entry docs/passes/pass-242-*.md)
+- **Pass 242 (2026-12-22)**: automated vision pass over all 89 shots.
+  `tools/vision_judge.py` bridges judge_batch into the vision gate;
+  20 garble flags were small-font/mid-draw false positives, human-read
+  clean. Entry docs/passes/pass-242-*.md.
 - **Pass 241 (2026-12-22)**: beginner/match-setup L/R value pop-up renders
   English (`gfx_popup` stage, 16 records, font 0x3EA054 glyph = ASCII-33).
   Key finding: the renderer wraps entry 0 to a second row (DISPLAY →
@@ -8,13 +12,6 @@
   WARNING, SETUP, START, GAME SETUP, BEGINNER, NOVICE, BOARD, COLOR,
   HANDICAP SETUP, KOMI, GAME START. Build f613aef3; vision gate clean.
   Entry docs/passes/pass-241-*.md.
-- **Pass 239 (2026-12-21)**: the pass-238 caret cave relocation used
-  `ldr.w r2, [r10, #4]` - a 32-bit Thumb-2 encoding the ARM7TDMI decodes as
-  a BL, so the intro looped forever. Now `mov r3, r10; ldr r2, [r3, #4]`,
-  pure Thumb-1, builder + gate test assert size 2. Vision-proven: title at
-  f7000 idle; caret tracks 8 px pitch after 2 and 3 commits. dlg_width stage
-  renamed `dlg_width_cave_hook.tsv`; gates cleaned. Entry
-  docs/passes/pass-239-*.md.
 ## Resume here (2026-12-21, pass-237: class-A header first-glyph-only fixed - shift path compacts dance cell pairs; vision-proven on real build 88a6ee2a, all 5 class-A gate rows pass; check.py 681 passed)
 - **Pass 237 (2026-12-21)**: header rendered "Name A" for entered "AA"
   because the dance normalizer writes (glyph, attr) cell pairs and the
