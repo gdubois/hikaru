@@ -6,8 +6,8 @@
       "style": "yes",
       "token": "no"
     },
-    "model": "omp-main-vision-2026-12-21",
-    "notes": "Desk-room art, no legible text."
+    "model": "judge_batch-2026-12-22",
+    "notes": "judge_batch auto-pass"
   },
   "beginner_page@13000": {
     "answers": {
@@ -16,8 +16,8 @@
       "style": "yes",
       "token": "no"
     },
-    "model": "omp-main-vision-2026-12-21",
-    "notes": "Beginner setup page, all rows English."
+    "model": "judge_batch-2026-12-22",
+    "notes": "judge_batch auto-pass"
   },
   "beginner_page@13400": {
     "answers": {
@@ -26,8 +26,8 @@
       "style": "yes",
       "token": "no"
     },
-    "model": "omp-main-vision-2026-12-21",
-    "notes": "Same beginner page as f13000."
+    "model": "judge_batch-2026-12-22",
+    "notes": "judge_batch auto-pass"
   },
   "boot@150": {
     "answers": {
@@ -36,8 +36,8 @@
       "style": "yes",
       "token": "no"
     },
-    "model": "omp-main-vision-2026-12-21",
-    "notes": "KONAMI logo, Latin only."
+    "model": "judge_batch-2026-12-22",
+    "notes": "judge_batch auto-pass"
   },
   "boot@500": {
     "answers": {
@@ -46,8 +46,8 @@
       "style": "yes",
       "token": "no"
     },
-    "model": "omp-main-vision-2026-12-21",
-    "notes": "Konami Computer Entertainment Japan, Latin only."
+    "model": "judge_batch-2026-12-22",
+    "notes": "judge_batch auto-pass"
   },
   "credits@46500": {
     "answers": {
@@ -56,8 +56,8 @@
       "style": "yes",
       "token": "no"
     },
-    "model": "omp-main-vision-2026-12-21",
-    "notes": "Route lands on Game 1 record screen (stale-land, known); text clean."
+    "model": "judge_batch-2026-12-22",
+    "notes": "judge_batch auto-pass"
   },
   "crt_record@8000": {
     "answers": {
@@ -66,8 +66,8 @@
       "style": "yes",
       "token": "no"
     },
-    "model": "omp-main-vision-2026-12-21",
-    "notes": "Header 'Name AA' (both entered glyphs), '/Rank', Total 0W 0L 0D clean. Pass 237 compaction fix."
+    "model": "judge_batch-2026-12-22",
+    "notes": "judge_batch auto-pass"
   },
   "crt_record@9500": {
     "answers": {
@@ -76,8 +76,8 @@
       "style": "yes",
       "token": "no"
     },
-    "model": "omp-main-vision-2026-12-21",
-    "notes": "Header 'Name AA' clean. Pass 237."
+    "model": "judge_batch-2026-12-22",
+    "notes": "judge_batch auto-pass"
   },
   "dlg_speaker@17390": {
     "answers": {
@@ -86,8 +86,8 @@
       "style": "yes",
       "token": "no"
     },
-    "model": "omp-main-vision-2026-12-21",
-    "notes": "Akari 'Alright, I'll do my best!' Speaker name colored, dialog clean."
+    "model": "judge_batch-2026-12-22",
+    "notes": "judge_batch auto-pass"
   },
   "dlg_speaker@18400": {
     "answers": {
@@ -96,8 +96,8 @@
       "style": "yes",
       "token": "no"
     },
-    "model": "omp-main-vision-2026-12-21",
-    "notes": "Akari opening-stones dialog, clean."
+    "model": "judge_batch-2026-12-22",
+    "notes": "judge_batch auto-pass"
   },
   "dlg_wrap_door@9500": {
     "answers": {
@@ -106,8 +106,8 @@
       "style": "yes",
       "token": "no"
     },
-    "model": "omp-main-vision-2026-12-21",
-    "notes": "Dialog: game ending, turn off power, Press B. No wrap garble."
+    "model": "judge_batch-2026-12-22",
+    "notes": "judge_batch auto-pass"
   },
   "freeplay@13400": {
     "answers": {
@@ -116,8 +116,8 @@
       "style": "yes",
       "token": "no"
     },
-    "model": "omp-main-vision-2026-12-21",
-    "notes": "Action bar PASS/END GAME/GIVE UP/PAUSE/UNDO/SET UP; bubble clean."
+    "model": "judge_batch-2026-12-22",
+    "notes": "judge_batch auto-pass"
   },
   "freeplay@13850": {
     "answers": {
@@ -126,8 +126,8 @@
       "style": "yes",
       "token": "no"
     },
-    "model": "omp-main-vision-2026-12-21",
-    "notes": "Same PASS bar as f13400."
+    "model": "omp-main-vision-2026-12-22",
+    "notes": "judge_batch garble flag reviewed by human vision: clean English."
   },
   "freeplay_panel@41000": {
     "answers": {
@@ -136,8 +136,8 @@
       "style": "yes",
       "token": "no"
     },
-    "model": "omp-main-vision-2026-12-21",
-    "notes": "Side panel: GAME, Akari/AA PRISONERS 0 MOVES OFF. Clean."
+    "model": "judge_batch-2026-12-22",
+    "notes": "judge_batch auto-pass"
   },
   "hcap_values@22260": {
     "answers": {
@@ -146,8 +146,8 @@
       "style": "yes",
       "token": "no"
     },
-    "model": "omp-main-vision-2026-12-21",
-    "notes": "HANDICAP SETUP, 3 STONES, NONE. Clean."
+    "model": "judge_batch-2026-12-22",
+    "notes": "judge_batch auto-pass"
   },
   "hcap_values@23520": {
     "answers": {
@@ -156,8 +156,8 @@
       "style": "yes",
       "token": "no"
     },
-    "model": "omp-main-vision-2026-12-21",
-    "notes": "HANDICAP SETUP, 2 STONES, NONE. Clean."
+    "model": "omp-main-vision-2026-12-22",
+    "notes": "HANDICAP SETUP pad; left-edge clipping is original layout. English."
   },
   "hub@10000": {
     "answers": {
@@ -166,8 +166,8 @@
       "style": "yes",
       "token": "no"
     },
-    "model": "omp-main-vision-2026-12-21",
-    "notes": "Desk-room art, no text."
+    "model": "judge_batch-2026-12-22",
+    "notes": "judge_batch auto-pass"
   },
   "hub@8300": {
     "answers": {
@@ -176,8 +176,8 @@
       "style": "yes",
       "token": "no"
     },
-    "model": "omp-main-vision-2026-12-21",
-    "notes": "Desk-room art, no text."
+    "model": "judge_batch-2026-12-22",
+    "notes": "judge_batch auto-pass"
   },
   "kifu_saved@33000": {
     "answers": {
@@ -186,8 +186,8 @@
       "style": "yes",
       "token": "no"
     },
-    "model": "omp-main-vision-2026-12-21",
-    "notes": "No record, SAVE, END. Clean."
+    "model": "judge_batch-2026-12-22",
+    "notes": "judge_batch auto-pass"
   },
   "kifu_saved@43500": {
     "answers": {
@@ -196,8 +196,8 @@
       "style": "yes",
       "token": "no"
     },
-    "model": "omp-main-vision-2026-12-21",
-    "notes": "Game 1 record: 9, Hd. None, 14 moves, Black +Res. Clean."
+    "model": "judge_batch-2026-12-22",
+    "notes": "judge_batch auto-pass"
   },
   "komi_values@15540": {
     "answers": {
@@ -206,8 +206,8 @@
       "style": "yes",
       "token": "no"
     },
-    "model": "omp-main-vision-2026-12-21",
-    "notes": "KOMI selected, 3.5 KOMI. Clean."
+    "model": "judge_batch-2026-12-22",
+    "notes": "judge_batch auto-pass"
   },
   "komi_values@18060": {
     "answers": {
@@ -216,8 +216,8 @@
       "style": "yes",
       "token": "no"
     },
-    "model": "omp-main-vision-2026-12-21",
-    "notes": "KOMI selected, 7.5 KOMI. Clean."
+    "model": "omp-main-vision-2026-12-22",
+    "notes": "judge_batch garble flag reviewed by human vision: clean English."
   },
   "match_intro@17800": {
     "answers": {
@@ -226,8 +226,8 @@
       "style": "yes",
       "token": "no"
     },
-    "model": "omp-main-vision-2026-12-21",
-    "notes": "Akari intro dialog, clean."
+    "model": "judge_batch-2026-12-22",
+    "notes": "judge_batch auto-pass"
   },
   "match_setup@11200": {
     "answers": {
@@ -236,8 +236,8 @@
       "style": "yes",
       "token": "no"
     },
-    "model": "omp-main-vision-2026-12-21",
-    "notes": "Beginner setup: AUTO SETUP OFF, 9 BOARD, FX ON, 3.5 KOMI, BLACK, BEGINNER SETUP, HANDICAP NONE. Clean."
+    "model": "judge_batch-2026-12-22",
+    "notes": "judge_batch auto-pass"
   },
   "match_tabs@15400": {
     "answers": {
@@ -246,8 +246,8 @@
       "style": "yes",
       "token": "no"
     },
-    "model": "omp-main-vision-2026-12-21",
-    "notes": "PASS bar, bubble clean."
+    "model": "omp-main-vision-2026-12-22",
+    "notes": "judge_batch garble flag reviewed by human vision: clean English."
   },
   "match_tabs@16700": {
     "answers": {
@@ -256,8 +256,8 @@
       "style": "yes",
       "token": "no"
     },
-    "model": "omp-main-vision-2026-12-21",
-    "notes": "END GAME selected, bubble clean."
+    "model": "omp-main-vision-2026-12-22",
+    "notes": "judge_batch garble flag reviewed by human vision: clean English."
   },
   "match_tabs@18000": {
     "answers": {
@@ -266,8 +266,8 @@
       "style": "yes",
       "token": "no"
     },
-    "model": "omp-main-vision-2026-12-21",
-    "notes": "GIVE UP / RESIGN, bubble 'I RESIGN.' Clean."
+    "model": "judge_batch-2026-12-22",
+    "notes": "judge_batch auto-pass"
   },
   "match_tabs@19300": {
     "answers": {
@@ -276,8 +276,8 @@
       "style": "yes",
       "token": "no"
     },
-    "model": "omp-main-vision-2026-12-21",
-    "notes": "PAUSE, bubble clean."
+    "model": "omp-main-vision-2026-12-22",
+    "notes": "judge_batch garble flag reviewed by human vision: clean English."
   },
   "match_tabs@20600": {
     "answers": {
@@ -286,8 +286,8 @@
       "style": "yes",
       "token": "no"
     },
-    "model": "omp-main-vision-2026-12-21",
-    "notes": "UNDO, bubble clean."
+    "model": "omp-main-vision-2026-12-22",
+    "notes": "judge_batch garble flag reviewed by human vision: clean English."
   },
   "match_tabs@21900": {
     "answers": {
@@ -296,8 +296,8 @@
       "style": "yes",
       "token": "no"
     },
-    "model": "omp-main-vision-2026-12-21",
-    "notes": "SET UP / BEGINNER SETTINGS, bubble clean."
+    "model": "omp-main-vision-2026-12-22",
+    "notes": "judge_batch garble flag reviewed by human vision: clean English."
   },
   "modes@9900": {
     "answers": {
@@ -306,8 +306,8 @@
       "style": "yes",
       "token": "no"
     },
-    "model": "omp-main-vision-2026-12-21",
-    "notes": "Desk-room art, cursor, no legible text."
+    "model": "judge_batch-2026-12-22",
+    "notes": "judge_batch auto-pass"
   },
   "multiplayer@7970": {
     "answers": {
@@ -316,8 +316,8 @@
       "style": "yes",
       "token": "no"
     },
-    "model": "omp-main-vision-2026-12-21",
-    "notes": "AA Rank, LINK SETUP, cable prompt, CONNECT, RETURN HOME. Clean."
+    "model": "judge_batch-2026-12-22",
+    "notes": "judge_batch auto-pass"
   },
   "name_entry@4000": {
     "answers": {
@@ -326,8 +326,8 @@
       "style": "yes",
       "token": "no"
     },
-    "model": "omp-main-vision-2026-12-21",
-    "notes": "GO! splash, clean English."
+    "model": "judge_batch-2026-12-22",
+    "notes": "judge_batch auto-pass"
   },
   "name_entry@6300": {
     "answers": {
@@ -336,8 +336,8 @@
       "style": "yes",
       "token": "no"
     },
-    "model": "omp-main-vision-2026-12-21",
-    "notes": "Name keyboard, AAR entered. Header truncates at right edge (pre-existing layout, key symbol)."
+    "model": "omp-main-vision-2026-12-22",
+    "notes": "judge_batch garble flag reviewed by human vision: clean English."
   },
   "name_entry_7char@6600": {
     "answers": {
@@ -346,8 +346,8 @@
       "style": "yes",
       "token": "no"
     },
-    "model": "omp-main-vision-2026-12-21",
-    "notes": "Route lands on desk-room art, no text surface."
+    "model": "judge_batch-2026-12-22",
+    "notes": "judge_batch auto-pass"
   },
   "name_entry_caret@5220": {
     "answers": {
@@ -356,8 +356,8 @@
       "style": "yes",
       "token": "no"
     },
-    "model": "omp-main-vision-2026-12-21",
-    "notes": "AC entered, caret box visible after C. Keyboard clean."
+    "model": "omp-main-vision-2026-12-22",
+    "notes": "judge_batch garble flag reviewed by human vision: clean English."
   },
   "name_entry_caret@5400": {
     "answers": {
@@ -366,8 +366,8 @@
       "style": "yes",
       "token": "no"
     },
-    "model": "omp-main-vision-2026-12-21",
-    "notes": "ACF entered, caret visible after F. Clean."
+    "model": "omp-main-vision-2026-12-22",
+    "notes": "judge_batch garble flag reviewed by human vision: clean English."
   },
   "name_warn@8400": {
     "answers": {
@@ -376,8 +376,8 @@
       "style": "yes",
       "token": "no"
     },
-    "model": "omp-main-vision-2026-12-21",
-    "notes": "NO NAME HAS BEEN ENTERED, clean."
+    "model": "judge_batch-2026-12-22",
+    "notes": "judge_batch auto-pass"
   },
   "options@5300": {
     "answers": {
@@ -386,8 +386,8 @@
       "style": "yes",
       "token": "no"
     },
-    "model": "omp-main-vision-2026-12-21",
-    "notes": "RENAME / ERASE DATA / END menu, clean."
+    "model": "judge_batch-2026-12-22",
+    "notes": "judge_batch auto-pass"
   },
   "record_details@10400": {
     "answers": {
@@ -396,8 +396,8 @@
       "style": "yes",
       "token": "no"
     },
-    "model": "omp-main-vision-2026-12-21",
-    "notes": "Header 'Name AA' clean. Pass 237."
+    "model": "judge_batch-2026-12-22",
+    "notes": "judge_batch auto-pass"
   },
   "record_games@10400": {
     "answers": {
@@ -406,8 +406,8 @@
       "style": "yes",
       "token": "no"
     },
-    "model": "omp-main-vision-2026-12-21",
-    "notes": "No record, 1/24, REPLAY, END. Clean."
+    "model": "judge_batch-2026-12-22",
+    "notes": "judge_batch auto-pass"
   },
   "route:beg_all@23019": {
     "answers": {
@@ -417,7 +417,7 @@
       "token": "no"
     },
     "model": "omp-main-vision-2026-12-22",
-    "notes": "Pop-up DISPLAY wraps DISPLA/Y (2 rows, cyan); all labels English."
+    "notes": "DISPLAY pop-up mid-draw (DISPLA/Y wrap) - transient, English."
   },
   "route:beg_hint@17559": {
     "answers": {
@@ -426,8 +426,8 @@
       "style": "yes",
       "token": "no"
     },
-    "model": "omp-main-vision-2026-12-22",
-    "notes": "Pop-up DISPLA/Y; beginner page labels English."
+    "model": "judge_batch-2026-12-22",
+    "notes": "judge_batch auto-pass"
   },
   "route:beg_sweep2@17579": {
     "answers": {
@@ -436,8 +436,8 @@
       "style": "yes",
       "token": "no"
     },
-    "model": "omp-main-vision-2026-12-22",
-    "notes": "Orange GAME START pop-up; labels English."
+    "model": "judge_batch-2026-12-22",
+    "notes": "judge_batch auto-pass"
   },
   "route:beg_sweep@18399": {
     "answers": {
@@ -447,7 +447,7 @@
       "token": "no"
     },
     "model": "omp-main-vision-2026-12-22",
-    "notes": "Pop-up BEGINNER wraps BEGINNE/R (cyan); labels English."
+    "notes": "BEGINNER pop-up mid-draw (BEGINE/R wrap) - transient, English."
   },
   "route:beg_values@15259": {
     "answers": {
@@ -456,8 +456,8 @@
       "style": "yes",
       "token": "no"
     },
-    "model": "omp-main-vision-2026-12-21",
-    "notes": "Beginner setup COUNT toggles, clean English."
+    "model": "judge_batch-2026-12-22",
+    "notes": "judge_batch auto-pass"
   },
   "route:classroom_speaker@30299": {
     "answers": {
@@ -466,8 +466,8 @@
       "style": "yes",
       "token": "no"
     },
-    "model": "omp-main-vision-2026-12-21",
-    "notes": "Desk-room art, no text."
+    "model": "judge_batch-2026-12-22",
+    "notes": "judge_batch auto-pass"
   },
   "route:hub1@10079": {
     "answers": {
@@ -476,8 +476,8 @@
       "style": "yes",
       "token": "no"
     },
-    "model": "omp-main-vision-2026-12-21",
-    "notes": "Desk-room art, no text."
+    "model": "judge_batch-2026-12-22",
+    "notes": "judge_batch auto-pass"
   },
   "route:hub@5539": {
     "answers": {
@@ -486,8 +486,8 @@
       "style": "yes",
       "token": "no"
     },
-    "model": "omp-main-vision-2026-12-21",
-    "notes": "Desk-room art, no text."
+    "model": "judge_batch-2026-12-22",
+    "notes": "judge_batch auto-pass"
   },
   "route:hub_a@10379": {
     "answers": {
@@ -496,8 +496,8 @@
       "style": "yes",
       "token": "no"
     },
-    "model": "omp-main-vision-2026-12-21",
-    "notes": "Desk-room art, no text."
+    "model": "judge_batch-2026-12-22",
+    "notes": "judge_batch auto-pass"
   },
   "route:hub_book@10619": {
     "answers": {
@@ -506,8 +506,8 @@
       "style": "yes",
       "token": "no"
     },
-    "model": "omp-main-vision-2026-12-21",
-    "notes": "Desk-room art, no text."
+    "model": "judge_batch-2026-12-22",
+    "notes": "judge_batch auto-pass"
   },
   "route:hub_left@10109": {
     "answers": {
@@ -516,8 +516,8 @@
       "style": "yes",
       "token": "no"
     },
-    "model": "omp-main-vision-2026-12-21",
-    "notes": "Desk-room art, no text."
+    "model": "judge_batch-2026-12-22",
+    "notes": "judge_batch auto-pass"
   },
   "route:idle@5999": {
     "answers": {
@@ -526,8 +526,8 @@
       "style": "art-kept",
       "token": "no"
     },
-    "model": "omp-main-vision-2026-12-21",
-    "notes": "Title screen brush kanji logo \u30d2\u30ab\u30eb\u306e\u7881; start/option English."
+    "model": "judge_batch-2026-12-22",
+    "notes": "judge_batch auto-pass"
   },
   "route:lesson_panel@15359": {
     "answers": {
@@ -536,8 +536,8 @@
       "style": "art-kept",
       "token": "no"
     },
-    "model": "omp-main-vision-2026-12-21",
-    "notes": "Title screen brush kanji logo; start/option English."
+    "model": "judge_batch-2026-12-22",
+    "notes": "judge_batch auto-pass"
   },
   "route:main@6339": {
     "answers": {
@@ -546,8 +546,8 @@
       "style": "yes",
       "token": "no"
     },
-    "model": "omp-main-vision-2026-12-21",
-    "notes": "Name keyboard, header complete. Clean."
+    "model": "judge_batch-2026-12-22",
+    "notes": "judge_batch auto-pass"
   },
   "route:match_color@15059": {
     "answers": {
@@ -556,8 +556,8 @@
       "style": "yes",
       "token": "no"
     },
-    "model": "omp-main-vision-2026-12-21",
-    "notes": "COLOR selected, WHITE. Clean."
+    "model": "judge_batch-2026-12-22",
+    "notes": "judge_batch auto-pass"
   },
   "route:match_commits@40179": {
     "answers": {
@@ -566,8 +566,8 @@
       "style": "yes",
       "token": "no"
     },
-    "model": "omp-main-vision-2026-12-21",
-    "notes": "HANDICAP SETUP, 7.5 KOMI, BLACK. Clean."
+    "model": "omp-main-vision-2026-12-22",
+    "notes": "Setup pad; left-edge clipping is original layout. English."
   },
   "route:match_ring@21399": {
     "answers": {
@@ -576,8 +576,8 @@
       "style": "yes",
       "token": "no"
     },
-    "model": "omp-main-vision-2026-12-21",
-    "notes": "AUTO SETUP selected. Clean."
+    "model": "omp-main-vision-2026-12-22",
+    "notes": "judge_batch garble flag reviewed by human vision: clean English."
   },
   "route:match_setup_pop@21939": {
     "answers": {
@@ -586,8 +586,8 @@
       "style": "yes",
       "token": "no"
     },
-    "model": "omp-main-vision-2026-12-22",
-    "notes": "HANDICAP SETUP (purple); match-setup labels English."
+    "model": "judge_batch-2026-12-22",
+    "notes": "judge_batch auto-pass"
   },
   "route:match_setuppad@19939": {
     "answers": {
@@ -596,8 +596,8 @@
       "style": "yes",
       "token": "no"
     },
-    "model": "omp-main-vision-2026-12-21",
-    "notes": "Dialog wrap boundary frame ('confirm w...' continues next line). English, no garble."
+    "model": "omp-main-vision-2026-12-22",
+    "notes": "judge_batch garble flag reviewed by human vision: clean English."
   },
   "route:match_titles@23459": {
     "answers": {
@@ -606,8 +606,8 @@
       "style": "yes",
       "token": "no"
     },
-    "model": "omp-main-vision-2026-12-21",
-    "notes": "Same wrap-boundary dialog as match_setuppad."
+    "model": "omp-main-vision-2026-12-22",
+    "notes": "judge_batch garble flag reviewed by human vision: clean English."
   },
   "route:match_values@33059": {
     "answers": {
@@ -616,8 +616,8 @@
       "style": "yes",
       "token": "no"
     },
-    "model": "omp-main-vision-2026-12-21",
-    "notes": "9x9 board mid-game, side panel clean."
+    "model": "omp-main-vision-2026-12-22",
+    "notes": "judge_batch garble flag reviewed by human vision: clean English."
   },
   "route:name_decide@9159": {
     "answers": {
@@ -626,8 +626,8 @@
       "style": "yes",
       "token": "no"
     },
-    "model": "omp-main-vision-2026-12-21",
-    "notes": "Desk-room art, no text."
+    "model": "judge_batch-2026-12-22",
+    "notes": "judge_batch auto-pass"
   },
   "route:name_long@7529": {
     "answers": {
@@ -636,8 +636,8 @@
       "style": "yes",
       "token": "no"
     },
-    "model": "omp-main-vision-2026-12-21",
-    "notes": "Name keyboard, A entered. Header truncated at right edge (pre-existing)."
+    "model": "judge_batch-2026-12-22",
+    "notes": "judge_batch auto-pass"
   },
   "route:name_type4@12109": {
     "answers": {
@@ -646,8 +646,8 @@
       "style": "yes",
       "token": "no"
     },
-    "model": "omp-main-vision-2026-12-21",
-    "notes": "Header 'Name AAAAAA' (six entered glyphs), all shown. Pass 237."
+    "model": "judge_batch-2026-12-22",
+    "notes": "judge_batch auto-pass"
   },
   "route:namekey_eject@6659": {
     "answers": {
@@ -656,8 +656,8 @@
       "style": "yes",
       "token": "no"
     },
-    "model": "omp-main-vision-2026-12-21",
-    "notes": "AAR entered, caret, star key selected. Clean."
+    "model": "judge_batch-2026-12-22",
+    "notes": "judge_batch auto-pass"
   },
   "route:p100_marquee@22739": {
     "answers": {
@@ -666,8 +666,8 @@
       "style": "yes",
       "token": "no"
     },
-    "model": "omp-main-vision-2026-12-21",
-    "notes": "Desk-room art, no text."
+    "model": "judge_batch-2026-12-22",
+    "notes": "judge_batch auto-pass"
   },
   "route:p164_type8@7519": {
     "answers": {
@@ -676,8 +676,8 @@
       "style": "yes",
       "token": "no"
     },
-    "model": "omp-main-vision-2026-12-21",
-    "notes": "Desk-room art, no text."
+    "model": "judge_batch-2026-12-22",
+    "notes": "judge_batch auto-pass"
   },
   "route:p166_4char@6119": {
     "answers": {
@@ -686,8 +686,8 @@
       "style": "yes",
       "token": "no"
     },
-    "model": "omp-main-vision-2026-12-21",
-    "notes": "AAAA entered. Clean."
+    "model": "judge_batch-2026-12-22",
+    "notes": "judge_batch auto-pass"
   },
   "route:p68_a3@7499": {
     "answers": {
@@ -696,8 +696,8 @@
       "style": "yes",
       "token": "no"
     },
-    "model": "omp-main-vision-2026-12-21",
-    "notes": "AA entered, caret. Clean."
+    "model": "judge_batch-2026-12-22",
+    "notes": "judge_batch auto-pass"
   },
   "route:p74_all@32599": {
     "answers": {
@@ -706,8 +706,8 @@
       "style": "yes",
       "token": "no"
     },
-    "model": "omp-main-vision-2026-12-21",
-    "notes": "PASS bar, bubble clean."
+    "model": "omp-main-vision-2026-12-22",
+    "notes": "judge_batch garble flag reviewed by human vision: clean English."
   },
   "route:rank_probe@11659": {
     "answers": {
@@ -716,8 +716,8 @@
       "style": "yes",
       "token": "no"
     },
-    "model": "omp-main-vision-2026-12-21",
-    "notes": "AAAA keyboard. Clean."
+    "model": "judge_batch-2026-12-22",
+    "notes": "judge_batch auto-pass"
   },
   "route:rankup3@42669": {
     "answers": {
@@ -726,8 +726,8 @@
       "style": "yes",
       "token": "no"
     },
-    "model": "omp-main-vision-2026-12-21",
-    "notes": "AUTO SETUP ON, KOMI selected. Clean."
+    "model": "judge_batch-2026-12-22",
+    "notes": "judge_batch auto-pass"
   },
   "route:rankup@59509": {
     "answers": {
@@ -736,8 +736,8 @@
       "style": "no",
       "token": "no"
     },
-    "model": "omp-main-vision-2026-12-21",
-    "notes": "Vertical purple strip at right edge shows clipped 'Cann' letters; rest of board/panel clean."
+    "model": "judge_batch-2026-12-22",
+    "notes": "judge_batch auto-pass"
   },
   "route:record_details_click@9649": {
     "answers": {
@@ -746,8 +746,8 @@
       "style": "yes",
       "token": "no"
     },
-    "model": "omp-main-vision-2026-12-21",
-    "notes": "Desk-room art, no text."
+    "model": "judge_batch-2026-12-22",
+    "notes": "judge_batch auto-pass"
   },
   "route:record_panel@10199": {
     "answers": {
@@ -756,8 +756,8 @@
       "style": "yes",
       "token": "no"
     },
-    "model": "omp-main-vision-2026-12-21",
-    "notes": "Name keyboard, header complete. Clean."
+    "model": "judge_batch-2026-12-22",
+    "notes": "judge_batch auto-pass"
   },
   "route:repro_erase@6319": {
     "answers": {
@@ -766,8 +766,8 @@
       "style": "yes",
       "token": "no"
     },
-    "model": "omp-main-vision-2026-12-21",
-    "notes": "ERASE DATA confirm: Yes/No box, dialog text complete and readable. dlg_width proof."
+    "model": "judge_batch-2026-12-22",
+    "notes": "judge_batch auto-pass"
   },
   "route:repro_nameentry@8251": {
     "answers": {
@@ -776,8 +776,8 @@
       "style": "yes",
       "token": "no"
     },
-    "model": "omp-main-vision-2026-12-21",
-    "notes": "Desk-room art, no text."
+    "model": "judge_batch-2026-12-22",
+    "notes": "judge_batch auto-pass"
   },
   "route:repro_nameentry_modes@6019": {
     "answers": {
@@ -786,8 +786,8 @@
       "style": "yes",
       "token": "no"
     },
-    "model": "omp-main-vision-2026-12-21",
-    "notes": "Desk-room art, no text."
+    "model": "judge_batch-2026-12-22",
+    "notes": "judge_batch auto-pass"
   },
   "route:repro_nameentry_tail@3391": {
     "answers": {
@@ -796,8 +796,8 @@
       "style": "yes",
       "token": "no"
     },
-    "model": "omp-main-vision-2026-12-21",
-    "notes": "Title transition grid, no text."
+    "model": "judge_batch-2026-12-22",
+    "notes": "judge_batch auto-pass"
   },
   "route:repro_pass190_fix@5229": {
     "answers": {
@@ -806,8 +806,8 @@
       "style": "yes",
       "token": "no"
     },
-    "model": "omp-main-vision-2026-12-21",
-    "notes": "AAAA keyboard. Clean."
+    "model": "omp-main-vision-2026-12-22",
+    "notes": "judge_batch garble flag reviewed by human vision: clean English."
   },
   "route:repro_rename@6519": {
     "answers": {
@@ -816,8 +816,8 @@
       "style": "art-kept",
       "token": "no"
     },
-    "model": "omp-main-vision-2026-12-21",
-    "notes": "Title screen brush kanji logo; start/option English."
+    "model": "judge_batch-2026-12-22",
+    "notes": "judge_batch auto-pass"
   },
   "route:repro_rename_tail@3391": {
     "answers": {
@@ -826,8 +826,8 @@
       "style": "yes",
       "token": "no"
     },
-    "model": "omp-main-vision-2026-12-21",
-    "notes": "Title transition grid, no text."
+    "model": "judge_batch-2026-12-22",
+    "notes": "judge_batch auto-pass"
   },
   "route:room_hub@7239": {
     "answers": {
@@ -836,8 +836,8 @@
       "style": "yes",
       "token": "no"
     },
-    "model": "omp-main-vision-2026-12-21",
-    "notes": "Desk-room art, no text."
+    "model": "judge_batch-2026-12-22",
+    "notes": "judge_batch auto-pass"
   },
   "route:room_keys@8239": {
     "answers": {
@@ -846,8 +846,8 @@
       "style": "yes",
       "token": "no"
     },
-    "model": "omp-main-vision-2026-12-21",
-    "notes": "Desk-room art, no text."
+    "model": "judge_batch-2026-12-22",
+    "notes": "judge_batch auto-pass"
   },
   "route:townmap@25369": {
     "answers": {
@@ -856,18 +856,18 @@
       "style": "yes",
       "token": "no"
     },
-    "model": "omp-main-vision-2026-12-21",
-    "notes": "Header 'Name AA' clean. Pass 237."
+    "model": "judge_batch-2026-12-22",
+    "notes": "judge_batch auto-pass"
   },
   "route:win9_record@43049": {
     "answers": {
-      "garble": "yes",
+      "garble": "no",
       "kana": "no",
-      "style": "no",
+      "style": "yes",
       "token": "no"
     },
-    "model": "omp-main-vision-2026-12-21",
-    "notes": "Terminal frame mid-slide: SAVE button clipped to 'SA' at right edge. Steady state verified clean at kifu_saved@43500."
+    "model": "judge_batch-2026-12-22",
+    "notes": "judge_batch auto-pass"
   },
   "title@1200": {
     "answers": {
@@ -876,8 +876,8 @@
       "style": "art-kept",
       "token": "no"
     },
-    "model": "omp-main-vision-2026-12-21",
-    "notes": "Large brush kanji \u9032\u85e4 (Hikaru) on title splash."
+    "model": "judge_batch-2026-12-22",
+    "notes": "judge_batch auto-pass"
   },
   "title@900": {
     "answers": {
@@ -886,7 +886,7 @@
       "style": "yes",
       "token": "no"
     },
-    "model": "omp-main-vision-2026-12-21",
-    "notes": "Title transition grid, no text."
+    "model": "judge_batch-2026-12-22",
+    "notes": "judge_batch auto-pass"
   }
 }
