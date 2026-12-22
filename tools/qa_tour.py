@@ -82,6 +82,14 @@ SCREENS: dict[str, tuple[str, list[int]]] = {
     # `IIIHikaruI "III1I, welcome.` must draw white like body text, not
     # cyan like the speaker name. Town map right+up+A, seeded save.
     "name_colour": ("tools/routes/name_colour.txt", [9190]),
+    # Renderer cave (0x0809FF80, pair 0x8740): the in-match side panel draws
+    # the player name through the 0x080276xx renderer, not the expander.
+    # Frames are the instrumented-cave first-hit frames (pass 245): a name
+    # token blit lands on each, and the panel stays up, so the shot is the
+    # settled surface. Player name must read pale white like Akari's.
+    "name_panel_dialog": ("tools/routes/repro_dialog.txt", [17891]),
+    "name_panel_values": ("tools/routes/match_values.txt", [28033]),
+    "name_panel_kifu": ("tools/routes/kifu_saved.txt", [13922]),
 }
 
 # Screens whose route only reaches its scene from a seeded SRAM image.

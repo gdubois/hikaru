@@ -1,6 +1,14 @@
 # Status
 
-## Resume here (2026-12-22, pass-244: story_school route + seeded-save tour support landed; player-name token now draws white (expander-cave [sp,#0x38] fix, name_colour@9190 vision-gated pass); vision manifest clean on build 0078b2eb; check.py 691 passed; story_classroom dropped (route never enters the classroom); entry docs/passes/pass-244-*.md)
+## Resume here (2026-12-22, pass-245: renderer name-colour cave vision-proved on 3 gate rows; draw-loop cave unreachable on all 36 routes (instrumented scan); vision gate clean 108 rows on build 0078b2eb; check.py 691 passed; entry docs/passes/pass-245-*.md)
+- **Pass 245 (2026-12-22)**: instrumented scratch ROM
+  (`tools/name_colour_probe.py`) proved the renderer cave (id 2) fires
+  on repro_dialog/match_values/kifu_saved and draws the player name
+  pale white like Akari's - gated as `name_panel_*` rows. Draw-loop
+  cave (id 3) never fires on 36 routes (0x27FD6 needs a 0x87 marker
+  no routed surface supplies; VBlank handler runs the loop, the site
+  is the unreachable branch). Entry
+  docs/passes/pass-245-*.md.
 - **Pass 244 (2026-12-22)**: `tools/routes/story_school.txt` (seeded save,
   13 steps f9190..f16630) + `SAVS` in qa_tour / Session(sav=) / qa_shots /
   vision_tests; expelled clip vision-proved on the EN build; full
@@ -10,11 +18,6 @@
   `[sp,#0x38]`; `tools/routes/name_colour.txt` vision-gated pass on the
   EN build (name glyph white like body text). Entry
   docs/passes/pass-244-*.md.
-- **Pass 243 (2026-12-22)**: Sai-intro lines 0x271217/0x271252/0x2712a1
-  reworded to <= 2 rows (scene itself still not route-reachable - see
-  entry for proof limit); story_classroom tour screen added, 14/14
-  judge_batch clean; cyan name = Ⅲ①Ⅰ inherits speaker color, cap is
-  entry-side. Entry docs/passes/pass-243-*.md.
 ## Resume here (2026-12-21, pass-237: class-A header first-glyph-only fixed - shift path compacts dance cell pairs; vision-proven on real build 88a6ee2a, all 5 class-A gate rows pass; check.py 681 passed)
 - **Pass 237 (2026-12-21)**: header rendered "Name A" for entered "AA"
   because the dance normalizer writes (glyph, attr) cell pairs and the
@@ -647,6 +650,7 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-242-2026-12-22-automated-llm-vision-pass-over-all-89-routes.md
 - docs/passes/pass-243-2026-12-22-sai-intro-clip-reworded-story-classroom-vision-gated-cyan-name-answered.md
 - docs/passes/pass-244-2026-12-22-story-school-dialog-vision-gated-vision-manifest-104-104-clean-on-the-current-build.md
+- docs/passes/pass-245-2026-12-22-renderer-cave-vision-proved-draw-loop-cave-unreachable-on-36-routes.md
 - docs/passes/recent-committed-0d4c0110.md
 - docs/passes/recent-retro-fixes-pass-16.md
 - docs/passes/open-bugs.md

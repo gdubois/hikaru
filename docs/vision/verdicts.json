@@ -379,6 +379,27 @@
     "model": "omp-main-vision-2026-12-22",
     "notes": "judge_batch garble flag reviewed by human vision: clean English."
   },
+  "name_panel_dialog@17891": {
+    "answers": {
+      "player_name_color": "pale white, identical to Akari name above it; not cyan",
+      "surface": "in-match side panel, both name plates legible"
+    },
+    "model": "omp-main-vision-2026-12-22"
+  },
+  "name_panel_kifu@13922": {
+    "answers": {
+      "player_name_color": "pale white, identical to Akari name above it; not cyan",
+      "surface": "in-match side panel, both name plates legible"
+    },
+    "model": "omp-main-vision-2026-12-22"
+  },
+  "name_panel_values@28033": {
+    "answers": {
+      "player_name_color": "pale white, identical to Akari name above it; not cyan",
+      "surface": "in-match side panel, both name plates legible"
+    },
+    "model": "omp-main-vision-2026-12-22"
+  },
   "name_warn@8400": {
     "answers": {
       "garble": "no",
@@ -618,16 +639,6 @@
     },
     "model": "omp-main-vision-2026-12-22",
     "notes": "judge_batch garble flag reviewed by human vision: clean English."
-  },
-  "route:match_values@33059": {
-    "answers": {
-      "garble": "no",
-      "kana": "no",
-      "style": "yes",
-      "token": "no"
-    },
-    "model": "judge_batch-2026-12-22",
-    "notes": "judge_batch auto-pass"
   },
   "route:name_decide@9159": {
     "answers": {
