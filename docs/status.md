@@ -1,14 +1,13 @@
 # Status
 
-## Resume here (2026-12-21, pass-240: beginner pop-up labels still Japanese - font decoded (0x3EA054, left/right halves, glyph = ASCII-33), string table NOT located, no patch; build e371fd61, check.py 682 passed; pop-up is the one open cosmetic bug, next steps in docs/passes/pass-240-*.md)
-- **Pass 240 (2026-12-21)**: HINT (and likely every beginner-page option) pop-up
-  flashes Japanese `ヒント数 選択` when cycling values with L/R (vision-proved,
-  `beg_hint.txt` f13850; GAME pad title is separate OBJ art, already English).
-  Font fully decoded; print routine `0x080077xx` / node table `0x2CA908` mapped;
-  string table not located after coordinator + subagent RE. Next: pin the pop-up
-  tilemap row with `tools/vramwatch.py`, recover the code sequence, search ROM,
-  patch ASCII, vision-prove every option pop-up. Entry
-  docs/passes/pass-240-*.md.
+## Resume here (2026-12-22, pass-241: beginner pop-up labels English - gfx_popup stage landed, build f613aef3, check.py green, vision gate 89 rows clean; pop-up wraps entry 0 to a second row; TRASH/SWITCH/AUTO/SELECT/display-setup-2800 not individually shot (cursor geometry), same painter path; entry docs/passes/pass-241-*.md)
+- **Pass 241 (2026-12-22)**: beginner/match-setup L/R value pop-up renders
+  English (`gfx_popup` stage, 16 records, font 0x3EA054 glyph = ASCII-33).
+  Key finding: the renderer wraps entry 0 to a second row (DISPLAY →
+  DISPLA/Y), so long words fit. Vision-proved on cold routes: HINT, DISPLAY,
+  WARNING, SETUP, START, GAME SETUP, BEGINNER, NOVICE, BOARD, COLOR,
+  HANDICAP SETUP, KOMI, GAME START. Build f613aef3; vision gate clean.
+  Entry docs/passes/pass-241-*.md.
 - **Pass 239 (2026-12-21)**: the pass-238 caret cave relocation used
   `ldr.w r2, [r10, #4]` - a 32-bit Thumb-2 encoding the ARM7TDMI decodes as
   a BL, so the intro looped forever. Now `mov r3, r10; ldr r2, [r3, #4]`,

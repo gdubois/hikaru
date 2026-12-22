@@ -48,6 +48,7 @@ FROZEN_ORDER = (
     "patches/gfx_rankup.tsv",
     "patches/gfx_rankdown.tsv",
     "patches/gfx_begpage.tsv",
+    "patches/gfx_popup.tsv",
     "patches/gfx_panel.tsv",
     "patches/gfx_linkmsg.tsv",
     "patches/gfx_linksetup.tsv",

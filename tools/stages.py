@@ -54,6 +54,8 @@ STAGES = (
           "tools/gfx_rankdown.py", ""),
     Stage("patches/gfx_begpage.tsv",
           "tools/gfx_begpage.py", ""),
+    Stage("patches/gfx_popup.tsv",
+          "tools/gfx_popup.py", ""),
     Stage("patches/gfx_panel.tsv",
           "tools/gfx_panel.py", ""),
     Stage("patches/gfx_linkmsg.tsv",
