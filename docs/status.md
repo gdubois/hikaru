@@ -1,17 +1,15 @@
 # Status
 
-## Resume here (2026-12-22, pass-242: all 89 routes re-shot and LLM-vision-judged in one automated pass (tools/vision_judge.py + judge_batch); 69 auto-recorded, 20 judge flags human-dispositioned clean; build f613aef3, check.py 686 passed, vision gate clean; v0.7.16 release pending; entry docs/passes/pass-242-*.md)
+## Resume here (2026-12-22, pass-243: Sai-intro clip reworded to two rows + gated; story_classroom 14 shots LLM-vision clean; cyan player name answered (speaker-color inheritance, 8-char cap is entry-side - color fix still open, decoder behind jump table); build 61e72921, check.py 687 passed, vision gate clean 104 rows; entry docs/passes/pass-243-*.md)
+- **Pass 243 (2026-12-22)**: Sai-intro lines 0x271217/0x271252/0x2712a1
+  reworded to <= 2 rows (scene itself still not route-reachable - see
+  entry for proof limit); story_classroom tour screen added, 14/14
+  judge_batch clean; cyan name = Ⅲ①Ⅰ inherits speaker color, cap is
+  entry-side. Entry docs/passes/pass-243-*.md.
 - **Pass 242 (2026-12-22)**: automated vision pass over all 89 shots.
   `tools/vision_judge.py` bridges judge_batch into the vision gate;
   20 garble flags were small-font/mid-draw false positives, human-read
   clean. Entry docs/passes/pass-242-*.md.
-- **Pass 241 (2026-12-22)**: beginner/match-setup L/R value pop-up renders
-  English (`gfx_popup` stage, 16 records, font 0x3EA054 glyph = ASCII-33).
-  Key finding: the renderer wraps entry 0 to a second row (DISPLAY →
-  DISPLA/Y), so long words fit. Vision-proved on cold routes: HINT, DISPLAY,
-  WARNING, SETUP, START, GAME SETUP, BEGINNER, NOVICE, BOARD, COLOR,
-  HANDICAP SETUP, KOMI, GAME START. Build f613aef3; vision gate clean.
-  Entry docs/passes/pass-241-*.md.
 ## Resume here (2026-12-21, pass-237: class-A header first-glyph-only fixed - shift path compacts dance cell pairs; vision-proven on real build 88a6ee2a, all 5 class-A gate rows pass; check.py 681 passed)
 - **Pass 237 (2026-12-21)**: header rendered "Name A" for entered "AA"
   because the dance normalizer writes (glyph, attr) cell pairs and the
@@ -642,6 +640,7 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-240-2026-12-21-beginner-setup-pop-up-labels-still-japanese-font-decoded-string-table-not-located-no-patch-landed.md
 - docs/passes/pass-241-2026-12-22-beginner-pop-up-labels-english-landed-vision-proven.md
 - docs/passes/pass-242-2026-12-22-automated-llm-vision-pass-over-all-89-routes.md
+- docs/passes/pass-243-2026-12-22-sai-intro-clip-reworded-story-classroom-vision-gated-cyan-name-answered.md
 - docs/passes/recent-committed-0d4c0110.md
 - docs/passes/recent-retro-fixes-pass-16.md
 - docs/passes/open-bugs.md

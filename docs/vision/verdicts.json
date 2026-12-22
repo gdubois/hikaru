@@ -576,8 +576,8 @@
       "style": "yes",
       "token": "no"
     },
-    "model": "omp-main-vision-2026-12-22",
-    "notes": "judge_batch garble flag reviewed by human vision: clean English."
+    "model": "judge_batch-2026-12-22",
+    "notes": "judge_batch auto-pass"
   },
   "route:match_setup_pop@21939": {
     "answers": {
@@ -616,8 +616,8 @@
       "style": "yes",
       "token": "no"
     },
-    "model": "omp-main-vision-2026-12-22",
-    "notes": "judge_batch garble flag reviewed by human vision: clean English."
+    "model": "judge_batch-2026-12-22",
+    "notes": "judge_batch auto-pass"
   },
   "route:name_decide@9159": {
     "answers": {
@@ -706,8 +706,8 @@
       "style": "yes",
       "token": "no"
     },
-    "model": "omp-main-vision-2026-12-22",
-    "notes": "judge_batch garble flag reviewed by human vision: clean English."
+    "model": "judge_batch-2026-12-22",
+    "notes": "judge_batch auto-pass"
   },
   "route:rank_probe@11659": {
     "answers": {
@@ -806,8 +806,8 @@
       "style": "yes",
       "token": "no"
     },
-    "model": "omp-main-vision-2026-12-22",
-    "notes": "judge_batch garble flag reviewed by human vision: clean English."
+    "model": "judge_batch-2026-12-22",
+    "notes": "judge_batch auto-pass"
   },
   "route:repro_rename@6519": {
     "answers": {
@@ -849,6 +849,16 @@
     "model": "judge_batch-2026-12-22",
     "notes": "judge_batch auto-pass"
   },
+  "route:story_dialogs@20799": {
+    "answers": {
+      "garble": "no",
+      "kana": "no",
+      "style": "yes",
+      "token": "no"
+    },
+    "model": "judge_batch-2026-12-22",
+    "notes": "judge_batch auto-pass"
+  },
   "route:townmap@25369": {
     "answers": {
       "garble": "no",
@@ -860,6 +870,146 @@
     "notes": "judge_batch auto-pass"
   },
   "route:win9_record@43049": {
+    "answers": {
+      "garble": "no",
+      "kana": "no",
+      "style": "yes",
+      "token": "no"
+    },
+    "model": "judge_batch-2026-12-22",
+    "notes": "judge_batch auto-pass"
+  },
+  "story_classroom@11460": {
+    "answers": {
+      "garble": "no",
+      "kana": "no",
+      "style": "yes",
+      "token": "no"
+    },
+    "model": "judge_batch-2026-12-22",
+    "notes": "judge_batch auto-pass"
+  },
+  "story_classroom@12100": {
+    "answers": {
+      "garble": "no",
+      "kana": "no",
+      "style": "yes",
+      "token": "no"
+    },
+    "model": "judge_batch-2026-12-22",
+    "notes": "judge_batch auto-pass"
+  },
+  "story_classroom@12740": {
+    "answers": {
+      "garble": "no",
+      "kana": "no",
+      "style": "yes",
+      "token": "no"
+    },
+    "model": "judge_batch-2026-12-22",
+    "notes": "judge_batch auto-pass"
+  },
+  "story_classroom@13380": {
+    "answers": {
+      "garble": "no",
+      "kana": "no",
+      "style": "yes",
+      "token": "no"
+    },
+    "model": "judge_batch-2026-12-22",
+    "notes": "judge_batch auto-pass"
+  },
+  "story_classroom@14020": {
+    "answers": {
+      "garble": "no",
+      "kana": "no",
+      "style": "yes",
+      "token": "no"
+    },
+    "model": "judge_batch-2026-12-22",
+    "notes": "judge_batch auto-pass"
+  },
+  "story_classroom@14660": {
+    "answers": {
+      "garble": "no",
+      "kana": "no",
+      "style": "yes",
+      "token": "no"
+    },
+    "model": "judge_batch-2026-12-22",
+    "notes": "judge_batch auto-pass"
+  },
+  "story_classroom@15300": {
+    "answers": {
+      "garble": "no",
+      "kana": "no",
+      "style": "yes",
+      "token": "no"
+    },
+    "model": "judge_batch-2026-12-22",
+    "notes": "judge_batch auto-pass"
+  },
+  "story_classroom@15940": {
+    "answers": {
+      "garble": "no",
+      "kana": "no",
+      "style": "yes",
+      "token": "no"
+    },
+    "model": "judge_batch-2026-12-22",
+    "notes": "judge_batch auto-pass"
+  },
+  "story_classroom@16580": {
+    "answers": {
+      "garble": "no",
+      "kana": "no",
+      "style": "yes",
+      "token": "no"
+    },
+    "model": "judge_batch-2026-12-22",
+    "notes": "judge_batch auto-pass"
+  },
+  "story_classroom@17220": {
+    "answers": {
+      "garble": "no",
+      "kana": "no",
+      "style": "yes",
+      "token": "no"
+    },
+    "model": "judge_batch-2026-12-22",
+    "notes": "judge_batch auto-pass"
+  },
+  "story_classroom@17860": {
+    "answers": {
+      "garble": "no",
+      "kana": "no",
+      "style": "yes",
+      "token": "no"
+    },
+    "model": "judge_batch-2026-12-22",
+    "notes": "judge_batch auto-pass"
+  },
+  "story_classroom@18500": {
+    "answers": {
+      "garble": "no",
+      "kana": "no",
+      "style": "yes",
+      "token": "no"
+    },
+    "model": "judge_batch-2026-12-22",
+    "notes": "judge_batch auto-pass"
+  },
+  "story_classroom@19140": {
+    "answers": {
+      "garble": "no",
+      "kana": "no",
+      "style": "yes",
+      "token": "no"
+    },
+    "model": "judge_batch-2026-12-22",
+    "notes": "judge_batch auto-pass"
+  },
+  "story_classroom@19780": {
     "answers": {
       "garble": "no",
       "kana": "no",

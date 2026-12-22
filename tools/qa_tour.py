@@ -70,6 +70,14 @@ SCREENS: dict[str, tuple[str, list[int]]] = {
     # the repro_dialog.txt step shots (L1 settled 17390, L2 settled 18400).
     "dlg_speaker": ("tools/routes/repro_dialog.txt", [17390, 18400]),
     "match_intro": ("tools/routes/match_start.txt", [17800]),
+    # Story route dialog sweep (user rule 2026-12-22: every story dialog gets an
+    # automated LLM-vision gate row). story_diag2 presses A every 320 frames
+    # through the classroom intro; frames are the settle at each second press,
+    # f11460 (first dialog line) to f19780 ('That's it!'), so a clipped or
+    # Japanese line fails the gate on every build.
+    "story_classroom": ("tools/routes/story_diag2.txt",
+                        [11460, 12100, 12740, 13380, 14020, 14660, 15300,
+                         15940, 16580, 17220, 17860, 18500, 19140, 19780]),
 }
 
 Sheet = tuple[str, str, list[int]]  # name, route, shot frames

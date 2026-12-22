@@ -38,6 +38,22 @@ def test_script_tsv_offsets_match_build():
             assert val - 0x08000000 == tgt, (p, hex(val))
 
 
+def test_sai_intro_block_fits_two_rows():
+    """The Sai self-introduction block (0x2711bd-0x27133e) shipped three rows
+    per line in EN while JP wrapped in two; the dialog box clipped the third
+    row ('I was left...' lost its ending). Keep every line in the block at
+    one break (<= 2 rows) and <= 60 chars so it fits the box."""
+    block = set()
+    with open(TSV, encoding="utf-8") as f:
+        for ln in f:
+            c = ln.split("\t")
+            if len(c) >= 4 and 0x2711bd <= int(c[0], 16) <= 0x27133e:
+                block.add(int(c[0], 16))
+                assert c[3].count("↓") <= 1, c[0]
+                assert len(c[3]) <= 56, (c[0], len(c[3]))  # two 28-char segments (dlgwrap)
+    assert len(block) == 8, block
+
+
 def test_unedited_script_insert_is_noop():
     import subprocess
     import sys
